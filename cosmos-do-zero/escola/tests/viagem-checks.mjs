@@ -20,6 +20,7 @@ export async function verifyViagem(browser, base) {
     await page.getByRole('link', { name: 'Começar a viagem', exact: true }).click();
     await page.waitForFunction(() => location.hash === '#luz');
     await page.waitForFunction(() => document.querySelector('.viagem-palco canvas'));
+    await page.locator('.viagem-palco [data-renderer="worker"]').waitFor({timeout:30000});
     await page.waitForFunction(() => !document.querySelector('.viagem-poster[data-visivel="sim"]'), null, { timeout: 60000 });
     assert(modelos.includes('luz.glb'));
     const tempo = page.getByRole('slider', { name: 'Tempo desde o disparo' });
@@ -53,6 +54,8 @@ export async function verifyViagem(browser, base) {
   const movable = await browser.newContext({viewport:{width:390,height:844}, deviceScaleFactor:2,isMobile:true,hasTouch:true});
   try {
     await movable.addInitScript(() => {
+      // Instrument the genuine compatibility renderer; the worker has its own WebGL realm.
+      Object.defineProperty(HTMLCanvasElement.prototype, "transferControlToOffscreen", { value: undefined, configurable: true });
       window.__journeyDraws = 0;
       const p = WebGL2RenderingContext.prototype;
       for (const name of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']) {

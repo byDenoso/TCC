@@ -1,3 +1,4 @@
+import { sceneCanvas } from './rendering/runtime';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
@@ -118,7 +119,7 @@ export function Setas({ setas, cor }: { setas: { base: THREE.Vector3; ponta: THR
 let texturaGrade: THREE.Texture | null = null;
 function grade() {
   if (texturaGrade) return texturaGrade;
-  const c = document.createElement('canvas');
+  const c = sceneCanvas();
   c.width = c.height = 512;
   const g = c.getContext('2d')!;
   g.fillStyle = '#173a3a';

@@ -9,6 +9,8 @@ export async function verifyLabPerformance(browser, base) {
   });
   try {
     await page.addInitScript(() => {
+      // Instrument the genuine compatibility renderer; the worker has its own WebGL realm.
+      Object.defineProperty(HTMLCanvasElement.prototype, "transferControlToOffscreen", { value: undefined, configurable: true });
       window.__cosmosGpu = { draws: 0, created: 0 };
       const proto = WebGL2RenderingContext.prototype;
       for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'createBuffer']) {

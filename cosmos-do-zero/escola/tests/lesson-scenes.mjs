@@ -15,6 +15,7 @@ export async function verifyLessonScenes(browser, base) {
       const panel = page.locator('#visual[data-lesson-visual="thermo"][data-lesson-lab="' + id + '"]');
       await panel.scrollIntoViewIfNeeded();
       await panel.locator('canvas').waitFor({ timeout: 30000 });
+      await panel.locator('[data-renderer="worker"]').waitFor({timeout:30000});
       assert.match(await panel.innerText(), labels);
       assert.equal(await panel.getByRole('link', { name: 'Explorar o gráfico' }).getAttribute('href'), '#grafico');
     }

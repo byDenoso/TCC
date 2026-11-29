@@ -87,6 +87,7 @@ try {
   assert.match(await web.locator('output').innerText(), /3 de 3/);
   await web.getByRole('button', { name: 'Volume 3D', exact: true }).click();
   await web.locator('canvas').waitFor();
+  await web.locator('[data-renderer="worker"]').waitFor({timeout:30000});
   assert.equal(await desktop.locator('.atlas-chapter canvas').count(), 1);
 
   const guide = desktop.getByRole('region', { name: 'Viagem guiada', exact: true });

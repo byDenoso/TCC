@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { verifyViagem } from './viagem-checks.mjs';
 import { verifySiteMotion } from './site-motion.mjs';
+import { verifyWorkerScenes } from './scene-workers.mjs';
 import { verifyLabPerformance } from './lab-performance.mjs';
 import { verifyMobileUsability } from './mobile-usability.mjs';
 import { verifyExpansion } from './expansion-checks.mjs';
@@ -128,6 +129,7 @@ try {
     await lab.getByText('Medida reproduzida. Experimento registrado.', { exact: true }).waitFor();
     // com WebGL, a bancada já abre na cena 3D
     await lab.locator('canvas').waitFor({ timeout: 15000 });
+    await lab.locator('[data-renderer="worker"]').waitFor({timeout:30000});
     await p.waitForTimeout(250);
     assert(await lab.locator('canvas').evaluate((c) => c.width > 0 && c.height > 0));
     if (labId === 'orbitas') {
@@ -167,12 +169,20 @@ try {
           };
         }, data);
       };
+      await canvas.scrollIntoViewIfNeeded();
+      const renderer = lab.locator('[data-renderer="worker"]');
+      const awaitPaint = previous => p.waitForFunction(previous => {
+        const node = document.querySelector('.laboratory [data-renderer="worker"]');
+        return Number(node?.dataset.paintedRevision) > previous && node.dataset.paintedRevision === node.dataset.requestedRevision;
+      }, previous);
+      const beforeInner = Number(await renderer.getAttribute('data-requested-revision'));
       await setRange(controls.nth(1), 0.212);
       await setRange(controls.nth(0), 1);
-      await p.waitForTimeout(120);
+      await awaitPaint(beforeInner);
       const inner = await bodySeparation();
+      const beforeOuter = Number(await renderer.getAttribute('data-requested-revision'));
       await setRange(controls.nth(0), 2);
-      await p.waitForTimeout(120);
+      await awaitPaint(beforeOuter);
       const outer = await bodySeparation();
       assert(
         inner.counts.every((n) => n > 8) && outer.counts.every((n) => n > 8),
@@ -271,6 +281,8 @@ try {
   checks.push('Movimento global, teclado, menu, modo reduzido e aba oculta');
   console.log('GPU lifecycle:', JSON.stringify(await verifyLabPerformance(browser, base)));
   checks.push('Laboratórios 3D: suspensão fora da tela, toque vertical, DPR e reutilização de buffers');
+  console.log('Worker scenes:', JSON.stringify(await verifyWorkerScenes(browser,base)));
+  checks.push('OffscreenCanvas: worker real, suspensão, retomada, fallback e equivalência visual');
   assert.deepEqual(errors, []);
   console.log(checks.join('\n'));
 } finally {
