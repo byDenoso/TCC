@@ -199,7 +199,7 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
             }
           : undefined
       }
-      yDomain={expansion ? [0, lab.parameters[0].max * lab.parameters[1].max] : undefined}
+      yDomain={expansion ? [0, lab.parameters[0].max * lab.parameters[1].max] : id === 'ondas' ? [-0.3, 0.3] : undefined}
       xLabel={lab.xLabel}
       yLabel={lab.yLabel}
     />

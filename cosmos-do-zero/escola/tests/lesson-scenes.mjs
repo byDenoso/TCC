@@ -18,6 +18,25 @@ export async function verifyLessonScenes(browser, base) {
       assert.match(await panel.innerText(), labels);
       assert.equal(await panel.getByRole('link', { name: 'Explorar o gráfico' }).getAttribute('href'), '#grafico');
     }
+    for (const slug of ['precisao-e-desvio','contabilidade-de-carga-dos-quarks','ondas-confinadas-e-niveis-quanticos','escalas-angulares-no-ceu']) {
+      await page.goto(base + '/aulas/' + slug + '/', { waitUntil: 'domcontentloaded' });
+      const plot = page.locator('#grafico .plot[data-discrete="true"]');
+      assert.equal(await plot.count(), 1, slug);
+      assert.equal(await plot.locator('.plotline').count(), 0, slug);
+      assert.ok(await plot.locator('.plot-sample').count() > 2, slug);
+    }
+    await page.goto(base + '/laboratorios/ondas/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
+    const scenario = page.getByRole('combobox', { name: 'Cenário físico' });
+    await scenario.selectOption({ label: 'Em fase' });
+    const wavePlot = page.locator('.plot').first();
+    const axis = await wavePlot.locator('svg text').allTextContents();
+    await scenario.selectOption({ label: 'Em oposição' });
+    assert.match(await page.locator('.metric strong').innerText(), /^0\s*m$/);
+    assert.deepEqual(await wavePlot.locator('svg text').allTextContents(), axis, 'Mesma escala física de amplitude');
+    const path = await wavePlot.locator('.plotline').getAttribute('d');
+    const ordinates = [...path.matchAll(/[ML]-?[\d.]+,(-?[\d.]+)/g)].map(m => Number(m[1]));
+    assert.ok(ordinates.length > 24 && ordinates.every(y => y === ordinates[0]), 'Interferência destrutiva é uma linha horizontal nula');
     await page.goto(base + '/aulas/prior-e-verossimilhanca/', { waitUntil: 'domcontentloaded' });
     const graph = page.locator('#visual[data-lesson-visual="graph"]');
     assert.equal(await graph.getByRole('img').count(), 1);

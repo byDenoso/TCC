@@ -2,7 +2,7 @@ import { Meta } from '../../src/components/Frame';
 import { Exercise, StudyTools, PublishedNote } from '../../src/components/Study';
 import { Plot } from '../../src/components/Plot';
 import { curriculum, renderBody } from '../../src/lib/content';
-import { levels, type Lesson } from '../../src/lib/school';
+import { levels, isDiscreteLessonGraph, type Lesson } from '../../src/lib/school';
 import { labs } from '../../src/lib/model';
 import { LessonScene } from '../../src/components/LessonScene';
 import { visualScene } from '../../src/lib/lessonVisual';
@@ -55,6 +55,7 @@ export default function Article({
             <h2>Leia o gráfico</h2>
             <Plot
               points={l.graph.points}
+              discrete={isDiscreteLessonGraph(l.slug)}
               {...{ xLabel: l.graph.xLabel, yLabel: l.graph.yLabel, caption: l.graph.caption }}
             />
           </section>

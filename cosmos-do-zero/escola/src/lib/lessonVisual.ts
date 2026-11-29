@@ -35,7 +35,7 @@ export const lessonVisual = {
   'o-raio-de-uma-ana-branca': null,
   'temperatura-pela-cor-da-estrela': null,
   'raio-estelar-por-luz-e-temperatura': null,
-  'um-disco-galactico-em-aneis': 'rotacao',
+  'um-disco-galactico-em-aneis': null,
   'pesar-galaxias-com-orbitas': 'rotacao',
   'o-periodo-revela-a-orbita': 'orbitas',
   'velocidade-nos-extremos-da-elipse': 'orbitas',

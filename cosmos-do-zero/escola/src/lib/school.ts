@@ -106,6 +106,14 @@ export type Lesson = {
   graph: { xLabel: string; yLabel: string; points: [number, number][]; caption: string };
 };
 export type Card = Pick<Lesson, 'slug' | 'level' | 'subject' | 'order' | 'title' | 'objective'>;
+
+// These graphs have integer-valued independent variables. Lines between samples
+// would imply physically undefined intermediate states.
+const discreteLessonGraphs = new Set([
+  'precisao-e-desvio', 'contabilidade-de-carga-dos-quarks',
+  'ondas-confinadas-e-niveis-quanticos', 'escalas-angulares-no-ceu',
+]);
+export const isDiscreteLessonGraph = (slug: string) => discreteLessonGraphs.has(slug);
 export function grade(q: Question, input: unknown) {
   if (typeof input !== 'string' && typeof input !== 'number') return false;
   const raw = String(input).trim().replace(',', '.');

@@ -16,6 +16,7 @@ export const Plot = memo(function Plot({
   reference,
   selection,
   yDomain,
+  discrete = false,
   inspect = true,
 }: {
   points: XY[];
@@ -25,6 +26,7 @@ export const Plot = memo(function Plot({
   reference?: XY[];
   selection?: { point: XY; label: string; referencePoint?: XY };
   yDomain?: XY;
+  discrete?: boolean;
   inspect?: boolean;
 }) {
   const id = useId(),
@@ -49,10 +51,10 @@ export const Plot = memo(function Plot({
   const fixed = selection?.referencePoint;
   const referenceCurve = other.length > 0 && <path d={curve(other) ?? ''} className="baseline" />;
   return (
-    <figure className="plot" data-selection={selection ? 'true' : undefined}>
+    <figure className="plot" data-selection={selection ? 'true' : undefined} data-discrete={discrete ? 'true' : undefined}>
       {selection && <span className="plot-mobile-title" aria-hidden="true">{yLabel}</span>}
       <svg viewBox="0 0 560 235" role="img" aria-labelledby={id} aria-describedby={selection ? id + '-value' : undefined}>
-        <title id={id}>{yLabel + ' em função de ' + xLabel + (caption ? '. ' + caption : '')}</title>
+        <title id={id}>{yLabel + ' em função de ' + xLabel + (discrete ? '. Pontos discretos, sem interpolação.' : '') + (caption ? '. ' + caption : '')}</title>
         <text x="14" y="14" className="plot-axis-title">
           {yLabel}
         </text>
@@ -64,7 +66,7 @@ export const Plot = memo(function Plot({
             </text>
           </g>
         ))}
-        {X.ticks(5).map((t) => (
+        {(discrete ? X.ticks(5).filter(Number.isInteger) : X.ticks(5)).map((t) => (
           <g key={t}>
             <path d={'M' + X(t) + ' 25 V190'} className="gridline" />
             <text x={X(t)} y="209" textAnchor="middle">
@@ -76,7 +78,7 @@ export const Plot = memo(function Plot({
           {xLabel}
         </text>
         {!selection && referenceCurve}
-        <path d={curve(valid) ?? ''} className="plotline" />
+        {discrete ? valid.map(([x, y], i) => <circle key={i} cx={X(x)} cy={Y(y)} r="4.5" className="plot-sample" />) : <path d={curve(valid) ?? ''} className="plotline" />}
         {selection && referenceCurve}
         {fixed && <circle cx={X(fixed[0])} cy={Y(fixed[1])} r="8" className="reference-point" />}
         {(inspect || selection) && (

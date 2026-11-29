@@ -1022,6 +1022,9 @@ details summary {
   stroke: #216b94;
   stroke-width: 2.5;
 }
+.plot-sample {
+  fill: var(--c-teal, #216b94);
+}
 .baseline {
   stroke: #b36924;
   stroke-width: 2.5;

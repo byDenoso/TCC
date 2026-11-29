@@ -22,6 +22,9 @@
 .graphPreview :global(.plotline) {
   stroke: #8fd0c6;
 }
+.graphPreview :global(.plot-sample) {
+  fill: #8fd0c6;
+}
 @media (max-width: 680px) {
   .graphPreview {
     aspect-ratio: 1 / 1;

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { Lead, Meta } from '../../src/components/Frame';
 import { AnswerInput } from '../../src/components/Study';
-import { levels, type Lesson, grade } from '../../src/lib/school';
+import { levels, type Lesson, grade, isDiscreteLessonGraph } from '../../src/lib/school';
 import { record } from '../../src/lib/student';
 import { curriculum } from '../../src/lib/content';
 export function getStaticPaths() {
@@ -96,7 +96,7 @@ function Assessment({
               </small>
               {q.exercise.prompt}
             </legend>
-            {q.exercise.kind === 'graph' && <Plot {...q.graph} />}{' '}
+            {q.exercise.kind === 'graph' && <Plot {...q.graph} discrete={isDiscreteLessonGraph(q.slug)} />}{' '}
             {q.exercise.kind === 'experiment' && (
               <a href={'/laboratorios/' + q.lab + '/'} target="_blank" rel="noreferrer">
                 Abrir experimento em outra aba

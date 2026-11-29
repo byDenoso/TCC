@@ -41,7 +41,7 @@ test('Cada uma das 82 aulas tem uma decisão explícita de visualização, sem a
     }
     assert(labs.some((lab) => lab.id === lesson.lab), lesson.slug);
   }
-  assert.deepEqual(modes, { lab: 26, graph: 54, thermo: 2 });
+  assert.deepEqual(modes, { lab: 25, graph: 55, thermo: 2 });
   assert.throws(() => visualScene('nova-aula-sem-curadoria'), /sem visualização curada/);
 });
 
@@ -51,6 +51,7 @@ test('Cenas cosmológicas ou orbitais deixam de substituir fenômenos diferentes
     'entropia-fotons-e-neutrinos', 'horizonte-sonoro-do-arrasto',
     'historia-de-uma-equacao-de-estado', 'velocidade-peculiar-na-escala-local',
     'diferencas-com-covariancia', 'o-espectro-continuo-do-decaimento-beta',
+    'um-disco-galactico-em-aneis',
   ]) assert.equal(visualScene(slug), null, slug);
   assert.equal(visualScene('pressao-volume-temperatura'), 'termo-gas');
   assert.equal(visualScene('balanco-de-calor-e-trabalho'), 'termo-pistao');

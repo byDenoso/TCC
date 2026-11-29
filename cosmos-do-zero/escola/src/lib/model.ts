@@ -95,9 +95,9 @@ export const labs: Lab[] = [
     id: 'n-corpos',
     title: 'Problema de N corpos',
     description:
-      'Acompanhe duas órbitas que se perturbam e meça a menor distância entre os planetas durante três anos.',
+      'Acompanhe duas órbitas que se perturbam e estime a menor distância entre os planetas durante três anos.',
     assumptions:
-      'Três massas pontuais em um plano. Estrela de 1 M☉ e planeta interno de 1 massa de Júpiter a 1 au. Órbitas inicialmente quase circulares. Todas as forças são mútuas. Integração de Verlet em passos de 1/512 ano.',
+      'Três massas pontuais em um plano. Estrela de 1 M☉ e planeta interno de 1 massa de Júpiter a 1 au. Órbitas inicialmente quase circulares. Todas as forças são mútuas. Integração de Verlet em passos de 1/2048 ano; a menor separação é estimada nos instantes integrados, não por uma minimização contínua.',
     reference: source(
       'OpenStax · Força gravitacional e superposição',
       'https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation'
@@ -178,7 +178,7 @@ export const labs: Lab[] = [
     title: 'Curvatura do espaço-tempo',
     description: 'Compare o raio definido pela circunferência com a distância radial medida por réguas.',
     assumptions:
-      'Exterior de Schwarzschild. Equador em uma fatia de tempo de Schwarzschild constante. A altura do paraboloide de Flamm é uma coordenada de imersão visual. O horizonte serve de limite inferior da integral.',
+      'Exterior de Schwarzschild. Equador em uma fatia de tempo de Schwarzschild constante. A altura do paraboloide de Flamm é uma coordenada de imersão visual da geometria espacial, não o tempo nem um potencial gravitacional. O horizonte serve de limite inferior da integral.',
     reference: source(
       'Revista Brasileira de Ensino de Física · Geometria de Schwarzschild',
       'https://www.scielo.br/j/rbef/a/gYmz8wxpVN8w76sLNv9XLnB/?lang=en'
@@ -291,7 +291,7 @@ export const labs: Lab[] = [
     description:
       'Separe a contribuição de uma distribuição bariônica compacta da contribuição de um halo estendido.',
     assumptions:
-      'Órbitas circulares. Bárions em esfera de Plummer de escala 2 kpc e halo de potencial logarítmico com núcleo de 5 kpc. A curva ilustra a decomposição de massa em equilíbrio.',
+      'Órbitas circulares. Bárions em esfera de Plummer de escala 2 kpc e halo de potencial logarítmico com núcleo de 5 kpc. A curva é um modelo ilustrativo da decomposição de massa em equilíbrio, sem ajuste a dados de uma galáxia observada.',
     reference: source('J. Bovy · Dynamics and Astrophysics of Galaxies', 'https://galaxiesbook.org/'),
     parameters: [
       parameter('Massa de bárions', '10¹⁰ M☉', 1, 12, 0.1, 5),
@@ -564,14 +564,14 @@ function integrateTriple(mass: number, outer: number): Triple {
     barycentreDrift = 0,
     momentumDrift = 0,
     closest = Infinity;
-  const stepsPerYear = 512,
+  const stepsPerYear = 2048,
     steps = 3 * stepsPerYear,
     dt = 1 / stepsPerYear;
   let acc = accelerations(b);
   for (let step = 0; step <= steps; step++) {
     const separation = Math.hypot(b[1].x - b[2].x, b[1].y - b[2].y);
     closest = Math.min(closest, separation);
-    if (step % 8 === 0) {
+    if (step % (stepsPerYear / 64) === 0) {
       curve.push([step * dt, separation]);
       positions.push([
         [b[0].x, b[0].y],
@@ -638,7 +638,10 @@ function waves([wavelength, degrees]: number[], time: number) {
   const phase = (degrees * Math.PI) / 180;
   const wave = (x: number, phaseShift: number) =>
     0.15 * Math.sin((tau * (x - time)) / wavelength + phaseShift);
-  const sum = (x: number) => wave(x, 0) + wave(x, phase);
+  // Sum analytically. At exactly 180° the physical result is zero everywhere;
+  // subtracting nearly equal floating-point values would draw spurious oscillations.
+  const amplitude = degrees === 180 ? 0 : 0.3 * Math.cos(phase / 2);
+  const sum = (x: number) => amplitude === 0 ? 0 : amplitude * Math.sin((tau * (x - time)) / wavelength + phase / 2);
   const points = samples(128, 0, 4, sum);
   const lane = (z: number, f: (x: number) => number) =>
     stroke(points.map(([x]) => [(x - 2) * 0.85, f(x) * 2, z]));
@@ -652,7 +655,7 @@ function waves([wavelength, degrees]: number[], time: number) {
     [[0, sum(2) * 2, 0]],
     segments,
     'Amplitude da superposição',
-    0.3 * Math.cos(phase / 2),
+    amplitude,
     'm',
     'As duas faixas externas mostram as ondas individuais. A faixa central e o gráfico mostram a soma. Um segundo na tela corresponde a um segundo do modelo.'
   );
@@ -715,7 +718,7 @@ function relativity([beta, interval]: number[], time: number) {
     'Tempo próprio no intervalo',
     interval * rate,
     'µs',
-    'O ponto é um pulso entre os espelhos do viajante. A cena amplia a distância vertical. Oito segundos de exibição percorrem o intervalo escolhido no laboratório.'
+    'O ponto é um pulso entre os espelhos do viajante. A cena reescala os eixos horizontal e vertical para a visualização; os ângulos desenhados não representam velocidades medidas. Oito segundos de exibição percorrem o intervalo escolhido no laboratório.'
   );
 }
 
@@ -818,7 +821,7 @@ function blackHole([mass, u]: number[], time: number) {
     'Desvio para o infinito',
     redshift(u * rs),
     'adimensional',
-    'A esfera indica o horizonte e o segmento, um raio luminoso emitido para fora. Um segundo de exibição equivale a rₛ/c de tempo de Schwarzschild. O pulso reinicia a cada quatro segundos.'
+    'A esfera indica o horizonte e o segmento, um raio luminoso emitido para fora. Um segundo de exibição equivale a rₛ/c de tempo de Schwarzschild. O pulso reinicia a cada quatro segundos. O disco e o fundo ilustrativos da vista 3D não entram no cálculo do raio radial.'
   );
 }
 
@@ -875,7 +878,7 @@ function structures([amplitude, a]: number[]) {
     'Sobredensidade máxima',
     100 * (1 / (1 - growth) - 1),
     '%',
-    'Cada ponto carrega a mesma massa. A camada central ganha densidade à medida que os pontos convergem. A cena usa coordenadas comóveis e o fator de escala seleciona a época.'
+    'Cada ponto carrega a mesma massa. A camada central ganha densidade à medida que os pontos convergem. A cena usa coordenadas comóveis e o fator de escala seleciona a época. A teia ao fundo é uma ilustração; o cálculo corresponde ao modo plano dos traçadores.'
   );
 }
 
@@ -904,7 +907,7 @@ function rotation([baryonMass, halo]: number[], time: number) {
     'Velocidade a 15 kpc',
     speed(15),
     'km/s',
-    'Os traçadores seguem órbitas circulares com frequência v(r)/r. Cada segundo de exibição corresponde a 20 milhões de anos. O halo contribui para a gravidade.'
+    'Os traçadores seguem órbitas circulares com frequência v(r)/r. Cada segundo de exibição corresponde a 20 milhões de anos. O halo contribui para a gravidade. A galáxia ao fundo é uma ilustração, não a distribuição de massa calculada.'
   );
 }
 

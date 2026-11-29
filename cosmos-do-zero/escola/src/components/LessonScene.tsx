@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { hasTimeEvolution, labs, orbitUnitsPerAU, simulate } from '../lib/model';
 import { temWebGL } from './Laboratory';
 import { Plot } from './Plot';
-import type { Lesson } from '../lib/school';
+import { isDiscreteLessonGraph, type Lesson } from '../lib/school';
 import { lessonVisualPresets, visualScene } from '../lib/lessonVisual';
 import { isThermoVisual, thermoFrame } from '../lib/thermoVisual';
 import styles from './LessonScene.module.css';
@@ -15,10 +15,10 @@ const Scene3D = dynamic(() => import('./Scene3D'), {
 
 type LessonVisual = Pick<Lesson, 'slug' | 'graph'>;
 
-function GraphPreview({ graph }: { graph: Lesson['graph'] }) {
+function GraphPreview({ graph, slug }: LessonVisual) {
   return (
     <div className={styles.graphPreview}>
-      <Plot points={graph.points} xLabel={graph.xLabel} yLabel={graph.yLabel} inspect={false} />
+      <Plot points={graph.points} xLabel={graph.xLabel} yLabel={graph.yLabel} inspect={false} discrete={isDiscreteLessonGraph(slug)} />
     </div>
   );
 }
@@ -37,7 +37,7 @@ export function LessonScene({ lesson }: { lesson: LessonVisual }) {
   const labId = visualScene(lesson.slug);
   if (!labId) return (
     <section id="visual" className="lesson-scene" data-lesson-visual="graph" aria-label="Relação física da aula">
-      <div className="lesson-scene-palco"><GraphPreview graph={lesson.graph} /></div>
+      <div className="lesson-scene-palco"><GraphPreview graph={lesson.graph} slug={lesson.slug} /></div>
       <PreviewLegend graph={lesson.graph} />
     </section>
   );
@@ -109,7 +109,7 @@ function LabScene({ labId, lesson }: { labId: string; lesson: LessonVisual }) {
             onFail={() => setPronto(false)}
           />
         ) : (
-          <GraphPreview graph={lesson.graph} />
+          <GraphPreview graph={lesson.graph} slug={lesson.slug} />
         )}
         {show3D && (
           <button type="button" className="lesson-scene-girar" onClick={() => setGiro((g) => g + 0.35)}>
