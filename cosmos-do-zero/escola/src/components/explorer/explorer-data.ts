@@ -1,3 +1,5 @@
+import { PLANETAS_REFERENCIA } from '../../lib/astro-reference.ts';
+
 export type Vec = [number, number, number];
 export type Orbit = {
   name: string;
@@ -36,7 +38,7 @@ export const stations: Station[] = [
       'Selecione Mercúrio, avance alguns dias e repita com Netuno. Qual deles percorreu o maior ângulo em torno do Sol?',
     convention:
       'Órbitas circulares e coplanares com períodos siderais arredondados. As fases iniciais são ilustrativas e os corpos aparecem ampliados.',
-    source: 'JPL · Elementos orbitais J2000',
+    source: 'JPL · Elementos orbitais J2000 e períodos siderais',
     url: 'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
   },
   {
@@ -121,82 +123,21 @@ export const stations: Station[] = [
   },
 ];
 
-// Semieixos J2000 em au e períodos siderais em anos julianos de 365,25 dias (JPL).
-const solarData: [string, number, number, string, number, number, string][] = [
-  ['Mercúrio', 0.3871, 0.2408467, '#bbbec8', 0.049, 252, 'A órbita mais curta entre os oito planetas.'],
-  [
-    'Vênus',
-    0.72334,
-    0.61519726,
-    '#e7b88b',
-    0.066,
-    182,
-    'Uma volta ao redor do Sol leva cerca de 225 dias.',
-  ],
-  [
-    'Terra',
-    1.0,
-    1.0000174,
-    '#60b9ea',
-    0.071,
-    100,
-    'A órbita da Terra fornece a referência histórica da unidade astronômica.',
-  ],
-  [
-    'Marte',
-    1.52371,
-    1.8808476,
-    '#e58e69',
-    0.059,
-    356,
-    'Um ano marciano dura quase dois anos terrestres.',
-  ],
-  [
-    'Júpiter',
-    5.20289,
-    11.862615,
-    '#e5c19e',
-    0.13,
-    34,
-    'O gigante gasoso completa uma revolução em quase doze anos terrestres.',
-  ],
-  [
-    'Saturno',
-    9.53668,
-    29.447498,
-    '#e0c790',
-    0.108,
-    50,
-    'O sistema de anéis aparece ampliado para facilitar a identificação.',
-  ],
-  [
-    'Urano',
-    19.18916,
-    84.016846,
-    '#91d7cf',
-    0.086,
-    313,
-    'Uma revolução dura cerca de 84 anos terrestres.',
-  ],
-  [
-    'Netuno',
-    30.06992,
-    164.79132,
-    '#789cfc',
-    0.085,
-    305,
-    'No mesmo intervalo de dias, Netuno percorre um ângulo muito menor que Mercúrio.',
-  ],
+// Visual metadata only. All orbital measurements are read from the shared JPL table.
+const solarData: [string, number, number, string][] = [
+  ['#bbbec8', 0.049, 252, 'A órbita mais curta entre os oito planetas.'],
+  ['#e7b88b', 0.066, 182, 'Uma volta ao redor do Sol leva cerca de 225 dias.'],
+  ['#60b9ea', 0.071, 100, 'A órbita da Terra fornece a referência histórica da unidade astronômica.'],
+  ['#e58e69', 0.059, 356, 'Um ano marciano dura quase dois anos terrestres.'],
+  ['#e5c19e', 0.13, 34, 'O gigante gasoso completa uma revolução em quase doze anos terrestres.'],
+  ['#e0c790', 0.108, 50, 'O sistema de anéis aparece ampliado para facilitar a identificação.'],
+  ['#91d7cf', 0.086, 313, 'Uma revolução dura cerca de 84 anos terrestres.'],
+  ['#789cfc', 0.085, 305, 'No mesmo intervalo de dias, Netuno percorre um ângulo muito menor que Mercúrio.'],
 ];
-export const solar: Orbit[] = solarData.map(([name, a, years, color, symbolSize, angle, note]) => ({
-  name,
-  a,
-  days: years * 365.25,
-  color,
-  symbolSize,
-  angle,
-  note,
-}));
+export const solar: Orbit[] = PLANETAS_REFERENCIA.map(({ name, a, years }, i) => {
+  const [color, symbolSize, angle, note] = solarData[i];
+  return { name, a, days: years * 365.25, color, symbolSize, angle, note };
+});
 
 export const trappist: Orbit[] = [
   [0.01154, 1.51083],

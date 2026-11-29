@@ -1,3 +1,6 @@
+import { LUA_DISTANCIA_KM, T_CMB_K } from '../../lib/astro-reference.ts';
+export { picoWienGHz } from '../../lib/astro-reference.ts';
+
 /** Relações físicas das estações da viagem. Unidades no nome de cada função. */
 
 export const C_KM_S = 299792.458;
@@ -6,13 +9,13 @@ export const MLY_POR_MPC = 3.26156;
 export const G_KPC = 4.30091e-6; // kpc (km/s)² por massa solar
 export const RS_SOL_KM = 2.95325; // raio de Schwarzschild de uma massa solar
 export const T_SOL = 5772; // K
-export const T_CMB = 2.7255; // K
+export const T_CMB = T_CMB_K; // K
 export const H0 = 70; // km/s/Mpc, valor de referência da estação
 
 /** Distância percorrida pela luz no vácuo, em km. */
 export const distanciaLuzKm = (segundos: number) => C_KM_S * segundos;
 
-/** Terceira lei de Kepler para o Sol: período em anos para semieixo em UA. */
+/** Terceira lei de Kepler para o Sol: período em anos para semieixo em au. */
 export const periodoAnos = (semieixoUA: number) => semieixoUA ** 1.5;
 
 /** Escala visual comprimida das órbitas (a mesma do construtor no Blender). */
@@ -78,7 +81,7 @@ function sobrescrito(n: number) {
 const REFERENCIAS: [number, string][] = [
   [12, 'estrela de nêutrons'],
   [6371, 'raio da Terra'],
-  [384400, 'órbita da Lua'],
+  [LUA_DISTANCIA_KM, 'órbita da Lua'],
   [696340, 'raio do Sol'],
   [5.79e7, 'órbita de Mercúrio'],
   [1.496e8, 'órbita da Terra'],

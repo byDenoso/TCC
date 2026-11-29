@@ -1,0 +1,29 @@
+.graphPreview {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.6rem, 2vw, 1.25rem);
+  min-width: 0;
+  overflow: hidden;
+}
+.graphPreview :global(.plot) {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.graphPreview :global(.plot svg text) {
+  fill: #cfe5e1;
+}
+.graphPreview :global(.gridline) {
+  stroke: #294343;
+}
+.graphPreview :global(.plotline) {
+  stroke: #8fd0c6;
+}
+@media (max-width: 680px) {
+  .graphPreview {
+    aspect-ratio: 1 / 1;
+  }
+}

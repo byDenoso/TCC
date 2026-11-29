@@ -150,10 +150,10 @@ legend {
   font-family: var(--mono);
   font-weight: 400;
   letter-spacing: 0.093em;
-  text-transform: uppercase;
   font-size: 0.76rem;
   line-height: 1.4;
 }
+.kicker, .subject, .level-index { text-transform: uppercase; }
 .kicker {
   display: flex;
   align-items: center;

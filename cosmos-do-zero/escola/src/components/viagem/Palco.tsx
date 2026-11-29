@@ -3,7 +3,8 @@ import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import cenas from './cenas.json';
-import { estacoes, PLANETAS } from './estacoes';
+import { estacoes } from './estacoes';
+import { PLANETAS_REFERENCIA } from '../../lib/astro-reference';
 import { corCorpoNegro, periodoAnos, raioOrbitaVisual, referenciaHorizonte, temperaturaCmb } from './fisica';
 import { atualizarBuracoNegro, criarBuracoNegro } from './buracoNegro';
 import { materialGalaxia, omegaGalaxia } from './galaxia';
@@ -298,12 +299,12 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
   const dados = useMemo(() => {
     const d: Record<string, unknown> = {};
     if (id === 'sistema-solar') {
-      d.planetas = PLANETAS.map(([, a], i) => {
+      d.planetas = PLANETAS_REFERENCIA.map(({ years }, i) => {
         const nome = ['mercurio', 'venus', 'terra', 'marte', 'jupiter', 'saturno', 'urano', 'netuno'][i];
         const obj = cena.getObjectByName(nome)!;
         const R = Math.hypot(obj.position.x, obj.position.z);
         const fase = Math.atan2(-obj.position.z, obj.position.x);
-        return { obj, R, fase, w: (2 * Math.PI) / (8 * periodoAnos(a)) };
+        return { obj, R, fase, w: (2 * Math.PI) / (8 * years) };
       });
       d.aneis = cena.getObjectByName('saturno-aneis');
       const sol = cena.getObjectByName('sol') as THREE.Mesh;

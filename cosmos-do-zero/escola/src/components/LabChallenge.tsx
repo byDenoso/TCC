@@ -1,6 +1,6 @@
 import { memo, useMemo, useState } from 'react';
 import { simulate, type Lab } from '../lib/model';
-import { compact } from '../lib/school';
+import { compact, formatLabParameter } from '../lib/school';
 import { record } from '../lib/student';
 export default memo(function LabChallenge({
   lab,
@@ -24,7 +24,7 @@ export default memo(function LabChallenge({
       <p>
         Configure{' '}
         {lab.parameters
-          .map((p, i) => p.label.toLowerCase() + ' = ' + compact(target.values[i]) + ' ' + p.unit)
+          .map((p, i) => p.label + ' = ' + formatLabParameter(lab.id, i, target.values[i]) + ' ' + p.unit)
           .join(' e ')}
         . Faça a leitura na posição inicial do relógio. A correção aceita 1% de diferença no valor.
       </p>

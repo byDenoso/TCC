@@ -120,6 +120,11 @@ const numberFormat = new Intl.NumberFormat('pt-BR', { maximumSignificantDigits: 
 export function compact(n: number) {
   return numberFormat.format(n);
 }
+export function formatLabParameter(labId: string, index: number, value: number) {
+  return labId === 'cmb' && index === 0
+    ? value.toLocaleString('pt-BR', { maximumFractionDigits: 4 })
+    : compact(value);
+}
 export function canon(s: string) {
   return s
     .normalize('NFD')

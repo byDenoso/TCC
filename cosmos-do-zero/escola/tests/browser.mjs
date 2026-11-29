@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { verifyViagem } from './viagem-checks.mjs';
 import { verifyExpansion } from './expansion-checks.mjs';
 import { verifyPremium } from './premium-checks.mjs';
+import { verifyLessonScenes } from './lesson-scenes.mjs';
 import { mkdir, readFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -255,6 +256,8 @@ try {
   await p.waitForTimeout(350);
   await p.getByRole('button', { name: 'Pausar' }).click();
   checks.push('Laboratório em navegador sem WebGL');
+  await verifyLessonScenes(browser, base);
+  checks.push('Aulas: termodinâmica 3D, gráficos próprios e alternativa sem WebGL');
   await verifyPremium(browser, base);
   checks.push('Interface premium: bento, carregamento de imagens, movimento reduzido e quatro larguras');
   await verifyViagem(browser, base);

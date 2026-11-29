@@ -4,6 +4,7 @@ import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { orbitGuide } from '../lib/model';
+import { isThermoVisual } from '../lib/thermoVisual';
 import { materialGalaxia } from './viagem/galaxia';
 import { atualizarBuracoNegro, criarBuracoNegro } from './viagem/buracoNegro';
 import { Caixas, CorposTexturizados, Espectro, Setas, Superficie, Tubos, VISUAL, separarSetas } from './cenaVisual';
@@ -259,6 +260,7 @@ function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, 
   const { camera, gl, size, invalidate, setDpr } = useThree();
   const slowFrames = useRef(0);
   const comSol = orbital;
+  const molecular = isThermoVisual(lab);
   const galaxiasNosPontos = lab === 'expansao';
   const visual = VISUAL[lab] ?? SEM_VISUAL;
   // pontos que outro objeto já representa (corpo texturizado, galáxia) ou que a bancada esconde
@@ -332,8 +334,8 @@ function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, 
         ? 0.024
         : 0.065;
   };
-  const indicesEstrelas = useMemo(() => dots.map((_, i) => i).filter((i) => i % 3 === 0 && !ocultos.has(i)), [dots, ocultos]);
-  const indicesCorpos = useMemo(() => dots.map((_, i) => i).filter((i) => i % 3 !== 0 && !ocultos.has(i)), [dots, ocultos]);
+  const indicesEstrelas = useMemo(() => dots.map((_, i) => i).filter((i) => !molecular && i % 3 === 0 && !ocultos.has(i)), [dots, ocultos, molecular]);
+  const indicesCorpos = useMemo(() => dots.map((_, i) => i).filter((i) => (molecular || i % 3 !== 0) && !ocultos.has(i)), [dots, ocultos, molecular]);
 
   useLayoutEffect(() => {
     const count = segments.length * 2;
@@ -451,7 +453,7 @@ function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, 
             ))}
           </group>
         </group>
-        {!orbital && lab !== 'buracos-negros' && (
+        {!orbital && !molecular && lab !== 'buracos-negros' && (
           <polarGridHelper args={[2.2, 12, 6, 64, '#1d3233', '#162728']} position={[0, -1.45, 0]} />
         )}
       </group>

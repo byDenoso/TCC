@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { labs, simulate, orbitUnitsPerAU, threeBodyDiagnostics } from '../src/lib/model.ts';
+import { T_CMB_K, picoWienGHz } from '../src/lib/astro-reference.ts';
 
 function close(got: number, expected: number, tolerance = 1e-8) {
   assert.ok(
@@ -208,10 +209,14 @@ test('wCDM: Λ, deceleration and separate energy conservation', () => {
   assert.ok(value('energia-escura', [-0.35, 0.1]) > 0);
 });
 test('CMB monopole: measured-temperature peak, Planck brightness, frequency and T³ scalings', () => {
-  const today = simulate('cmb', [2.725, 0]),
-    z1 = simulate('cmb', [2.725, 1]);
-  close(today.metric.value, 160.2007, 0.001);
+  const today = simulate('cmb', [T_CMB_K, 0]),
+    z1 = simulate('cmb', [T_CMB_K, 1]);
+  close(today.metric.value, 160.2301, 0.001);
   close(today.points[40][0], today.metric.value);
+  close(today.metric.value, picoWienGHz(T_CMB_K));
+  const lab = labs.find((entry) => entry.id === 'cmb')!;
+  close(lab.parameters[0].initial, T_CMB_K);
+  lab.presets.forEach((entry) => close(entry.values[0], T_CMB_K));
   assert.ok(today.points[40][1] > today.points[39][1] && today.points[40][1] > today.points[41][1]);
   close(today.points[40][1], 383.7, 0.6);
   close(z1.metric.value / today.metric.value, 2);

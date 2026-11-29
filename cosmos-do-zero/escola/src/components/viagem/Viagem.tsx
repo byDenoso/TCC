@@ -37,6 +37,8 @@ function rolarAte(sec: HTMLElement, suave: boolean) {
 const PASSOS = 1000;
 function paraFisico(e: Estacao, s: number) {
   const { min, max, log } = e.controle;
+  if (s <= 0) return min;
+  if (s >= PASSOS) return max;
   const f = s / PASSOS;
   return log ? min * (max / min) ** f : min + (max - min) * f;
 }
@@ -45,8 +47,11 @@ function paraSlider(e: Estacao, v: number) {
   return Math.round(PASSOS * (log ? Math.log(v / min) / Math.log(max / min) : (v - min) / (max - min)));
 }
 function arredondar(e: Estacao, v: number) {
-  const p = e.controle.passo;
-  return Math.round(v / p) * p;
+  const { min, max, passo } = e.controle;
+  // Preserve the physical endpoints even when they are not multiples of the step.
+  if (v <= min) return min;
+  if (v >= max) return max;
+  return Math.max(min, Math.min(max, Math.round(v / passo) * passo));
 }
 
 function Controle({ e, valor, onChange }: { e: Estacao; valor: number; onChange: (v: number) => void }) {

@@ -1,3 +1,5 @@
+import { IDADE_UNIVERSO_BILHOES_ANOS, T_CMB_K, picoWienGHz } from './astro-reference.ts';
+
 /** Didactic models. Graphs carry physical units; camera coordinates belong only to the diagram. */
 type Point = [number, number];
 type Dot = [number, number, number];
@@ -60,12 +62,12 @@ export const labs: Lab[] = [
       'https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion'
     ),
     parameters: [
-      parameter('Semieixo maior', 'UA', 0.35, 3, 0.01, 1),
+      parameter('Semieixo maior', 'au', 0.35, 3, 0.01, 1),
       parameter('Excentricidade', dim, 0, 0.7, 0.001, 0.017),
     ],
     presets: [preset('Terra', 1, 0.017), preset('Mercúrio', 0.39, 0.206), preset('Marte', 1.52, 0.093)],
     xLabel: 'Tempo desde o periélio (dias)',
-    yLabel: 'Distância ao Sol (UA)',
+    yLabel: 'Distância ao Sol (au)',
   },
   {
     id: 'gravitacao',
@@ -95,14 +97,14 @@ export const labs: Lab[] = [
     description:
       'Acompanhe duas órbitas que se perturbam e meça a menor distância entre os planetas durante três anos.',
     assumptions:
-      'Três massas pontuais em um plano. Estrela de 1 M☉ e planeta interno de 1 massa de Júpiter a 1 UA. Órbitas inicialmente quase circulares. Todas as forças são mútuas. Integração de Verlet em passos de 1/512 ano.',
+      'Três massas pontuais em um plano. Estrela de 1 M☉ e planeta interno de 1 massa de Júpiter a 1 au. Órbitas inicialmente quase circulares. Todas as forças são mútuas. Integração de Verlet em passos de 1/512 ano.',
     reference: source(
       'OpenStax · Força gravitacional e superposição',
       'https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation'
     ),
     parameters: [
       parameter('Massa do planeta externo', 'M♃', 1, 20, 1, 5),
-      parameter('Raio orbital externo inicial', 'UA', 1.8, 3.2, 0.05, 2.2),
+      parameter('Raio orbital externo inicial', 'au', 1.8, 3.2, 0.05, 2.2),
     ],
     presets: [
       preset('Par de gigantes', 5, 2.2),
@@ -110,7 +112,7 @@ export const labs: Lab[] = [
       preset('Órbitas afastadas', 1, 3.2),
     ],
     xLabel: 'Tempo (anos)',
-    yLabel: 'Separação entre os planetas (UA)',
+    yLabel: 'Separação entre os planetas (au)',
   },
   {
     id: 'ondas',
@@ -308,7 +310,7 @@ export const labs: Lab[] = [
     title: 'Evolução do fator de escala',
     description: 'Integre a história de expansão de um universo com matéria e constante cosmológica.',
     assumptions:
-      'Modelo FLRW plano com poeira e Λ, ΩΛ = 1 − Ωm e a(t₀) = 1. Solução analítica da primeira equação de Friedmann. A extrapolação até a = 0 desconsidera a era radiativa.',
+      `Modelo FLRW plano com poeira e Λ, ΩΛ = 1 − Ωm e a(t₀) = 1. Solução analítica da primeira equação de Friedmann. A extrapolação até a = 0 desconsidera a era radiativa. Com os parâmetros didáticos iniciais, a idade calculada é de cerca de 13,47 bilhões de anos; a estimativa do modelo ΛCDM ajustado aos dados do Planck 2018 é de cerca de ${IDADE_UNIVERSO_BILHOES_ANOS.toLocaleString('pt-BR')} bilhões de anos.`,
     reference: source('D. W. Hogg · H(z), tempo e distância', 'https://arxiv.org/abs/astro-ph/9905116'),
     parameters: [
       parameter('Constante de Hubble', 'km/s/Mpc', 45, 95, 1, 70),
@@ -319,7 +321,7 @@ export const labs: Lab[] = [
       preset('Somente matéria', 70, 1),
       preset('Mais matéria', 70, 0.7),
     ],
-    xLabel: 'Idade do modelo (Ganos)',
+    xLabel: 'Idade do modelo (bilhões de anos)',
     yLabel: 'Fator de escala a',
   },
   {
@@ -350,19 +352,19 @@ export const labs: Lab[] = [
     description:
       'Desloque o máximo espectral de um corpo negro e compare a temperatura em diferentes épocas.',
     assumptions:
-      'Espectro médio de Planck em equilíbrio, T(z) = T₀(1 + z). Frequência e radiância no referencial comóvel da época selecionada. Os pontos são previsões do modelo e a referência FIRAS contém o espectro observado.',
+      'Espectro médio de Planck em equilíbrio, T(z) = T₀(1 + z). Frequência e radiância no referencial comóvel da época selecionada. Os pontos são previsões do modelo e a referência FIRAS contém o espectro observado. Na temperatura atual de referência de 2,7255 K, o máximo em frequência Bν (160,2 GHz) difere do máximo em comprimento de onda Bλ (1,06 mm): são densidades espectrais definidas em variáveis diferentes.',
     reference: source(
       'NASA LAMBDA · COBE/FIRAS',
       'https://lambda.gsfc.nasa.gov/product/cobe/firas_overview.html'
     ),
     parameters: [
-      parameter('Temperatura atual T₀', 'K', 2, 4, 0.001, 2.725),
+      parameter('Temperatura atual T₀', 'K', 2, 4, 0.0001, T_CMB_K),
       parameter('Desvio para o vermelho', dim, 0, 3, 0.05, 0),
     ],
     presets: [
-      preset('Universo atual', 2.725, 0),
-      preset('Época z = 1', 2.725, 1),
-      preset('Época z = 3', 2.725, 3),
+      preset('Universo atual', T_CMB_K, 0),
+      preset('Época z = 1', T_CMB_K, 1),
+      preset('Época z = 3', T_CMB_K, 3),
     ],
     xLabel: 'Frequência na época selecionada (GHz)',
     yLabel: 'Radiância espectral (MJy/sr)',
@@ -627,7 +629,7 @@ function nbody([mass, outer]: number[], time: number) {
     segments,
     'Menor separação em três anos',
     table.closest,
-    'UA',
+    'au',
     'As trilhas mostram toda a integração. O tempo parte da configuração inicial e repete após três anos. Oito segundos de exibição representam um ano.'
   );
 }
@@ -849,7 +851,7 @@ function hubble([h0, distance]: number[]) {
       'km/s',
       'A posição indica a distância ao observador e o comprimento das setas representa a velocidade. O campo também seria radial em torno de outro observador comóvel.'
     ),
-    secondaryMetric: { label: 'Redshift aproximado (z)', value: velocity / (c / 1000), unit: dim },
+    secondaryMetric: { label: 'Desvio para o vermelho aproximado (z)', value: velocity / (c / 1000), unit: dim },
   };
 }
 
@@ -941,8 +943,8 @@ function expansionHistory([h0, matter]: number[], time: number) {
     box.segments,
     'Idade até a = 1',
     ageNow,
-    'Ganos',
-    'O cubo delimita uma região comóvel. Seu lado físico cresce com a(t). Cada ciclo visual de 16 segundos percorre de 10% a 100% da idade calculada.'
+    'bilhões de anos',
+    'O cubo delimita uma região comóvel de volume comóvel constante. Seu lado físico cresce com a(t); o volume físico cresce com a(t)³. Cada ciclo visual de 16 segundos percorre de 10% a 100% da idade calculada.'
   );
 }
 
@@ -977,7 +979,7 @@ function darkEnergy([w, dark]: number[]) {
 
 function background([temperature, redshift]: number[]) {
   const T = temperature * (1 + redshift);
-  const peak = (2.8214393721220787 * boltzmann * T) / planck / 1e9;
+  const peak = picoWienGHz(T);
   const brightness = (ghz: number) => {
     if (ghz === 0) return 0;
     const nu = ghz * 1e9;

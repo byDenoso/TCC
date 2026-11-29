@@ -24,7 +24,8 @@ export async function verifyViagem(browser, base) {
     const tempo = page.getByRole('slider', { name: 'Tempo desde o disparo' });
     await tempo.focus();
     await tempo.press('End');
-    await page.locator('#luz .viagem-leituras').getByText('383.734').waitFor();
+    await page.locator('#luz .viagem-leituras').getByText('384.400').waitFor();
+    assert.match(await page.locator('#luz .viagem-leituras').innerText(), /100/);
     await page.getByRole('link', { name: 'Próxima estação: Sistema Solar', exact: true }).click();
     await page.waitForFunction(() => location.hash === '#sistema-solar');
     await page.locator('.viagem-trilho > ol a[aria-current]').filter({ hasText: 'Sistema Solar' }).waitFor();
@@ -33,6 +34,10 @@ export async function verifyViagem(browser, base) {
     await page.getByText('Escolher por onde seguir', { exact: true }).click();
     await page.locator('.viagem-indice').getByRole('link', { name: /A luz mais antiga/ }).click();
     await page.waitForFunction(() => location.hash === '#luz-fossil');
+    const cmb = await page.locator('#luz-fossil .viagem-leituras').innerText();
+    assert.match(cmb, /2,7255/);
+    assert.match(cmb, /1,06/);
+    assert.match(cmb, /160,2/);
     await page.goto(base + '/#galaxias', { waitUntil: 'domcontentloaded' });
     await page.locator('.viagem-trilho > ol a[aria-current]').filter({ hasText: 'Galáxias' }).waitFor();
     for (const width of [320, 390, 768, 1440]) {

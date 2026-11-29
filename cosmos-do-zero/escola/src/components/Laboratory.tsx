@@ -2,7 +2,7 @@ import dynamic from 'next/dynamic';
 import LabChallenge from './LabChallenge';
 import { Component, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { hasTimeEvolution, labs, orbitGuide, orbitUnitsPerAU, simulate } from '../lib/model';
-import { compact } from '../lib/school';
+import { compact, formatLabParameter } from '../lib/school';
 import { ExpansionDiagram } from './ExpansionDiagram';
 import { Plot } from './Plot';
 let verifiedWebGL = false;
@@ -41,6 +41,7 @@ class SceneBoundary extends Component<
 }
 export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
   const lab = labs.find((l) => l.id === id)!;
+  const formatParameter = (value: number, i: number) => formatLabParameter(id, i, value);
   const initial = useMemo(() => lab.parameters.map((p) => p.initial), [lab]);
   const stage = useRef<HTMLDivElement>(null);
   const orbital = id === 'orbitas';
@@ -314,7 +315,7 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
             <div className="orbit-key">
               <span>Sol</span>
               <span>Planeta</span>
-              <span className="orbit-guide">1 UA</span>
+              <span className="orbit-guide">1 au</span>
               {base && <span className="orbit-reference">Referência</span>}
               <small>Diâmetros ilustrativos</small>
             </div>
@@ -372,13 +373,13 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
               <span>
                 {p.label}
                 <output aria-live="off">
-                  {compact(values[i])} {p.unit === 'adimensional' ? '' : p.unit}
+                  {formatParameter(values[i], i)} {p.unit === 'adimensional' ? '' : p.unit}
                 </output>
               </span>
               <input
                 type="range"
                 aria-label={p.label}
-                aria-valuetext={compact(values[i]) + ' ' + p.unit}
+                aria-valuetext={formatParameter(values[i], i) + ' ' + p.unit}
                 min={p.min}
                 max={p.max}
                 step={p.step}
@@ -412,11 +413,11 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
             <dl className="orbit-distances">
               <div>
                 <dt>Periélio</dt>
-                <dd>{compact(values[0] * (1 - values[1]))} UA</dd>
+                <dd>{compact(values[0] * (1 - values[1]))} au</dd>
               </div>
               <div>
                 <dt>Afélio</dt>
-                <dd>{compact(values[0] * (1 + values[1]))} UA</dd>
+                <dd>{compact(values[0] * (1 + values[1]))} au</dd>
               </div>
             </dl>
           )}
@@ -459,7 +460,7 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
           {baseline && (
             <p className="compare-key">
               Curva tracejada · referência fixa com{' '}
-              {lab.parameters.map((p, i) => p.label + ' ' + compact(base![i]) + ' ' + p.unit).join(' e ')}.{' '}
+              {lab.parameters.map((p, i) => p.label + ' ' + formatParameter(base![i], i) + ' ' + p.unit).join(' e ')}.{' '}
               {baseline.metric.label} = {compact(baseline.metric.value)} {baseline.metric.unit}.
             </p>
           )}
@@ -475,6 +476,8 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
             )}
             <a href={lab.reference.url}>{lab.reference.name} ↗</a>
             {expansion && <a href="https://doi.org/10.1073/pnas.15.3.168">Edwin Hubble · Artigo de 1929 ↗</a>}
+            {id === 'fator-de-escala' && <a href="https://arxiv.org/abs/1807.06209">Planck 2018 · Parâmetros cosmológicos ↗</a>}
+            {id === 'cmb' && <a href="https://arxiv.org/abs/0911.1955">Fixsen (2009) · Temperatura atual da CMB ↗</a>}
           </aside>
         </>
       )}

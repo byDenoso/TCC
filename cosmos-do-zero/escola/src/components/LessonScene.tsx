@@ -2,26 +2,62 @@ import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { hasTimeEvolution, labs, orbitUnitsPerAU, simulate } from '../lib/model';
 import { temWebGL } from './Laboratory';
+import { Plot } from './Plot';
+import type { Lesson } from '../lib/school';
+import { lessonVisualPresets, visualScene } from '../lib/lessonVisual';
+import { isThermoVisual, thermoFrame } from '../lib/thermoVisual';
+import styles from './LessonScene.module.css';
 
 const Scene3D = dynamic(() => import('./Scene3D'), {
   ssr: false,
   loading: () => <div className="lesson-scene-espera">Carregando a cena…</div>,
 });
 
-/**
- * Cena 3D da bancada ligada à aula, no topo da página: o fenômeno aparece antes da conta.
- * Usa os parâmetros iniciais da bancada e o mesmo modelo físico; para mudar os valores, a
- * aula leva à bancada completa.
- */
-export function LessonScene({ labId }: { labId: string }) {
-  const lab = labs.find((l) => l.id === labId)!;
-  const valores = useMemo(() => lab.parameters.map((p) => p.initial), [lab]);
+type LessonVisual = Pick<Lesson, 'slug' | 'graph'>;
+
+function GraphPreview({ graph }: { graph: Lesson['graph'] }) {
+  return (
+    <div className={styles.graphPreview}>
+      <Plot points={graph.points} xLabel={graph.xLabel} yLabel={graph.yLabel} inspect={false} />
+    </div>
+  );
+}
+
+function PreviewLegend({ graph, status }: { graph: Lesson['graph']; status?: string }) {
+  return (
+    <div className="lesson-scene-legenda">
+      <p><strong>Relação física da aula.</strong> {graph.caption}{status ? ' ' + status : ''}</p>
+      <a className="btn dark" href="#grafico">Explorar o gráfico</a>
+    </div>
+  );
+}
+
+/** A visualização inicial corresponde ao assunto da aula, não ao laboratório complementar. */
+export function LessonScene({ lesson }: { lesson: LessonVisual }) {
+  const labId = visualScene(lesson.slug);
+  if (!labId) return (
+    <section id="visual" className="lesson-scene" data-lesson-visual="graph" aria-label="Relação física da aula">
+      <div className="lesson-scene-palco"><GraphPreview graph={lesson.graph} /></div>
+      <PreviewLegend graph={lesson.graph} />
+    </section>
+  );
+  return <LabScene key={lesson.slug} labId={labId} lesson={lesson} />;
+}
+
+function LabScene({ labId, lesson }: { labId: string; lesson: LessonVisual }) {
+  const lab = labs.find((l) => l.id === labId);
+  const thermo = isThermoVisual(labId);
+  if (!lab && !thermo) throw new Error('Cena sem modelo: ' + labId);
+  const valores = useMemo(
+    () => lab ? lab.presets.find((p) => p.name === lessonVisualPresets[lesson.slug])?.values ?? lab.parameters.map((p) => p.initial) : [],
+    [lab, lesson.slug],
+  );
   const caixa = useRef<HTMLElement>(null);
   const [pronto, setPronto] = useState<boolean | null>(null);
   const [visivel, setVisivel] = useState(false);
   const [tempo, setTempo] = useState(0);
   const [giro, setGiro] = useState(0);
-  const anima = hasTimeEvolution(labId);
+  const anima = thermo ? labId === 'termo-gas' : hasTimeEvolution(labId);
 
   useEffect(() => setPronto(temWebGL()), []);
   useEffect(() => {
@@ -51,14 +87,16 @@ export function LessonScene({ labId }: { labId: string }) {
     return () => cancelAnimationFrame(raf);
   }, [anima, visivel, pronto]);
 
-  const cena = useMemo(() => simulate(labId, valores, tempo), [labId, valores, tempo]);
+  const cena = useMemo(() => isThermoVisual(labId) ? thermoFrame(labId, tempo) : { ...simulate(labId, valores, tempo), title: lab!.title }, [labId, lab, valores, tempo]);
   const orbital = labId === 'orbitas';
   const centro = orbital ? orbitUnitsPerAU * valores[0] * valores[1] : 0;
 
+  const show3D = pronto && visivel;
+
   return (
-    <section id="visual" className="lesson-scene" ref={caixa} aria-label={'Cena 3D: ' + lab.title}>
+    <section id="visual" className="lesson-scene" ref={caixa} data-lesson-visual={thermo ? "thermo" : "lab"} data-lesson-lab={labId} data-visual-mode={show3D ? '3d' : 'graph'} aria-label={show3D ? 'Cena 3D: ' + cena.title : 'Relação física da aula'}>
       <div className="lesson-scene-palco">
-        {pronto && visivel ? (
+        {show3D ? (
           <Scene3D
             lab={labId}
             dots={cena.dots}
@@ -71,22 +109,26 @@ export function LessonScene({ labId }: { labId: string }) {
             onFail={() => setPronto(false)}
           />
         ) : (
-          <div className="lesson-scene-espera">
-            {pronto === false ? 'Este navegador não abriu WebGL. A bancada tem a projeção 2D.' : 'Carregando a cena…'}
-          </div>
+          <GraphPreview graph={lesson.graph} />
         )}
-        <button type="button" className="lesson-scene-girar" onClick={() => setGiro((g) => g + 0.35)}>
-          Girar
-        </button>
+        {show3D && (
+          <button type="button" className="lesson-scene-girar" onClick={() => setGiro((g) => g + 0.35)}>
+            Girar
+          </button>
+        )}
       </div>
-      <div className="lesson-scene-legenda">
-        <p>
-          <strong>{lab.title}.</strong> {cena.caption} Arraste para girar a cena.
-        </p>
-        <a className="btn dark" href={'/laboratorios/' + labId + '/'}>
-          Mudar os parâmetros
-        </a>
-      </div>
+      {show3D ? (
+        <div className="lesson-scene-legenda">
+          <p>
+            <strong>{cena.title}.</strong> {cena.caption} Arraste para girar a cena.
+          </p>
+          <a className="btn dark" href={thermo ? '#grafico' : '/laboratorios/' + labId + '/'}>
+            {thermo ? 'Explorar o gráfico' : 'Mudar os parâmetros'}
+          </a>
+        </div>
+      ) : (
+        <PreviewLegend graph={lesson.graph} status={pronto === false ? 'A cena 3D requer WebGL.' : undefined} />
+      )}
     </section>
   );
 }

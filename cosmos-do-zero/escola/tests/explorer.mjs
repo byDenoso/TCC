@@ -47,6 +47,14 @@ try {
   await solar.getByRole('button', { name: 'Órbitas', exact: true }).click();
   await solar.getByRole('button', { name: 'Netuno', exact: true }).click();
   assert.match(await solar.locator('.atlas-values').innerText(), /30,07 au/);
+  assert.match(await solar.locator('.atlas-values').innerText(), /164,79 anos/);
+  await solar.getByRole('button', { name: 'Saturno', exact: true }).click();
+  assert.match(await solar.locator('.atlas-values').innerText(), /9,537 au/);
+  assert.match(await solar.locator('.atlas-values').innerText(), /29,45 anos/);
+  await solar.getByRole('button', { name: 'Urano', exact: true }).click();
+  assert.match(await solar.locator('.atlas-values').innerText(), /19,189 au/);
+  assert.match(await solar.locator('.atlas-values').innerText(), /84,02 anos/);
+  await solar.getByRole('button', { name: 'Netuno', exact: true }).click();
   await solar.getByRole('slider', { name: 'Tempo transcorrido em dias' }).press('End');
   assert.match(await solar.locator('output').innerText(), /365 dias/);
   await solar.getByLabel('Distâncias orbitais lineares').check();

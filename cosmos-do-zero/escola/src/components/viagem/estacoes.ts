@@ -16,6 +16,7 @@ import {
   referenciaHorizonte,
   temperaturaCmb,
 } from './fisica';
+import { LUA_DISTANCIA_KM, PLANETAS_REFERENCIA, picoWienGHz } from '../../lib/astro-reference';
 
 export type Leitura = { rotulo: string; valor: string; unidade?: string };
 export type Controle = {
@@ -40,8 +41,7 @@ export type Estacao = {
   aprofundar: { href: string; texto: string }[];
 };
 
-const LUA_KM = 384400;
-const IDA_LUA_S = LUA_KM / C_KM_S;
+const IDA_LUA_S = LUA_DISTANCIA_KM / C_KM_S;
 const KPC_KM = 3.0857e16;
 const MYR_S = 3.15576e13;
 
@@ -70,16 +70,7 @@ function tipoEspectral(T: number) {
   return 'O';
 }
 
-export const PLANETAS: [string, number][] = [
-  ['Mercúrio', 0.387],
-  ['Vênus', 0.723],
-  ['Terra', 1],
-  ['Marte', 1.524],
-  ['Júpiter', 5.2],
-  ['Saturno', 9.58],
-  ['Urano', 19.2],
-  ['Netuno', 30.1],
-];
+export const PLANETAS: [string, number][] = PLANETAS_REFERENCIA.map(({ name, a }) => [name, a]);
 
 export const estacoes: Estacao[] = [
   {
@@ -87,10 +78,10 @@ export const estacoes: Estacao[] = [
     rotulo: 'Lua',
     titulo: 'A Lua fica a pouco mais de um segundo-luz',
     texto: [
-      'Um pulso de laser disparado de um observatório volta da Lua cerca de 2,56 segundos depois, devolvido pelos refletores que as missões Apollo deixaram na superfície. Metade desse tempo, multiplicada pela velocidade da luz, dá a distância média de 384 400 km.',
-      'Boa parte das distâncias da astronomia é medida assim, pelo tempo que a luz leva. Avance o pulso e acompanhe quantos quilômetros cabem em cada fração de segundo.',
+      'Um pulso de laser disparado de um observatório volta dos refletores da Lua em cerca de 2,56 segundos para uma separação de 384 400 km. Metade do tempo de ida e volta, multiplicada pela velocidade da luz, fornece a distância percorrida na ida. Essa é também a distância média aproximada entre os centros da Terra e da Lua.',
+      'No Sistema Solar, radar e laser medem distâncias pelo tempo de retorno de um sinal. Para estrelas e galáxias distantes, usamos outros métodos, como paralaxe e indicadores de luminosidade. Avance o pulso até a Lua e veja a distância percorrida.',
     ],
-    controle: { rotulo: 'Tempo desde o disparo', unidade: 's', min: 0, max: Math.round(IDA_LUA_S * 100) / 100, passo: 0.01, inicial: 0.64 },
+    controle: { rotulo: 'Tempo desde o disparo', unidade: 's', min: 0, max: IDA_LUA_S, passo: 0.01, inicial: 0.64 },
     leituras: (t) => [
       { rotulo: 'Distância percorrida', valor: formatar(distanciaLuzKm(t)), unidade: 'km' },
       { rotulo: 'Fração do caminho até a Lua', valor: formatar((100 * t) / IDA_LUA_S), unidade: '%' },
@@ -106,21 +97,21 @@ export const estacoes: Estacao[] = [
     rotulo: 'Sistema Solar',
     titulo: 'Quanto mais longe do Sol, mais longo o ano',
     texto: [
-      'Kepler publicou em 1619 que o quadrado do período de um planeta é proporcional ao cubo do tamanho da órbita. Com o período em anos e o semieixo maior em unidades astronômicas, a relação fica T² = a³.',
-      'Os planetas da cena giram com os períodos relativos reais: enquanto Netuno completa uma volta, a Terra dá 165. Mude o semieixo da órbita clara e compare com o planeta mais próximo.',
+      'Kepler publicou em 1619 que o quadrado do período de um planeta é proporcional ao cubo do tamanho da órbita. Para órbitas em torno do Sol, desprezando a massa do planeta, o período em anos e o semieixo maior em unidades astronômicas (au) se relacionam aproximadamente por T² = a³.',
+      'Os planetas seguem os períodos siderais de referência do JPL: enquanto Netuno completa uma volta, a Terra dá cerca de 165. Mude o semieixo da órbita clara e compare o período previsto pela lei de Kepler com o do planeta mais próximo.',
     ],
-    controle: { rotulo: 'Semieixo maior', unidade: 'UA', min: 0.3, max: 40, passo: 0.01, inicial: 1, log: true },
+    controle: { rotulo: 'Semieixo maior', unidade: 'au', min: 0.3, max: 40, passo: 0.01, inicial: 1, log: true },
     leituras: (a) => {
       const T = periodoAnos(a);
-      const perto = PLANETAS.reduce((m, p) => (Math.abs(Math.log(p[1] / a)) < Math.abs(Math.log(m[1] / a)) ? p : m));
+      const perto = PLANETAS_REFERENCIA.reduce((m, p) => (Math.abs(Math.log(p.a / a)) < Math.abs(Math.log(m.a / a)) ? p : m));
       return [
         T < 2
-          ? { rotulo: 'Período orbital', valor: formatar(T * 365.25), unidade: 'dias' }
-          : { rotulo: 'Período orbital', valor: formatar(T), unidade: 'anos' },
-        { rotulo: 'Planeta mais próximo', valor: `${perto[0]} (${formatar(perto[1])} UA)` },
+          ? { rotulo: 'Período calculado (Kepler)', valor: formatar(T * 365.25), unidade: 'dias' }
+          : { rotulo: 'Período calculado (Kepler)', valor: formatar(T), unidade: 'anos' },
+        { rotulo: 'Planeta mais próximo', valor: `${perto.name} (${perto.a.toLocaleString('pt-BR', { maximumFractionDigits: 3 })} au; ${perto.years.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} anos)` },
       ];
     },
-    nota: 'Mapas planetários: NASA/JPL-Caltech, Hubble (OPAL) e USGS. Tamanhos e distâncias comprimidos; os períodos seguem a proporção real.',
+    nota: 'Mapas planetários: NASA/JPL-Caltech, Hubble (OPAL) e USGS. Tamanhos e distâncias comprimidos; semieixos de J2000 e períodos siderais do JPL compartilhados com o Explorador.',
     aprofundar: [
       { href: '/aulas/o-periodo-revela-a-orbita/', texto: 'O que o período revela sobre a órbita?' },
       { href: '/laboratorios/orbitas/', texto: 'Laboratório de órbitas' },
@@ -131,7 +122,7 @@ export const estacoes: Estacao[] = [
     rotulo: 'Saturno',
     titulo: 'Duas vezes por órbita, os anéis somem de perfil',
     texto: [
-      'Os anéis principais medem cerca de 270 mil km de diâmetro e, na maior parte, de dez metros a um quilômetro de espessura. O eixo de Saturno é inclinado 26,7°, então o ângulo com que a Terra vê o plano dos anéis muda ao longo dos 29,5 anos da órbita.',
+      'Os anéis principais medem cerca de 270 mil km de diâmetro e, na maior parte, de dez metros a um quilômetro de espessura. O eixo de Saturno é inclinado 26,7°, então o ângulo com que a Terra vê o plano dos anéis muda ao longo dos 29,45 anos da órbita (período sideral de referência do JPL).',
       'Quando esse ângulo passa por zero, os anéis quase desaparecem num telescópio. Isso aconteceu em março de 2025 e volta a acontecer entre 2038 e 2039. Da Terra, o ângulo não passa de cerca de 27°; acima disso, só uma sonda vê.',
     ],
     controle: { rotulo: 'Inclinação do plano dos anéis', unidade: '°', min: 0, max: 90, passo: 0.5, inicial: 27 },
@@ -186,9 +177,9 @@ export const estacoes: Estacao[] = [
       const r = raioSchwarzschildKm(10 ** lm);
       return [
         r > 0.05 * KM_POR_UA
-          ? { rotulo: 'Raio do horizonte', valor: formatar(r / KM_POR_UA), unidade: 'UA' }
+          ? { rotulo: 'Raio do horizonte', valor: formatar(r / KM_POR_UA), unidade: 'au' }
           : { rotulo: 'Raio do horizonte', valor: formatar(r), unidade: 'km' },
-        { rotulo: 'Raio da sombra', ...(2.598 * r > 0.05 * KM_POR_UA ? { valor: formatar((2.598 * r) / KM_POR_UA), unidade: 'UA' } : { valor: formatar(2.598 * r), unidade: 'km' }) },
+        { rotulo: 'Raio da sombra', ...(2.598 * r > 0.05 * KM_POR_UA ? { valor: formatar((2.598 * r) / KM_POR_UA), unidade: 'au' } : { valor: formatar(2.598 * r), unidade: 'km' }) },
         { rotulo: 'Uma volta na última órbita estável', ...duracao((10 ** lm) / 2198) },
         { rotulo: 'Círculo tracejado', valor: `${referenciaHorizonte(10 ** lm).rotulo} (${formatar(referenciaHorizonte(10 ** lm).razao)} × o horizonte)` },
         { rotulo: 'Referência', valor: lm > 9 ? 'M87*: 6,5 × 10⁹ M☉' : lm > 5 ? 'Sagitário A*: 4,3 × 10⁶ M☉' : 'buraco negro estelar' },
@@ -227,7 +218,7 @@ export const estacoes: Estacao[] = [
     rotulo: 'Teia cósmica',
     titulo: 'As galáxias formam filamentos em volta de vazios',
     texto: [
-      'Levantamentos de redshift como o SDSS e o DESI mostram que as galáxias não se espalham ao acaso: elas se alinham em filamentos e paredes que se cruzam em aglomerados, em volta de vazios com dezenas de megaparsecs. A estrutura cresceu por gravidade a partir de flutuações pequenas na densidade do Universo jovem.',
+      'Levantamentos de desvio para o vermelho como o SDSS e o DESI mostram que as galáxias não se espalham ao acaso: elas se alinham em filamentos e paredes que se cruzam em aglomerados, em volta de vazios com dezenas de megaparsecs. A estrutura cresceu por gravidade a partir de flutuações pequenas na densidade do Universo jovem.',
       'A região da cena tem 124 Mpc de diâmetro, recortada de uma caixa de 160 Mpc. Escolha um comprimento e compare com o tamanho da nossa galáxia.',
     ],
     controle: { rotulo: 'Comprimento', unidade: 'Mpc', min: 1, max: 124, passo: 1, inicial: 40 },
@@ -268,11 +259,12 @@ export const estacoes: Estacao[] = [
     rotulo: 'Luz fóssil',
     titulo: 'A luz mais antiga chega de todas as direções',
     texto: [
-      'Cerca de 380 mil anos depois do início da expansão, o Universo esfriou o bastante para os elétrons se ligarem aos núcleos, e a luz passou a viajar livre. A radiação estava então perto de 3 000 K. Esticada desde z ≈ 1100, ela chega hoje a 2,7255 K, nas micro-ondas.',
+      'Cerca de 380 mil anos depois do início da expansão, o Universo esfriou o bastante para os elétrons se ligarem aos núcleos, e a luz passou a viajar livre. A radiação estava então perto de 3 000 K. Esticada desde z ≈ 1100, ela chega hoje a 2,7255 K, nas micro-ondas. O Planck 2018 estima a idade atual do Universo em cerca de 13,8 bilhões de anos no modelo ΛCDM plano.',
+      'A posição do pico depende de como representamos o espectro: hoje, 1,06 mm para a radiância por unidade de comprimento de onda e 160,2 GHz para a radiância por unidade de frequência. As duas densidades espectrais se relacionam pela mudança de variável; por isso os máximos não se convertem simplesmente por λ = c/ν.',
       'As manchas variam a temperatura em poucas partes em cem mil. O tamanho típico delas, cerca de um grau no céu, guarda a geometria e a composição do Universo. A onda embaixo da esfera mostra a luz esticando: volte no tempo e as cristas ficam mais próximas.',
     ],
     controle: {
-      rotulo: 'Redshift',
+      rotulo: 'Desvio para o vermelho (z)',
       unidade: '',
       min: 0,
       max: 1100,
@@ -281,11 +273,11 @@ export const estacoes: Estacao[] = [
       formato: (z) => 'z = ' + formatar(Math.round(z)),
     },
     leituras: (z) => [
-      { rotulo: 'Temperatura da radiação', valor: formatar(temperaturaCmb(z)), unidade: 'K' },
-      comprimento(picoWienNm(temperaturaCmb(z))),
-      { rotulo: 'Brilho visível a olho nu', valor: temperaturaCmb(z) > 800 ? 'sim, acima de ~800 K' : 'não, só em infravermelho ou micro-ondas' },
+      { rotulo: 'Temperatura da radiação', valor: z === 0 ? temperaturaCmb(z).toLocaleString('pt-BR', { maximumFractionDigits: 4 }) : formatar(temperaturaCmb(z)), unidade: 'K' },
+      { ...comprimento(picoWienNm(temperaturaCmb(z))), rotulo: 'Pico por comprimento de onda (Bλ)' },
+      { rotulo: 'Pico por frequência (Bν)', valor: picoWienGHz(temperaturaCmb(z)).toLocaleString('pt-BR', { maximumFractionDigits: 1 }), unidade: 'GHz' },
     ],
-    nota: 'Mapa sintético com espectro de potência semelhante ao medido pelo Planck; não é o mapa observado.',
+    nota: 'Mapa sintético com espectro de potência semelhante ao medido pelo Planck; não é o mapa observado. Temperatura atual: Fixsen (2009), The Temperature of the Cosmic Microwave Background.',
     aprofundar: [
       { href: '/aulas/temperatura-da-luz-fossil/', texto: 'Temperatura da luz fóssil' },
       { href: '/aulas/escalas-angulares-no-ceu/', texto: 'Escalas angulares no céu' },

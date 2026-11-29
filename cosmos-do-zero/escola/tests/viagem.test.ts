@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  C_KM_S,
   corCorpoNegro,
   distanciaLuzKm,
   formatar,
@@ -14,15 +15,20 @@ import {
   temperaturaCmb,
 } from '../src/components/viagem/fisica.ts';
 
+import { LUA_DISTANCIA_KM, PLANETAS_REFERENCIA, T_CMB_K, picoWienGHz } from '../src/lib/astro-reference.ts';
+
 const perto = (a: number, b: number, tol: number) => assert.ok(Math.abs(a - b) <= tol, `${a} ≠ ${b} ± ${tol}`);
 
 test('a luz leva 1,28 s até a Lua', () => {
-  perto(distanciaLuzKm(1.2822), 384400, 200);
+  perto(distanciaLuzKm(LUA_DISTANCIA_KM / C_KM_S), 384400, 1e-8);
+  perto(LUA_DISTANCIA_KM / C_KM_S, 1.28222038, 1e-8);
 });
 
 test('terceira lei de Kepler: Júpiter e Netuno', () => {
-  perto(periodoAnos(5.2), 11.86, 0.05);
-  perto(periodoAnos(30.1), 165.1, 0.3);
+  for (const planet of PLANETAS_REFERENCIA) {
+    // Kepler's solar-mass approximation closely matches observed sidereal periods.
+    perto(periodoAnos(planet.a), planet.years, planet.years * 0.001);
+  }
 });
 
 test('anéis de perfil e de frente', () => {
@@ -47,6 +53,10 @@ test('massa dentro da órbita do Sol na Via Láctea', () => {
 test('redshift da luz emitida em a = 0,5 e temperatura da radiação de fundo', () => {
   perto(redshiftDeEscala(0.5), 1, 1e-12);
   perto(temperaturaCmb(1089), 2970.8, 0.5);
+  perto(temperaturaCmb(0), T_CMB_K, 1e-12);
+  perto(picoWienNm(T_CMB_K) / 1e6, 1.06320747, 1e-8);
+  perto(picoWienGHz(T_CMB_K), 160.2301215, 1e-6);
+  assert.ok(Math.abs(299.792458 / picoWienGHz(T_CMB_K) - picoWienNm(T_CMB_K) / 1e6) > 0.5);
 });
 
 test('cor de corpo negro: estrelas frias avermelhadas, quentes azuladas', () => {

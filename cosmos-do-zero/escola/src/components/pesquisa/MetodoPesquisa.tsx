@@ -100,7 +100,7 @@ export function MetodoPesquisa() {
           <p>
             Nas aulas, você escreve uma relação, calcula a previsão e compara com a medida. Aqui está a mesma
             sequência com dados de pesquisa: as distâncias que o DESI mediu com a régua acústica das galáxias,
-            em sete intervalos de redshift, e a previsão do modelo ΛCDM.
+            em sete intervalos de desvio para o vermelho, e a previsão do modelo ΛCDM.
           </p>
           <p>
             Com os parâmetros do Planck, a previsão fica a χ² ≈ 30 das 13 medidas; o melhor ΛCDM ajustado só ao
@@ -122,7 +122,7 @@ export function MetodoPesquisa() {
             {[0, 0.5, 1, 1.5, 2, 2.5].map((z) => (
               <text key={z} x={sx(z)} y={H - M.b + 18} textAnchor="middle" className="metodo-eixo">{String(z).replace('.', ',')}</text>
             ))}
-            <text x={(W + M.l) / 2} y={H - 4} textAnchor="middle" className="metodo-eixo">redshift z</text>
+            <text x={(W + M.l) / 2} y={H - 4} textAnchor="middle" className="metodo-eixo">Desvio para o vermelho z</text>
             <text x={12} y={M.t + 4} className="metodo-eixo">D / r_d</text>
             <path d={curva(m.DM)} stroke={cor.DM} className="metodo-curva" />
             <path d={curva(m.DH)} stroke={cor.DH} className="metodo-curva" />

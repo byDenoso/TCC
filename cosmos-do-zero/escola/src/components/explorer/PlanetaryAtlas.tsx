@@ -196,12 +196,13 @@ export function PlanetaryAtlas({ station, guided }: { station: Station; guided: 
           <h3>{planet.name}</h3>
           <dl className="atlas-values">
             <div><dt>Semieixo orbital</dt><dd>{formatN(planet.a, isSolar ? 3 : 5)} au</dd></div>
-            <div><dt>Período</dt><dd>{formatN(planet.days, isSolar ? 1 : 3)} dias</dd></div>
+            <div><dt>Período</dt><dd>{isSolar ? `${formatN(planet.days / 365.25, 2)} anos (${formatN(planet.days, 1)} dias)` : `${formatN(planet.days, 3)} dias`}</dd></div>
           </dl>
           <p>{planet.note}</p>
         </div>
         <p>{station.text}</p>
         <a className="atlas-source" href={station.url}>{station.source}</a>
+        {isSolar && <a className="atlas-source" href="https://ssd.jpl.nasa.gov/planets/phys_par.html">JPL · Períodos siderais</a>}
       </div>
     </div>
   );
