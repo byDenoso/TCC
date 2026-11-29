@@ -1,4 +1,3 @@
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type * as THREE from 'three';
 
 /**
@@ -12,7 +11,9 @@ let promessa: Promise<TeiaDados> | null = null;
 
 export function carregarTeia(): Promise<TeiaDados> {
   if (!promessa) {
-    promessa = new GLTFLoader().loadAsync('/viagem/teia-cosmica-m.glb').then((gltf) => {
+    // The photo view needs neither Three.js nor the GLB decoder. Load only when slices or volume are requested.
+    promessa = import('three/examples/jsm/loaders/GLTFLoader.js')
+      .then(({ GLTFLoader }) => new GLTFLoader().loadAsync('/viagem/teia-cosmica-m.glb')).then((gltf) => {
       const pts = gltf.scene.getObjectByName('teia') as THREE.Points;
       const g = pts.geometry;
       const pos = g.getAttribute('position').array as Float32Array;

@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import { verifyViagem } from './viagem-checks.mjs';
+import { verifySiteMotion } from './site-motion.mjs';
+import { verifyLabPerformance } from './lab-performance.mjs';
+import { verifyMobileUsability } from './mobile-usability.mjs';
 import { verifyExpansion } from './expansion-checks.mjs';
 import { verifyPremium } from './premium-checks.mjs';
 import { verifyLessonScenes } from './lesson-scenes.mjs';
@@ -262,6 +265,12 @@ try {
   checks.push('Interface premium: bento, carregamento de imagens, movimento reduzido e quatro larguras');
   await verifyViagem(browser, base);
   checks.push('Viagem guiada: nove estações, modelos sob demanda, pôster sem WebGL, navegação livre e sem JavaScript');
+  await verifyMobileUsability(browser, base);
+  checks.push('Usabilidade mobile: alvos de toque, leitura de gráficos, menu e largura');
+  await verifySiteMotion(browser, base);
+  checks.push('Movimento global, teclado, menu, modo reduzido e aba oculta');
+  console.log('GPU lifecycle:', JSON.stringify(await verifyLabPerformance(browser, base)));
+  checks.push('Laboratórios 3D: suspensão fora da tela, toque vertical, DPR e reutilização de buffers');
   assert.deepEqual(errors, []);
   console.log(checks.join('\n'));
 } finally {

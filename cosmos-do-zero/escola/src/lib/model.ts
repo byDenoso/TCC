@@ -1034,6 +1034,10 @@ const kernels: Record<string, (v: number[], time: number) => Simulation> = {
   'energia-escura': darkEnergy,
   cmb: background,
 };
+// These curves describe the full experiment, not the current animation frame.
+const invariantCurves = new Set(['orbitas', 'n-corpos', 'campos', 'relatividade', 'buracos-negros', 'rotacao', 'fator-de-escala']);
+const invariantSegments = new Set(['n-corpos', 'campos', 'buracos-negros', 'rotacao']);
+const lastFrame = new Map<string, { key: string; points: Point[]; segments: Segment[] }>();
 const timeIndependent = new Set([
   'gravitacao',
   'curvatura',
@@ -1060,5 +1064,16 @@ export function simulate(id: string, values: number[], time = 0): Simulation {
     lastStatic.set(id, { key, result });
     return result;
   }
-  return kernels[id](controls, Number.isFinite(time) ? Math.max(0, time) : 0);
+  const frame = kernels[id](controls, Number.isFinite(time) ? Math.max(0, time) : 0);
+  if (invariantCurves.has(id)) {
+    const key = controls.join('/');
+    const previous = lastFrame.get(id);
+    if (previous?.key === key) {
+      frame.points = previous.points;
+      if (invariantSegments.has(id)) frame.segments = previous.segments;
+    } else {
+      lastFrame.set(id, { key, points: frame.points, segments: frame.segments });
+    }
+  }
+  return frame;
 }

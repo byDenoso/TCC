@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { hasTimeEvolution, labs, orbitUnitsPerAU, simulate } from '../lib/model';
-import { temWebGL } from './Laboratory';
+import { SceneBoundary, temWebGL } from './Laboratory';
 import { Plot } from './Plot';
 import { isDiscreteLessonGraph, type Lesson } from '../lib/school';
 import { lessonVisualPresets, visualScene } from '../lib/lessonVisual';
@@ -55,6 +55,10 @@ function LabScene({ labId, lesson }: { labId: string; lesson: LessonVisual }) {
   const caixa = useRef<HTMLElement>(null);
   const [pronto, setPronto] = useState<boolean | null>(null);
   const [visivel, setVisivel] = useState(false);
+  const [visitado, setVisitado] = useState(false);
+  const [foreground, setForeground] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const fail = useCallback(() => setPronto(false), []);
   const [tempo, setTempo] = useState(0);
   const [giro, setGiro] = useState(0);
   const anima = thermo ? labId === 'termo-gas' : hasTimeEvolution(labId);
@@ -64,15 +68,27 @@ function LabScene({ labId, lesson }: { labId: string; lesson: LessonVisual }) {
     const el = caixa.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setVisivel(true);
+      setVisitado(true);
       return;
     }
-    const obs = new IntersectionObserver(([e]) => setVisivel(e.isIntersecting), { rootMargin: '200px' });
+    const obs = new IntersectionObserver(([e]) => {
+      setVisivel(e.isIntersecting);
+      if (e.isIntersecting) setVisitado(true);
+    });
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
   useEffect(() => {
-    if (!anima || !visivel || !pronto) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => { setReducedMotion(motion.matches); setForeground(!document.hidden); };
+    sync();
+    motion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => { motion.removeEventListener('change', sync); document.removeEventListener('visibilitychange', sync); };
+  }, []);
+  const running = anima && visivel && pronto === true && foreground && !reducedMotion;
+  useEffect(() => {
+    if (!running) return;
     let raf = 0,
       antes = performance.now();
     const passo = (agora: number) => {
@@ -85,19 +101,20 @@ function LabScene({ labId, lesson }: { labId: string; lesson: LessonVisual }) {
     };
     raf = requestAnimationFrame(passo);
     return () => cancelAnimationFrame(raf);
-  }, [anima, visivel, pronto]);
+  }, [running]);
 
   const cena = useMemo(() => isThermoVisual(labId) ? thermoFrame(labId, tempo) : { ...simulate(labId, valores, tempo), title: lab!.title }, [labId, lab, valores, tempo]);
   const orbital = labId === 'orbitas';
   const centro = orbital ? orbitUnitsPerAU * valores[0] * valores[1] : 0;
 
-  const show3D = pronto && visivel;
+  // Keep the visited canvas mounted and its camera intact. Scene3D itself stops drawing offscreen.
+  const show3D = pronto && visitado;
 
   return (
     <section id="visual" className="lesson-scene" ref={caixa} data-lesson-visual={thermo ? "thermo" : "lab"} data-lesson-lab={labId} data-visual-mode={show3D ? '3d' : 'graph'} aria-label={show3D ? 'Cena 3D: ' + cena.title : 'Relação física da aula'}>
       <div className="lesson-scene-palco">
         {show3D ? (
-          <Scene3D
+          <SceneBoundary onFail={fail}><Scene3D
             lab={labId}
             dots={cena.dots}
             segments={cena.segments}
@@ -106,8 +123,9 @@ function LabScene({ labId, lesson }: { labId: string; lesson: LessonVisual }) {
             center={centro}
             turn={giro}
             resetView={0}
-            onFail={() => setPronto(false)}
-          />
+            running={running}
+            onFail={fail}
+          /></SceneBoundary>
         ) : (
           <GraphPreview graph={lesson.graph} slug={lesson.slug} />
         )}

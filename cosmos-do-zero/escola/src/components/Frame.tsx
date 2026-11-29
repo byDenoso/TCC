@@ -49,6 +49,14 @@ export function Frame({ children }: { children: React.ReactNode }) {
     document.documentElement.dataset.ready = 'true';
     if (disclosure.current) disclosure.current.open = false;
   }, [router.asPath]);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      const menu = disclosure.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    };
+    document.addEventListener('pointerdown', closeOutside, { passive: true });
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, []);
   return (
     <>
       <a className="skip" href="#conteudo">

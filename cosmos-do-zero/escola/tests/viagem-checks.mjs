@@ -14,6 +14,7 @@ export async function verifyViagem(browser, base) {
     await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     assert.equal(await page.locator('.viagem-estacao').count(), 9);
     assert.equal(modelos.length, 0, 'Nenhum modelo 3D é pedido antes de a viagem entrar na tela');
+    assert.equal(await page.locator('.viagem-poster').count(), 1, 'Apenas o pôster da estação ativa é montado');
 
     // modo guiado: começar, ver o modelo substituir o pôster, mexer no controle e seguir
     await page.getByRole('link', { name: 'Começar a viagem', exact: true }).click();

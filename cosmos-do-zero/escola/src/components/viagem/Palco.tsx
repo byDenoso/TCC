@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -178,8 +178,8 @@ function Camera({ id, movimento, deslocamento }: { id: string; movimento: boolea
 
 /* ------------------------------------------------------------ estações */
 
-function useArrasto(grupo: React.RefObject<THREE.Object3D | null>) {
-  const { gl } = useThree();
+function useArrasto(grupo: React.RefObject<THREE.Object3D | null>, movimento: boolean) {
+  const { gl, invalidate } = useThree();
   const giro = useRef({ y: 0, x: 0, vy: 0, ativo: false, px: 0, py: 0 });
   useEffect(() => {
     const el = gl.domElement;
@@ -197,10 +197,11 @@ function useArrasto(grupo: React.RefObject<THREE.Object3D | null>) {
       g.px = e.clientX;
       g.py = e.clientY;
       g.y += dx * 0.006;
-      g.vy = dx * 0.006;
+      g.vy = movimento ? dx * 0.006 : 0;
+      invalidate();
       if (e.pointerType === 'mouse') g.x = Math.max(-0.5, Math.min(0.5, g.x + dy * 0.004));
     };
-    const up = () => (giro.current.ativo = false);
+    const up = () => { giro.current.ativo = false; if (!movimento) giro.current.vy = 0; invalidate(); };
     el.addEventListener('pointerdown', down);
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
@@ -212,7 +213,7 @@ function useArrasto(grupo: React.RefObject<THREE.Object3D | null>) {
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
     };
-  }, [gl]);
+  }, [gl, invalidate, movimento]);
   useFrame(() => {
     const g = giro.current;
     if (!g.ativo) {
@@ -248,7 +249,7 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
       const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
       if (!m || !('map' in m)) return;
       for (const t of [m.map, m.emissiveMap, m.normalMap, m.alphaMap, m.roughnessMap]) {
-        if (t) {
+        if (t && t.anisotropy !== aniso) {
           t.anisotropy = aniso;
           t.needsUpdate = true;
         }
@@ -256,13 +257,23 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
     });
     return c;
   }, [gltf, id, gl]);
+  useEffect(() => () => {
+    const owned = new Set<THREE.Material>();
+    cena.traverse(o => {
+      const material = (o as THREE.Mesh).material;
+      if (material) for (const m of Array.isArray(material) ? material : [material]) owned.add(m);
+    });
+    owned.forEach(m => m.dispose()); // GLTF buffers and textures are shared and remain cached.
+  }, [cena]);
   const grupo = useRef<THREE.Group>(null);
   const extras = useRef<THREE.Group>(null);
   const relogio = useRef(0);
   const { size, viewport, camera } = useThree();
   const cfg = CFG[id];
   const est = estacoes.find((e) => e.id === id)!;
-  useArrasto(grupo);
+  useArrasto(grupo, movimento);
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => { invalidate(); }, [id, valor, movimento, invalidate]);
 
   // buraco negro: traçado de raios em tela cheia com as texturas do GLB (disco e céu)
   const buraco = useMemo(() => {
@@ -276,13 +287,6 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
     cena.visible = false;
     return malha;
   }, [cena, id, software]);
-  const setDpr = useThree((s) => s.setDpr);
-  useEffect(() => {
-    if (!buraco) return;
-    // cada pixel integra uma geodésica: resolução um pouco menor mantém a fluidez
-    setDpr(Math.min(1.25, window.devicePixelRatio || 1));
-    return () => setDpr([1, 2]);
-  }, [buraco, setDpr]);
 
   // escala dos pontos depende da altura do canvas e do campo de visão
   useEffect(() => {
@@ -373,6 +377,7 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
     if (id !== 'buraco-negro') return null;
     const anel = linhaCirculo(1, '#cfe9e4', 0.9, 256);
     const tracejado = new THREE.LineDashedMaterial({ color: '#cfe9e4', dashSize: 0.06, gapSize: 0.05, transparent: true, opacity: 0.85, depthTest: false });
+    (anel.material as THREE.Material).dispose();
     anel.material = tracejado;
     anel.computeLineDistances();
     anel.renderOrder = 5;
@@ -423,6 +428,25 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
     g.add(marca);
     return g;
   }, [cena, cfg, id]);
+
+  useEffect(() => () => {
+    const geometries = new Set<THREE.BufferGeometry>();
+    const materials = new Set<THREE.Material>();
+    for (const root of [sonda, anelGalaxia, pulso, referencia, onda, regua, buraco, grade?.getObjectByName('marca')]) {
+      root?.traverse(o => {
+        const mesh = o as THREE.Mesh;
+        if (mesh.geometry) geometries.add(mesh.geometry);
+        if (mesh.material) for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) materials.add(m);
+      });
+    }
+    // Sprite geometry is shared by Three; only the procedurally-created halo map/material belong here.
+    if (halo) {
+      halo.material.map?.dispose();
+      materials.add(halo.material);
+    }
+    geometries.forEach(g => g.dispose());
+    materials.forEach(m => m.dispose());
+  }, [sonda, anelGalaxia, pulso, referencia, onda, regua, buraco, halo, grade]);
 
   // primeiro quadro desenhado com o modelo: a página pode esconder o pôster
   const avisou = useRef(false);
@@ -588,43 +612,63 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
   );
 }
 
-/** Renderizador por software (sem placa de vídeo): meia resolução e 8 quadros por segundo. */
-function useSoftware() {
+/** Software uses 8 fps; reduced motion and hidden tabs render on demand only. */
+function useRenderPolicy(movimento: boolean, id: string) {
   const gl = useThree((s) => s.gl);
   const setDpr = useThree((s) => s.setDpr);
   const setFrameloop = useThree((s) => s.setFrameloop);
   const invalidate = useThree((s) => s.invalidate);
-  const [software, setSoftware] = useState(false);
-  useEffect(() => {
+  const software = useMemo(() => {
     const ctx = gl.getContext();
     const ext = ctx.getExtension('WEBGL_debug_renderer_info');
     const nome = ext ? String(ctx.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
-    if (!/swiftshader|llvmpipe|software|basic render/i.test(nome)) return;
-    setSoftware(true);
-    setDpr(0.5);
-    setFrameloop('demand');
-    const t = setInterval(() => invalidate(), 125);
-    return () => clearInterval(t);
-  }, [gl, setDpr, setFrameloop, invalidate]);
+    return /swiftshader|llvmpipe|software|basic render/i.test(nome);
+  }, [gl]);
+  useEffect(() => {
+    if (software) setDpr(0.5);
+    else if (id === 'buraco-negro') setDpr(Math.min(1.25, window.devicePixelRatio || 1));
+    else setDpr([1, 2]);
+    invalidate();
+  }, [software, id, setDpr, invalidate]);
+  useEffect(() => {
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const sync = () => {
+      if (timer) clearInterval(timer);
+      timer = undefined;
+      const animate = movimento && !document.hidden;
+      setFrameloop(animate && !software ? 'always' : 'demand');
+      if (animate && software) timer = setInterval(invalidate, 125);
+      if (!document.hidden) invalidate();
+    };
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      document.removeEventListener('visibilitychange', sync);
+      if (timer) clearInterval(timer);
+    };
+  }, [movimento, software, setFrameloop, invalidate]);
   return software;
 }
 
 function Conteudo(props: PalcoProps & { vizinhos: string[] }) {
-  const software = useSoftware();
+  const software = useRenderPolicy(props.movimento, props.id);
   return (
     <>
       <Camera id={props.id} movimento={props.movimento} deslocamento={props.deslocamento} />
       <Suspense fallback={null}>
         <Modelo key={props.id} id={props.id} valor={props.valor} movimento={props.movimento} onPronto={props.onPronto} software={software} />
       </Suspense>
-      <Precarregar ids={props.vizinhos} />
+      {props.movimento && <Precarregar ids={props.vizinhos} />}
     </>
   );
 }
 
 function Precarregar({ ids }: { ids: string[] }) {
   useEffect(() => {
-    const t = setTimeout(() => ids.forEach((i) => useLoader.preload(GLTFLoader, url(i))), 900);
+    // Do not compete with the current model or mobile data allowance.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (leve || connection?.saveData || (connection?.effectiveType && connection.effectiveType !== '4g') || document.hidden) return;
+    const t = setTimeout(() => { if (!document.hidden) ids.slice(0, 1).forEach((i) => useLoader.preload(GLTFLoader, url(i))); }, 1400);
     return () => clearTimeout(t);
   }, [ids]);
   return null;
@@ -632,13 +676,13 @@ function Precarregar({ ids }: { ids: string[] }) {
 
 export default function Palco({ id, valor, movimento, deslocamento, onPronto }: PalcoProps) {
   const i = estacoes.findIndex((e) => e.id === id);
-  const vizinhos = [estacoes[i + 1]?.id, estacoes[i - 1]?.id].filter(Boolean) as string[];
+  const vizinhos = useMemo(() => [estacoes[i + 1]?.id].filter(Boolean) as string[], [i]);
   return (
     <Canvas
       dpr={[1, 2]}
       gl={{ antialias: true, alpha: true, toneMapping: THREE.AgXToneMapping, powerPreference: 'high-performance' }}
       camera={{ fov: 40, position: [0, 0, 10] }}
-      frameloop="always"
+      frameloop="demand"
       onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
     >
       <Conteudo id={id} valor={valor} movimento={movimento} deslocamento={deslocamento} onPronto={onPronto} vizinhos={vizinhos} />

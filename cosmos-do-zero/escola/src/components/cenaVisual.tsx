@@ -1,4 +1,4 @@
-import { useFrame, useLoader } from '@react-three/fiber';
+import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -83,13 +83,45 @@ export function geometriaTubos(segmentos: Seg[], raio: number, cores: string[]) 
   return g;
 }
 
+/** Reuse GPU buffers when a time step deforms the same mesh topology.
+ * The temporary geometry is CPU-only; it is never uploaded to the renderer. */
+function atualizarTubos(destino: THREE.BufferGeometry, fonte: THREE.BufferGeometry) {
+  const nomes = Object.keys(fonte.attributes);
+  const anteriores = Object.keys(destino.attributes);
+  const compativel = (a?: THREE.BufferAttribute, b?: THREE.BufferAttribute) =>
+    a && b && a.itemSize === b.itemSize && a.array.constructor === b.array.constructor && a.array.length === b.array.length;
+  const mesmoLayout = nomes.length === anteriores.length && nomes.every((nome) =>
+    compativel(destino.getAttribute(nome) as THREE.BufferAttribute, fonte.getAttribute(nome) as THREE.BufferAttribute)
+  ) && ((!destino.index && !fonte.index) || compativel(destino.index ?? undefined, fonte.index ?? undefined));
+  if (!mesmoLayout) {
+    destino.dispose();
+    anteriores.forEach((nome) => destino.deleteAttribute(nome));
+    nomes.forEach((nome) => destino.setAttribute(nome, (fonte.getAttribute(nome) as THREE.BufferAttribute).clone().setUsage(THREE.DynamicDrawUsage)));
+    destino.setIndex(fonte.index ? fonte.index.clone().setUsage(THREE.DynamicDrawUsage) : null);
+  } else {
+    const copiar = (a: THREE.BufferAttribute, b: THREE.BufferAttribute) => {
+      a.array.set(b.array);
+      a.needsUpdate = true;
+    };
+    nomes.forEach((nome) => copiar(destino.getAttribute(nome) as THREE.BufferAttribute, fonte.getAttribute(nome) as THREE.BufferAttribute));
+    if (destino.index && fonte.index) copiar(destino.index, fonte.index);
+  }
+  destino.setDrawRange(0, fonte.index?.count ?? fonte.getAttribute('position')?.count ?? 0);
+}
+
 export function Tubos({ segmentos, raio, cores }: { segmentos: Seg[]; raio: number; cores: string[] }) {
   const chave = assinatura(segmentos);
   const ultimo = useRef(segmentos);
   ultimo.current = segmentos;
   const listaCores = cores.join();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const geo = useMemo(() => geometriaTubos(ultimo.current, raio, listaCores.split(',')), [chave, raio, listaCores]);
+  const geo = useMemo(() => new THREE.BufferGeometry(), []);
+  const invalidate = useThree((state) => state.invalidate);
+  useLayoutEffect(() => {
+    const fonte = geometriaTubos(ultimo.current, raio, listaCores.split(','));
+    atualizarTubos(geo, fonte);
+    fonte.dispose();
+    invalidate();
+  }, [geo, chave, raio, listaCores, invalidate]);
   useEffect(() => () => geo.dispose(), [geo]);
   return (
     <mesh geometry={geo} frustumCulled={false}>
@@ -397,6 +429,10 @@ export function CorposTexturizados({ corpos, dots }: { corpos: Corpo[]; dots: nu
       if (d) m.position.set(d[0], d[1], d[2]);
     });
   }, [malhas, dots, corpos]);
+  useEffect(() => () => malhas.forEach((mesh) => {
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  }), [malhas]);
   useFrame((_, dt) => malhas.forEach((m) => (m.rotation.y += Math.min(dt, 0.05) * 0.25)));
   return (
     <>

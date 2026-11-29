@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AtlasPhoto } from './AtlasPhoto';
 import { atlasMedia, webPoints } from './atlas-media';
@@ -32,9 +32,15 @@ function WebSlice() {
   const controlId = useId();
   const [layer, setLayer] = useState(1);
   const [dados, setDados] = useState<TeiaDados | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    carregarTeia().then(setDados).catch(() => setDados(null));
-  }, []);
+    let active = true;
+    setFailed(false);
+    carregarTeia().then(data => { if (active) setDados(data); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [attempt]);
   // três fatias de 16 Mpc ao longo da linha de visada (centradas em -36, 0 e +36 Mpc), da mesma
   // teia de Zel'dovich da viagem: finas o bastante para os filamentos não se sobreporem
   const path = useMemo(() => {
@@ -55,10 +61,11 @@ function WebSlice() {
         <svg viewBox="0 0 700 390" role="img" aria-label={'Distribuição de galáxias na fatia ' + (layer + 1) + ' da teia simulada'}>
           <circle cx="350" cy="195" r="162" fill="#0c151799" stroke="#4f7774" strokeDasharray="3 4" />
           <path d={path} fill="none" stroke="#cfe5e1" strokeWidth="1.7" strokeLinecap="round" opacity=".85" />
-          {!dados && <text x="350" y="200" textAnchor="middle" fill="#b9c6c1" fontSize="14">Carregando a teia…</text>}
+          {!dados && <text x="350" y="200" textAnchor="middle" fill="#b9c6c1" fontSize="14">{failed ? 'Não foi possível carregar a teia.' : 'Carregando a teia…'}</text>}
         </svg>
       </div>
       <div className="atlas-model-tools">
+        {failed && <button type="button" className="atlas-action" onClick={() => setAttempt(n => n + 1)}>Tentar novamente</button>}
         <label className="atlas-range" htmlFor={controlId}>
           <span>Profundidade da fatia <output>{layer + 1} de 3</output></span>
           <input id={controlId} aria-label="Profundidade da fatia" type="range" min="0" max="2" value={layer} onChange={(event) => setLayer(Number(event.target.value))} />
@@ -83,10 +90,10 @@ export function CosmicWebAtlas({ station }: { station: Station }) {
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, []);
-  const fail = () => {
+  const fail = useCallback(() => {
     setFailed(true);
     setMode('Fatias');
-  };
+  }, []);
   const changeView = (view: View) => {
     if (view === 'Volume 3D') {
       try {

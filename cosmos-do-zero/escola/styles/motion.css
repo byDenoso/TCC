@@ -1,0 +1,98 @@
+/* Motion layer; the static design, geometry and values remain those of each page. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-cosmos-enter='shown'][data-cosmos-motion-kind='entry'] {
+    animation: cosmos-content-enter .38s cubic-bezier(.2,.65,.3,1) backwards;
+  }
+  [data-cosmos-enter='shown'][data-cosmos-motion-kind='fade'] {
+    animation: cosmos-content-fade .28s ease-out backwards;
+  }
+  @keyframes cosmos-content-enter {
+    from { opacity: .92; translate: 0 5px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes cosmos-content-fade {
+    from { opacity: .9; }
+    to { opacity: 1; }
+  }
+
+  /* No height transitions or hidden-before-hydration content: disclosure is native. */
+  .mobile-disclosure[open] #mobile-menu,
+  .viagem-indice[open] > :not(summary) {
+    animation: cosmos-menu-enter .2s ease-out backwards;
+  }
+  @keyframes cosmos-menu-enter {
+    from { opacity: .88; translate: 0 -4px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  .desktop-nav a, #mobile-menu a, .atlas-nav a,
+  .lesson-next a, .lesson-aside a, .atlas-source,
+  .atlas-next-links a, .viagem-aprofundar a {
+    transition: color .18s ease, background-color .18s ease, opacity .18s ease;
+  }
+  .menu-button, .atlas-choices button, .atlas-modes button, .atlas-action,
+  .atlas-guide-start, .exp-primary, .exp-secondary,
+  .viagem-trilho button, .viagem-trilho a, .viagem-trilho-curto button,
+  .lesson-scene-girar, .lesson-next a, .atlas-next-links a {
+    transition: transform .18s cubic-bezier(.2,.65,.3,1), background-color .18s ease,
+      color .18s ease, border-color .18s ease;
+  }
+  /* Touch/keyboard activation remains native; short feedback, no animated layout. */
+  .menu-button:active, .small-btn:not(:disabled):active, .tabs button:not(:disabled):active,
+  .atlas-action:not(:disabled):active, .atlas-choices button:not(:disabled):active,
+  .atlas-modes button:not(:disabled):active, .atlas-guide-start:not(:disabled):active,
+  .exp-primary:not(:disabled):active, .exp-secondary:not(:disabled):active,
+  .scene-toolbar button:not(:disabled):active, .scene-bottom button:not(:disabled):active,
+  .lesson-scene-girar:not(:disabled):active {
+    transform: scale(.985);
+  }
+
+  /* Readouts and curves update directly. Only the cursor's marker style responds to input. */
+  .plot .cursorpoint {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform .15s ease-out;
+  }
+  .plot:focus-within .cursorpoint { transform: scale(1.16); }
+  .plot .plot-sample { transition: opacity .15s ease-out; }
+  .plot:focus-within .plot-sample { opacity: .84; }
+  .feedback:not(:empty), .atlas-status:not(:empty) {
+    animation: cosmos-content-fade .22s ease-out backwards;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-atlas-card, .lesson-next a, .atlas-next-links a {
+      transition: transform .22s cubic-bezier(.2,.65,.3,1);
+    }
+    .home-atlas-card:hover, .lesson-next a:hover, .atlas-next-links a:hover {
+      transform: translateY(-2px);
+    }
+    .plot:hover .cursorpoint { transform: scale(1.12); }
+    .plot .plot-sample:hover { opacity: .76; }
+  }
+  @media (max-width: 680px) {
+    [data-cosmos-enter='shown'][data-cosmos-motion-kind='entry'] { animation-duration: .28s; }
+    [data-cosmos-enter='shown'][data-cosmos-motion-kind='fade'] { animation-duration: .22s; }
+  }
+  /* Pause finite motion when the tab is hidden. 3D scheduling is handled by the scene itself. */
+  html[data-cosmos-motion-paused='true'] [data-cosmos-enter],
+  html[data-cosmos-motion-paused='true'] .hero-text,
+  html[data-cosmos-motion-paused='true'] .hero-text > *,
+  html[data-cosmos-motion-paused='true'] .hero h1,
+  html[data-cosmos-motion-paused='true'] .hero-deck,
+  html[data-cosmos-motion-paused='true'] .hero-actions,
+  html[data-cosmos-motion-paused='true'] img[data-image-state='pending'],
+  html[data-cosmos-motion-paused='true'] .feedback,
+  html[data-cosmos-motion-paused='true'] .atlas-status,
+  html[data-cosmos-motion-paused='true'] #mobile-menu,
+  html[data-cosmos-motion-paused='true'] .viagem-indice[open] > :not(summary) {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  [data-cosmos-motion-kind], .feedback, .atlas-status,
+  .mobile-disclosure[open] #mobile-menu, .viagem-indice[open] > :not(summary) {
+    animation: none !important;
+    translate: none !important;
+  }
+}

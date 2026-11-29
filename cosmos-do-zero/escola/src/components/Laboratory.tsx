@@ -24,7 +24,7 @@ const Scene3D = dynamic(() => import('./Scene3D'), {
   ssr: false,
   loading: () => <p className="pad">Carregando o motor 3D…</p>,
 });
-class SceneBoundary extends Component<
+export class SceneBoundary extends Component<
   { onFail: () => void; children: React.ReactNode },
   { failed: boolean }
 > {
@@ -58,6 +58,7 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
     [turn, setTurn] = useState(0),
     [resetView, setResetView] = useState(0),
     [visible, setVisible] = useState(true),
+    [foreground, setForeground] = useState(true),
     [reveal, setReveal] = useState(65),
     [reducedMotion, setReducedMotion] = useState(false);
   // a explicação visual vem primeiro: com WebGL, a bancada abre direto na cena 3D
@@ -69,6 +70,12 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     observer.observe(stage.current);
     return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    const sync = () => setForeground(!document.hidden);
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
   }, []);
   const center = orbital ? orbitUnitsPerAU * values[0] * values[1] : 0;
   const measure = useCallback(() => {
@@ -87,11 +94,14 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
     return () => preference.removeEventListener('change', sync);
   }, [expansion]);
   useEffect(() => {
-    if (!playing || !visible || !timeEvolution) return;
+    if (!playing || !visible || !foreground || !timeEvolution) return;
     let raf = 0,
       last = performance.now();
+    const mobile = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+    // Physical time remains elapsed time; only the sampling/render frequency adapts.
+    const interval = view && !mobile ? 15 : 30;
     function step(now: number) {
-      if (now - last >= (view ? 15 : 30)) {
+      if (now - last >= interval) {
         const dt = Math.min(0.12, (now - last) / 1000);
         last = now;
         setTime((t) => t + dt);
@@ -100,9 +110,9 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
     }
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [playing, timeEvolution, view, visible]);
+  }, [playing, timeEvolution, view, visible, foreground]);
   useEffect(() => {
-    if (!expansion || !playing || !visible || reducedMotion) return;
+    if (!expansion || !playing || !visible || !foreground || reducedMotion) return;
     const { max, step } = lab.parameters[1];
     const from = sweepDistance.current;
     const start = performance.now();
@@ -117,7 +127,7 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
       else setPlay(false);
     }
     return () => cancelAnimationFrame(frame);
-  }, [expansion, lab, playing, reducedMotion, visible]);
+  }, [expansion, lab, playing, reducedMotion, visible, foreground]);
   const scene = useMemo(() => simulate(id, values, time), [id, values, time]);
   const baseline = useMemo(() => (base ? simulate(id, base, 0) : null), [base, id]);
   const referenceOrbit = useMemo(
@@ -224,6 +234,7 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
                 center={center}
                 turn={turn}
                 resetView={resetView}
+                running={playing && visible && foreground}
                 onFail={fail}
               />
             </SceneBoundary>

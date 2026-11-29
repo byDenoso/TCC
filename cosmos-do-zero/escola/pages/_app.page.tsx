@@ -8,6 +8,7 @@ import '../styles/premium.css';
 import '../styles/institutional.css';
 import '../styles/viagem.css';
 import '../styles/identidade.css';
+import '../styles/motion.css';
 import { Frame } from '../src/components/Frame';
 export default function App({ Component, pageProps }: AppProps) {
   return (

@@ -52,14 +52,14 @@ export const Plot = memo(function Plot({
   const referenceCurve = other.length > 0 && <path d={curve(other) ?? ''} className="baseline" />;
   return (
     <figure className="plot" data-selection={selection ? 'true' : undefined} data-discrete={discrete ? 'true' : undefined}>
-      {selection && <span className="plot-mobile-title" aria-hidden="true">{yLabel}</span>}
+      <span className="plot-mobile-title" aria-hidden="true">{yLabel}</span>
       <svg viewBox="0 0 560 235" role="img" aria-labelledby={id} aria-describedby={selection ? id + '-value' : undefined}>
         <title id={id}>{yLabel + ' em função de ' + xLabel + (discrete ? '. Pontos discretos, sem interpolação.' : '') + (caption ? '. ' + caption : '')}</title>
         <text x="14" y="14" className="plot-axis-title">
           {yLabel}
         </text>
         {Y.ticks(4).map((t) => (
-          <g key={t}>
+          <g key={t} className="plot-y-tick">
             <path d={'M79 ' + Y(t) + ' H542'} className="gridline" />
             <text x="73" y={Y(t) + 4} textAnchor="end">
               {compact(t)}
@@ -67,7 +67,7 @@ export const Plot = memo(function Plot({
           </g>
         ))}
         {(discrete ? X.ticks(5).filter(Number.isInteger) : X.ticks(5)).map((t) => (
-          <g key={t}>
+          <g key={t} className="plot-x-tick">
             <path d={'M' + X(t) + ' 25 V190'} className="gridline" />
             <text x={X(t)} y="209" textAnchor="middle">
               {compact(t)}
@@ -88,10 +88,10 @@ export const Plot = memo(function Plot({
           </>
         )}
       </svg>
-      {selection && <span className="plot-mobile-title plot-mobile-title--x" aria-hidden="true">{xLabel}</span>}
+      <span className="plot-mobile-title plot-mobile-title--x" aria-hidden="true">{xLabel}</span>
       {inspect && !selection && (
         <label className="plot-reader">
-          Ler ponto{' '}
+          <span>Ler ponto</span>
           <input
             aria-label="Selecionar ponto no gráfico"
             type="range"

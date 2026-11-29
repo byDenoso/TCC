@@ -10,7 +10,9 @@ const n2 = (i: number) => String(i + 1).padStart(2, '0');
 function suportaWebGL() {
   try {
     const c = document.createElement('canvas');
-    return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
+    const gl = c.getContext('webgl2') || c.getContext('webgl');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return Boolean(gl);
   } catch {
     return false;
   }
@@ -93,7 +95,6 @@ export default function Viagem() {
   const irRef = useRef<(i: number) => void>(() => {});
 
   useEffect(() => {
-    setWebgl(suportaWebGL());
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const mw = window.matchMedia('(min-width: 900px)');
     const sync = () => {
@@ -182,6 +183,11 @@ export default function Viagem() {
     };
   }, [largo, naLinha]);
 
+  // Probe only when the journey enters the viewport, and release the temporary context.
+  useEffect(() => {
+    if (dentro && webgl === null) setWebgl(suportaWebGL());
+  }, [dentro, webgl]);
+
   useEffect(() => {
     // o endereço só muda quando uma estação está de fato na linha de leitura
     if (!lendo) return;
@@ -243,7 +249,7 @@ export default function Viagem() {
       </noscript>
       <div className="viagem-fixo">
         <div className="viagem-palco" aria-hidden="true">
-          {estacoes.map((e) => (
+          {estacoes.filter((e) => e.id === atual.id).map((e) => (
             <img
               key={e.id}
               className="viagem-poster"
@@ -252,7 +258,7 @@ export default function Viagem() {
               srcSet={`/viagem/${e.id}-1200.webp 1200w, /viagem/${e.id}.webp 2400w`}
               sizes="(max-width: 899px) 100vw, 62vw"
               alt=""
-              loading={e.id === estacoes[0].id ? 'eager' : 'lazy'}
+              loading="eager"
               decoding="async"
             />
           ))}

@@ -21,7 +21,7 @@ export function AtlasPhoto({
     const el = visor.current;
     if (!el || el.scrollWidth <= el.clientWidth + 1) return;
     const alvo = point ? (point.x / 100) * el.scrollWidth : el.scrollWidth / 2;
-    el.scrollTo({ left: alvo - el.clientWidth / 2, behavior: point ? 'smooth' : 'instant' });
+    el.scrollTo({ left: alvo - el.clientWidth / 2, behavior: point && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
   }, [point]);
   const select = (index: number) => {
     setZoom(false);

@@ -8,11 +8,12 @@ import { ink, makeField } from './explorer-geometry';
 import { carregarTeia } from '../viagem/teiaDados';
 
 /** Teia cósmica de Zel'dovich (o mesmo modelo do Blender usado na viagem), em câmera ortográfica. */
-function TeiaZeldovich() {
+function TeiaZeldovich({ onFailure }: { onFailure: () => void }) {
   const { invalidate, size, camera, viewport } = useThree();
   const [pontos, setPontos] = useState<THREE.Points | null>(null);
   useEffect(() => {
     let vivo = true;
+    let owned: THREE.Points | undefined;
     carregarTeia().then((d) => {
       if (!vivo) return;
       const geo = new THREE.BufferGeometry();
@@ -47,13 +48,16 @@ function TeiaZeldovich() {
       const p = new THREE.Points(geo, mat);
       p.frustumCulled = false;
       p.scale.setScalar(1.75 / d.raioMpc);
+      owned = p;
       setPontos(p);
       invalidate();
-    });
+    }).catch(() => { if (vivo) onFailure(); });
     return () => {
       vivo = false;
+      owned?.geometry.dispose();
+      if (owned) (owned.material as THREE.Material).dispose();
     };
-  }, [invalidate]);
+  }, [invalidate, onFailure]);
   useEffect(() => {
     if (!pontos) return;
     // pixels por Mpc: altura do canvas dividida pela altura visível da câmera ortográfica
@@ -348,7 +352,7 @@ function Universe(props: SceneProps) {
   });
   return (
     <group ref={group}>
-      {props.orbits.length ? <Solar {...props} /> : props.station === 'teia' ? <TeiaZeldovich /> : <DataCloud id={props.station} />}
+      {props.orbits.length ? <Solar {...props} /> : props.station === 'teia' ? <TeiaZeldovich onFailure={props.onFailure} /> : <DataCloud id={props.station} />}
     </group>
   );
 }

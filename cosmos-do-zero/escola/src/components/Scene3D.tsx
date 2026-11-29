@@ -1,6 +1,6 @@
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { orbitGuide } from '../lib/model';
@@ -111,6 +111,7 @@ function FundoGalaxia() {
     return { pontos, material };
   }, [gltf]);
   const lista = useMemo(() => [material], [material]);
+  useEffect(() => () => material.dispose(), [material]);
   // os traçadores da bancada ficam em r/18 no plano inclinado de orbitPlane
   useEscalaPontos(lista, 1 / 18, 5);
   useFrame((_, dt) => {
@@ -129,6 +130,7 @@ function FundoTeia() {
     return { pontos, material };
   }, [gltf]);
   const lista = useMemo(() => [material], [material]);
+  useEffect(() => () => material.dispose(), [material]);
   useEscalaPontos(lista, 2.1 / 62, 1.6);
   return <primitive object={pontos} scale={2.1 / 62} />;
 }
@@ -162,6 +164,7 @@ function GalaxiasNosPontos({
     return { grupo, material };
   }, [gltf, escala, ganho]);
   const lista = useMemo(() => [material], [material]);
+  useEffect(() => () => material.dispose(), [material]);
   useEscalaPontos(lista, escala, 0.9);
   useLayoutEffect(() => {
     grupo.children.forEach((g, k) => {
@@ -196,6 +199,7 @@ function GalaxiasComoveis({ meioLado }: { meioLado: number }) {
     return { grupo, material };
   }, [gltf]);
   const lista = useMemo(() => [material], [material]);
+  useEffect(() => () => material.dispose(), [material]);
   useEscalaPontos(lista, 0.022, 0.9);
   useLayoutEffect(() => {
     grupo.children.forEach((p) => p.position.copy(p.userData.u as THREE.Vector3).multiplyScalar(meioLado));
@@ -213,6 +217,10 @@ function FundoBuracoNegro({ dots, grupo }: { dots: number[][]; grupo: React.RefO
       ((gltf.scene.getObjectByName(nome) as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveMap!;
     return criarBuracoNegro(mapa('disco'), mapa('ceu'), 1);
   }, [gltf]);
+  useEffect(() => () => {
+    malha.geometry.dispose();
+    malha.material.dispose();
+  }, [malha]);
   useEffect(() => {
     (malha.material as THREE.ShaderMaterial).uniforms.escalaRs.value = escala;
   }, [malha, escala]);
@@ -236,6 +244,11 @@ function SolNoCentro({ posicao, raio }: { posicao: number[]; raio: number }) {
     );
     return { sol, brilho };
   }, [gltf]);
+  useEffect(() => () => {
+    sol.geometry.dispose();
+    sol.material.dispose();
+    brilho.material.dispose();
+  }, [sol, brilho]);
   useFrame((_, dt) => {
     sol.rotation.y += Math.min(dt, 0.05) * 0.15;
   });
@@ -249,7 +262,7 @@ function SolNoCentro({ posicao, raio }: { posicao: number[]; raio: number }) {
 
 /* ------------------------------------------------------------ cena */
 
-function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, resetView }: Geo) {
+function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, resetView, continuous, onSlow }: Geo & { continuous: boolean; onSlow: () => void }) {
   const lines = useMemo(() => new THREE.BufferGeometry(), []);
   const referencePositions = useMemo(() => new Float32Array(referenceOrbit.flat()), [referenceOrbit]);
   const estrelas = useRef<THREE.InstancedMesh>(null);
@@ -257,34 +270,38 @@ function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, 
   const halos = useRef<THREE.Group>(null);
   const giro = useRef<THREE.Group>(null);
   const matrix = useMemo(() => new THREE.Matrix4(), []);
-  const { camera, gl, size, invalidate, setDpr } = useThree();
+  const { camera, gl, size, invalidate } = useThree();
   const slowFrames = useRef(0);
   const comSol = orbital;
   const molecular = isThermoVisual(lab);
   const galaxiasNosPontos = lab === 'expansao';
   const visual = VISUAL[lab] ?? SEM_VISUAL;
+  const dotCount = dots.length;
   // pontos que outro objeto já representa (corpo texturizado, galáxia) ou que a bancada esconde
   const ocultos = useMemo(() => {
     const o = new Set<number>();
     visual.corpos?.forEach((c) => o.add(c.indice));
     visual.galaxias?.forEach((g) => g.indices.forEach((i) => o.add(i)));
-    if (visual.semPontos) dots.forEach((_, i) => o.add(i));
+    if (visual.semPontos) for (let i = 0; i < dotCount; i++) o.add(i);
     return o;
-  }, [visual, dots]);
+  }, [visual, dotCount]);
   const desenho = useMemo(
     () => (visual.setas ? separarSetas(segments) : { setas: [], resto: segments }),
     [visual.setas, segments],
   );
-  const indicesGalaxias = useMemo(() => dots.map((_, i) => i).slice(1), [dots]);
+  const indicesGalaxias = useMemo(() => Array.from({ length: Math.max(0, dotCount - 1) }, (_, i) => i + 1), [dotCount]);
 
   useFrame((_, dt) => {
-    if (dt < 0.14 && dt > 0.036) {
-      if (++slowFrames.current === 16 && gl.getPixelRatio() > 1) setDpr(1);
+    if (!continuous) { slowFrames.current = 0; return; }
+    if (dt > 0.048) {
+      if (++slowFrames.current === 4 && gl.getPixelRatio() > 1) onSlow();
     } else slowFrames.current = 0;
   });
   useEffect(() => {
     const controls = new OrbitControls(camera, gl.domElement);
     controls.enablePan = false;
+    // A vertical swipe should still scroll the mobile page; horizontal/2-finger drag rotates the scene.
+    if (window.matchMedia('(pointer: coarse)').matches) gl.domElement.style.touchAction = 'pan-y';
     controls.minDistance = 2;
     controls.maxDistance = 12;
     controls.minZoom = 0.7;
@@ -334,8 +351,8 @@ function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, 
         ? 0.024
         : 0.065;
   };
-  const indicesEstrelas = useMemo(() => dots.map((_, i) => i).filter((i) => !molecular && i % 3 === 0 && !ocultos.has(i)), [dots, ocultos, molecular]);
-  const indicesCorpos = useMemo(() => dots.map((_, i) => i).filter((i) => (molecular || i % 3 !== 0) && !ocultos.has(i)), [dots, ocultos, molecular]);
+  const indicesEstrelas = useMemo(() => Array.from({ length: dotCount }, (_, i) => i).filter((i) => !molecular && i % 3 === 0 && !ocultos.has(i)), [dotCount, ocultos, molecular]);
+  const indicesCorpos = useMemo(() => Array.from({ length: dotCount }, (_, i) => i).filter((i) => (molecular || i % 3 !== 0) && !ocultos.has(i)), [dotCount, ocultos, molecular]);
 
   useLayoutEffect(() => {
     const count = segments.length * 2;
@@ -348,6 +365,9 @@ function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, 
     for (let i = 0; i < segments.length; i++) (pos.array as Float32Array).set(segments[i], i * 6);
     pos.needsUpdate = true;
     lines.setDrawRange(0, count);
+    invalidate();
+  }, [segments, lines, invalidate]);
+  useLayoutEffect(() => {
     const preencher = (mesh: THREE.InstancedMesh | null, indices: number[], cor: THREE.Color) => {
       if (!mesh) return;
       // sem pontos deste tipo, nenhuma instância é desenhada (a instância reserva teria escala 1)
@@ -376,7 +396,7 @@ function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, 
       });
     }
     invalidate();
-  }, [dots, segments, lines, orbital, matrix, size, invalidate, indicesEstrelas, indicesCorpos, comSol, galaxiasNosPontos]);
+  }, [dots, orbital, matrix, size, invalidate, indicesEstrelas, indicesCorpos, comSol, galaxiasNosPontos]);
   useEffect(() => () => lines.dispose(), [lines]);
 
   const spritesHalo = useMemo(
@@ -390,6 +410,8 @@ function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, 
       }),
     [],
   );
+
+  useEffect(() => () => spritesHalo.forEach((sprite) => sprite.material.dispose()), [spritesHalo]);
 
   return (
     <>
@@ -461,9 +483,57 @@ function Geometry({ lab, dots, segments, referenceOrbit, orbital, center, turn, 
   );
 }
 
-export default function Scene3D({ onFail, ...scene }: Geo & { onFail: () => void }) {
+// Only illustrative, visible background animation needs an idle frame pump.
+// Model/controls changes independently invalidate the demand-rendered scene.
+function AmbientFrames({ running }: { running: boolean }) {
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    if (!running) return;
+    invalidate();
+    const timer = window.setInterval(invalidate, 1000 / 30);
+    return () => window.clearInterval(timer);
+  }, [running, invalidate]);
+  return null;
+}
+
+export default function Scene3D({ onFail, running = false, ...scene }: Geo & { onFail: () => void; running?: boolean }) {
   const zoom = VISUAL[scene.lab]?.zoom ?? 1;
   const frame = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  const [foreground, setForeground] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 767px), (pointer: coarse)').matches);
+  // Once downgraded, retain 1x across every simulation tick instead of restoring DPR on re-render.
+  const [adaptiveLow, setAdaptiveLow] = useState(false);
+  const onSlow = useCallback(() => setAdaptiveLow(true), []);
+  useEffect(() => {
+    const el = frame.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const small = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+    const sync = () => {
+      setForeground(!document.hidden);
+      setReducedMotion(motion.matches);
+      setMobile(small.matches);
+    };
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener('change', sync);
+    small.addEventListener('change', sync);
+    return () => {
+      document.removeEventListener('visibilitychange', sync);
+      motion.removeEventListener('change', sync);
+      small.removeEventListener('change', sync);
+    };
+  }, []);
+  const active = visible && foreground;
+  const ambient = active && !reducedMotion && ANIMADOS.has(scene.lab);
+
   useEffect(() => {
     const wrap = frame.current;
     function onLoss(e: Event) {
@@ -476,8 +546,8 @@ export default function Scene3D({ onFail, ...scene }: Geo & { onFail: () => void
   return (
     <div ref={frame} className="lab-webgl">
       <Canvas
-        frameloop={ANIMADOS.has(scene.lab) ? 'always' : 'demand'}
-        dpr={[1, 2]}
+        frameloop={active ? 'demand' : 'never'}
+        dpr={adaptiveLow ? 1 : mobile ? [1, scene.lab === 'buracos-negros' ? 1.25 : 1.5] : [1, 2]}
         orthographic={scene.orbital}
         camera={
           scene.orbital
@@ -487,7 +557,8 @@ export default function Scene3D({ onFail, ...scene }: Geo & { onFail: () => void
         gl={{ antialias: true, alpha: false, toneMapping: THREE.AgXToneMapping }}
       >
         <color attach="background" args={[FUNDO]} />
-        <Geometry {...scene} />
+        <Geometry {...scene} continuous={active && (running || ambient)} onSlow={onSlow} />
+        <AmbientFrames running={ambient && !running} />
       </Canvas>
     </div>
   );
