@@ -48,6 +48,7 @@ export function usePremiumMotion(path: string) {
     let frame = 0;
     let x = 0, y = 0;
     let tracking = false;
+    let refreshRect = false;
 
     const clearSpot = () => {
       if (frame) cancelAnimationFrame(frame);
@@ -58,13 +59,26 @@ export function usePremiumMotion(path: string) {
       delete active.dataset.cosmosSpotlight;
       active = null;
       activeRect = null;
+      refreshRect = false;
     };
     const paint = () => {
       frame = 0;
       if (!active || !activeRect || reduced.matches || !fine.matches || document.hidden) return;
+      if (refreshRect) {
+        refreshRect = false;
+        // Scrolling may keep a stationary pointer over this card. Preserve
+        // the highlight only while the hit test still identifies that card.
+        if (document.elementFromPoint(x,y)?.closest(cards) !== active) { clearSpot(); return; }
+        activeRect = active.getBoundingClientRect();
+      }
       active.style.setProperty('--cosmos-spot-x', (x - activeRect.left) + 'px');
       active.style.setProperty('--cosmos-spot-y', (y - activeRect.top) + 'px');
       active.dataset.cosmosSpotlight = 'active';
+    };
+    const refreshSpot = () => {
+      if (!active) return;
+      refreshRect = true;
+      if (!frame) frame = requestAnimationFrame(paint);
     };
     const pointer = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
@@ -85,14 +99,16 @@ export function usePremiumMotion(path: string) {
       tracking = enabled;
       if (enabled) {
         main.addEventListener('pointermove', pointer, { passive: true });
+        main.addEventListener('pointerover', pointer, { passive: true });
         main.addEventListener('pointerleave', clearSpot);
-        window.addEventListener('resize', clearSpot, { passive: true });
-        window.addEventListener('scroll', clearSpot, { passive: true, capture: true });
+        window.addEventListener('resize', refreshSpot, { passive: true });
+        window.addEventListener('scroll', refreshSpot, { passive: true, capture: true });
       } else {
         main.removeEventListener('pointermove', pointer);
+        main.removeEventListener('pointerover', pointer);
         main.removeEventListener('pointerleave', clearSpot);
-        window.removeEventListener('resize', clearSpot);
-        window.removeEventListener('scroll', clearSpot, true);
+        window.removeEventListener('resize', refreshSpot);
+        window.removeEventListener('scroll', refreshSpot, true);
         clearSpot();
       }
     };
