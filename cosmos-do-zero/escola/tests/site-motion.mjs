@@ -8,6 +8,10 @@ const coverage = [
   ['/laboratorios/ondas/', '.metric', 'cosmos-content-fade'],
   ['/explorador/', '.atlas-heading h1', 'cosmos-content-enter'],
   ['/painel/', '.lead h1', 'cosmos-content-enter'],
+  ['/', '.editorial-actions', 'cosmos-content-enter'],
+  ['/', '.foot', 'cosmos-content-enter'],
+  ['/aulas/medir-com-a-luz/', '.lesson .prose > p:first-of-type', 'cosmos-content-fade'],
+  ['/explorador/', '.atlas-guide-start', 'cosmos-content-enter'],
 ];
 
 // Motion-only: check the HTML/SVG fallback, without requesting a GPU context.
@@ -86,6 +90,37 @@ export async function verifySiteMotion(browser, base) {
       } finally { await page.close(); }
     }
   } finally { await mobile.close(); }
+
+  const graphics = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, reducedMotion: 'no-preference'});
+  try {
+    await withoutWebGL(graphics);
+    const page = await graphics.newPage();
+    await page.goto(base + '/aulas/medir-com-a-luz/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
+    const chart = page.locator('#grafico .plot:not([data-selection])').first();
+    const line = chart.locator('.plotline');
+    const coordinates = await line.getAttribute('d');
+    await chart.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('#grafico .plot')?.dataset.cosmosEnter === 'shown');
+    assert.equal(await line.evaluate(el => getComputedStyle(el).animationName), 'cosmos-curve-ink');
+    assert.equal(await line.getAttribute('pathLength'), '1');
+    await line.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished.catch(() => {}))));
+    assert.equal(await line.getAttribute('d'), coordinates, 'Curve animation cannot change scientific data');
+    assert.equal(await line.evaluate(el => getComputedStyle(el).strokeDasharray), 'none', 'Final curve keeps its solid stroke');
+    await page.goto(base + '/explorador/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
+    await page.getByRole('button', { name: 'Iniciar viagem guiada' }).click();
+    const guide = page.locator('.atlas-guide');
+    await guide.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('.atlas-guide')?.dataset.cosmosEnter === 'shown');
+    assert.equal(await guide.evaluate(el => getComputedStyle(el).animationName), 'cosmos-content-enter', 'Dynamically mounted guide animates');
+    await page.getByRole('button', { name: 'Próxima parada' }).click();
+    await guide.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('.atlas-guide')?.dataset.cosmosEnter === 'shown');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForFunction(() => !document.querySelector('[data-cosmos-enter]'));
+    assert.equal(await guide.evaluate(el => getComputedStyle(el).animationName), 'none');
+  } finally { await graphics.close(); }
 
   // Native disclosure and keyboard graph controls are still useful without scripted motion.
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 850 }, reducedMotion: 'no-preference' });

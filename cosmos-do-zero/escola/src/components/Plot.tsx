@@ -78,7 +78,7 @@ export const Plot = memo(function Plot({
           {xLabel}
         </text>
         {!selection && referenceCurve}
-        {discrete ? valid.map(([x, y], i) => <circle key={i} cx={X(x)} cy={Y(y)} r="4.5" className="plot-sample" />) : <path d={curve(valid) ?? ''} className="plotline" />}
+        {discrete ? valid.map(([x, y], i) => <circle key={i} cx={X(x)} cy={Y(y)} r="4.5" className="plot-sample" />) : <path d={curve(valid) ?? ''} pathLength={1} className="plotline" />}
         {selection && referenceCurve}
         {fixed && <circle cx={X(fixed[0])} cy={Y(fixed[1])} r="8" className="reference-point" />}
         {(inspect || selection) && (

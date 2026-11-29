@@ -2,7 +2,7 @@ import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { atualizarTubos } from './tubeGeometry';
 
 /*
  * Camada visual das bancadas: transforma a geometria didática do modelo físico (pontos e
@@ -43,72 +43,6 @@ export function separarSetas(segmentos: Seg[]) {
   return { setas, resto };
 }
 
-/** Agrupa segmentos contíguos em polilinhas. */
-export function polilinhas(segmentos: Seg[]): THREE.Vector3[][] {
-  const out: THREE.Vector3[][] = [];
-  let atual: THREE.Vector3[] = [];
-  let anterior: Seg | null = null;
-  for (const s of segmentos) {
-    if (anterior && iguais(anterior, 3, s, 0)) atual.push(new THREE.Vector3(s[3], s[4], s[5]));
-    else {
-      if (atual.length > 1) out.push(atual);
-      atual = [new THREE.Vector3(s[0], s[1], s[2]), new THREE.Vector3(s[3], s[4], s[5])];
-    }
-    anterior = s;
-  }
-  if (atual.length > 1) out.push(atual);
-  return out;
-}
-
-/** Tubos contínuos para todas as polilinhas, numa só geometria com cor por polilinha. */
-export function geometriaTubos(segmentos: Seg[], raio: number, cores: string[]) {
-  const partes: THREE.BufferGeometry[] = [];
-  const cor = new THREE.Color();
-  polilinhas(segmentos).forEach((linha, k) => {
-    const fechada = linha.length > 3 && linha[0].distanceTo(linha[linha.length - 1]) < 1e-4;
-    const pts = fechada ? linha.slice(0, -1) : linha;
-    const curva =
-      pts.length > 2 ? new THREE.CatmullRomCurve3(pts, fechada, 'centripetal') : new THREE.LineCurve3(pts[0], pts[1]);
-    const n = pts.length > 2 ? Math.min(480, pts.length * 2) : 1;
-    const g = new THREE.TubeGeometry(curva, n, raio, 8, fechada);
-    cor.set(cores[k % cores.length]);
-    const c = new Float32Array(g.getAttribute('position').count * 3);
-    for (let i = 0; i < c.length; i += 3) c.set([cor.r, cor.g, cor.b], i);
-    g.setAttribute('color', new THREE.BufferAttribute(c, 3));
-    partes.push(g);
-  });
-  if (!partes.length) return new THREE.BufferGeometry();
-  const g = mergeGeometries(partes, false) ?? new THREE.BufferGeometry();
-  partes.forEach((p) => p.dispose());
-  return g;
-}
-
-/** Reuse GPU buffers when a time step deforms the same mesh topology.
- * The temporary geometry is CPU-only; it is never uploaded to the renderer. */
-function atualizarTubos(destino: THREE.BufferGeometry, fonte: THREE.BufferGeometry) {
-  const nomes = Object.keys(fonte.attributes);
-  const anteriores = Object.keys(destino.attributes);
-  const compativel = (a?: THREE.BufferAttribute, b?: THREE.BufferAttribute) =>
-    a && b && a.itemSize === b.itemSize && a.array.constructor === b.array.constructor && a.array.length === b.array.length;
-  const mesmoLayout = nomes.length === anteriores.length && nomes.every((nome) =>
-    compativel(destino.getAttribute(nome) as THREE.BufferAttribute, fonte.getAttribute(nome) as THREE.BufferAttribute)
-  ) && ((!destino.index && !fonte.index) || compativel(destino.index ?? undefined, fonte.index ?? undefined));
-  if (!mesmoLayout) {
-    destino.dispose();
-    anteriores.forEach((nome) => destino.deleteAttribute(nome));
-    nomes.forEach((nome) => destino.setAttribute(nome, (fonte.getAttribute(nome) as THREE.BufferAttribute).clone().setUsage(THREE.DynamicDrawUsage)));
-    destino.setIndex(fonte.index ? fonte.index.clone().setUsage(THREE.DynamicDrawUsage) : null);
-  } else {
-    const copiar = (a: THREE.BufferAttribute, b: THREE.BufferAttribute) => {
-      a.array.set(b.array);
-      a.needsUpdate = true;
-    };
-    nomes.forEach((nome) => copiar(destino.getAttribute(nome) as THREE.BufferAttribute, fonte.getAttribute(nome) as THREE.BufferAttribute));
-    if (destino.index && fonte.index) copiar(destino.index, fonte.index);
-  }
-  destino.setDrawRange(0, fonte.index?.count ?? fonte.getAttribute('position')?.count ?? 0);
-}
-
 export function Tubos({ segmentos, raio, cores }: { segmentos: Seg[]; raio: number; cores: string[] }) {
   const chave = assinatura(segmentos);
   const ultimo = useRef(segmentos);
@@ -117,9 +51,7 @@ export function Tubos({ segmentos, raio, cores }: { segmentos: Seg[]; raio: numb
   const geo = useMemo(() => new THREE.BufferGeometry(), []);
   const invalidate = useThree((state) => state.invalidate);
   useLayoutEffect(() => {
-    const fonte = geometriaTubos(ultimo.current, raio, listaCores.split(','));
-    atualizarTubos(geo, fonte);
-    fonte.dispose();
+    atualizarTubos(geo, ultimo.current, raio, listaCores.split(','));
     invalidate();
   }, [geo, chave, raio, listaCores, invalidate]);
   useEffect(() => () => geo.dispose(), [geo]);

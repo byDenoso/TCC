@@ -88,8 +88,10 @@ export default function Viagem() {
   const [largo, setLargo] = useState(true);
   const [dentro, setDentro] = useState(false);
   const [lendo, setLendo] = useState(false);
+  const [palcoVisivel, setPalcoVisivel] = useState(false);
   const secoes = useRef<(HTMLElement | null)[]>([]);
   const raiz = useRef<HTMLElement>(null);
+  const palco = useRef<HTMLDivElement>(null);
   const indice = useRef<HTMLDetailsElement>(null);
   const mexeu = useRef(false);
   const irRef = useRef<(i: number) => void>(() => {});
@@ -183,6 +185,15 @@ export default function Viagem() {
     };
   }, [largo, naLinha]);
 
+  // Keep one context after the first visit, but suspend the renderer at the actual sticky stage boundary.
+  useEffect(() => {
+    const el = palco.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setPalcoVisivel(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   // Probe only when the journey enters the viewport, and release the temporary context.
   useEffect(() => {
     if (dentro && webgl === null) setWebgl(suportaWebGL());
@@ -248,7 +259,7 @@ export default function Viagem() {
         <style>{'.viagem-fixo{display:none}.viagem-estacoes{margin-top:0}.viagem-estacao{min-height:0}'}</style>
       </noscript>
       <div className="viagem-fixo">
-        <div className="viagem-palco" aria-hidden="true">
+        <div className="viagem-palco" aria-hidden="true" ref={palco}>
           {estacoes.filter((e) => e.id === atual.id).map((e) => (
             <img
               key={e.id}
@@ -262,9 +273,10 @@ export default function Viagem() {
               decoding="async"
             />
           ))}
-          {webgl && dentro && (
+          {webgl && (
             <Palco
               id={idPalco}
+              ativo={dentro && palcoVisivel}
               valor={valores[estacoes.findIndex((e) => e.id === idPalco)]}
               movimento={movimento}
               deslocamento={0}

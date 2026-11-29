@@ -6,6 +6,7 @@ const existing = '.section-title, .level-card, .feature, .index-card, .research-
 // scrolling canvas; charts use only a short, one-time opacity entrance, not data interpolation.
 const entrances = [
   '.editorial-opening h1', '.editorial-opening .deck',
+  '.editorial-opening > div > .kicker', '.editorial-actions', '.editorial-continue',
   '.lead h1', '.lead .deck',
   '.wrap.reading > h2', '.wrap.reading > h3',
   '.module > h3', '.lab-group > h2', '.lesson-list > li',
@@ -15,11 +16,16 @@ const entrances = [
   '.account-box > h2', '.panel-grid h2', '.progress-list > div',
   '.editor-grid h2', '.exam-question > legend',
   '.atlas-heading h1', '.atlas-heading > p', '.atlas-chapter-heading',
-  '.atlas-next h2', '.atlas-next-links > a',
+  '.atlas-next h2', '.atlas-next-links > a', '.atlas-guide', '.atlas-guide-start',
+  '.viagem-acoes', '.lesson-aside', '.row-actions', '.foot',
 ].join(',');
 const fades = [
   '.plot', '.metric', '.viagem-leituras', '.lesson-scene-legenda',
   '.exercise', '.challenge', '.atlas-reading', '.atlas-measure', '.feedback',
+  '.viagem-nota', '.atlas-note', '.atlas-credit', '.atlas-model-tools',
+  '.atlas-photo-controls', '.atlas-modes', '.plot-reader', '.result', '.notice',
+  '.lesson .prose > p:first-of-type', '.lesson .prose > blockquote',
+  '.activity', '.login-form', '.account-box > p', '.review-item',
 ].join(',');
 const reveals = [existing, entrances, fades].join(',');
 
@@ -32,15 +38,9 @@ export function usePremiumMotion(path: string) {
     if (!main) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const fine = matchMedia('(hover: hover) and (pointer: fine)');
-    // A parent entrance already covers its descendants. Avoid nested composited animations.
-    const candidates = Array.from(main.querySelectorAll<HTMLElement>(reveals));
-    const selected = new Set(candidates);
-    const nodes = candidates.filter(el => {
-      for (let parent = el.parentElement; parent && parent !== main; parent = parent.parentElement) {
-        if (selected.has(parent)) return false;
-      }
-      return true;
-    });
+    // A parent entrance covers descendants; dynamically mounted guide/readout elements
+    // still need registration. Do not observe text nodes or redraw-driven SVG mutations.
+    const nodes = new Set<HTMLElement>();
     const seen = new WeakSet<HTMLElement>();
     let observer: IntersectionObserver | undefined;
     let active: HTMLElement | null = null;
@@ -101,6 +101,36 @@ export function usePremiumMotion(path: string) {
       delete el.dataset.cosmosMotionKind;
       el.style.removeProperty('--cosmos-stagger');
     };
+    const register = (root: HTMLElement) => {
+      const candidates = [...(root.matches(reveals) ? [root] : []), ...root.querySelectorAll<HTMLElement>(reveals)];
+      for (const el of candidates) {
+        if (nodes.has(el) || seen.has(el) || el.parentElement?.closest(reveals)) continue;
+        nodes.add(el);
+        if (!reduced.matches && !document.hidden) observer?.observe(el);
+      }
+    };
+    register(main);
+    const footer = document.querySelector<HTMLElement>('footer');
+    if (footer) register(footer);
+    const mutations = new MutationObserver(records => {
+      let removed = false;
+      for (const record of records) {
+        // Scientific chart updates only change SVG nodes or text, never re-register them.
+        if (!(record.target instanceof HTMLElement)) continue;
+        for (const node of record.addedNodes) {
+          if (node instanceof HTMLElement) register(node);
+        }
+        for (const node of record.removedNodes) {
+          if (node instanceof HTMLElement) removed = true;
+        }
+      }
+      if (removed) for (const el of nodes) {
+        if (el.isConnected) continue;
+        observer?.unobserve(el);
+        nodes.delete(el);
+      }
+    });
+    mutations.observe(main, { childList: true, subtree: true });
     const sync = () => {
       observer?.disconnect();
       observer = undefined;
@@ -139,6 +169,7 @@ export function usePremiumMotion(path: string) {
     document.addEventListener('visibilitychange', sync);
     return () => {
       observer?.disconnect();
+      mutations.disconnect();
       syncPointer(false);
       reduced.removeEventListener('change', sync);
       fine.removeEventListener('change', sync);

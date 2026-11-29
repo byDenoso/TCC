@@ -49,6 +49,41 @@ export async function verifyViagem(browser, base) {
     await context.close();
   }
 
+  // Celular: leaving the journey must neither draw invisibly nor destroy its camera/context.
+  const movable = await browser.newContext({viewport:{width:390,height:844}, deviceScaleFactor:2,isMobile:true,hasTouch:true});
+  try {
+    await movable.addInitScript(() => {
+      window.__journeyDraws = 0;
+      const p = WebGL2RenderingContext.prototype;
+      for (const name of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']) {
+        const draw = p[name];
+        p[name] = function (...args) { window.__journeyDraws++; return draw.apply(this,args); };
+      }
+    });
+    const page = await movable.newPage();
+    await page.goto(base + '/#luz', {waitUntil:'domcontentloaded'});
+    const canvas = page.locator('.viagem-palco canvas');
+    await canvas.waitFor({timeout:30000});
+    await page.waitForFunction(() => !document.querySelector('.viagem-poster[data-visivel="sim"]'), null, {timeout:60000});
+    await canvas.evaluate(c => c.dataset.reuseProbe = 'retained');
+    // Mark a real visitor interaction before scrolling, so initial hash recovery cannot restore the starting station.
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => window.scrollTo({top:0, behavior:'instant'}));
+    await page.waitForFunction(() => document.querySelector('.viagem-palco').getBoundingClientRect().top >= innerHeight);
+    await page.waitForTimeout(500);
+    const offscreen = await page.evaluate(() => window.__journeyDraws);
+    await page.waitForTimeout(500);
+    assert(await page.evaluate(() => document.querySelector('.viagem-palco').getBoundingClientRect().top >= innerHeight), 'Stage remains outside the viewport for the measurement');
+    assert.equal(await canvas.count(), 1, 'The loaded stage remains mounted offscreen');
+    assert.equal(await page.evaluate(() => window.__journeyDraws), offscreen, 'No offscreen render submissions');
+    await page.locator('#luz').scrollIntoViewIfNeeded();
+    assert.equal(await canvas.getAttribute('data-reuse-probe'), 'retained', 'The original context survives leaving the journey');
+    await page.waitForFunction(n => window.__journeyDraws > n, offscreen, {timeout:30000});
+    assert.equal(await page.locator('.viagem-poster[data-visivel="sim"]').count(), 0, 'Returning shows the retained scene, not a stale poster');
+  } finally {
+    await movable.close();
+  }
+
   // sem WebGL: o pôster renderizado no Blender continua no palco
   const semGL = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
   try {

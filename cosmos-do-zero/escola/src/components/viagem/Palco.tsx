@@ -23,6 +23,7 @@ export type PalcoProps = {
   valor: number;
   movimento: boolean;
   deslocamento: number;
+  ativo: boolean;
   onPronto: (id: string) => void;
 };
 
@@ -214,11 +215,13 @@ function useArrasto(grupo: React.RefObject<THREE.Object3D | null>, movimento: bo
       window.removeEventListener('pointercancel', up);
     };
   }, [gl, invalidate, movimento]);
-  useFrame(() => {
+  useFrame((_, dt) => {
     const g = giro.current;
     if (!g.ativo) {
-      g.y += g.vy;
-      g.vy *= 0.92;
+      // The same geometric decay/total angle at 30 Hz and 60 Hz.
+      const decay = Math.pow(0.92, Math.min(dt, 0.05) * 60);
+      g.y += g.vy * (1 - decay) / (1 - 0.92);
+      g.vy *= decay;
     }
     if (grupo.current) {
       grupo.current.rotation.y = g.y;
@@ -238,7 +241,7 @@ function linhaCirculo(raio: number, cor: string, opacidade = 0.8, segmentos = 25
   return new THREE.LineLoop(geo, mat);
 }
 
-function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, 'deslocamento'> & { software: boolean }) {
+function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, 'deslocamento' | 'ativo'> & { software: boolean }) {
   const gltf = useLoader(GLTFLoader, url(id));
   const { gl } = useThree();
   const cena = useMemo(() => {
@@ -612,8 +615,8 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
   );
 }
 
-/** Software uses 8 fps; reduced motion and hidden tabs render on demand only. */
-function useRenderPolicy(movimento: boolean, id: string) {
+/** Preserve the current render resolution; only ambient cadence adapts. */
+function useRenderPolicy(movimento: boolean, ativo: boolean, id: string) {
   const gl = useThree((s) => s.gl);
   const setDpr = useThree((s) => s.setDpr);
   const setFrameloop = useThree((s) => s.setFrameloop);
@@ -632,33 +635,38 @@ function useRenderPolicy(movimento: boolean, id: string) {
   }, [software, id, setDpr, invalidate]);
   useEffect(() => {
     let timer: ReturnType<typeof setInterval> | undefined;
+    const small = window.matchMedia('(max-width: 899px), (pointer: coarse)');
     const sync = () => {
       if (timer) clearInterval(timer);
       timer = undefined;
-      const animate = movimento && !document.hidden;
-      setFrameloop(animate && !software ? 'always' : 'demand');
-      if (animate && software) timer = setInterval(invalidate, 125);
-      if (!document.hidden) invalidate();
+      const visible = ativo && !document.hidden;
+      const animate = movimento && visible;
+      const limited = software || small.matches;
+      setFrameloop(!visible ? 'never' : animate && !limited ? 'always' : 'demand');
+      if (animate && limited) timer = setInterval(invalidate, software ? 125 : 1000 / 30);
+      if (visible) invalidate();
     };
     sync();
     document.addEventListener('visibilitychange', sync);
+    small.addEventListener('change', sync);
     return () => {
       document.removeEventListener('visibilitychange', sync);
+      small.removeEventListener('change', sync);
       if (timer) clearInterval(timer);
     };
-  }, [movimento, software, setFrameloop, invalidate]);
+  }, [movimento, ativo, software, setFrameloop, invalidate]);
   return software;
 }
 
 function Conteudo(props: PalcoProps & { vizinhos: string[] }) {
-  const software = useRenderPolicy(props.movimento, props.id);
+  const software = useRenderPolicy(props.movimento, props.ativo, props.id);
   return (
     <>
       <Camera id={props.id} movimento={props.movimento} deslocamento={props.deslocamento} />
       <Suspense fallback={null}>
         <Modelo key={props.id} id={props.id} valor={props.valor} movimento={props.movimento} onPronto={props.onPronto} software={software} />
       </Suspense>
-      {props.movimento && <Precarregar ids={props.vizinhos} />}
+      {props.movimento && props.ativo && <Precarregar ids={props.vizinhos} />}
     </>
   );
 }
@@ -674,7 +682,7 @@ function Precarregar({ ids }: { ids: string[] }) {
   return null;
 }
 
-export default function Palco({ id, valor, movimento, deslocamento, onPronto }: PalcoProps) {
+export default function Palco({ id, valor, movimento, deslocamento, onPronto, ativo }: PalcoProps) {
   const i = estacoes.findIndex((e) => e.id === id);
   const vizinhos = useMemo(() => [estacoes[i + 1]?.id].filter(Boolean) as string[], [i]);
   return (
@@ -685,7 +693,7 @@ export default function Palco({ id, valor, movimento, deslocamento, onPronto }: 
       frameloop="demand"
       onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
     >
-      <Conteudo id={id} valor={valor} movimento={movimento} deslocamento={deslocamento} onPronto={onPronto} vizinhos={vizinhos} />
+      <Conteudo id={id} valor={valor} movimento={movimento} ativo={ativo} deslocamento={deslocamento} onPronto={onPronto} vizinhos={vizinhos} />
     </Canvas>
   );
 }

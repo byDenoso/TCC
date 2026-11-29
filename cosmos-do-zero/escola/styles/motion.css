@@ -7,7 +7,7 @@
     animation: cosmos-content-fade .28s ease-out backwards;
   }
   @keyframes cosmos-content-enter {
-    from { opacity: .92; translate: 0 5px; }
+    from { opacity: .88; translate: 0 8px; }
     to { opacity: 1; translate: 0 0; }
   }
   @keyframes cosmos-content-fade {
@@ -56,6 +56,52 @@
   .plot:focus-within .cursorpoint { transform: scale(1.16); }
   .plot .plot-sample { transition: opacity .15s ease-out; }
   .plot:focus-within .plot-sample { opacity: .84; }
+  /* Motion graphics: show the measured curve once, without changing its coordinates,
+     scale, or reference. During an evolving simulation we only fade the chart. */
+  .plot[data-cosmos-enter='shown']:not([data-selection]) .plotline {
+    animation: cosmos-curve-ink .46s cubic-bezier(.25,.7,.25,1) backwards;
+  }
+  @keyframes cosmos-curve-ink {
+    from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  }
+  .plot[data-cosmos-enter='shown'] .baseline,
+  .plot[data-cosmos-enter='shown'] .reference-point,
+  .plot[data-cosmos-enter='shown'] .cursorpoint {
+    animation: cosmos-content-fade .3s .06s ease-out backwards;
+  }
+  .plot details[open] .table-scroll,
+  .review-item[open] > :not(summary), .legacy[open] > :not(summary) {
+    animation: cosmos-menu-enter .24s ease-out backwards;
+  }
+  .atlas-pin span, .atlas-choices button, .atlas-modes button,
+  .progress-list progress, .editorial-actions a, .foot a,
+  .lesson-list a, .row-actions button, .controls select {
+    transition: color .18s ease, background-color .18s ease,
+      border-color .18s ease, transform .18s var(--cosmos-ease), opacity .18s ease;
+  }
+  .atlas-pin[aria-pressed='true'] span {
+    animation: cosmos-marker-settle .28s var(--cosmos-ease);
+  }
+  @keyframes cosmos-marker-settle {
+    0% { transform: scale(.88); }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  .home-atlas-card:active, .index-card:active, .lesson-list a:active,
+  .atlas-next-links a:active, .viagem-acoes .btn:active,
+  .row-actions a:active, .row-actions button:not(:disabled):active {
+    transform: scale(.99);
+  }
+  .viagem-trilho > ol a::after { transition: none; }
+  .viagem-trilho > ol a[aria-current]::after {
+    transform-origin: right;
+    animation: cosmos-station-mark .28s var(--cosmos-ease) backwards;
+  }
+  @keyframes cosmos-station-mark {
+    from { transform: scaleX(.45); }
+    to { transform: scaleX(1); }
+  }
   .feedback:not(:empty), .atlas-status:not(:empty) {
     animation: cosmos-content-fade .22s ease-out backwards;
   }
@@ -73,6 +119,12 @@
   @media (max-width: 680px) {
     [data-cosmos-enter='shown'][data-cosmos-motion-kind='entry'] { animation-duration: .28s; }
     [data-cosmos-enter='shown'][data-cosmos-motion-kind='fade'] { animation-duration: .22s; }
+    /* Avoid repainting an animated gradient across every pending thumbnail. */
+    html[data-ready='true'] img[data-image-state='pending'] {
+      animation: cosmos-preview-wait .44s ease-in-out 2;
+    }
+    @keyframes cosmos-preview-wait { 50% { opacity: .9; } }
+    .plot[data-cosmos-enter='shown']:not([data-selection]) .plotline { animation-duration: .34s; }
   }
   /* Pause finite motion when the tab is hidden. 3D scheduling is handled by the scene itself. */
   html[data-cosmos-motion-paused='true'] [data-cosmos-enter],
@@ -86,6 +138,11 @@
   html[data-cosmos-motion-paused='true'] .atlas-status,
   html[data-cosmos-motion-paused='true'] #mobile-menu,
   html[data-cosmos-motion-paused='true'] .viagem-indice[open] > :not(summary) {
+    animation-play-state: paused;
+  }
+  html[data-cosmos-motion-paused='true'] .viagem-trilho a::after,
+  html[data-cosmos-motion-paused='true'] :is(.plot [class], .atlas-pin span,
+      .review-item[open] > :not(summary), .legacy[open] > :not(summary)) {
     animation-play-state: paused;
   }
 }
