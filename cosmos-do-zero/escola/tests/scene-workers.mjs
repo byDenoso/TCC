@@ -45,7 +45,14 @@ export async function verifyWorkerScenes(browser,base) {
       if(backend==='main')await p.addInitScript(()=>{const Original=window.Worker;window.Worker=class extends Original{constructor(){throw Error('worker startup disabled for genuine fallback');}};});
       await p.goto(base+'/laboratorios/ondas/');
       const target=p.locator('.lab-webgl');await target.scrollIntoViewIfNeeded();await target.locator('[data-renderer="'+backend+'"]').waitFor({timeout:30000});
-      const c=target.locator('canvas');await p.waitForTimeout(500);shots.push({image:(await stableShot(c,p)).toString('base64'),size:await c.evaluate(c=>[c.width,c.height])});
+      const c=target.locator('canvas');
+      if(backend==='worker'){
+        const revision=Number(await target.locator('[data-renderer="worker"]').getAttribute('data-requested-revision'));
+        // A resize notification with unchanged size/geometry still commits a revision in demand mode.
+        await p.evaluate(()=>window.dispatchEvent(new Event('resize')));
+        await p.waitForFunction(previous=>{const data=document.querySelector('.lab-webgl [data-renderer="worker"]')?.dataset;return Number(data?.paintedRevision)>previous&&data?.paintedRevision===data.requestedRevision;},revision,{polling:250});
+      }
+      await p.waitForTimeout(500);shots.push({image:(await stableShot(c,p)).toString('base64'),size:await c.evaluate(c=>[c.width,c.height])});
       if(backend==='main')assert.equal(p.workers().length,0);
     }finally{await p.close();}
   }

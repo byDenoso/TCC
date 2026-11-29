@@ -14,4 +14,4 @@ export type Input = { type:string; inside:boolean; properties: Record<string, st
 export type WorkerInput = {type:'init'; revision:number; kind:SceneKind; canvas:OffscreenCanvas; props:ScenePropsMap[SceneKind]; config:SceneConfig; environment:SceneEnvironment}
  | {type:'update'; revision:number; props:ScenePropsMap[SceneKind]; config?:SceneConfig; environment:SceneEnvironment}
  | {type:'input'; input:Input};
-export type WorkerOutput = {type:'ready'|'ack'|'slow'|'scene-ready'|'failed'} | {type:'painted'; revision:number} | {type:'station-ready'; id:string} | {type:'select'; index:number} | {type:'error'; error:string};
+export type WorkerOutput = {type:'ready'|'slow'|'scene-ready'|'failed'} | {type:'ack';revision:number;frameloop:string;visible:boolean} | {type:'painted'; revision:number} | {type:'station-ready'; id:string} | {type:'select'; index:number} | {type:'error'; error:string};

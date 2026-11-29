@@ -23,7 +23,8 @@ export function WorkerCanvas<K extends SceneKind>(props:Props<K>) {
     let worker:Worker;
     try {worker = new Worker(new URL('./scene-worker.tsx', import.meta.url), {type:'module'});}
     catch {canvas.remove();setFallback(true);return;}
-    let revision=0;target.dataset.requestedRevision='0';
+    let revision=0;target.dataset.requestedRevision='0';target.dataset.sentRevision='0';
+    let sentRevision=0;
     let dead=false, ready=false, pending=true, queued=false, visible=true, raf=0, timer=0, lastConfig='';
     let r = target.getBoundingClientRect();
     const dimensions = (): SceneEnvironment => {
@@ -32,14 +33,15 @@ export function WorkerCanvas<K extends SceneKind>(props:Props<K>) {
     };
     const fail = () => {if(!dead) setFallback(true);};
     const send = (message:WorkerInput, transfer:Transferable[] = []) => {if(!dead) {try {worker.postMessage(message,transfer);} catch {fail();}}};
-    const schedule = () => {target.dataset.requestedRevision=String(++revision);queued=true;if(!ready||pending||raf||dead)return;raf=requestAnimationFrame(()=>{raf=0;if(!queued||pending||dead)return;queued=false;pending=true;const p=latest.current;const signature=JSON.stringify(p.config);const config=signature===lastConfig?undefined:p.config;lastConfig=signature;send({type:'update',revision,props:p.props,config,environment:dimensions()});});};
+    const deliverQueued = () => {if(!ready||pending||raf||dead||!queued)return;raf=requestAnimationFrame(()=>{raf=0;if(!queued||pending||dead)return;queued=false;pending=true;sentRevision=revision;target.dataset.sentRevision=String(sentRevision);const p=latest.current;const signature=JSON.stringify(p.config);const config=signature===lastConfig?undefined:p.config;lastConfig=signature;send({type:'update',revision,props:p.props,config,environment:dimensions()});});};
+    const schedule = () => {target.dataset.requestedRevision=String(++revision);queued=true;deliverQueued();};
     flush.current=schedule;
     worker.onmessage = e => {
       if(dead)return;
       const message=e.data as WorkerOutput;
-      if(message.type==='ready'){ready=true;pending=false;clearTimeout(timer);target.dataset.renderer='worker';schedule();}
+      if(message.type==='ready'){ready=true;clearTimeout(timer);target.dataset.renderer='worker';deliverQueued();}
       else if(message.type==='painted'){target.dataset.paintedRevision=String(message.revision);}
-      else if(message.type==='ack'){pending=false;if(queued)schedule();}
+      else if(message.type==='ack'){target.dataset.ackRevision=String(message.revision);target.dataset.workerFrameloop=message.frameloop;target.dataset.workerVisible=String(message.visible);if(message.revision===sentRevision){pending=false;deliverQueued();}}
       else if(message.type==='failed'||message.type==='error'){setFallbackReason(message.type==='error'?message.error:'context-lost');fail();}
       else latest.current.onMessage(message);
     };

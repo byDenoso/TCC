@@ -1,6 +1,6 @@
-import { addAfterEffect, createRoot, events, extend, useFrame, type RootState } from '@react-three/fiber';
+import { addAfterEffect, createRoot, events, extend, useFrame, useThree, type RootState } from '@react-three/fiber';
 import * as THREE from 'three';
-import { Component, type ReactNode } from 'react';
+import { Component, useLayoutEffect, type ReactNode } from 'react';
 import type { Input, WorkerInput, WorkerOutput, SceneConfig, SceneKind, ScenePropsMap } from './protocol';
 import { setSceneEnvironment, type SceneEnvironment } from './runtime';
 
@@ -27,12 +27,35 @@ let config:SceneConfig|undefined;
 let kind:SceneKind;
 let lastViewport='';
 const owner=new EventTarget();
-let painted=-1, presented=-1;
+let committed=-1, painted=-1, presented=-1, watchdog:ReturnType<typeof setTimeout>|undefined;
 function FrameRevision({revision}:{revision:number}) {
-  useFrame(()=>{painted=revision;});
+  const state=useThree(s=>s.get);
+  const invalidate=useThree(s=>s.invalidate);
+  // A root.render call can be reconciled after the earlier invalidation.
+  // Force the first frame carrying this committed revision, even if only
+  // the frame subscriber (rather than a Three object) changed.
+  useLayoutEffect(()=>{
+    committed=revision;
+    if(environment)policy(environment);
+    invalidate();
+    const canDraw=()=>!!environment?.visible&&!environment.hidden&&state().frameloop!=='never';
+    // A worker rAF may be delayed by the compositor. In demand mode a
+    // visible unpainted commit gets one bounded draw, not a second loop.
+    if(canDraw())watchdog=setTimeout(()=>{
+      watchdog=undefined;
+      if(committed===revision&&painted!==revision&&canDraw())state().advance(performance.now(),true);
+    },80);
+    // Backpressure is released only on React commit. The following queued
+    // update may supersede this frame, but cannot overtake its application.
+    send({type:'ack',revision,frameloop:state().frameloop,visible:!!environment?.visible&&!environment.hidden});
+    return ()=>{clearTimeout(watchdog);watchdog=undefined;};
+  },[invalidate,revision,state]);
+  // R3F uses a passive callback-ref update in workers. Read the committed
+  // value directly so the callback never labels fresh geometry as stale.
+  useFrame(()=>{painted=committed;});
   return null;
 }
-addAfterEffect(()=>{if(painted!==presented){presented=painted;send({type:'painted',revision:painted});}});
+addAfterEffect(()=>{if(painted!==presented){presented=painted;if(painted===committed){clearTimeout(watchdog);watchdog=undefined;}send({type:'painted',revision:painted});}});
 function proxy(surface:OffscreenCanvas){
   // Three OrbitControls only uses this subset of an HTMLElement. The real DOM
   // receives/cancels gestures; worker listeners see equivalent serialized input.
@@ -104,7 +127,7 @@ async function update(message:Extract<WorkerInput,{type:'update'}>){
   // Visibility updates must not re-trigger hidden scenes. Journey's own policy
   // consumes the same environment and controls its ambient cadence.
   store=root.render(<Boundary>{renderScene(message.props)}<FrameRevision revision={message.revision}/></Boundary>);
-  policy(environment);send({type:'ack'});
+  policy(environment);
 }
 scope.addEventListener('message',event=>{const message=event.data;
   if(message.type==='input'){deliver(message.input);return;}

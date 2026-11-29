@@ -174,7 +174,17 @@ try {
       const awaitPaint = previous => p.waitForFunction(previous => {
         const node = document.querySelector('.laboratory [data-renderer="worker"]');
         return Number(node?.dataset.paintedRevision) > previous && node.dataset.paintedRevision === node.dataset.requestedRevision;
-      }, previous);
+      }, previous, {polling:250}).catch(async error => {
+        // Keep the actual render/revision/visibility state in CI's failure log.
+        console.error('Paint timeout', previous, await p.evaluate(() => {
+          const node = document.querySelector('.laboratory [data-renderer]');
+          const canvas = node?.querySelector('canvas');
+          return { data: node?.dataset, rect: node?.getBoundingClientRect().toJSON(), hidden: document.hidden,
+            viewport:[innerWidth,innerHeight], canvas:[canvas?.width,canvas?.height],
+            values:[...document.querySelectorAll('.controls input[type=range]')].map(input => input.value) };
+        }));
+        throw error;
+      });
       const beforeInner = Number(await renderer.getAttribute('data-requested-revision'));
       await setRange(controls.nth(1), 0.212);
       await setRange(controls.nth(0), 1);
