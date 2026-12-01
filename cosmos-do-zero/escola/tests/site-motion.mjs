@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 
 const coverage = [
-  ['/', '.editorial-opening h1', 'cosmos-content-enter'],
+  ['/programa/', '.editorial-opening h1', 'cosmos-content-enter'],
   ['/niveis/1/', '.module h3', 'cosmos-content-enter'],
   ['/aulas/medir-com-a-luz/', '.lesson > header', 'cosmos-content-enter'],
   ['/laboratorios/ondas/', '.metric', 'cosmos-content-fade'],
   ['/explorador/', '.atlas-heading h1', 'cosmos-content-enter'],
   ['/painel/', '.lead h1', 'cosmos-content-enter'],
-  ['/', '.editorial-actions', 'cosmos-content-enter'],
-  ['/', '.foot', 'cosmos-content-enter'],
+  ['/programa/', '.editorial-actions', 'cosmos-content-enter'],
+  ['/programa/', '.foot', 'cosmos-content-enter'],
   ['/aulas/medir-com-a-luz/', '.lesson .prose > p:first-of-type', 'cosmos-content-fade'],
   ['/explorador/', '.atlas-guide-start', 'cosmos-content-enter'],
 ];
@@ -54,7 +54,7 @@ export async function verifySiteMotion(browser, base) {
         await target.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished.catch(() => {}))));
         assert.equal(await target.evaluate(el => +getComputedStyle(el).opacity), 1, path + ' settled');
         results.push({ path, selector, ...status });
-        if (path === '/') {
+        if (path === '/programa/') {
           await page.evaluate(sel => {
             const el = document.querySelector(sel);
             window.cosmosTestStarts = 0;
@@ -140,7 +140,7 @@ export async function verifySiteMotion(browser, base) {
   const staticContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, javaScriptEnabled: false });
   try {
     const page = await staticContext.newPage();
-    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/programa/', { waitUntil: 'domcontentloaded' });
     assert.equal(await page.locator('.editorial-opening h1').evaluate(el => getComputedStyle(el).opacity), '1');
     await page.getByRole('button', { name: 'Abrir menu' }).click();
     assert(await page.locator('#mobile-menu').isVisible());

@@ -52,9 +52,21 @@ async function setRange(el, value) {
 }
 const checks = [];
 try {
+  await page('/');
+  const scale=p.locator('#cosmos-zoom');
+  await scale.press('Home');
+  assert.equal(await p.locator('#cosmos-museum').getAttribute('data-station'),'proton');
+  await scale.press('End');
+  assert.equal(await p.locator('#cosmos-museum').getAttribute('data-station'),'luz-fossil');
+  await p.getByRole('button',{name:'EN',exact:true}).click();
+  assert.equal(await p.locator('html').getAttribute('lang'),'en');
+  await p.getByRole('button',{name:'How we measure',exact:true}).click();
+  await p.getByRole('button',{name:'H₀ tension',exact:true}).click();
+  assert(await p.getByText(/origin of the difference/i).isVisible());
+  await p.getByRole('button',{name:'PT',exact:true}).click();
   await verifyExpansion(browser, base);
   checks.push('Bancada de Hubble, leitura sincronizada, comparação e movimento reduzido');
-  await page('/');
+  await page('/programa/');
   assert.match(await p.title(), /Escola de física, astronomia e cosmologia/);
   await p
     .locator('main img')
@@ -207,14 +219,14 @@ try {
   }
   checks.push('15 bancadas com presets, referência, reinicialização, curva D3 e canvas 3D');
   await p.setViewportSize({ width: 390, height: 844 });
-  await page('/');
+  await page('/programa/');
   await p.screenshot({ path: artifacts + '/inicio-celular.png' });
   await p.getByRole('button', { name: 'Abrir menu' }).click();
   await p.locator('#mobile-menu a').first().click();
   assert.match(p.url(), /trilhas/);
   for (const width of [320, 360]) {
     await p.setViewportSize({ width, height: 800 });
-    await page('/');
+    await page('/programa/');
     const menu = p.getByRole('button', { name: 'Abrir menu' });
     const box = await menu.boundingBox();
     assert(box && box.x + box.width <= width && box.width >= 44 && box.height >= 44);

@@ -1,0 +1,848 @@
+#cosmos-museum {
+  --back: #0b1112;
+  --panel: #111b1c;
+  --line: #344344;
+  --muted: #b7c6c3;
+  --mint: #adf1d8;
+  min-height: 100vh;
+  color-scheme: dark;
+  background: var(--back);
+  color: #f6faf7;
+  font:
+    400 1rem/1.55 'Inter Variable',
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#cosmos-museum * {
+  box-sizing: border-box;
+}
+#cosmos-museum button,
+#cosmos-museum summary {
+  cursor: pointer;
+}
+#cosmos-museum button {
+  font: inherit;
+}
+#cosmos-museum a {
+  color: inherit;
+}
+#cosmos-museum :focus-visible {
+  outline: 3px solid #ffcc85;
+  outline-offset: 3px;
+}
+.mu-header,
+.mu-main,
+.mu-footer {
+  width: min(1320px, 100%);
+  margin: auto;
+  padding-inline: clamp(1.25rem, 5.5vw, 6rem);
+}
+.mu-header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 4;
+}
+.mu-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.065em;
+}
+.mu-brand svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--mint);
+}
+.mu-brand small {
+  font-size: inherit;
+  font-weight: 350;
+  color: #c4d4cd;
+}
+.mu-header nav,
+.mu-lang {
+  display: flex;
+  align-items: center;
+}
+.mu-header nav {
+  gap: 1.55rem;
+}
+.mu-header nav button,
+.mu-header nav a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  min-height: 44px;
+}
+.mu-school {
+  display: inline-grid;
+  place-items: center;
+}
+.mu-header nav button:hover,
+.mu-header nav a:hover {
+  color: white;
+}
+.mu-lang {
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 2px;
+}
+.mu-header .mu-lang button {
+  font-size: 0.8rem;
+  min-height: 36px;
+  min-width: 40px;
+  padding: 0.2rem;
+  border-radius: 100px;
+}
+.mu-header .mu-lang button[aria-pressed='true'] {
+  background: var(--mint);
+  color: #13231d;
+  font-weight: 600;
+}
+.mu-nav-index {
+  position: relative;
+}
+.mu-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #152222;
+  box-shadow: 0 12px 30px #0009;
+  border: 1px solid #4e6261;
+  border-radius: 0.65rem;
+  padding: 0.4rem;
+  width: max-content;
+  min-width: 200px;
+  max-width: 80vw;
+  max-height: 65vh;
+  overflow: auto;
+}
+.mu-header .mu-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0 0.6rem;
+  border-radius: 0.3rem;
+  color: white;
+}
+.mu-header .mu-menu button[aria-current='step'] {
+  color: var(--mint);
+  background: #263937;
+}
+.mu-skip {
+  position: absolute;
+  top: -80px;
+  left: 10px;
+  z-index: 9;
+  padding: 0.5rem;
+  background: #122;
+}
+.mu-skip:focus {
+  top: 2px;
+}
+.mu-banner {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: clamp(1.3rem, 3vw, 2.5rem) 0 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.mu-banner p {
+  margin: 0;
+  font-weight: 550;
+  color: #f4faf6;
+}
+.mu-banner > span:last-child::before {
+  content: '/';
+  color: #788e86;
+  margin-right: 0.75rem;
+}
+.mu-rule {
+  width: 24px;
+  height: 2px;
+  background: var(--mint);
+}
+.mu-exhibit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.22fr);
+  align-items: center;
+  min-height: 420px;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(110deg, #101a19, var(--back) 65%);
+  position: relative;
+  isolation: isolate;
+}
+.mu-copy {
+  grid-column: 1;
+  grid-row: 1;
+  padding: clamp(1.6rem, 3.7vw, 3.7rem);
+  min-width: 0;
+}
+.mu-overline,
+.mu-control-head output,
+.mu-fact dt,
+.mu-ruler span,
+.mu-ends,
+.mu-footer {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+.mu-overline {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--mint);
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.mu-overline i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--mint);
+  border-radius: 50%;
+}
+#cosmos-museum h1 {
+  font:
+    500 clamp(2.8rem, 5.6vw, 5.6rem) / 0.98 'Inter Variable',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.073em;
+  color: #f5f6ec;
+  margin: 0.9rem 0 1.15rem;
+  text-wrap: balance;
+}
+.mu-story {
+  max-width: 43ch;
+  font-size: clamp(1rem, 1.28vw, 1.13rem);
+  color: #cedbd6;
+  line-height: 1.56;
+}
+.mu-fact {
+  margin: 1.5rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid #77aa92;
+}
+.mu-fact dt {
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+.mu-fact dd {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  color: #ebf5e9;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.mu-citations {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  color: #cad8d2;
+  font-size: 0.82rem;
+  margin-top: 1rem;
+}
+.mu-citations details {
+  position: relative;
+}
+.mu-citations details p {
+  position: absolute;
+  z-index: 3;
+  top: 100%;
+  left: 0;
+  min-width: 160px;
+  max-width: 240px;
+  background: #1a2828;
+  padding: 0.7rem;
+  box-shadow: 0 4px 16px #0008;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+.mu-figure {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  overflow: hidden;
+  min-height: 340px;
+  background: #080e0f;
+}
+.mu-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.mu-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.mu-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.mu-ruler {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 16px;
+  height: 9px;
+  border-bottom: 1px solid #a2b5af;
+  background-image: linear-gradient(90deg, #adc0ba 1px, transparent 1px);
+  pointer-events: none;
+}
+.mu-ruler span {
+  position: absolute;
+  bottom: 11px;
+  left: 0;
+  color: #ebf6ee;
+  background: #0c1717db;
+  padding: 0 0.25rem;
+  font-size: 0.72rem;
+}
+.mu-gl {
+  position: absolute;
+  inset: 0;
+  background: #0b1415;
+}
+.mu-live {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  background: #101918e8;
+  color: #ebf6ee;
+  border: 1px solid #576962;
+  border-radius: 100px;
+  padding: 0.5rem 0.85rem;
+  min-height: 40px;
+  font-size: 0.84rem !important;
+}
+.mu-gl-error {
+  position: absolute;
+  right: 0.8rem;
+  top: 4rem;
+  font-size: 0.85rem;
+  background: #152525;
+  padding: 0.4rem;
+  max-width: 20rem;
+}
+.mu-controls {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.mu-control-head,
+.mu-ends,
+.mu-index-head,
+.mu-experiment label,
+.mu-experiment p,
+.mu-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.mu-control-head label {
+  font-weight: 550;
+}
+.mu-control-head output {
+  color: var(--mint);
+}
+#cosmos-zoom,
+#experiment-range {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0.3rem 0;
+  accent-color: var(--mint);
+  cursor: ew-resize;
+  background: transparent;
+}
+#cosmos-zoom {
+  -webkit-appearance: none;
+  appearance: none;
+}
+#cosmos-zoom::-webkit-slider-runnable-track {
+  height: 8px;
+  border-block: 1px solid #60736a;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(2.4% - 1px), #739483 calc(2.4% - 1px) 2.4%);
+}
+#cosmos-zoom::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  background: var(--mint);
+  border: 4px solid #294a3e;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--mint);
+}
+#cosmos-zoom::-moz-range-track {
+  background: #698276;
+  height: 5px;
+}
+#cosmos-zoom::-moz-range-thumb {
+  background: var(--mint);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+}
+.mu-ends {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.mu-lab {
+  border-bottom: 1px solid var(--line);
+}
+.mu-lab > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  color: var(--mint);
+  font-weight: 500;
+  border: 0;
+  padding: 0.75rem 0;
+  text-align: left;
+  min-height: 46px;
+}
+.mu-lab b {
+  font-size: 1.4rem;
+}
+.mu-experiment,
+.mu-methods {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  padding: 1.15rem;
+  margin: 0 0 1rem;
+  max-width: 780px;
+}
+.mu-experiment p,
+.mu-methods p {
+  color: #d6e3db;
+}
+.mu-experiment output {
+  font-weight: 600;
+  color: var(--mint);
+}
+.mu-methods {
+  margin-top: 1.25rem;
+}
+.mu-methods p {
+  margin: 0.85rem 0;
+}
+.mu-methods > strong {
+  font-size: 1.25rem;
+  color: var(--mint);
+}
+.mu-methods > span,
+.mu-methods > a {
+  font-size: 0.9rem;
+}
+.mu-method-buttons {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.mu-method-buttons button {
+  border: 1px solid #51645d;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: white;
+  padding: 0.5rem 0.7rem;
+}
+.mu-method-buttons button[aria-pressed='true'] {
+  background: var(--mint);
+  color: #10201a;
+}
+.mu-index-head {
+  margin: 1.5rem 0 0.7rem;
+}
+#cosmos-museum .mu-index-head h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: white;
+}
+.mu-index-head button {
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 1.5rem !important;
+  line-height: 1;
+}
+.mu-index-head button + button {
+  margin-left: 0.3rem;
+}
+.mu-shelf {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 0.3rem 0.1rem 0.6rem;
+  scrollbar-width: thin;
+  scrollbar-color: #627169 transparent;
+}
+.mu-shelf button {
+  border: 1px solid #344344;
+  background: #121d1c;
+  flex: 0 0 145px;
+  border-radius: 0.5rem;
+  padding: 0;
+  overflow: hidden;
+  color: white;
+  scroll-snap-align: start;
+}
+.mu-shelf button[aria-current='step'] {
+  border: 2px solid var(--mint);
+}
+.mu-shelf img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+}
+.mu-shelf span {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.85rem;
+  text-align: left;
+  min-height: 2.3rem;
+}
+.mu-footer {
+  min-height: 80px;
+  color: #a8bbb3;
+  font-size: 0.75rem;
+  border: 0;
+  background: transparent;
+}
+.mu-object {
+  width: 32%;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.mu-object i {
+  position: absolute;
+  border-radius: 50%;
+}
+.mu-proton {
+  border-radius: 50%;
+  background: radial-gradient(circle at 37% 32%, #f7caff, #876eab 29%, #2b2042 65%, transparent 72%);
+  box-shadow: 0 0 70px #bc7fff1c;
+}
+.mu-proton i {
+  width: 18%;
+  height: 18%;
+  background: radial-gradient(at 35% 25%, #fdf7e2, #caa0dd 45%, #6e539b 85%);
+  top: 34%;
+  left: 28%;
+}
+.mu-proton i:nth-child(2) {
+  top: 51%;
+  left: 45%;
+}
+.mu-proton i:nth-child(3) {
+  top: 28%;
+  left: 56%;
+}
+.mu-atomo {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3b7 1%, #80cff982 5%, #336ba744 19%, #75adf119 38%, transparent 69%);
+  transform: scale(1.7);
+}
+.mu-celula {
+  border-radius: 47% 53% 54% 46%;
+  background: radial-gradient(
+    at 43% 47%,
+    #674254 4%,
+    #bd8aa9 8%,
+    #c6b5c5 14%,
+    #afbdab 45%,
+    #6c9982 66%,
+    #c3e5c8 68%,
+    transparent 69%
+  );
+  transform: rotate(-20deg) scale(1.2);
+}
+.mu-humano {
+  background: linear-gradient(#a8c3b8, #4d7467);
+  clip-path: polygon(
+    46% 1%,
+    54% 1%,
+    57% 8%,
+    56% 14%,
+    53% 16%,
+    54% 20%,
+    63% 22%,
+    80% 62%,
+    74% 65%,
+    60% 40%,
+    62% 59%,
+    56% 99%,
+    50% 99%,
+    50% 71%,
+    46% 99%,
+    40% 99%,
+    40% 56%,
+    42% 39%,
+    27% 65%,
+    21% 62%,
+    37% 23%,
+    46% 20%,
+    47% 16%,
+    44% 14%,
+    43% 8%
+  );
+}
+@media (max-width: 800px) {
+  .mu-header,
+  .mu-main,
+  .mu-footer {
+    padding-inline: 1rem;
+  }
+  .mu-header {
+    min-height: 58px;
+  }
+  .mu-header nav {
+    gap: 0.65rem;
+  }
+  .mu-brand {
+    font-size: 1.28rem;
+    gap: 0.3rem;
+  }
+  .mu-brand svg {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+  .mu-school {
+    display: none;
+  }
+  .mu-header .mu-lang button {
+    min-width: 33px;
+    min-height: 32px;
+  }
+  .mu-banner {
+    padding: 1rem 0 0.75rem;
+    gap: 0.45rem;
+    font-size: 0.79rem;
+  }
+  .mu-rule {
+    width: 15px;
+  }
+  .mu-banner > span:last-child::before {
+    margin-right: 0.45rem;
+  }
+  .mu-exhibit {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: transparent;
+    align-items: stretch;
+  }
+  .mu-figure {
+    min-height: 0;
+    aspect-ratio: 1.95;
+    max-height: 45svh;
+    border-bottom: 1px solid #273332;
+  }
+  .mu-copy {
+    padding: 1.1rem 0.05rem;
+  }
+  #cosmos-museum h1 {
+    font-size: clamp(2.15rem, 8vw, 3.6rem);
+    margin: 0.45rem 0 0.65rem;
+  }
+  .mu-overline {
+    font-size: 0.71rem;
+  }
+  .mu-story {
+    font-size: 1rem;
+    line-height: 1.45;
+    max-width: 65ch;
+  }
+  .mu-fact {
+    margin: 0.85rem 0 0;
+    padding-left: 0.75rem;
+  }
+  .mu-fact dd {
+    font-size: 1.38rem;
+  }
+  .mu-citations {
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+  }
+  .mu-live {
+    right: 0.65rem;
+    top: 0.5rem;
+    min-height: 32px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem !important;
+  }
+  .mu-ruler {
+    bottom: 0.6rem;
+  }
+  .mu-controls {
+    padding: 0.7rem 0;
+  }
+  .mu-ends,
+  .mu-ruler span {
+    font-size: 0.69rem;
+  }
+  .mu-index-head {
+    margin: 1rem 0 0.5rem;
+  }
+  .mu-shelf button {
+    flex-basis: 120px;
+  }
+  .mu-shelf img {
+    height: 65px;
+  }
+  .mu-footer {
+    font-size: 0.7rem;
+    flex-wrap: wrap;
+    min-height: 0;
+    padding-block: 1.25rem;
+  }
+}
+@media (max-width: 360px) {
+  .mu-brand small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cosmos-museum *,
+  #cosmos-museum *::before,
+  #cosmos-museum *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+#cosmos-museum .mu-citations summary {
+  color: #c7d8ce;
+}
+.mu-ruler {
+  background: none;
+}
+.mu-ticks {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, #adc0ba 1px, transparent 1px);
+}
+.mu-minor {
+  height: 4px;
+  top: auto;
+}
+.mu-gl[data-scene-ready='false'] {
+  opacity: 0;
+}
+@media (pointer: coarse) {
+  #cosmos-zoom,
+  #experiment-range {
+    height: 44px;
+  }
+}
+.mu-layer {grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.mu-layer img {min-width:0;min-height:0;object-fit:contain}
+
+/* The plate, distant field and foreground reference move on separate planes.
+   Scroll remains native. A damped rig supplies two dimensionless offsets. */
+.mu-figure {
+  --mu-camera-x:0; --mu-camera-y:0; --mu-scroll:0;
+  isolation:isolate;
+}
+.mu-depth-media,.mu-depth-sky,.mu-depth-far,.mu-depth-near,.mu-camera-pad,.mu-traces {
+  position:absolute;inset:0;
+}
+.mu-depth-media {transform:translate3d(calc(var(--mu-camera-x)*8px),calc(var(--mu-camera-y)*6px + var(--mu-scroll)*5px),0)}
+.mu-depth-sky {
+  pointer-events:none;
+
+}
+.mu-depth-far,.mu-depth-near {inset:-6%;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
+.mu-depth-far {background-image:url('/museu/parallax-far.svg')}
+.mu-depth-near {background-image:url('/museu/parallax-near.svg')}
+.mu-depth-far {transform:translate3d(calc(var(--mu-camera-x)*-4px),calc(var(--mu-camera-y)*-2px + var(--mu-scroll)*-4px),0)}
+.mu-depth-near {transform:translate3d(calc(var(--mu-camera-x)*-14px),calc(var(--mu-camera-y)*-10px + var(--mu-scroll)*-9px),0)}
+.mu-camera-pad {touch-action:pan-y pinch-zoom;outline-offset:-4px!important;cursor:grab}
+.mu-camera-pad:active {cursor:grabbing}
+.mu-figure[data-live=true] .mu-camera-pad {visibility:hidden}
+.mu-traces {width:100%;height:100%;pointer-events:none}
+.mu-orbital-phase {animation:mu-ring-orbit 15s linear infinite}
+@keyframes mu-ring-orbit {from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.mu-laser {animation:mu-flight 2.56444s linear infinite}
+@keyframes mu-flight {0%,100%{transform:translateX(0)}50%{transform:translateX(605px)}}
+.mu-motion-toggle {
+  position:absolute;left:1rem;top:1rem;display:inline-flex;align-items:center;gap:.4rem;
+  min-height:40px;border:1px solid #53635c;background:#101918ed;color:#e6f1ea;border-radius:99px;
+  padding:.5rem .8rem;font-size:.82rem!important;z-index:2;
+}
+.mu-motion-toggle:disabled {opacity:1;color:#c6d4cc}
+.mu-live {z-index:2}
+.mu-menu button,.mu-shelf button,.mu-method-buttons button,.mu-live,.mu-motion-toggle {
+  transition:background-color .18s,border-color .18s,transform .18s;
+}
+.mu-shelf button:is(:hover,:focus-visible) {transform:translateY(-2px);border-color:#adf1d8}
+.mu-live:hover,.mu-motion-toggle:not(:disabled):hover {background:#21312a;border-color:#a4c7b3}
+.mu-motion-toggle:not(:disabled):active,.mu-live:active,.mu-index-head button:active {transform:scale(.96)}
+/* Kinetic text marks a change of exhibit, never hiding the initial title. */
+#cosmos-museum[data-motion=on] #station-title {animation:mu-title-arrive .36s cubic-bezier(.2,.72,.22,1)}
+@keyframes mu-title-arrive {from{transform:translateY(.075em)}to{transform:translateY(0)}}
+@supports (animation-timeline:view()) {
+  #cosmos-museum[data-motion=on] :is(.mu-lab,.mu-methods,.mu-index-head,.mu-shelf) {
+    animation:mu-section-reveal linear both;animation-timeline:view(block);animation-range:entry 0% entry 100%;
+  }
+  @keyframes mu-section-reveal {from{opacity:.86;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}
+#cosmos-museum:is([data-motion=off],[data-motion=reduce]) :is(.mu-orbital-phase,.mu-laser),
+.mu-figure:is([data-visible=false],[data-live=true]) :is(.mu-orbital-phase,.mu-laser) {
+  animation-play-state:paused;
+}
+#cosmos-museum:is([data-motion=off],[data-motion=reduce]) :is(.mu-depth-far,.mu-depth-near,.mu-depth-media) {
+  transform:none;
+}
+#cosmos-museum:is([data-motion=off],[data-motion=reduce]) :is(.mu-shelf button,.mu-live,.mu-motion-toggle) {
+  transition:none;transform:none;
+}
+@media(max-width:800px) {
+ .mu-motion-toggle {top:.5rem;left:.65rem;min-height:32px;padding:.3rem .6rem;font-size:.75rem!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  .mu-depth-media,.mu-depth-far,.mu-depth-near {transform:none!important}
+  .mu-orbital-phase,.mu-laser {animation:none!important}
+}
+
+/* Independent translate leaves the damped pointer rig on transform.
+   Scroll is sampled by the compositor; authored metres and labels stay fixed. */
+@supports (view-timeline-name: --mu-passage) and (animation-timeline: --mu-passage) {
+  .mu-figure { view-timeline: --mu-passage block; }
+  #cosmos-museum[data-motion=on] .mu-figure[data-live=false] :is(.mu-depth-media,.mu-depth-far,.mu-depth-near) {
+    animation: mu-passage linear both;
+    animation-timeline: --mu-passage;
+    animation-range: cover;
+  }
+  .mu-depth-media { --mu-start: -5px; --mu-end: 5px; }
+  .mu-depth-far { --mu-start: 4px; --mu-end: -4px; }
+  .mu-depth-near { --mu-start: 9px; --mu-end: -9px; }
+  @keyframes mu-passage { from {translate:0 var(--mu-start)} to {translate:0 var(--mu-end)} }
+}

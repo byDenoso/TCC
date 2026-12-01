@@ -25,6 +25,7 @@ export type PalcoProps = {
   movimento: boolean;
   deslocamento: number;
   ativo: boolean;
+  tracadoEstatico?: boolean;
   onPronto: (id: string) => void;
 };
 
@@ -242,7 +243,7 @@ function linhaCirculo(raio: number, cor: string, opacidade = 0.8, segmentos = 25
   return new THREE.LineLoop(geo, mat);
 }
 
-function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, 'deslocamento' | 'ativo'> & { software: boolean }) {
+function Modelo({ id, valor, movimento, onPronto, software, tracadoEstatico }: Omit<PalcoProps, 'deslocamento' | 'ativo'> & { software: boolean }) {
   const gltf = useLoader(GLTFLoader, url(id));
   const { gl } = useThree();
   const cena = useMemo(() => {
@@ -285,12 +286,12 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
     // a geometria do GLB é só referência; quem desenha é o traçado de raios
     cena.visible = false;
     // sem placa de vídeo o traçado fica lento demais: o pôster traçado no Blender permanece
-    if (software) return null;
+    if (software && !tracadoEstatico) return null;
     const mapa = (nome: string) => ((cena.getObjectByName(nome) as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveMap!;
     const malha = criarBuracoNegro(mapa('disco'), mapa('ceu'));
     cena.visible = false;
     return malha;
-  }, [cena, id, software]);
+  }, [cena, id, software, tracadoEstatico]);
 
   // escala dos pontos depende da altura do canvas e do campo de visão
   useEffect(() => {
@@ -362,17 +363,35 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
     const c = sceneCanvas();
     c.width = c.height = 256;
     const g = c.getContext('2d')!;
-    const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-    grad.addColorStop(0, 'rgba(255,255,255,0.55)');
-    grad.addColorStop(0.32, 'rgba(255,255,255,0.22)');
-    grad.addColorStop(0.6, 'rgba(255,255,255,0.05)');
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 256, 256);
+    if (id === 'estrelas') {
+      // Analytic projection of a homogeneous emitting shell around a unit sphere.
+      // In front of the opaque photosphere only the near half of the shell is visible.
+      const image = g.createImageData(256, 256);
+      const outer = 1.22;
+      for (let y = 0; y < 256; y++) {
+        for (let x = 0; x < 256; x++) {
+          const impact = Math.hypot(x + .5 - 128, y + .5 - 128) * outer / 128;
+          const chord = Math.sqrt(Math.max(0, outer * outer - impact * impact));
+          const depth = impact < 1 ? chord - Math.sqrt(1 - impact * impact) : 2 * chord;
+          const pixel = 4 * (y * 256 + x);
+          image.data[pixel] = image.data[pixel + 1] = image.data[pixel + 2] = 255;
+          image.data[pixel + 3] = Math.round(255 * (1 - Math.exp(-.2 * depth)));
+        }
+      }
+      g.putImageData(image, 0, 0);
+    } else {
+      const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      grad.addColorStop(0, 'rgba(255,255,255,0.55)');
+      grad.addColorStop(0.32, 'rgba(255,255,255,0.22)');
+      grad.addColorStop(0.6, 'rgba(255,255,255,0.05)');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 256, 256);
+    }
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, color: '#ffd9a8' }));
-    s.scale.setScalar(id === 'estrelas' ? 3.6 : 7.5);
+    s.scale.setScalar(id === 'estrelas' ? 2.44 : 7.5);
     s.renderOrder = -1;
     return s;
   }, [id]);
@@ -520,7 +539,7 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
       m.emissiveIntensity = Math.min(1.25, Math.max(0.55, 0.45 + 0.35 * brilho));
       if (halo) {
         (halo.material as THREE.SpriteMaterial).color.setRGB(r, g, b, THREE.SRGBColorSpace);
-        halo.scale.setScalar(2.6 + 0.5 * Math.max(0, brilho));
+        halo.material.opacity = Math.min(1, Math.max(.25, brilho / 2));
       }
       est3.rotation.y += dt * 0.04;
       const campo = cena.getObjectByName('campo');
@@ -617,7 +636,7 @@ function Modelo({ id, valor, movimento, onPronto, software }: Omit<PalcoProps, '
 }
 
 /** Preserve the current render resolution; only ambient cadence adapts. */
-function useRenderPolicy(movimento: boolean, ativo: boolean, id: string) {
+function useRenderPolicy(movimento: boolean, ativo: boolean, id: string, tracadoEstatico?: boolean) {
   const gl = useThree((s) => s.gl);
   const setDpr = useThree((s) => s.setDpr);
   const setFrameloop = useThree((s) => s.setFrameloop);
@@ -632,9 +651,10 @@ function useRenderPolicy(movimento: boolean, ativo: boolean, id: string) {
     // Keep the same full-resolution backing store on both paths. The old
     // Canvas re-applied its DPR after the software policy's effect, so .5 here
     // would silently lower the new worker's observed visual quality.
-    setDpr(Math.max(1, Math.min(2, sceneDpr())));
+    // On explicit request a software renderer can trace one frame at a smaller resolution.
+    setDpr(software && tracadoEstatico ? 0.65 : Math.max(1, Math.min(2, sceneDpr())));
     invalidate();
-  }, [software, id, setDpr, invalidate]);
+  }, [software, id, setDpr, invalidate, tracadoEstatico]);
   useEffect(() => {
     let timer: ReturnType<typeof setInterval> | undefined;
     const small = sceneMedia('(max-width: 899px), (pointer: coarse)');
@@ -642,7 +662,7 @@ function useRenderPolicy(movimento: boolean, ativo: boolean, id: string) {
       if (timer) clearInterval(timer);
       timer = undefined;
       const visible = ativo && !sceneHidden();
-      const animate = movimento && visible;
+      const animate = movimento && visible && !(software && tracadoEstatico);
       const limited = software || small.matches;
       setFrameloop(!visible ? 'never' : animate && !limited ? 'always' : 'demand');
       if (animate && limited) timer = setInterval(invalidate, software ? 125 : 1000 / 30);
@@ -656,17 +676,17 @@ function useRenderPolicy(movimento: boolean, ativo: boolean, id: string) {
       small.removeEventListener('change', sync);
       if (timer) clearInterval(timer);
     };
-  }, [movimento, ativo, software, setFrameloop, invalidate]);
+  }, [movimento, ativo, software, tracadoEstatico, setFrameloop, invalidate]);
   return software;
 }
 
 export function Conteudo(props: PalcoProps & { vizinhos: string[] }) {
-  const software = useRenderPolicy(props.movimento, props.ativo, props.id);
+  const software = useRenderPolicy(props.movimento, props.ativo, props.id, props.tracadoEstatico);
   return (
     <>
       <Camera id={props.id} movimento={props.movimento} deslocamento={props.deslocamento} />
       <Suspense fallback={null}>
-        <Modelo key={props.id} id={props.id} valor={props.valor} movimento={props.movimento} onPronto={props.onPronto} software={software} />
+        <Modelo key={props.id} id={props.id} valor={props.valor} movimento={props.movimento} onPronto={props.onPronto} software={software} tracadoEstatico={props.tracadoEstatico} />
       </Suspense>
       {props.movimento && props.ativo && <Precarregar ids={props.vizinhos} />}
     </>

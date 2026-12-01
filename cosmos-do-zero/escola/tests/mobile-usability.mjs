@@ -27,7 +27,7 @@ export async function verifyMobileUsability(browser, base) {
       page.url(),
     );
   try {
-    await ready('/');
+    await ready('/programa/');
     for (const width of [320, 390, 768]) {
       await page.setViewportSize({ width, height: 740 });
       await reflow();

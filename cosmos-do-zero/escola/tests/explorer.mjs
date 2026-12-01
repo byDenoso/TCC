@@ -135,6 +135,8 @@ try {
     }
   }
   await desktop.goto(site.href);
+  await desktop.getByRole('link', { name: 'Escola', exact: true }).click();
+  await desktop.waitForURL('**/programa/');
   assert.equal(await desktop.locator('.home-atlas-card').count(), 6);
   await desktop.locator('.home-atlas-orion').click();
   assert.equal(new URL(desktop.url()).hash, '#orion');

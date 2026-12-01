@@ -1,0 +1,66 @@
+.mu-instrument {
+  margin: 0.85rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.mu-instrument svg {
+  display: block;
+  width: min(100%, 33rem);
+  height: auto;
+  margin: 0.7rem auto 0.3rem;
+  overflow: visible;
+}
+.mu-instrument svg text {
+  font:
+    12px/1.2 'IBM Plex Mono',
+    monospace;
+  fill: #d6e3db;
+}
+.mu-instrument figcaption {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.mu-instrument-control {
+  margin-top: 1rem;
+}
+.mu-instrument-control label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.mu-instrument-control input {
+  width: 100%;
+  min-height: 28px;
+  accent-color: var(--mint);
+}
+.mu-instrument-control output {
+  color: var(--mint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mu-instrument svg {
+    animation: mu-instrument-appear 0.18s ease-out both;
+  }
+}
+@keyframes mu-instrument-appear {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(#cosmos-museum[data-motion='on']) .mu-instrument :is(circle, ellipse, rect, path, line) {
+    transition:
+      cx 0.14s ease-out,
+      cy 0.14s ease-out,
+      r 0.14s ease-out,
+      ry 0.14s ease-out,
+      width 0.14s ease-out,
+      d 0.14s ease-out;
+  }
+  :global(#cosmos-museum[data-motion='off']) .mu-instrument svg {
+    animation: none;
+  }
+}

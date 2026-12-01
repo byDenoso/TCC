@@ -5,7 +5,7 @@ export async function verifyPremium(browser, base) {
   try {
     const p = await context.newPage();
     await p.bringToFront();
-    await p.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await p.goto(base + '/programa/', { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     const cards = p.locator('.level-card');
     assert.equal(await cards.count(), 6);

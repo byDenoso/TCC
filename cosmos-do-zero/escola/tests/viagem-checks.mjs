@@ -10,7 +10,7 @@ export async function verifyViagem(browser, base) {
       const path = new URL(r.url()).pathname;
       if (path.startsWith('/viagem/') && path.endsWith('.glb')) modelos.push(path.split('/').pop());
     });
-    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/programa/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     assert.equal(await page.locator('.viagem-estacao').count(), 9);
     assert.equal(modelos.length, 0, 'Nenhum modelo 3D é pedido antes de a viagem entrar na tela');
@@ -40,7 +40,7 @@ export async function verifyViagem(browser, base) {
     assert.match(cmb, /2,7255/);
     assert.match(cmb, /1,06/);
     assert.match(cmb, /160,2/);
-    await page.goto(base + '/#galaxias', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/programa/#galaxias', { waitUntil: 'domcontentloaded' });
     await page.locator('.viagem-trilho > ol a[aria-current]').filter({ hasText: 'Galáxias' }).waitFor();
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 844 });
@@ -64,7 +64,7 @@ export async function verifyViagem(browser, base) {
       }
     });
     const page = await movable.newPage();
-    await page.goto(base + '/#luz', {waitUntil:'domcontentloaded'});
+    await page.goto(base + '/programa/#luz', {waitUntil:'domcontentloaded'});
     const canvas = page.locator('.viagem-palco canvas');
     await canvas.waitFor({timeout:30000});
     await page.waitForFunction(() => !document.querySelector('.viagem-poster[data-visivel="sim"]'), null, {timeout:60000});
@@ -97,7 +97,7 @@ export async function verifyViagem(browser, base) {
       };
     });
     const page = await semGL.newPage();
-    await page.goto(base + '/#saturno', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/programa/#saturno', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     await page.waitForFunction(() => document.querySelector('.viagem-poster[data-visivel="sim"]')?.getAttribute('src')?.endsWith('/saturno.webp'));
     assert.equal(await page.locator('.viagem-palco canvas').count(), 0);
@@ -122,7 +122,7 @@ export async function verifyViagem(browser, base) {
   const estatico = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 740 } });
   try {
     const page = await estatico.newPage();
-    await page.goto(base + '/');
+    await page.goto(base + '/programa/');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.equal(await page.locator('.viagem-estacao h3').count(), 9);
     await page.getByRole('button', { name: 'Abrir menu' }).click();
