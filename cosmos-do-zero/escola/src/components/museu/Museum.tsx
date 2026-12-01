@@ -5,10 +5,11 @@ import { OrbitMark } from '../Frame';
 import { estacoes } from '../viagem/estacoes';
 import { stops, type Stop } from './catalog';
 import { Experiment, Measurement } from './Experiment';
-import { DepthField, OrbitalTracers, useMuseumMotion, useStageCamera } from './StageMotion';
+import { useMuseumMotion, useStageCamera } from './StageMotion';
 
 const Palco = dynamic(() => import('../viagem/Palco'), { ssr: false });
 const levels = stops.map((s) => Math.log10(s.meters));
+const imageSizes = '(max-width: 800px) calc(100vw - 2rem), (max-width: 1536px) 62vw, 920px';
 const formats = [new Intl.NumberFormat('pt-BR'), new Intl.NumberFormat('en-US')];
 const min = -15,
   max = levels[levels.length - 1];
@@ -35,7 +36,7 @@ function Micro({ id }: { id: string }) {
     </div>
   );
 }
-function Artwork({ log, lang, id }: { log: number; lang: 0 | 1; id: string }) {
+function Artwork({ log, lang, stop }: { log: number; lang: 0 | 1; stop: Stop }) {
   let right = levels.findIndex((l) => l > log);
   if (right === -1) right = levels.length - 1;
   const left = Math.max(0, right - 1);
@@ -43,49 +44,83 @@ function Artwork({ log, lang, id }: { log: number; lang: 0 | 1; id: string }) {
   // Interpolate between the two neighboring exhibits. The metric grid below
   // remains in the same coordinate system even when the illustration changes.
   const ids = left === right || fraction === 0 ? [left] : fraction === 1 ? [right] : [left, right];
-  const decade = Math.floor(log),
-    phase = log - decade;
-  const grid = 10 ** -phase * 100;
   return (
-    <div className="mu-art" aria-hidden="true">
+    <div className="mu-art" role="img" aria-label={(stop.description ?? stop.credit)[lang]}>
       <div className="mu-depth-media">
         {ids.map((i) => {
           const s = stops[i],
             alpha = left === right ? 1 : i === left ? 1 - fraction : fraction;
+          const middleSize = s.id === 'saturno' ? '/museu/fotografias/saturno-832.webp 832w, ' : '';
           return (
             <div
               className="mu-layer"
               key={s.id}
               style={{
                 opacity: alpha,
-                transform: 'scale(' + Math.exp(Math.max(-0.65, Math.min(0.65, (levels[i] - log) * 0.18))) + ')',
+                transform:
+                  'scale(' + Math.exp(Math.max(-0.65, Math.min(0.65, (levels[i] - log) * 0.18))) + ')',
               }}
             >
               {s.image ? (
                 <img
                   src={s.image}
-                  width="1200"
-                  height="750"
+                  srcSet={
+                    s.width
+                      ? `${s.image.replace('.webp', '-608.webp')} 608w, ${middleSize}${s.image} ${s.width}w`
+                      : undefined
+                  }
+                  sizes={s.width ? imageSizes : undefined}
+                  width={s.width ?? 1200}
+                  height={s.height ?? 750}
                   alt=""
                   fetchPriority={i === defaultIndex ? 'high' : 'auto'}
+                  decoding="async"
                   draggable={false}
                 />
               ) : (
                 <Micro id={s.id} />
               )}
-              <OrbitalTracers id={s.id} />
+              {s.id === 'teia-cosmica' && (
+                <>
+                  <img
+                    className="mu-web-middle"
+                    src="/museu/teia-meio.webp"
+                    width="1024"
+                    height="640"
+                    alt=""
+                    draggable={false}
+                  />
+                  <img
+                    className="mu-web-near"
+                    src="/museu/teia-frente.webp"
+                    width="1024"
+                    height="640"
+                    alt=""
+                    draggable={false}
+                  />
+                </>
+              )}
             </div>
           );
         })}
       </div>
-      <DepthField id={id} />
-      <div className="mu-ruler">
-        <div className="mu-ticks" style={{ backgroundSize: grid + '% 100%' }} />
-        <div className="mu-ticks mu-minor" style={{ backgroundSize: grid / 10 + '% 100%', opacity: 1 - phase }} />
-        <span>
-          {lang ? 'Major tick' : 'Divisão maior'} · 10{power(decade)} m
-        </span>
-      </div>
+    </div>
+  );
+}
+function MetricRuler({ log, lang }: { log: number; lang: 0 | 1 }) {
+  const decade = Math.floor(log),
+    phase = log - decade;
+  const grid = 10 ** -phase * 100;
+  return (
+    <div className="mu-ruler">
+      <div className="mu-ticks" style={{ backgroundSize: grid + '% 100%' }} />
+      <div
+        className="mu-ticks mu-minor"
+        style={{ backgroundSize: grid / 10 + '% 100%', opacity: 1 - phase }}
+      />
+      <span>
+        {lang ? 'Major tick' : 'Divisão maior'} · 10{power(decade)} m
+      </span>
     </div>
   );
 }
@@ -94,12 +129,13 @@ export default function Museum() {
   const [log, setLog] = useState(levels[defaultIndex]);
   const [indexOpen, setIndexOpen] = useState(false);
   const [live, setLive] = useState(false);
+  const [compare, setCompare] = useState(false);
   const [experiment, setExperiment] = useState(false);
   const [values, setValues] = useState(initials);
   const [glError, setGlError] = useState(false);
   const [ready, setReady] = useState<string | null>(null);
   const motion = useMuseumMotion();
-  const { stage, visible } = useStageCamera(motion.enabled, live);
+  const { stage, visible } = useStageCamera(motion.enabled, live || compare);
   const enabledRef = useRef(motion.enabled);
   const destination = useRef<number | null>(null);
   const frame = useRef(0),
@@ -123,6 +159,7 @@ export default function Museum() {
     (i: number, animate: boolean) => {
       cancelAnimationFrame(frame.current);
       setIndexOpen(false);
+      setCompare(false);
       setLive(false);
       setExperiment(false);
       setGlError(false);
@@ -187,7 +224,10 @@ export default function Museum() {
       localStorage.setItem('cosmos-museum-lang', next ? 'en' : 'pt');
     } catch {}
   }
-  const nearest = levels.reduce((best, l, i) => (Math.abs(l - log) < Math.abs(levels[best] - log) ? i : best), 0);
+  const nearest = levels.reduce(
+    (best, l, i) => (Math.abs(l - log) < Math.abs(levels[best] - log) ? i : best),
+    0,
+  );
   const s = stops[nearest];
   function choose(i: number) {
     if (i < 0 || i >= stops.length) return;
@@ -200,6 +240,7 @@ export default function Museum() {
   function slide(v: number) {
     destination.current = null;
     cancelAnimationFrame(frame.current);
+    setCompare(false);
     setLive(false);
     setExperiment(false);
     setGlError(false);
@@ -214,7 +255,9 @@ export default function Museum() {
   const scene = estacoes.find((e) => e.id === s.id);
   const ids = stops.filter(isStation);
   const rank = ids.findIndex((x) => x.id === s.id);
-  const title = lang ? 'Cosmos from Zero · The scale of the Universe' : 'Cosmos do Zero · As escalas do Universo';
+  const title = lang
+    ? 'Cosmos from Zero · The scale of the Universe'
+    : 'Cosmos do Zero · As escalas do Universo';
   const txt = (pt: string, en: string) => (lang ? en : pt);
   useEffect(() => {
     if (!indexOpen) return;
@@ -257,6 +300,7 @@ export default function Museum() {
       }
       context.getExtension('WEBGL_lose_context')?.loseContext();
       setReady(null);
+      setCompare(false);
       setLive(true);
     } catch {
       setGlError(true);
@@ -279,7 +323,7 @@ export default function Museum() {
           )}
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#101717" />
+        <meta name="theme-color" content="#08090a" />
         <link rel="icon" href="/simbolo.svg" />
         <link rel="canonical" href="https://cosmos.denerpereira.com.br/" />
       </Head>
@@ -338,7 +382,8 @@ export default function Museum() {
       <main className="mu-main">
         <noscript>
           <p>
-            Para ler as estações com JavaScript desativado, <a href="/programa/">abra o programa de estudos</a>.
+            Para ler as estações com JavaScript desativado,{' '}
+            <a href="/programa/">abra o programa de estudos</a>.
           </p>
         </noscript>
         <div className="mu-banner">
@@ -347,70 +392,163 @@ export default function Museum() {
           <span>{txt('As escalas do Universo', 'The scale of the Universe')}</span>
         </div>
         <article className="mu-exhibit">
-          <div ref={stage} className="mu-figure" data-active-view={s.id} data-visible={visible} data-live={live}>
-            <Artwork log={log} lang={lang} id={s.id} />
+          <figure className="mu-plate" data-comparison={compare}>
             <div
-              className="mu-camera-pad"
-              role="group"
-              tabIndex={motion.enabled && !live ? 0 : -1}
-              aria-hidden={live || undefined}
-              aria-label={txt(
-                'Mover a câmera. Use as setas ou arraste na horizontal. Início centraliza a vista.',
-                'Move the camera. Use the arrow keys or drag horizontally. Home centres the view.',
-              )}
-            />
-            <button
-              type="button"
-              className="mu-motion-toggle"
-              aria-pressed={motion.enabled}
-              disabled={motion.reduced}
-              onClick={motion.toggle}
+              ref={stage}
+              className="mu-figure"
+              data-active-view={s.id}
+              data-visible={visible}
+              data-live={live}
             >
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-                {motion.enabled ? <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" /> : <path d="m4 2 9 6-9 6z" />}
-              </svg>
-              {motion.reduced
-                ? txt('Movimento reduzido', 'Reduced motion')
-                : motion.enabled
-                  ? txt('Pausar movimento', 'Pause motion')
-                  : txt('Animar cena', 'Animate scene')}
-            </button>
-            {live && scene && (
-              <div className="mu-gl" data-scene-ready={ready === s.id} aria-label={s.credit[lang]} role="img">
-                <Palco
-                  id={s.id}
-                  valor={values[s.id]}
-                  movimento={motion.enabled && visible && ready === s.id}
-                  tracadoEstatico={s.id === 'buraco-negro'}
-                  deslocamento={0}
-                  ativo={visible}
-                  onPronto={setReady}
-                />
-              </div>
-            )}
-            {scene && (
-              <button type="button" className="mu-live" aria-pressed={live} onClick={toggleLive}>
-                {live
-                  ? txt('Fechar 3D', 'Close 3D')
-                  : s.id === 'buraco-negro'
-                    ? txt('Traçar raios em 3D', 'Trace rays in 3D')
-                    : txt('Explorar em 3D', 'Explore in 3D')}
-              </button>
-            )}
-            {live && ready !== s.id && (
-              <p className="mu-gl-error" role="status">
-                {txt('Carregando o modelo 3D…', 'Loading the 3D model…')}
-              </p>
-            )}
-            {glError && (
-              <p className="mu-gl-error" role="status">
-                {txt(
-                  'O modelo 3D não carregou neste aparelho. Ilustração exibida.',
-                  'The 3D model could not load on this device. Showing the illustration.',
+              <Artwork log={log} lang={lang} stop={s} />
+              {compare && (
+                <div className="mu-eht-plate">
+                  <img
+                    src="/museu/fotografias/sgr-a-eht.webp"
+                    width="920"
+                    height="920"
+                    alt={txt(
+                      'Um anel alaranjado envolve o centro escuro de Sagitário A* na reconstrução do EHT.',
+                      'An orange ring surrounds the dark centre of Sagittarius A* in the EHT reconstruction.',
+                    )}
+                  />
+                </div>
+              )}
+              <div
+                className="mu-camera-pad"
+                role="group"
+                tabIndex={motion.enabled && !live && !compare ? 0 : -1}
+                aria-hidden={live || compare || undefined}
+                aria-label={txt(
+                  'Mover a câmera. Use as setas ou arraste na horizontal. Início centraliza a vista.',
+                  'Move the camera. Use the arrow keys or drag horizontally. Home centres the view.',
                 )}
-              </p>
-            )}
-          </div>
+              />
+
+              {live && scene && (
+                <div
+                  className="mu-gl"
+                  data-scene-ready={ready === s.id}
+                  aria-label={txt('Modelo 3D de ', '3D model of ') + s.name[lang]}
+                  role="img"
+                >
+                  <Palco
+                    id={s.id}
+                    valor={values[s.id]}
+                    movimento={motion.enabled && visible && ready === s.id}
+                    tracadoEstatico={s.id === 'buraco-negro'}
+                    deslocamento={0}
+                    ativo={visible}
+                    onPronto={setReady}
+                  />
+                </div>
+              )}
+
+              {live && ready !== s.id && (
+                <p className="mu-gl-error" role="status">
+                  {txt('Carregando o modelo 3D…', 'Loading the 3D model…')}
+                </p>
+              )}
+              {glError && (
+                <p className="mu-gl-error" role="status">
+                  {txt(
+                    'O modelo 3D não carregou neste aparelho. Imagem da estação exibida.',
+                    'The 3D model could not load on this device. Showing the station image.',
+                  )}
+                </p>
+              )}
+            </div>
+            <figcaption className="mu-plate-caption">
+              {compare ? (
+                <div className="mu-compare-legend">
+                  <p>
+                    <strong>{txt('Modelo do disco', 'Disc model')}</strong>
+                    {txt(
+                      'Simulação da luz ao redor de um buraco negro sem rotação.',
+                      'Simulated light around a non-rotating black hole.',
+                    )}
+                  </p>
+                  <p>
+                    <strong>{txt('Sagitário A* · EHT', 'Sagittarius A* · EHT')}</strong>
+                    {txt('Reconstrução em ondas de rádio.', 'Reconstruction from radio waves.')}{' '}
+                    <a href="https://www.eso.org/public/images/eso2208-eht-mwa/">EHT Collaboration</a>
+                  </p>
+                </div>
+              ) : (
+                <div className="mu-plate-record">
+                  <strong>
+                    {live ? txt('Modelo 3D interativo', 'Interactive 3D model') : s.plate[lang]}
+                  </strong>
+                  {live ? (
+                    <span>
+                      {s.id === 'buraco-negro'
+                        ? txt('Traçado de raios', 'Ray tracing')
+                        : 'Blender · Cosmos do Zero'}
+                    </span>
+                  ) : s.archive ? (
+                    <span>
+                      <a href={s.archive}>{s.credit[lang]}</a>
+                      {s.licence && (
+                        <>
+                          {' '}
+                          · <a href={s.licence.url}>{s.licence.name}</a>
+                        </>
+                      )}
+                    </span>
+                  ) : (
+                    <span>{s.credit[lang]}</span>
+                  )}
+                </div>
+              )}
+              <div className="mu-plate-tools">
+                <button
+                  type="button"
+                  className="mu-motion-toggle"
+                  aria-pressed={motion.enabled}
+                  disabled={motion.reduced}
+                  onClick={motion.toggle}
+                >
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    {motion.enabled ? (
+                      <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" />
+                    ) : (
+                      <path d="m4 2 9 6-9 6z" />
+                    )}
+                  </svg>
+                  {motion.reduced
+                    ? txt('Movimento reduzido', 'Reduced motion')
+                    : motion.enabled
+                      ? txt('Pausar movimento', 'Pause motion')
+                      : txt('Animar cena', 'Animate scene')}
+                </button>
+                {scene && (
+                  <button type="button" className="mu-live" aria-pressed={live} onClick={toggleLive}>
+                    {live
+                      ? txt('Fechar 3D', 'Close 3D')
+                      : s.id === 'buraco-negro'
+                        ? txt('Traçar raios em 3D', 'Trace rays in 3D')
+                        : txt('Explorar em 3D', 'Explore in 3D')}
+                  </button>
+                )}
+                {s.id === 'buraco-negro' && (
+                  <button
+                    type="button"
+                    className="mu-observation-toggle"
+                    aria-pressed={compare}
+                    onClick={() => {
+                      setLive(false);
+                      setGlError(false);
+                      setCompare(!compare);
+                    }}
+                  >
+                    {compare
+                      ? txt('Fechar comparação', 'Close comparison')
+                      : txt('Comparar com o EHT', 'Compare with EHT')}
+                  </button>
+                )}
+              </div>
+            </figcaption>
+          </figure>
           <div className="mu-copy">
             <div className="mu-overline">
               <i />
@@ -432,26 +570,12 @@ export default function Museum() {
             </dl>
             <div className="mu-citations">
               <a href={s.source}>{txt('Referência', 'Reference')}</a>
-              <details>
-                <summary>{txt('Imagem', 'Image')}</summary>
-                <p>
-                  {s.credit[lang]}.{' '}
-                  {s.id === 'saturno' &&
-                    txt(
-                      'Traçadores ilustram o movimento orbital em tempo acelerado.',
-                      'Tracers illustrate orbital motion at an accelerated timescale.',
-                    )}{' '}
-                  {s.id === 'luz' &&
-                    txt(
-                      'O pulso percorre o trajeto em 1,28 segundo por trecho.',
-                      'The pulse travels each leg in 1.28 seconds.',
-                    )}{' '}
-                  {txt(
-                    'A ilustração tem enquadramento próprio. A régua indica comprimentos reais.',
-                    'The illustration has its own framing. The ruler shows physical lengths.',
-                  )}
-                </p>
-              </details>
+              {s.description && !live && !compare && (
+                <details key={s.id} className="mu-reading">
+                  <summary>{txt('Sobre a imagem', 'About the image')}</summary>
+                  <p>{s.description[lang]}</p>
+                </details>
+              )}
             </div>
           </div>
         </article>
@@ -459,6 +583,15 @@ export default function Museum() {
           <div className="mu-control-head">
             <label htmlFor="cosmos-zoom">{txt('Escala contínua', 'Continuous scale')}</label>
             <output htmlFor="cosmos-zoom">{notation(10 ** log, lang)}</output>
+          </div>
+          <div
+            className="mu-metric"
+            aria-label={txt(
+              'Régua de comprimento independente do enquadramento',
+              'Length ruler independent of image framing',
+            )}
+          >
+            <MetricRuler log={log} lang={lang} />
           </div>
           <input
             id="cosmos-zoom"
@@ -542,7 +675,7 @@ export default function Museum() {
               onClick={() => choose(stops.indexOf(stop))}
             >
               <img
-                src={'/museu/' + (stop.id === 'medidas' ? 'desi' : stop.id) + '-thumb.webp'}
+                src={stop.thumb ?? '/museu/' + (stop.id === 'medidas' ? 'desi' : stop.id) + '-thumb.webp'}
                 width="144"
                 height="88"
                 alt=""

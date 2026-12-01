@@ -1,9 +1,9 @@
 #cosmos-museum {
-  --back: #0b1112;
-  --panel: #111b1c;
-  --line: #344344;
-  --muted: #b7c6c3;
-  --mint: #adf1d8;
+  --back: #090a0b;
+  --panel: #111316;
+  --line: #37393c;
+  --muted: #b8b9bb;
+  --mint: #e9d1a3;
   min-height: 100vh;
   color-scheme: dark;
   background: var(--back);
@@ -34,9 +34,9 @@
 .mu-header,
 .mu-main,
 .mu-footer {
-  width: min(1320px, 100%);
+  width: min(1540px, 100%);
   margin: auto;
-  padding-inline: clamp(1.25rem, 5.5vw, 6rem);
+  padding-inline: clamp(1.25rem, 4vw, 4.75rem);
 }
 .mu-header {
   min-height: 76px;
@@ -64,7 +64,7 @@
 .mu-brand small {
   font-size: inherit;
   font-weight: 350;
-  color: #c4d4cd;
+  color: #c4c3c0;
 }
 .mu-header nav,
 .mu-lang {
@@ -115,7 +115,7 @@
   position: absolute;
   top: 100%;
   right: 0;
-  background: #152222;
+  background: #17181a;
   box-shadow: 0 12px 30px #0009;
   border: 1px solid #4e6261;
   border-radius: 0.65rem;
@@ -136,7 +136,7 @@
 }
 .mu-header .mu-menu button[aria-current='step'] {
   color: var(--mint);
-  background: #263937;
+  background: #363128;
 }
 .mu-skip {
   position: absolute;
@@ -174,18 +174,19 @@
 }
 .mu-exhibit {
   display: grid;
-  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.5fr);
+  gap: clamp(1.2rem, 3vw, 3.8rem);
   align-items: center;
   min-height: 420px;
   border-block: 1px solid var(--line);
-  background: linear-gradient(110deg, #101a19, var(--back) 65%);
+  background: var(--back);
   position: relative;
   isolation: isolate;
 }
 .mu-copy {
   grid-column: 1;
   grid-row: 1;
-  padding: clamp(1.6rem, 3.7vw, 3.7rem);
+  padding: clamp(1.4rem, 3vw, 2.8rem) 0;
   min-width: 0;
 }
 .mu-overline,
@@ -213,24 +214,24 @@
 }
 #cosmos-museum h1 {
   font:
-    500 clamp(2.8rem, 5.6vw, 5.6rem) / 0.98 'Inter Variable',
+    430 clamp(3rem, 5.25vw, 5.7rem) / 0.99 'Inter Variable',
     system-ui,
     sans-serif;
   letter-spacing: -0.073em;
-  color: #f5f6ec;
+  color: #faf8f3;
   margin: 0.9rem 0 1.15rem;
   text-wrap: balance;
 }
 .mu-story {
   max-width: 43ch;
   font-size: clamp(1rem, 1.28vw, 1.13rem);
-  color: #cedbd6;
+  color: #c9cacb;
   line-height: 1.56;
 }
 .mu-fact {
   margin: 1.5rem 0 0;
   padding-left: 1rem;
-  border-left: 2px solid #77aa92;
+  border-left: 2px solid #ab9472;
 }
 .mu-fact dt {
   font-size: 0.77rem;
@@ -239,42 +240,27 @@
 .mu-fact dd {
   margin: 0.15rem 0 0;
   font-size: clamp(1.4rem, 2vw, 2rem);
-  color: #ebf5e9;
+  color: #f0ece5;
   font-weight: 500;
   letter-spacing: -0.04em;
 }
 .mu-citations {
   display: flex;
+  flex-wrap:wrap;
   align-items: baseline;
   gap: 1.1rem;
-  color: #cad8d2;
+  color: #c5c6c7;
   font-size: 0.82rem;
   margin-top: 1rem;
 }
-.mu-citations details {
-  position: relative;
-}
-.mu-citations details p {
-  position: absolute;
-  z-index: 3;
-  top: 100%;
-  left: 0;
-  min-width: 160px;
-  max-width: 240px;
-  background: #1a2828;
-  padding: 0.7rem;
-  box-shadow: 0 4px 16px #0008;
-  border: 1px solid var(--line);
-  border-radius: 0.4rem;
-}
+.mu-reading[open] {flex-basis:100%}
+.mu-reading > p {margin:.4rem 0 0;max-width:48ch;color:var(--muted)}
 .mu-figure {
   position: relative;
-  grid-column: 2;
-  grid-row: 1;
-  align-self: stretch;
   overflow: hidden;
-  min-height: 340px;
-  background: #080e0f;
+  width: 100%;
+  aspect-ratio: 1.62;
+  background: #000;
 }
 .mu-art {
   position: absolute;
@@ -318,7 +304,7 @@
 .mu-gl {
   position: absolute;
   inset: 0;
-  background: #0b1415;
+  background: #000;
 }
 .mu-live {
   position: absolute;
@@ -436,7 +422,7 @@
 }
 .mu-experiment p,
 .mu-methods p {
-  color: #d6e3db;
+  color: #d7d8da;
 }
 .mu-experiment output {
   font-weight: 600;
@@ -503,8 +489,8 @@
   scrollbar-color: #627169 transparent;
 }
 .mu-shelf button {
-  border: 1px solid #344344;
-  background: #121d1c;
+  border: 1px solid #37393c;
+  background: #141517;
   flex: 0 0 145px;
   border-radius: 0.5rem;
   padding: 0;
@@ -529,7 +515,7 @@
 }
 .mu-footer {
   min-height: 80px;
-  color: #a8bbb3;
+  color: #a6a6a8;
   font-size: 0.75rem;
   border: 0;
   background: transparent;
@@ -658,12 +644,10 @@
     min-height: 0;
     background: transparent;
     align-items: stretch;
+    gap: 0;
   }
   .mu-figure {
-    min-height: 0;
-    aspect-ratio: 1.95;
-    max-height: 45svh;
-    border-bottom: 1px solid #273332;
+    aspect-ratio: 1.32;
   }
   .mu-copy {
     padding: 1.1rem 0.05rem;
@@ -739,7 +723,7 @@
   }
 }
 #cosmos-museum .mu-citations summary {
-  color: #c7d8ce;
+  color: #c5c6c7;
 }
 .mu-ruler {
   background: none;
@@ -771,40 +755,59 @@
   --mu-camera-x:0; --mu-camera-y:0; --mu-scroll:0;
   isolation:isolate;
 }
-.mu-depth-media,.mu-depth-sky,.mu-depth-far,.mu-depth-near,.mu-camera-pad,.mu-traces {
-  position:absolute;inset:0;
-}
-.mu-depth-media {transform:translate3d(calc(var(--mu-camera-x)*8px),calc(var(--mu-camera-y)*6px + var(--mu-scroll)*5px),0)}
-.mu-depth-sky {
-  pointer-events:none;
-
-}
-.mu-depth-far,.mu-depth-near {inset:-6%;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
-.mu-depth-far {background-image:url('/museu/parallax-far.svg')}
-.mu-depth-near {background-image:url('/museu/parallax-near.svg')}
-.mu-depth-far {transform:translate3d(calc(var(--mu-camera-x)*-4px),calc(var(--mu-camera-y)*-2px + var(--mu-scroll)*-4px),0)}
-.mu-depth-near {transform:translate3d(calc(var(--mu-camera-x)*-14px),calc(var(--mu-camera-y)*-10px + var(--mu-scroll)*-9px),0)}
+.mu-depth-media,.mu-camera-pad {position:absolute;inset:0}
+/* Depth slabs come from the original cosmic web GLB, projected on one orthographic grid. */
+.mu-layer .mu-web-middle,.mu-layer .mu-web-near {position:absolute;inset:0;pointer-events:none}
+.mu-web-middle {transform:translate3d(calc(var(--mu-camera-x)*3px),calc(var(--mu-camera-y)*2px),0)}
+.mu-web-near {transform:translate3d(calc(var(--mu-camera-x)*8px),calc(var(--mu-camera-y)*5px),0)}
+.mu-depth-media {transform:translate3d(calc(var(--mu-camera-x)*4px),calc(var(--mu-camera-y)*3px + var(--mu-scroll)*3px),0)}
 .mu-camera-pad {touch-action:pan-y pinch-zoom;outline-offset:-4px!important;cursor:grab}
 .mu-camera-pad:active {cursor:grabbing}
-.mu-figure[data-live=true] .mu-camera-pad {visibility:hidden}
-.mu-traces {width:100%;height:100%;pointer-events:none}
-.mu-orbital-phase {animation:mu-ring-orbit 15s linear infinite}
-@keyframes mu-ring-orbit {from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.mu-laser {animation:mu-flight 2.56444s linear infinite}
-@keyframes mu-flight {0%,100%{transform:translateX(0)}50%{transform:translateX(605px)}}
-.mu-motion-toggle {
-  position:absolute;left:1rem;top:1rem;display:inline-flex;align-items:center;gap:.4rem;
-  min-height:40px;border:1px solid #53635c;background:#101918ed;color:#e6f1ea;border-radius:99px;
-  padding:.5rem .8rem;font-size:.82rem!important;z-index:2;
+.mu-figure[data-live=true] .mu-camera-pad,.mu-plate[data-comparison=true] .mu-camera-pad {visibility:hidden}
+.mu-plate {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  min-width: 0;
+  align-self: center;
 }
-.mu-motion-toggle:disabled {opacity:1;color:#c6d4cc}
-.mu-live {z-index:2}
-.mu-menu button,.mu-shelf button,.mu-method-buttons button,.mu-live,.mu-motion-toggle {
+.mu-plate-caption {
+  padding: .75rem 0;
+  line-height: 1.35;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  column-gap:.85rem;
+  row-gap:.45rem;
+}
+.mu-plate-record {display:grid;gap:.2rem;max-width:100%;font-size:.76rem;color:#b7b8ba}
+.mu-plate-record strong {color:#e0dfdc;font-size:.81rem;font-weight:550}
+#cosmos-museum .mu-plate-caption a {text-decoration:underline;text-decoration-color:#69696a;text-underline-offset:.19em}
+#cosmos-museum .mu-plate-caption a:hover {color:#fff;text-decoration-color:currentColor}
+.mu-plate-tools {display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
+#cosmos-museum .mu-plate-tools button {
+  position:static;display:inline-flex;gap:.35rem;align-items:center;justify-content:center;
+  background:#151618;color:#e9e8e5;border:1px solid #46474a;border-radius:3px;
+  padding:.38rem .6rem;min-height:36px;font-size:.77rem;line-height:1.15;
+}
+#cosmos-museum .mu-plate-tools button[aria-pressed=true]:not(.mu-motion-toggle) {border-color:var(--mint);color:var(--mint)}
+#cosmos-museum .mu-plate-tools button:not(:disabled):hover {background:#272729;border-color:#807b72}
+#cosmos-museum .mu-motion-toggle:disabled {color:#b5b6b8}
+.mu-plate[data-comparison=true] .mu-art {right:50%}
+.mu-eht-plate {position:absolute;inset:0 0 0 50%;border-left:1px solid #343537;background:#000}
+.mu-eht-plate img {width:100%;height:100%;object-fit:contain;display:block}
+.mu-compare-legend {width:100%;display:grid;grid-template-columns:1fr 1fr;gap:.65rem;color:var(--muted);font-size:.78rem}
+.mu-compare-legend p {margin:0}
+.mu-compare-legend strong {display:block;color:#f2f1ee}
+.mu-metric {position:relative;height:2rem}
+.mu-metric .mu-ruler {bottom:0;left:0;right:0;border-color:#7b7b79}
+.mu-metric .mu-ruler span {bottom:9px;background:var(--back);color:var(--muted);padding-left:0}
+.mu-menu button,.mu-shelf button,.mu-method-buttons button,.mu-plate-tools button {
   transition:background-color .18s,border-color .18s,transform .18s;
 }
-.mu-shelf button:is(:hover,:focus-visible) {transform:translateY(-2px);border-color:#adf1d8}
-.mu-live:hover,.mu-motion-toggle:not(:disabled):hover {background:#21312a;border-color:#a4c7b3}
-.mu-motion-toggle:not(:disabled):active,.mu-live:active,.mu-index-head button:active {transform:scale(.96)}
+.mu-shelf button:is(:hover,:focus-visible) {transform:translateY(-2px);border-color:var(--mint)}
+.mu-plate-tools button:not(:disabled):active,.mu-index-head button:active {transform:scale(.97)}
 /* Kinetic text marks a change of exhibit, never hiding the initial title. */
 #cosmos-museum[data-motion=on] #station-title {animation:mu-title-arrive .36s cubic-bezier(.2,.72,.22,1)}
 @keyframes mu-title-arrive {from{transform:translateY(.075em)}to{transform:translateY(0)}}
@@ -814,35 +817,28 @@
   }
   @keyframes mu-section-reveal {from{opacity:.86;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 }
-#cosmos-museum:is([data-motion=off],[data-motion=reduce]) :is(.mu-orbital-phase,.mu-laser),
-.mu-figure:is([data-visible=false],[data-live=true]) :is(.mu-orbital-phase,.mu-laser) {
-  animation-play-state:paused;
-}
-#cosmos-museum:is([data-motion=off],[data-motion=reduce]) :is(.mu-depth-far,.mu-depth-near,.mu-depth-media) {
-  transform:none;
-}
-#cosmos-museum:is([data-motion=off],[data-motion=reduce]) :is(.mu-shelf button,.mu-live,.mu-motion-toggle) {
+#cosmos-museum:is([data-motion=off],[data-motion=reduce]) :is(.mu-depth-media,.mu-web-middle,.mu-web-near) { transform:none; }
+#cosmos-museum:is([data-motion=off],[data-motion=reduce]) :is(.mu-shelf button,.mu-plate-tools button) {
   transition:none;transform:none;
 }
 @media(max-width:800px) {
- .mu-motion-toggle {top:.5rem;left:.65rem;min-height:32px;padding:.3rem .6rem;font-size:.75rem!important}
+  .mu-plate {align-self:stretch}
+  .mu-plate-caption {padding:.6rem 0 .75rem;border-bottom:1px solid var(--line)}
+  .mu-plate-tools {margin-left:0}
 }
 @media(prefers-reduced-motion:reduce) {
-  .mu-depth-media,.mu-depth-far,.mu-depth-near {transform:none!important}
-  .mu-orbital-phase,.mu-laser {animation:none!important}
+  .mu-depth-media,.mu-web-middle,.mu-web-near {transform:none!important}
 }
 
 /* Independent translate leaves the damped pointer rig on transform.
    Scroll is sampled by the compositor; authored metres and labels stay fixed. */
 @supports (view-timeline-name: --mu-passage) and (animation-timeline: --mu-passage) {
   .mu-figure { view-timeline: --mu-passage block; }
-  #cosmos-museum[data-motion=on] .mu-figure[data-live=false] :is(.mu-depth-media,.mu-depth-far,.mu-depth-near) {
+  #cosmos-museum[data-motion=on] .mu-figure[data-live=false] .mu-depth-media {
     animation: mu-passage linear both;
     animation-timeline: --mu-passage;
     animation-range: cover;
   }
-  .mu-depth-media { --mu-start: -5px; --mu-end: 5px; }
-  .mu-depth-far { --mu-start: 4px; --mu-end: -4px; }
-  .mu-depth-near { --mu-start: 9px; --mu-end: -9px; }
+  .mu-depth-media { --mu-start: -3px; --mu-end: 3px; }
   @keyframes mu-passage { from {translate:0 var(--mu-start)} to {translate:0 var(--mu-end)} }
 }

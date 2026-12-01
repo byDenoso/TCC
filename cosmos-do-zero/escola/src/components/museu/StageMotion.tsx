@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const clamp = (value: number) => Math.max(-1, Math.min(1, value));
 const preferenceKey = 'cosmos-museum-pause';
@@ -186,51 +186,3 @@ export function useStageCamera(enabled: boolean, live: boolean) {
   }, [enabled, visible, live]);
   return { stage, visible };
 }
-
-const stellarViews = new Set(['saturno', 'luz', 'estrelas', 'sistema-solar', 'buraco-negro', 'galaxias']);
-export const DepthField = memo(function DepthField({ id }: { id: string }) {
-  if (!stellarViews.has(id)) return null;
-  return (
-    <div className="mu-depth-sky" aria-hidden="true">
-      <div className="mu-depth-far" />
-      <div className="mu-depth-near" />
-    </div>
-  );
-});
-
-/** Markers travel in the projected ring plane, with Kepler period ratios. */
-export const OrbitalTracers = memo(function OrbitalTracers({ id }: { id: string }) {
-  if (id !== 'saturno' && id !== 'luz') return null;
-  return (
-    <svg className="mu-traces" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      {id === 'saturno' ? (
-        <g transform="translate(606 423) rotate(-14) scale(1 .535)">
-          {[0.79, 0.91, 0.98].map((fraction, i) => (
-            <g
-              key={fraction}
-              className="mu-orbital-phase"
-              style={{ animationDuration: 14 * fraction ** 1.5 + 's', animationDelay: -3.3 - i * 4.7 + 's' }}
-            >
-              <path
-                d={'M ' + 324 * fraction + ' 0 a ' + 324 * fraction + ' ' + 324 * fraction + ' 0 0 1 -5 45'}
-                fill="none"
-                stroke="#ffe9b2"
-                strokeWidth="2"
-                opacity=".6"
-              />
-              <circle cx={324 * fraction} cy="0" r="4" fill="#fff3c7" />
-            </g>
-          ))}
-        </g>
-      ) : (
-        <g transform="translate(312 380) rotate(-1.35)">
-          <path d="M0 0 H605" stroke="#a5f8ff" strokeWidth="1" opacity=".45" />
-          <g className="mu-laser">
-            <circle r="8" fill="#a0ffdf" opacity=".36" />
-            <circle r="3" fill="#e5fff4" />
-          </g>
-        </g>
-      )}
-    </svg>
-  );
-});

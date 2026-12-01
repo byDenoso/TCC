@@ -10,6 +10,13 @@ export interface Stop {
   subject: Bilingual;
   source: string;
   credit: Bilingual;
+  plate: Bilingual;
+  archive?: string;
+  licence?: { url: string; name: string };
+  description?: Bilingual;
+  thumb?: string;
+  width?: number;
+  height?: number;
   image?: string;
 }
 
@@ -30,6 +37,7 @@ export const stops: Stop[] = [
     measure: ['1 femtômetro', '1 femtometre'],
     subject: ['Escala nuclear', 'Nuclear length scale'],
     source: 'https://physics.nist.gov/cgi-bin/cuu/Value?rp',
+    plate: ['Diagrama de escala', 'Scale diagram'],
     credit: ['Diagrama esquemático da escala nuclear', 'Schematic illustration of nuclear scale'],
   },
   {
@@ -44,6 +52,7 @@ export const stops: Stop[] = [
     measure: ['52,9 picômetros', '52.9 picometres'],
     subject: ['Raio de Bohr', 'Bohr radius'],
     source: 'https://doi.org/10.1351/goldbook.B00693',
+    plate: ['Diagrama de escala', 'Scale diagram'],
     credit: ['Modelo ilustrativo da nuvem eletrônica', 'Schematic electron cloud'],
   },
   {
@@ -58,6 +67,7 @@ export const stops: Stop[] = [
     measure: ['≈ 7,2 micrômetros', '≈ 7.2 micrometres'],
     subject: ['Diâmetro de uma hemácia', 'Red blood cell diameter'],
     source: 'https://cdn.who.int/media/docs/default-source/blood-transfusion-safety/guidelines-and-principles-for-safe-blood-transfusion-practice-module-3-.pdf#page=20',
+    plate: ['Diagrama de escala', 'Scale diagram'],
     credit: ['Ilustração esquemática de uma hemácia', 'Schematic red blood cell'],
   },
   {
@@ -72,6 +82,7 @@ export const stops: Stop[] = [
     measure: ['1 metro', '1 metre'],
     subject: ['Comprimento da régua', 'Length of the ruler'],
     source: 'https://www.bipm.org/en/si-base-units/metre',
+    plate: ['Diagrama de escala', 'Scale diagram'],
     credit: ['Diagrama de escala', 'Scale diagram'],
   },
   {
@@ -86,8 +97,14 @@ export const stops: Stop[] = [
     measure: ['≈ 274 mil km', '≈ 274,000 km'],
     subject: ['Diâmetro externo do anel A', 'Outer diameter of the A ring'],
     source: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html',
-    credit: ['Modelo em Blender com mapa da NASA/JPL-Caltech', 'Blender model with a NASA/JPL-Caltech map'],
-    image: '/viagem/saturno-1200.webp',
+    plate: ['Mosaico em cor natural aproximada', 'Approximate natural-colour mosaic'],
+    credit: ['Cassini · NASA/JPL-Caltech/Space Science Institute', 'Cassini · NASA/JPL-Caltech/Space Science Institute'],
+    description: ['Uma sombra atravessa os anéis de Saturno no mosaico que a Cassini registrou em 25 de abril de 2016.', 'A shadow crosses Saturn’s rings in this Cassini mosaic recorded on 25 April 2016.'],
+    archive: 'https://science.nasa.gov/resource/saturn-approaching-northern-summer-2/',
+    width: 1536,
+    height: 803,
+    image: '/museu/fotografias/saturno.webp',
+    thumb: '/museu/fotografias/saturno-thumb.webp',
   },
   {
     id: 'luz',
@@ -101,8 +118,14 @@ export const stops: Stop[] = [
     measure: ['384.400 km', '384,400 km'],
     subject: ['Distância média entre os centros', 'Mean centre-to-centre distance'],
     source: 'https://science.nasa.gov/moon/by-the-numbers/',
-    credit: ['Modelo em Blender com mapas da NASA e LROC', 'Blender model with NASA and LROC maps'],
-    image: '/viagem/luz-1200.webp',
+    plate: ['Fotografia em luz visível', 'Visible-light photograph'],
+    credit: ['DSCOVR/EPIC · NASA/NOAA', 'DSCOVR/EPIC · NASA/NOAA'],
+    description: ['A Lua passa em frente à Terra e cobre parte do disco no registro do EPIC de 16 de julho de 2015.', 'The Moon passes in front of Earth, covering part of its disc in this EPIC image from 16 July 2015.'],
+    archive: 'https://epic.gsfc.nasa.gov/galleries/2015/lunar_transit',
+    width: 1536,
+    height: 1536,
+    image: '/museu/fotografias/luz.webp',
+    thumb: '/museu/fotografias/luz-thumb.webp',
   },
   {
     id: 'estrelas',
@@ -116,8 +139,15 @@ export const stops: Stop[] = [
     measure: ['1,39 milhão de km', '1.39 million km'],
     subject: ['Diâmetro solar nominal', 'Nominal solar diameter'],
     source: 'https://www.iau.org/static/resolutions/IAU2015_English.pdf#page=7',
-    credit: ['Superfície estelar em Blender. No modo 3D, o halo projeta uma camada emissora idealizada', 'Blender stellar surface. In 3D, the halo projects an idealized emitting shell'],
-    image: '/viagem/estrelas-1200.webp',
+    plate: ['Mosaico em luz visível · 617 nm', 'Visible-light mosaic · 617 nm'],
+    credit: ['ESA & NASA/Solar Orbiter/PHI Team · Processamento por membros da equipe PHI no MPS', 'ESA & NASA/Solar Orbiter/PHI Team · Image processing by PHI Team members at MPS'],
+    licence: { url: 'https://creativecommons.org/licenses/by-sa/3.0/igo/', name: 'CC BY-SA 3.0 IGO' },
+    description: ['Manchas escuras atravessam a fotosfera no mosaico do Solar Orbiter. A paleta representa uma faixa estreita de luz vermelha.', 'Dark sunspots mark the photosphere in this Solar Orbiter mosaic. Its palette represents a narrow band of red light.'],
+    archive: 'https://www.esa.int/media/phi-s-view-of-the-sun-in-visible-light',
+    width: 1536,
+    height: 1536,
+    image: '/museu/fotografias/estrelas.webp',
+    thumb: '/museu/fotografias/estrelas-thumb.webp',
   },
   {
     id: 'buraco-negro',
@@ -131,6 +161,7 @@ export const stops: Stop[] = [
     measure: ['≈ 63 milhões de km', '≈ 63 million km'],
     subject: ['Diâmetro do anel de emissão', 'Diameter of the emission ring'],
     source: 'https://eventhorizontelescope.org/publications/first-sagittarius-event-horizon-telescope-results-iv-variability-morphology-and',
+    plate: ['Simulação de trajetórias da luz', 'Simulated light paths'],
     credit: ['Simulação de um disco ao redor de um buraco negro sem rotação', 'Simulated disc around a non-rotating black hole'],
     image: '/viagem/buraco-negro-1200.webp',
   },
@@ -146,8 +177,15 @@ export const stops: Stop[] = [
     measure: ['≈ 30 unidades astronômicas', '≈ 30 astronomical units'],
     subject: ['Semieixo maior da órbita', 'Orbital semimajor axis'],
     source: 'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
-    credit: ['Modelo em Blender com mapas NASA/JPL-Caltech, Hubble e USGS', 'Blender model with NASA/JPL-Caltech, Hubble and USGS maps'],
-    image: '/viagem/sistema-solar-1200.webp',
+    plate: ['Reconstrução da cor aparente', 'Reconstructed apparent colour'],
+    credit: ['Patrick Irwin / University of Oxford / NASA, Voyager 2', 'Patrick Irwin / University of Oxford / NASA, Voyager 2'],
+    licence: { url: 'https://creativecommons.org/licenses/by/4.0/', name: 'CC BY 4.0' },
+    description: ['Netuno aparece em azul-claro, com nuvens visíveis. A equipe de Patrick Irwin reconstruiu a cor a partir dos filtros da Voyager 2. Recorte do painel inferior direito.', 'Neptune appears pale blue with visible clouds. Patrick Irwin’s team reconstructed its colour from Voyager 2 filter images. Cropped from the lower-right panel.'],
+    archive: 'https://ras.ac.uk/media/1488',
+    width: 760,
+    height: 760,
+    image: '/museu/fotografias/sistema-solar.webp',
+    thumb: '/museu/fotografias/sistema-solar-thumb.webp',
   },
   {
     id: 'galaxias',
@@ -155,14 +193,20 @@ export const stops: Stop[] = [
     name: ['Galáxias', 'Galaxies'],
     title: ['Braços de uma espiral', 'Arms of a spiral'],
     story: [
-      'Procure a barra de estrelas no centro da espiral. Os braços começam nas suas pontas. Esta ilustração se inspira em NGC 1300, cujo mosaico do Hubble cobre cerca de 110 mil anos-luz de lado a lado.',
-      'Look for the bar of stars at the centre of the spiral. The arms begin at its ends. NGC 1300 inspired this illustration. The Hubble mosaic of that galaxy spans about 110,000 light-years.',
+      'Procure a barra de estrelas no centro da espiral. Os braços começam nas suas pontas. O mosaico do Hubble mostra NGC 1300 e cobre cerca de 110 mil anos-luz de lado a lado.',
+      'Look for the bar of stars at the centre of the spiral. The arms begin at its ends. This Hubble mosaic shows NGC 1300 across a field about 110,000 light-years wide.',
     ],
     measure: ['≈ 110 mil anos-luz', '≈ 110,000 light-years'],
     subject: ['Largura do mosaico de referência', 'Width of the reference mosaic'],
     source: 'https://science.nasa.gov/asset/hubble/barred-spiral-galaxy-ngc-1300/',
-    credit: ['Espiral ilustrada em Blender, inspirada em NGC 1300', 'Blender illustration inspired by NGC 1300'],
-    image: '/viagem/galaxias-1200.webp',
+    plate: ['Mosaico de quatro filtros', 'Four-filter mosaic'],
+    credit: ['Hubble/ACS · NASA, ESA, Hubble Heritage Team (STScI/AURA). Colaboração de P. Knezek (WIYN)', 'Hubble/ACS · NASA, ESA, Hubble Heritage Team (STScI/AURA). Acknowledgment to P. Knezek (WIYN)'],
+    description: ['Uma barra atravessa o centro da galáxia NGC 1300. Dois braços espirais partem de suas extremidades.', 'A bar crosses the centre of NGC 1300. Two spiral arms emerge from its ends.'],
+    archive: 'https://science.nasa.gov/asset/hubble/barred-spiral-galaxy-ngc-1300/',
+    width: 1536,
+    height: 876,
+    image: '/museu/fotografias/galaxias.webp',
+    thumb: '/museu/fotografias/galaxias-thumb.webp',
   },
   {
     id: 'teia-cosmica',
@@ -176,8 +220,10 @@ export const stops: Stop[] = [
     measure: ['124 megaparsecs', '124 megaparsecs'],
     subject: ['Diâmetro comóvel da simulação', 'Comoving diameter of the simulation'],
     source: 'https://doi.org/10.1038/nature13674',
+    plate: ['Simulação da distribuição de matéria', 'Simulated matter distribution'],
     credit: ['Simulação em Blender pela aproximação de Zel’dovich', 'Blender simulation using the Zel’dovich approximation'],
-    image: '/viagem/teia-cosmica-1200.webp',
+    description: ['Filamentos e nós formados por 60.610 partículas da simulação. A câmera separa três faixas de profundidade.', 'Filaments and nodes formed by 60,610 simulated particles. The camera separates three depth ranges.'],
+    image: '/museu/teia-fundo.webp',
   },
   {
     id: 'medidas',
@@ -191,6 +237,8 @@ export const stops: Stop[] = [
     measure: ['147,09 ± 0,26 Mpc', '147.09 ± 0.26 Mpc'],
     subject: ['Régua acústica · Planck, ΛCDM plano', 'Acoustic ruler · Planck, flat ΛCDM'],
     source: 'https://doi.org/10.1103/tr6y-kpc6',
+    plate: ['Mapa de posições de galáxias', 'Map of galaxy positions'],
+    description: ['Cada ponto marca uma galáxia observada pelo DESI. Os pontos se agrupam em faixas e deixam regiões mais vazias.', 'Each point marks a galaxy observed by DESI. The points cluster into strands with emptier regions between them.'],
     credit: ['Mapa observacional de David Kirkby / DESI Collaboration', 'Observational map by David Kirkby / DESI Collaboration'],
     image: '/museu/desi.webp',
   },
@@ -206,6 +254,7 @@ export const stops: Stop[] = [
     measure: ['≈ 4,45 gigaparsecs', '≈ 4.45 gigaparsecs'],
     subject: ['Distância de Hubble hoje', 'Hubble distance today'],
     source: 'https://doi.org/10.1051/0004-6361/201833910',
+    plate: ['Visualização da expansão', 'Expansion diagram'],
     credit: ['Grade ilustrativa de galáxias em expansão', 'Illustrated grid of galaxies in an expanding universe'],
     image: '/viagem/expansao-1200.webp',
   },
@@ -215,13 +264,19 @@ export const stops: Stop[] = [
     name: ['Luz fóssil', 'Fossil light'],
     title: ['O horizonte observável', 'The observable horizon'],
     story: [
-      'Esta esfera ilustra a luz que começou a viajar livremente quando o Universo tinha cerca de 380 mil anos. A expansão a trouxe às micro-ondas. A matéria que a espalhou está hoje a cerca de 45 bilhões de anos-luz. O horizonte observável fica um pouco além, a cerca de 46 bilhões de anos-luz.',
-      'This sphere illustrates light that began travelling freely when the Universe was about 380,000 years old. Expansion stretched it into microwaves. The matter that scattered it is now about 45 billion light-years away. The observable horizon lies a little farther, about 46 billion light-years away.',
+      'O mapa do Planck mostra a luz que começou a viajar livremente quando o Universo tinha cerca de 380 mil anos. A expansão a trouxe às micro-ondas. A matéria que a espalhou está hoje a cerca de 45 bilhões de anos-luz. O horizonte observável fica um pouco além, a cerca de 46 bilhões de anos-luz.',
+      'The Planck map shows light that began travelling freely when the Universe was about 380,000 years old. Expansion stretched it into microwaves. The matter that scattered it is now about 45 billion light-years away. The observable horizon lies a little farther, about 46 billion light-years away.',
     ],
     measure: ['≈ 46 bilhões de anos-luz', '≈ 46 billion light-years'],
     subject: ['Raio atual do Universo observável', 'Present radius of the observable Universe'],
     source: 'https://arxiv.org/abs/astro-ph/0310571',
-    credit: ['Mapa simulado de flutuações de temperatura', 'Simulated map of temperature fluctuations'],
-    image: '/viagem/luz-fossil-1200.webp',
+    plate: ['Mapa de temperatura em cores representativas', 'Temperature map in representative colors'],
+    credit: ['ESA/Planck Collaboration', 'ESA/Planck Collaboration'],
+    description: ['O mapa de todo o céu registra pequenas variações da temperatura da radiação cósmica de fundo.', 'This all-sky map records small variations in the temperature of the cosmic microwave background.'],
+    archive: 'https://www.esa.int/media/planck-s-view-of-the-cosmic-microwave-background-en-213137',
+    width: 1120,
+    height: 747,
+    image: '/museu/fotografias/planck-cmb.webp',
+    thumb: '/museu/fotografias/planck-cmb-thumb.webp',
   },
 ];
