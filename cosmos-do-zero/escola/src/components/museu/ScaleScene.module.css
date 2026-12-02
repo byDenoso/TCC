@@ -1,0 +1,20 @@
+.model {
+  position: relative;
+  block-size: 100%;
+  min-block-size: 11rem;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  outline-offset: -4px;
+}
+
+.model:active { cursor: grabbing; }
+
+.caption {
+  position: absolute;
+  inset: auto .6rem .55rem auto;
+  background: #080b11;
+  color: #d0d6e3;
+  font-size: .75rem;
+  padding: .2rem .35rem;
+  pointer-events: none;
+}

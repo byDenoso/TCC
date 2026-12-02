@@ -31,10 +31,10 @@ export async function verifyMobileUsability(browser, base) {
     for (const width of [320, 390, 768]) {
       await page.setViewportSize({ width, height: 740 });
       await reflow();
-      const heights = await page.locator('.viagem input[type=range], .viagem-estacao input[type=range]').evaluateAll((inputs) =>
-        inputs.map((element) => element.getBoundingClientRect().height),
-      );
-      assert(heights.length >= 9 && heights.every((height) => height >= 44), 'Viagem: alvos móveis >=44px');
+      const links = page.locator('.school-catalog li a');
+      const heights = await links.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
+      assert.equal(heights.length, 24, 'Duas ações em cada uma das doze estações');
+      assert(heights.every(height => height >= 44), 'Escola: links móveis de ao menos 44 px');
     }
     await page.setViewportSize({ width: 390, height: 740 });
     await ready('/trilhas/');

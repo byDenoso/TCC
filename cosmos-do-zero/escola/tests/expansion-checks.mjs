@@ -4,8 +4,8 @@ export async function verifyExpansion(browser, base) {
   const context = await browser.newContext({ reducedMotion: 'no-preference' });
   try {
     const page = await context.newPage();
-    await page.goto(base + '/programa/');
-    await page.getByRole('link', { name: 'Laboratório de expansão', exact: true }).click();
+    await page.goto(base + '/laboratorios/');
+    await page.getByRole('link', { name: 'Começar pela expansão cosmológica', exact: true }).click();
     await page.waitForURL('**/laboratorios/expansao/');
     await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     // a bancada abre na cena 3D; o diagrama de recessão fica a um clique

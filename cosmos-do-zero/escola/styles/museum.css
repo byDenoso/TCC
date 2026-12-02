@@ -842,3 +842,94 @@
   .mu-depth-media { --mu-start: -3px; --mu-end: 3px; }
   @keyframes mu-passage { from {translate:0 var(--mu-start)} to {translate:0 var(--mu-end)} }
 }
+
+/* The museum and the school share a masthead; the chapter controls belong to the journey. */
+.mu-opening {display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.24fr);align-items:center;gap:clamp(2rem,4vw,5rem);min-height:min(75svh,760px);padding-block:clamp(2rem,5vw,5.5rem)}
+.mu-opening-copy {max-width:39rem}
+.mu-kicker,.mu-opening-count,.mu-progress-track>span,.mu-nature,.mu-cover-plate figcaption {font-family:'IBM Plex Mono',ui-monospace,monospace}
+.mu-kicker {color:var(--mint);font-size:.79rem;letter-spacing:.09em;text-transform:uppercase;margin:0 0 .6rem}
+#cosmos-museum .mu-opening h1 {font-size:clamp(3.1rem,6.2vw,6.4rem);line-height:.98;margin:.7rem 0 1.25rem}
+.mu-opening-copy>p:not(.mu-kicker):not(.mu-opening-count) {font-size:clamp(1rem,1.6vw,1.25rem);max-width:39ch;color:#d2d2cf}
+#cosmos-museum .mu-primary-action {display:inline-flex;align-items:center;justify-content:space-between;gap:1.4rem;padding:.76rem 1.15rem;min-height:48px;border:1px solid #e9d1a3;border-radius:4px;background:#eddbb9;color:#1b1813;text-decoration:none;font-weight:650;line-height:1.2}
+#cosmos-museum .mu-primary-action:hover {background:#fff0cd}
+.mu-primary-action span {font-size:1.25em}
+.mu-opening .mu-primary-action {margin-top:.7rem}
+.mu-opening-count {margin:.8rem 0 0;color:var(--muted);font-size:.75rem}
+.mu-cover-plate {margin:0;min-width:0}
+.mu-cover-plate img {display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;border:1px solid var(--line)}
+.mu-cover-plate figcaption {margin-top:.65rem;font-size:.69rem;line-height:1.4;color:var(--muted);display:flex;gap:.7rem;align-items:baseline}
+.mu-cover-plate strong {white-space:nowrap;color:#eee9de}
+.mu-progress {display:flex;align-items:center;gap:clamp(.75rem,2vw,2rem);padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.mu-progress-track {margin-right:auto;color:var(--muted);line-height:1}
+.mu-progress-track>span {font-size:.73rem}
+.mu-progress ol {display:flex;flex-wrap:wrap;list-style:none;margin:.2rem 0 0;padding:0}
+.mu-progress li a {display:grid;place-items:center;width:24px;height:24px}
+.mu-progress li i {width:8px;height:8px;border:1px solid #92908d;border-radius:100%;background:transparent}
+.mu-progress li a[data-past=true] i {background:#8f8270;border-color:#8f8270}
+.mu-progress li a[aria-current=step] i {background:var(--mint);border-color:var(--mint);box-shadow:0 0 0 3px #5c5143}
+.mu-route-select {font:inherit;font-size:.84rem;border:1px solid #545250;border-radius:3px;min-height:42px;padding:.42rem .6rem;background:#141517;color:#eee9e2;max-width:100%}
+.mu-chapter-heading {display:flex;gap:clamp(1.2rem,3vw,4rem);align-items:center;justify-content:space-between;padding:clamp(1.3rem,2.5vw,2.4rem) 0}
+#cosmos-museum .mu-chapter-heading h1 {font-size:clamp(2.4rem,4.7vw,5rem);margin:0;max-width:22ch}
+.mu-chapter-heading .mu-fact {margin:0;flex-shrink:0;max-width:33%}
+.mu-chapter .mu-plate {margin:0}
+.mu-chapter .mu-figure {height:clamp(300px,46vh,540px);aspect-ratio:auto}
+.mu-chapter .mu-plate-caption {border-bottom:1px solid var(--line)}
+.mu-nature {position:absolute;left:1rem;top:1rem;z-index:2;background:#111315eb;padding:.33rem .5rem;color:#f1eadf;font-size:.69rem;line-height:1.2;pointer-events:none;border-left:2px solid var(--mint)}
+.mu-chapter-reading {display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.3fr);gap:clamp(1.5rem,5vw,5rem);padding-block:1.6rem;border-bottom:1px solid var(--line)}
+.mu-chapter-reading .mu-copy {grid-area:auto;padding:0}
+.mu-chapter-reading .mu-story {margin:0;max-width:60ch}
+.mu-chapter-reading .mu-lab {border:0}
+.mu-chapter-reading .mu-lab>button {padding:0 0 .55rem;min-height:34px}
+.mu-chapter-reading .mu-experiment {margin:0;max-width:none}
+.mu-lesson-links {display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.86rem}
+#cosmos-museum .mu-lesson-links a:first-child,#cosmos-museum .mu-micro-link {color:var(--mint);text-underline-offset:.22em}
+.mu-reading {font-size:.86rem;color:var(--muted)}
+#cosmos-museum .mu-reading summary {color:#cecac4}
+.mu-micro-link {display:inline-flex;gap:.65rem;margin-top:1rem;align-items:center;min-height:36px}
+.mu-scale-position {display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;font-size:.83rem;margin-top:.35rem;color:var(--muted)}
+.mu-scale-position output {font-family:'IBM Plex Mono',ui-monospace,monospace;color:var(--mint)}
+.mu-scale-caption {font-size:.83rem;color:var(--muted)}
+.mu-scale-caption strong {color:#ece8df}
+.mu-finale {max-width:960px;margin:0 auto;padding-block:1.5rem 3rem}
+.mu-finale-top,.mu-finale-links {display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mu-finale-top {border-bottom:1px solid var(--line);margin-bottom:2rem;padding-bottom:1rem}
+.mu-finale-top>a {font-size:.86rem}
+.mu-finale .mu-story {max-width:65ch}
+.mu-finale .mu-methods {max-width:none}
+.mu-finale-links {justify-content:flex-start}
+.mu-human-drawing {width:82%;height:92%;max-width:640px;display:block}
+.mu-human-drawing text {fill:#dfceb0;font:18px 'IBM Plex Mono',ui-monospace,monospace}
+.mu-schematic {height:85%;width:85%;color:#eddbb9}
+.mu-schematic text {font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#e0dbd2}
+@media (max-width:800px) {
+  .mu-opening {grid-template-columns:1fr;min-height:0;padding:1.8rem 0 2rem;gap:1.5rem}
+  #cosmos-museum .mu-opening h1 {font-size:clamp(2.8rem,9vw,4.6rem);margin:.4rem 0 .75rem}
+  .mu-cover-plate img {aspect-ratio:1.85}
+  .mu-progress {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1rem;padding:.75rem 0}
+  .mu-progress-track {grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .75rem}
+  .mu-progress ol {margin:0}
+  .mu-progress li a {width:20px;height:24px}
+  .mu-progress .mu-primary-action {min-height:44px;padding:.62rem 1rem}
+  .mu-chapter-heading {align-items:flex-start;flex-direction:column;gap:.65rem;padding:1rem 0}
+  #cosmos-museum .mu-chapter-heading h1 {font-size:clamp(2.1rem,8vw,3.6rem)}
+  .mu-chapter-heading .mu-fact {max-width:100%}
+  .mu-chapter .mu-figure {height:auto;aspect-ratio:1.36}
+  .mu-chapter-reading {grid-template-columns:1fr;gap:1.3rem;padding-block:1.2rem}
+  .mu-control-head {align-items:flex-start;flex-direction:column;gap:.25rem}
+  .mu-nature {top:.6rem;left:.6rem}
+}
+#cosmos-museum .mu-chapter-reading .mu-lab h2 {margin:0 0 .65rem;font-size:1.05rem;letter-spacing:-.02em;font-weight:600;color:var(--mint)}
+.mu-chapter-heading .mu-micro-link {font-size:.87rem;margin-top:.4rem}
+#cosmos-museum .mu-short-next {display:inline-flex;align-items:center;gap:.65rem;min-height:42px;color:var(--mint);font-weight:550;text-decoration:none}
+.mu-continue {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.mu-continue div {display:grid;gap:.2rem}
+.mu-continue div span {font:400 .74rem 'IBM Plex Mono',monospace;color:var(--muted)}
+.mu-continue div strong {font-weight:550;font-size:1.2rem}
+.mu-continue .mu-primary-action {min-width:9.5rem}
+@media(max-width:800px){.mu-continue .mu-primary-action {min-width:8rem}}
+
+.mu-final-map {margin:1.3rem 0}
+.mu-final-map>div {position:relative;background:#000}
+.mu-final-map img {display:block;width:100%;height:auto}
+.mu-final-map figcaption {font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:.45rem}
+.mu-final-map figcaption a {margin-left:.5rem}

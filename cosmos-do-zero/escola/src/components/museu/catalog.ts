@@ -1,8 +1,13 @@
 type Bilingual = [pt: string, en: string];
 
-export interface Stop {
+export type ImageNature = 'observation' | 'simulation' | 'diagram' | 'map';
+
+export interface Chapter {
   id: string;
-  meters: number;
+  anchor: string;
+  aliases: string[];
+  lesson: string;
+  nature: ImageNature;
   name: Bilingual;
   title: Bilingual;
   story: Bilingual;
@@ -20,13 +25,22 @@ export interface Stop {
   image?: string;
 }
 
+export interface Stop extends Chapter {
+  meters: number;
+}
+
 const mpc = 3.08567758149e22;
 const au = 149597870700;
 const lightYear = 9460730472580800;
+export const saturnRingADiameter = 273560000;
 
-export const stops: Stop[] = [
+export const micro: Stop[] = [
   {
     id: 'proton',
+    anchor: 'proton',
+    aliases: [],
+    lesson: 'contabilidade-de-carga-dos-quarks',
+    nature: 'diagram',
     meters: 1e-15,
     name: ['Próton', 'Proton'],
     title: ['Dentro do núcleo', 'Inside the nucleus'],
@@ -42,6 +56,10 @@ export const stops: Stop[] = [
   },
   {
     id: 'atomo',
+    anchor: 'atomo',
+    aliases: [],
+    lesson: 'ondas-confinadas-e-niveis-quanticos',
+    nature: 'diagram',
     meters: 5.29177e-11,
     name: ['Átomo', 'Atom'],
     title: ['A nuvem eletrônica', 'The electron cloud'],
@@ -57,6 +75,10 @@ export const stops: Stop[] = [
   },
   {
     id: 'celula',
+    anchor: 'celula',
+    aliases: [],
+    lesson: 'precisao-e-desvio',
+    nature: 'diagram',
     meters: 7.2e-6,
     name: ['Célula', 'Cell'],
     title: ['Uma gota de sangue', 'A drop of blood'],
@@ -70,24 +92,35 @@ export const stops: Stop[] = [
     plate: ['Diagrama de escala', 'Scale diagram'],
     credit: ['Ilustração esquemática de uma hemácia', 'Schematic red blood cell'],
   },
+];
+
+export const journey: Stop[] = [
   {
     id: 'humano',
-    meters: 1,
-    name: ['Escala humana', 'Human scale'],
-    title: ['Um metro de luz', 'A metre of light'],
+    anchor: 'voce',
+    aliases: ['humano', 'escala-humana'],
+    lesson: 'altura-pelo-angulo',
+    nature: 'diagram',
+    meters: 1.7,
+    name: ['Você', 'You'],
+    title: ['Você está aqui', 'You are here'],
     story: [
-      'Imagine uma régua de um metro diante de você. A luz no vácuo vai de uma ponta à outra em apenas 3,34 bilionésimos de segundo. É assim que ligamos a unidade de comprimento a um relógio.',
-      'Imagine a one-metre ruler in front of you. In a vacuum, light travels from one end to the other in just 3.34 billionths of a second. This connects our unit of length to a clock.',
+      'Imagine uma pessoa de 1,70 m ao seu lado. Essa altura é o ponto de partida da viagem. No vácuo, a luz percorre a distância dos pés à cabeça em 5,7 bilionésimos de segundo.',
+      'Imagine a person 1.70 m tall standing beside you. Their height is our starting point. In a vacuum, light covers the distance from their feet to their head in 5.7 billionths of a second.',
     ],
-    measure: ['1 metro', '1 metre'],
-    subject: ['Comprimento da régua', 'Length of the ruler'],
+    measure: ['1,70 m', '1.70 m'],
+    subject: ['Altura de uma pessoa de referência', 'Height of a reference person'],
     source: 'https://www.bipm.org/en/si-base-units/metre',
     plate: ['Diagrama de escala', 'Scale diagram'],
-    credit: ['Diagrama de escala', 'Scale diagram'],
+    credit: ['Ilustração da escala humana', 'Human-scale illustration'],
   },
   {
     id: 'saturno',
-    meters: 273560000,
+    anchor: 'saturno',
+    aliases: [],
+    lesson: 'massa-dentro-da-orbita',
+    nature: 'observation',
+    meters: saturnRingADiameter,
     name: ['Saturno', 'Saturn'],
     title: ['Os anéis de Saturno', 'The rings of Saturn'],
     story: [
@@ -108,6 +141,10 @@ export const stops: Stop[] = [
   },
   {
     id: 'luz',
+    anchor: 'terra-lua',
+    aliases: ['luz', 'terra-e-lua', 'lua'],
+    lesson: 'o-relogio-de-luz-do-sistema-solar',
+    nature: 'observation',
     meters: 384400000,
     name: ['Terra e Lua', 'Earth and Moon'],
     title: ['Um segundo até a Lua', 'A second to the Moon'],
@@ -129,8 +166,12 @@ export const stops: Stop[] = [
   },
   {
     id: 'estrelas',
+    anchor: 'sol',
+    aliases: ['estrelas'],
+    lesson: 'raio-estelar-por-luz-e-temperatura',
+    nature: 'observation',
     meters: 1.3914e9,
-    name: ['Estrelas', 'Stars'],
+    name: ['Sol', 'Sun'],
     title: ['A nossa estrela', 'Our star'],
     story: [
       'A luz do Sol leva cerca de 4,6 segundos para percorrer uma distância igual ao seu diâmetro. Sua superfície luminosa tem temperatura efetiva de 5.772 K. A cor da luz ajuda a medir a temperatura de outras estrelas.',
@@ -151,6 +192,10 @@ export const stops: Stop[] = [
   },
   {
     id: 'buraco-negro',
+    anchor: 'buraco-negro',
+    aliases: ['sagitario-a'],
+    lesson: 'a-ultima-orbita-circular-estavel',
+    nature: 'simulation',
     meters: 6.35e10,
     name: ['Buraco negro', 'Black hole'],
     title: ['Luz ao redor da sombra', 'Light around the shadow'],
@@ -167,6 +212,10 @@ export const stops: Stop[] = [
   },
   {
     id: 'sistema-solar',
+    anchor: 'sistema-solar',
+    aliases: ['netuno'],
+    lesson: 'o-periodo-revela-a-orbita',
+    nature: 'observation',
     meters: 30.07 * au,
     name: ['Sistema Solar', 'Solar System'],
     title: ['A órbita de Netuno', 'Neptune’s orbit'],
@@ -188,9 +237,53 @@ export const stops: Stop[] = [
     thumb: '/museu/fotografias/sistema-solar-thumb.webp',
   },
   {
+    id: 'proxima-centauri',
+    anchor: 'proxima-centauri',
+    aliases: ['proxima'],
+    lesson: 'a-regua-da-paralaxe',
+    nature: 'diagram',
+    meters: 4.246 * lightYear,
+    name: ['Proxima Centauri', 'Proxima Centauri'],
+    title: ['A estrela mais próxima do Sol', 'The nearest star to the Sun'],
+    story: [
+      'A luz leva pouco mais de quatro anos para viajar de Proxima Centauri até o Sol. Ao longo do ano, a Terra muda de posição e a estrela parece se deslocar em relação ao fundo do céu. Esse pequeno desvio, chamado paralaxe, revela a distância.',
+      'Light takes just over four years to travel from Proxima Centauri to the Sun. As Earth moves around its orbit, the star appears to shift against the background sky. This tiny shift, called parallax, reveals the distance.',
+    ],
+    measure: ['≈ 4,25 anos-luz', '≈ 4.25 light-years'],
+    subject: ['Distância do Sol a Proxima Centauri', 'Distance from the Sun to Proxima Centauri'],
+    source: 'https://www.aanda.org/articles/aa/pdf/2023/02/aa44250-22.pdf#page=9',
+    plate: ['Diagrama de distância', 'Distance diagram'],
+    description: ['O esquema representa a separação entre o Sol e Proxima Centauri.', 'The diagram represents the separation between the Sun and Proxima Centauri.'],
+    credit: ['Diagrama da Escola · Distância pela paralaxe do Gaia, catálogo CNS5', 'School diagram · Distance from the Gaia parallax in the CNS5 catalogue'],
+  },
+  {
+    id: 'via-lactea',
+    anchor: 'via-lactea',
+    aliases: [],
+    lesson: 'um-disco-galactico-em-aneis',
+    nature: 'diagram',
+    meters: 100000 * lightYear,
+    name: ['Via Láctea', 'Milky Way'],
+    title: ['O disco de estrelas onde vivemos', 'The disc of stars we live in'],
+    story: [
+      'O Sol e Proxima Centauri fazem parte da Via Láctea. A faixa clara que vemos no céu é seu disco de estrelas visto de dentro. O disco tem cerca de 100 mil anos-luz de diâmetro e vai ficando mais tênue nas bordas.',
+      'The Sun and Proxima Centauri both belong to the Milky Way. The pale band we see in the night sky is its disc of stars seen from within. The disc is about 100,000 light-years across and gradually fades at its edges.',
+    ],
+    measure: ['≈ 100 mil anos-luz', '≈ 100,000 light-years'],
+    subject: ['Diâmetro aproximado do disco estelar', 'Approximate diameter of the stellar disc'],
+    source: 'https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html',
+    plate: ['Esquema do disco galáctico', 'Diagram of the galactic disc'],
+    description: ['O esquema representa o disco estelar da Via Láctea.', 'The diagram represents the stellar disc of the Milky Way.'],
+    credit: ['Diagrama da Escola · Escala do disco segundo a NASA', 'School diagram · Stellar disc scale from NASA'],
+  },
+  {
     id: 'galaxias',
+    anchor: 'ngc-1300',
+    aliases: ['galaxias'],
+    lesson: 'pesar-galaxias-com-orbitas',
+    nature: 'observation',
     meters: 110000 * lightYear,
-    name: ['Galáxias', 'Galaxies'],
+    name: ['NGC 1300', 'NGC 1300'],
     title: ['Braços de uma espiral', 'Arms of a spiral'],
     story: [
       'Procure a barra de estrelas no centro da espiral. Os braços começam nas suas pontas. O mosaico do Hubble mostra NGC 1300 e cobre cerca de 110 mil anos-luz de lado a lado.',
@@ -210,6 +303,10 @@ export const stops: Stop[] = [
   },
   {
     id: 'teia-cosmica',
+    anchor: 'teia-cosmica',
+    aliases: [],
+    lesson: 'crescimento-de-uma-sobredensidade',
+    nature: 'simulation',
     meters: 124 * mpc,
     name: ['Teia cósmica', 'Cosmic web'],
     title: ['Filamentos e vazios', 'Filaments and voids'],
@@ -219,31 +316,18 @@ export const stops: Stop[] = [
     ],
     measure: ['124 megaparsecs', '124 megaparsecs'],
     subject: ['Diâmetro comóvel da simulação', 'Comoving diameter of the simulation'],
-    source: 'https://doi.org/10.1038/nature13674',
+    source: 'https://www.giss.nasa.gov/staff/mway/cluster/zeldovich.pdf',
     plate: ['Simulação da distribuição de matéria', 'Simulated matter distribution'],
     credit: ['Simulação em Blender pela aproximação de Zel’dovich', 'Blender simulation using the Zel’dovich approximation'],
     description: ['Filamentos e nós formados por 60.610 partículas da simulação. A câmera separa três faixas de profundidade.', 'Filaments and nodes formed by 60,610 simulated particles. The camera separates three depth ranges.'],
     image: '/museu/teia-fundo.webp',
   },
   {
-    id: 'medidas',
-    meters: 147.09 * mpc,
-    name: ['Como medimos', 'How we measure'],
-    title: ['Como medimos o Universo', 'How we measure the Universe'],
-    story: [
-      'Ondas sonoras do Universo jovem deixaram uma separação preferida entre galáxias. O DESI DR2 mediu essa marca com mais de 14 milhões de galáxias e quasares. Seu tamanho aparente revela a distância quando conhecemos o comprimento da régua.',
-      'Sound waves in the young Universe left a preferred spacing between galaxies. DESI DR2 measured the pattern with more than 14 million galaxies and quasars. Its apparent size reveals distance once we know the length of the ruler.',
-    ],
-    measure: ['147,09 ± 0,26 Mpc', '147.09 ± 0.26 Mpc'],
-    subject: ['Régua acústica · Planck, ΛCDM plano', 'Acoustic ruler · Planck, flat ΛCDM'],
-    source: 'https://doi.org/10.1103/tr6y-kpc6',
-    plate: ['Mapa de posições de galáxias', 'Map of galaxy positions'],
-    description: ['Cada ponto marca uma galáxia observada pelo DESI. Os pontos se agrupam em faixas e deixam regiões mais vazias.', 'Each point marks a galaxy observed by DESI. The points cluster into strands with emptier regions between them.'],
-    credit: ['Mapa observacional de David Kirkby / DESI Collaboration', 'Observational map by David Kirkby / DESI Collaboration'],
-    image: '/museu/desi.webp',
-  },
-  {
     id: 'expansao',
+    anchor: 'expansao',
+    aliases: [],
+    lesson: 'inclinacao-do-diagrama-de-hubble',
+    nature: 'diagram',
     meters: (299792.458 / 67.36) * mpc,
     name: ['Expansão', 'Expansion'],
     title: ['A luz se estica', 'Light stretches'],
@@ -260,8 +344,12 @@ export const stops: Stop[] = [
   },
   {
     id: 'luz-fossil',
+    anchor: 'universo-observavel',
+    aliases: ['luz-fossil', 'horizonte-observavel'],
+    lesson: 'o-tamanho-do-horizonte',
+    nature: 'map',
     meters: 4.4e26,
-    name: ['Luz fóssil', 'Fossil light'],
+    name: ['Universo observável', 'Observable Universe'],
     title: ['O horizonte observável', 'The observable horizon'],
     story: [
       'O mapa do Planck mostra a luz que começou a viajar livremente quando o Universo tinha cerca de 380 mil anos. A expansão a trouxe às micro-ondas. A matéria que a espalhou está hoje a cerca de 45 bilhões de anos-luz. O horizonte observável fica um pouco além, a cerca de 46 bilhões de anos-luz.',
@@ -280,3 +368,32 @@ export const stops: Stop[] = [
     thumb: '/museu/fotografias/planck-cmb-thumb.webp',
   },
 ];
+
+export const final: Chapter = {
+  id: 'medidas',
+  anchor: 'como-medimos',
+  aliases: ['medidas', 'como-sabemos'],
+  lesson: 'degenerescencia-regua-e-hubble',
+  nature: 'map',
+  name: ['Como medimos', 'How we measure'],
+  title: ['Como sabemos tudo isso', 'How do we know all this?'],
+  story: [
+    'Ondas sonoras no Universo jovem deixaram uma distância característica entre galáxias. O DESI DR2 mediu essa régua em mais de 14 milhões de galáxias e quasares. Também podemos comparar o brilho de supernovas para medir distâncias. Quando calibramos essas explosões com estrelas próximas, a taxa de expansão de hoje sai maior do que a prevista a partir da luz fóssil no modelo cosmológico padrão. Essa diferença é a tensão de H₀.',
+    'Sound waves in the young Universe left a characteristic spacing between galaxies. DESI DR2 measured this ruler using over 14 million galaxies and quasars. We can also compare the brightness of supernovae to measure distances. Calibrating these explosions with nearby stars gives a higher expansion rate today than the standard cosmological model predicts from the oldest light. The difference is called the H₀ tension.',
+  ],
+  measure: ['147,09 ± 0,26 Mpc', '147.09 ± 0.26 Mpc'],
+  subject: ['Régua acústica · Planck, ΛCDM plano', 'Acoustic ruler · Planck, flat ΛCDM'],
+  source: 'https://doi.org/10.1103/tr6y-kpc6',
+  plate: ['Mapa de posições de galáxias', 'Map of galaxy positions'],
+  description: ['Cada ponto marca uma galáxia observada pelo DESI. Os pontos se agrupam em faixas e deixam regiões mais vazias.', 'Each point marks a galaxy observed by DESI. The points cluster into strands with emptier regions between them.'],
+  credit: ['Mapa observacional de David Kirkby / DESI Collaboration', 'Observational map by David Kirkby / DESI Collaboration'],
+  image: '/museu/desi.webp',
+};
+
+export const stations = journey;
+export const stops: Stop[] = [...micro, ...journey];
+
+export function findStop(anchor: string): Stop | undefined {
+  const key = anchor.replace(/^#/, '');
+  return stops.find((stop) => stop.anchor === key || stop.aliases.includes(key));
+}

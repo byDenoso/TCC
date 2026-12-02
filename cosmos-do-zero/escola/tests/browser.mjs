@@ -53,6 +53,9 @@ async function setRange(el, value) {
 const checks = [];
 try {
   await page('/');
+  assert.equal(await p.locator('#cosmos-museum').getAttribute('data-screen'),'opening');
+  await p.getByRole('link',{name:'Começar a viagem'}).click();
+  await p.waitForSelector('#cosmos-museum[data-station="humano"]');
   const scale=p.locator('#cosmos-zoom');
   await scale.press('Home');
   assert.equal(await p.locator('#cosmos-museum').getAttribute('data-station'),'proton');
@@ -60,21 +63,21 @@ try {
   assert.equal(await p.locator('#cosmos-museum').getAttribute('data-station'),'luz-fossil');
   await p.getByRole('button',{name:'EN',exact:true}).click();
   assert.equal(await p.locator('html').getAttribute('lang'),'en');
-  await p.getByRole('button',{name:'How we measure',exact:true}).click();
+  await p.locator('.mu-route-select').selectOption('como-medimos');
+  await p.waitForSelector('#cosmos-museum[data-screen="final"]');
   await p.getByRole('button',{name:'H₀ tension',exact:true}).click();
   assert(await p.getByText(/origin of the difference/i).isVisible());
   await p.getByRole('button',{name:'PT',exact:true}).click();
   await verifyExpansion(browser, base);
   checks.push('Bancada de Hubble, leitura sincronizada, comparação e movimento reduzido');
   await page('/programa/');
-  assert.match(await p.title(), /Escola de física, astronomia e cosmologia/);
+  assert.match(await p.title(), /Escola · Cosmos do Zero/);
   await p
     .locator('main img')
     .first()
     .evaluate((i) => i.decode());
   await p.screenshot({ path: artifacts + '/inicio-desktop.png' });
-  // a primeira estação da viagem leva à primeira aula do programa
-  await p.getByRole('link', { name: 'Quantos quilômetros cabem em um minuto de luz?', exact: true }).click();
+  await p.locator('.school-catalog .school-lesson').first().click();
   await p.waitForURL('**/aulas/**');
   const slug = new URL(p.url()).pathname.split('/')[2];
   assert((await p.locator('.katex').count()) > 0);
@@ -222,7 +225,7 @@ try {
   await page('/programa/');
   await p.screenshot({ path: artifacts + '/inicio-celular.png' });
   await p.getByRole('button', { name: 'Abrir menu' }).click();
-  await p.locator('#mobile-menu a').first().click();
+  await p.locator('#mobile-menu').getByRole('link', { name: 'Trilhas' }).click();
   assert.match(p.url(), /trilhas/);
   for (const width of [320, 360]) {
     await p.setViewportSize({ width, height: 800 });
@@ -231,7 +234,7 @@ try {
     const box = await menu.boundingBox();
     assert(box && box.x + box.width <= width && box.width >= 44 && box.height >= 44);
     await menu.click();
-    await p.locator('#mobile-menu a').first().click();
+    await p.locator('#mobile-menu').getByRole('link', { name: 'Trilhas' }).click();
     await p.waitForURL('**/trilhas/');
     await page('/aulas/entropia-fotons-e-neutrinos/');
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
@@ -296,7 +299,7 @@ try {
   await verifyPremium(browser, base);
   checks.push('Interface premium: bento, carregamento de imagens, movimento reduzido e quatro larguras');
   await verifyViagem(browser, base);
-  checks.push('Viagem guiada: nove estações, modelos sob demanda, pôster sem WebGL, navegação livre e sem JavaScript');
+  checks.push('Museu e Escola: catálogo, doze aulas, navegação sem JavaScript e links de retorno');
   await verifyMobileUsability(browser, base);
   checks.push('Usabilidade mobile: alvos de toque, leitura de gráficos, menu e largura');
   await verifySiteMotion(browser, base);

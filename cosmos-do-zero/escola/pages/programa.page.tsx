@@ -1,89 +1,70 @@
 import { Meta } from '../src/components/Frame';
-import Viagem, { useEstacaoSalva } from '../src/components/viagem/Viagem';
-import { atlasMedia, type AtlasId } from '../src/components/explorer/atlas-media';
-import { stations } from '../src/components/explorer/explorer-data';
 import { LevelCard } from '../src/components/Catalog';
 import { MetodoPesquisa } from '../src/components/pesquisa/MetodoPesquisa';
-function Continuar() {
-  const salva = useEstacaoSalva();
-  if (!salva) return null;
-  return (
-    <p className="editorial-continue">
-      Você parou em <a href={'#' + salva.id}>{salva.rotulo}</a>.
-    </p>
-  );
+import { journey } from '../src/components/museu/catalog';
+import { cards } from '../src/lib/content';
+import { levels } from '../src/lib/school';
+
+export function getStaticProps() {
+  const lessons = new Map(cards().map(lesson => [lesson.slug, lesson.title]));
+  const stations = journey.map(stop => {
+    const title = lessons.get(stop.lesson);
+    if (!title) throw new Error('Aula ausente para ' + stop.anchor);
+    return {
+      anchor: stop.anchor,
+      name: stop.name[0],
+      measure: stop.measure[0],
+      slug: stop.lesson,
+      title,
+    };
+  });
+  return { props: { stations } };
 }
-export default function Home() {
+
+type Station = ReturnType<typeof getStaticProps>['props']['stations'][number];
+
+export default function Program({ stations }: { stations: Station[] }) {
   return (
     <>
-      <Meta title="Cosmos · Escola de física, astronomia e cosmologia" />
-      <section className="wrap editorial-opening">
+      <Meta title="Escola" desc="Estude a física de cada estação do Museu. Escolha uma aula, aprofunde os cálculos e experimente os laboratórios." />
+      <header className="wrap school-intro editorial-opening">
         <div>
-          <p className="kicker">Escola de ciências</p>
-          <h1>Cosmos</h1>
-          <p className="deck">Uma viagem em nove estações, da distância até a Lua à luz mais antiga do Universo. Em cada parada há uma relação física para testar e o caminho para as aulas e os laboratórios do programa.</p>
+          <h1>Escola</h1>
+          <p className="deck">Como medimos a distância de uma estrela? O que uma órbita revela sobre a massa de uma galáxia? Explore essas perguntas com as aulas e os laboratórios.</p>
           <div className="editorial-actions">
-            <a className="btn editorial-primary" href="#luz">Começar a viagem</a>
-            <a className="text-link" href="#programa">Ver o programa em seis níveis</a>
+            <a className="btn dark" href="#aulas-por-estacao">Aulas por estação</a>
+            <a className="text-link" href="#programa">Percursos de estudo</a>
           </div>
-          <Continuar />
-          <p>Dener Pereira · Cosmos</p>
         </div>
         <figure>
-          <img src="/museu/ngc1300.webp" alt="Galáxia espiral barrada NGC 1300 observada pelo Hubble, com barra central e braços espirais." width={6637} height={3787} fetchPriority="high" />
-          <figcaption><strong>NGC 1300</strong><p>Imagem observacional · Hubble · NASA, ESA e The Hubble Heritage Team (STScI/AURA). <a href="https://esahubble.org/images/opo0501a/">Imagem e legenda originais</a>.</p></figcaption>
+          <img src="/museu/ngc1300.webp" width="6637" height="3787" alt="A galáxia NGC 1300, com braços espirais partindo de uma barra brilhante." fetchPriority="high"/>
+          <figcaption>NGC 1300 · <a href="https://esahubble.org/images/opo0501a/">Telescópio Hubble / NASA e ESA</a></figcaption>
         </figure>
-      </section>
-      <Viagem />
-      <section className="wrap block" id="programa">
+      </header>
+      <section className="wrap school-lessons" aria-labelledby="aulas-por-estacao">
         <div className="section-title">
           <div>
-            <p className="kicker">Percursos de estudo</p>
-            <h2>Programa de estudos</h2>
+            <h2 id="aulas-por-estacao">Aulas por estação</h2>
+            <p>Escolha uma aula ou volte à mesma escala no Museu.</p>
           </div>
-          <a className="text-link" href="/trilhas/">
-            Ver todas as disciplinas
-          </a>
+        </div>
+        <ol className="school-catalog">
+          {stations.map(s => (
+            <li key={s.anchor} id={s.anchor} data-station={s.anchor}>
+              <div className="school-station-title"><h3>{s.name}</h3><span>{s.measure}</span></div>
+              <a className="school-lesson" href={'/aulas/' + s.slug + '/'}>{s.title}</a>
+              <a className="school-stop-link" href={'/#' + s.anchor} aria-label={'Ver ' + s.name + ' no Museu'}>Ver no Museu</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="wrap block" id="programa">
+        <div className="section-title">
+          <h2>Percursos de estudo</h2>
+          <a className="text-link" href="/trilhas/">Ver todas as disciplinas</a>
         </div>
         <div className="level-grid">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <LevelCard i={i} key={i} />
-          ))}
-        </div>
-      </section>
-      <section className="home-atlas">
-        <div className="wrap block">
-          <div className="section-title">
-            <div>
-              <p className="kicker">Atlas do Universo</p>
-              <h2>Atlas do Universo</h2>
-              <p>Escolha uma imagem para explorar o que muda de uma escala para a seguinte.</p>
-            </div>
-            <a className="text-link" href="/explorador/">Abrir o Explorador</a>
-          </div>
-          <div className="home-atlas-grid">
-            {stations.map((station) => {
-              const id = station.id as AtlasId;
-              const media = atlasMedia[id];
-              return (
-                <a href={'/explorador/#' + id} key={id} className={'home-atlas-card home-atlas-' + id}>
-                  <img
-                    src={id === 'solar' ? '/viagem/sistema-solar-1200.webp' : '/atlas/' + media.file}
-                    srcSet={id === 'solar' ? '/viagem/sistema-solar-1200.webp 1200w, /viagem/sistema-solar.webp 2400w' : undefined}
-                    sizes={id === 'solar' ? '(max-width: 470px) calc(100vw - 36px), (max-width: 800px) 46vw, 33vw' : undefined}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div>
-                    <h3>{station.short}</h3>
-                    <p>{media.invitation}</p>
-                    <small>{media.kind} · {media.credit}</small>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
+          {levels.map((level, i) => <LevelCard i={i} key={level.name} />)}
         </div>
       </section>
       <MetodoPesquisa />

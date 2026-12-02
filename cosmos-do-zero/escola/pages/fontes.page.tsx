@@ -4,6 +4,11 @@ import { Lead, Meta } from '../src/components/Frame';
 import { curriculum } from '../src/lib/content';
 import { labs } from '../src/lib/model';
 import { NEXO } from '../src/lib/school';
+import { final, journey, type ImageNature } from '../src/components/museu/catalog';
+
+const imageNature: Record<ImageNature, string> = {
+  observation: 'Observação', simulation: 'Simulação', diagram: 'Diagrama', map: 'Mapa de observações',
+};
 export function getStaticProps() {
   return {
     props: {
@@ -35,15 +40,26 @@ export default function Sources({ sources }: { sources: { name: string; url: str
           <a href="https://esahubble.org/images/heic0506a/">Imagem original</a> ·{' '}
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
         </p>
+        <h3>Pranchas do Museu</h3>
+        <ul>
+          {[...journey, final].map((stop) => (
+            <li key={stop.anchor}>
+              <a href={'/#' + stop.anchor}>{stop.name[0]}</a> · {imageNature[stop.nature]}.{' '}
+              {stop.archive ? <a href={stop.archive}>{stop.credit[0]}</a> : stop.credit[0]}
+              {stop.licence && <> · <a href={stop.licence.url}>{stop.licence.name}</a></>}
+            </li>
+          ))}
+        </ul>
+        <h3>Modelos interativos</h3>
         <p>
-          Os modelos 3D e os pôsteres da viagem da página inicial e os retratos dos planetas do
-          Explorador são gerados no Blender por um script do próprio Cosmos, a partir de mapas da NASA:
+          Os modelos 3D da viagem e os retratos dos planetas do
+          Explorador usam modelos em Blender e mapas da NASA:
           Blue Marble Next Generation (Terra), LROC (Lua), Hubble OPAL (Júpiter), MESSENGER (Mercúrio) e
           JPL/Caltech e USGS (demais planetas). Em Saturno, Urano e Netuno, as cores de cada latitude
           vêm desses mapas e as estrias finas são geradas. A galáxia, a teia cósmica (aproximação de
-          Zel’dovich), o disco do buraco negro e o mapa da radiação de fundo (campo sintético) são
-          modelos gerados, não observações. O buraco negro é desenhado por traçado de raios na
-          geometria de Schwarzschild.{' '}
+          Zel’dovich), o disco do buraco negro e a esfera de radiação de fundo são simulações.
+          O buraco negro usa traçado de raios na geometria de Schwarzschild. A comparação do Museu
+          inclui a <a href="https://www.eso.org/public/images/eso2208-eht-mwa/">reconstrução em rádio de Sagitário A* pelo EHT</a>.{' '}
           <a href="/viagem/manifest.json">Lista dos arquivos gerados</a>.
         </p>
         <p>

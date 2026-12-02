@@ -17,6 +17,7 @@ import {
   temperaturaCmb,
 } from './fisica';
 import { LUA_DISTANCIA_KM, PLANETAS_REFERENCIA, picoWienGHz } from '../../lib/astro-reference';
+import { saturnRingADiameter } from '../museu/catalog';
 
 export type Leitura = { rotulo: string; valor: string; unidade?: string };
 export type Controle = {
@@ -122,13 +123,13 @@ export const estacoes: Estacao[] = [
     rotulo: 'Saturno',
     titulo: 'Duas vezes por órbita, os anéis somem de perfil',
     texto: [
-      'Os anéis principais medem cerca de 270 mil km de diâmetro e, na maior parte, de dez metros a um quilômetro de espessura. O eixo de Saturno é inclinado 26,7°, então o ângulo com que a Terra vê o plano dos anéis muda ao longo dos 29,45 anos da órbita (período sideral de referência do JPL).',
+      'A borda externa do anel A fica a cerca de 274 mil km de diâmetro. O eixo de Saturno é inclinado 26,7°, então o ângulo com que a Terra vê o plano dos anéis muda ao longo dos 29,45 anos da órbita (período sideral de referência do JPL).',
       'Quando esse ângulo passa por zero, os anéis quase desaparecem num telescópio. Isso aconteceu em março de 2025 e volta a acontecer entre 2038 e 2039. Da Terra, o ângulo não passa de cerca de 27°; acima disso, só uma sonda vê.',
     ],
     controle: { rotulo: 'Inclinação do plano dos anéis', unidade: '°', min: 0, max: 90, passo: 0.5, inicial: 27 },
     leituras: (B) => [
       { rotulo: 'Eixo menor ÷ eixo maior', valor: formatar(razaoAneis(B)) },
-      { rotulo: 'Largura aparente do anel externo', valor: formatar(273000 * razaoAneis(B)), unidade: 'km' },
+      { rotulo: 'Eixo menor da borda externa do anel A', valor: formatar((saturnRingADiameter / 1000) * razaoAneis(B)), unidade: 'km' },
     ],
     nota: 'Cores das faixas tiradas do mapa da NASA/JPL-Caltech e ampliadas no Blender com estrias geradas; divisões finas dos anéis e iluminação ilustrativas.',
     aprofundar: [

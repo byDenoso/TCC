@@ -1,3 +1,4 @@
+import { stops, final } from '../../src/components/museu/catalog';
 import { Meta } from '../../src/components/Frame';
 import { Exercise, StudyTools, PublishedNote } from '../../src/components/Study';
 import { Plot } from '../../src/components/Plot';
@@ -14,18 +15,22 @@ export async function getStaticProps({ params }: { params: { slug: string } }) {
     i = all.findIndex((v) => v.meta.slug === params.slug),
     v = all[i];
   const ref = (j: number) => (all[j] ? { slug: all[j].meta.slug, title: all[j].meta.title } : null);
+  const chapter = [...stops, final].find(stop => stop.lesson === params.slug);
+  const museum = chapter ? { anchor: chapter.anchor, name: chapter.name[0] } : null;
   return {
-    props: { lesson: v.meta, html: await renderBody(v.body), prev: ref(i - 1), next: ref(i + 1) },
+    props: { museum, lesson: v.meta, html: await renderBody(v.body), prev: ref(i - 1), next: ref(i + 1) },
   };
 }
 type Ref = { slug: string; title: string } | null;
 export default function Article({
   lesson: l,
+  museum,
   html,
   prev,
   next,
 }: {
   lesson: Lesson;
+  museum: { anchor: string; name: string } | null;
   html: string;
   prev: Ref;
   next: Ref;
@@ -46,6 +51,7 @@ export default function Article({
             </span>
             <h1>{l.title}</h1>
             <p className="deck">{l.objective}</p>
+            {museum && <a className="school-museum-return" href={'/#' + museum.anchor}>Ver {museum.name} no Museu</a>}
           </header>
           <LessonScene lesson={l} />
           <StudyTools slug={l.slug} />
