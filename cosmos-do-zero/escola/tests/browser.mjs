@@ -53,6 +53,27 @@ async function setRange(el, value) {
 const checks = [];
 try {
   await page('/');
+  const guide = p.locator('#cosmos-guia');
+  assert.equal(await guide.locator('.gx-scene').count(), 11, 'Onze paradas no guia');
+  await p.getByRole('link', { name: 'Começar pela Lua' }).click();
+  const fit = p.getByRole('button', { name: 'Encaixar os planetas' });
+  await fit.click();
+  assert.equal(await p.locator('.gx-terralua').getAttribute('data-filled'), 'true');
+  const earth = p.getByRole('slider', { name: /Terra, desenhada em escala/ });
+  await earth.focus();
+  await earth.press('Enter');
+  assert.equal(await earth.getAttribute('aria-valuetext'), 'sobre uma mancha solar');
+  const lamp = p.locator('#como-medimos input[type=range]');
+  await setRange(lamp, 630);
+  assert.equal(await p.locator('.gx-lampadas').getAttribute('data-matched'), 'true');
+  await p.getByRole('button', { name: 'EN', exact: true }).click();
+  assert.equal(await guide.getAttribute('lang'), 'en');
+  await p.getByRole('heading', { name: 'The Universe, without formulas' }).waitFor();
+  await p.getByRole('button', { name: 'PT', exact: true }).click();
+  await p.goto(base + '/#proton', { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => location.hash === '#como-medimos');
+  checks.push('Guia: onze paradas, planetas no vão, Terra na mancha solar, lâmpadas, idioma e links antigos');
+  await page('/escala/');
   assert.equal(await p.locator('#cosmos-museum').getAttribute('data-screen'),'opening');
   await p.getByRole('link',{name:'Começar a viagem'}).click();
   await p.waitForSelector('#cosmos-museum[data-station="humano"]');
