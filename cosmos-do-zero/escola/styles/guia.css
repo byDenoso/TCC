@@ -395,6 +395,12 @@ html:has(#cosmos-guia) {
 }
 
 /* Terra e Lua */
+.gx-terralua .gx-svg-label {
+  paint-order: stroke;
+  stroke: #101214;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
 .gx-gapline {
   stroke: #ffffff2e;
   stroke-width: 1.5;

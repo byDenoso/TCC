@@ -63,13 +63,16 @@ export default function Expansao({ lang }: { lang: Lang }) {
   const h = list[home];
   // a casa fica parada; o resto se afasta dela
   const pos = list.map((g) => ({ x: h.x + (g.x - h.x) * a, y: h.y + (g.y - h.y) * a }));
-  // galáxia mais distante dentro do quadro para a onda de luz
+  // a onda vem da galáxia mais distante que continua no quadro quando as distâncias dobram
   const far = useMemo(() => {
     let best = -1;
     let dist = 0;
     list.forEach((g, i) => {
       const d = Math.hypot(g.x - h.x, g.y - h.y);
-      if (i !== home && d > dist && d < 330) {
+      const ex = h.x + (g.x - h.x) * A_MAX;
+      const ey = h.y + (g.y - h.y) * A_MAX;
+      const stays = ex > 30 && ex < W - 30 && ey > 30 && ey < H - 30;
+      if (i !== home && stays && d > dist) {
         best = i;
         dist = d;
       }

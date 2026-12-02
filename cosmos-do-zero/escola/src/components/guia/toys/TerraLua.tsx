@@ -67,8 +67,6 @@ export default function TerraLua({ lang }: { lang: Lang }) {
         <line x1={earthR * 2 + 4} x2={moonCx - 8} y1={CY} y2={CY} className="gx-gapline" />
         <Body cx={earthR} d={EARTH} img="/atlas/terra.webp" disc={0.785} id="terra" />
         <circle cx={moonCx} cy={CY} r={(MOON * U) / 2} fill="#c9c6bf" />
-        <text x={earthR} y={CY - 40} textAnchor="start" className="gx-svg-label">{lang ? 'Earth' : 'Terra'}</text>
-        <text x={moonCx} y={CY - 40} textAnchor="end" className="gx-svg-label">{lang ? 'Moon' : 'Lua'}</text>
         {placed.map((p, i) => (
           <g
             key={p.id}
@@ -78,6 +76,8 @@ export default function TerraLua({ lang }: { lang: Lang }) {
             <Body cx={p.cx} d={p.d} img={p.img} disc={p.disc} ringed={p.ringed} id={p.id} />
           </g>
         ))}
+        <text x={earthR} y={CY - 40} textAnchor="start" className="gx-svg-label">{lang ? 'Earth' : 'Terra'}</text>
+        <text x={moonCx} y={CY - 40} textAnchor="end" className="gx-svg-label">{lang ? 'Moon' : 'Lua'}</text>
       </svg>
       <ol className="gx-legend" aria-hidden={!filled}>
         {placed.map((p, i) => (
