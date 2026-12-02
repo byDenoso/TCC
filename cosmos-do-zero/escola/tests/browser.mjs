@@ -58,9 +58,11 @@ try {
   await p.waitForSelector('#cosmos-museum[data-station="humano"]');
   const scale=p.locator('#cosmos-zoom');
   await scale.press('Home');
-  assert.equal(await p.locator('#cosmos-museum').getAttribute('data-station'),'proton');
+  assert.equal(await scale.inputValue(),await scale.getAttribute('min'));
+  await p.waitForSelector('#cosmos-museum[data-station="proton"]');
   await scale.press('End');
-  assert.equal(await p.locator('#cosmos-museum').getAttribute('data-station'),'luz-fossil');
+  assert(Math.abs(Number(await scale.inputValue()) - Number(await scale.getAttribute('max'))) < 1e-12);
+  await p.waitForSelector('#cosmos-museum[data-station="luz-fossil"]');
   await p.getByRole('button',{name:'EN',exact:true}).click();
   assert.equal(await p.locator('html').getAttribute('lang'),'en');
   await p.locator('.mu-route-select').selectOption('como-medimos');

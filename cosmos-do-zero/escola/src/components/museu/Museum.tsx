@@ -643,7 +643,7 @@ export default function Museum() {
   const [lang, setLang] = useState<Language>(0);
   const [view, setView] = useState<View>('opening');
   const [visit, setVisit] = useState(0);
-  const focusOnVisit = useRef(false);
+  const navigationFocus = useRef<Element | null>(null);
   const [activeId, setActiveId] = useState(journey[0].id);
   const motion = useMuseumMotion();
   const txt = (pt: string, en: string) => (lang ? en : pt);
@@ -668,7 +668,7 @@ export default function Museum() {
         setVisit((n) => n + 1);
         setActiveId(stop.id);
       }
-      focusOnVisit.current = Boolean(event);
+      navigationFocus.current = event ? document.activeElement : null;
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
     locate();
@@ -676,13 +676,11 @@ export default function Museum() {
     return () => window.removeEventListener('hashchange', locate);
   }, []);
   useEffect(() => {
-    if (!focusOnVisit.current) return;
-    focusOnVisit.current = false;
-    const frame = requestAnimationFrame(() => {
-      const heading = document.getElementById(view === 'opening' ? 'opening-title' : 'station-title');
-      heading?.focus({ preventScroll: true });
-    });
-    return () => cancelAnimationFrame(frame);
+    const previous = navigationFocus.current;
+    navigationFocus.current = null;
+    if (previous && (document.activeElement === previous || document.activeElement === document.body)) {
+      document.getElementById(view === 'opening' ? 'opening-title' : 'station-title')?.focus({preventScroll: true});
+    }
   }, [view, visit]);
   useEffect(() => {
     document.documentElement.lang = lang ? 'en' : 'pt-BR';
