@@ -698,7 +698,7 @@ html:has(#cosmos-guia) {
   transform: translateX(-50%);
   background: none;
   border: none;
-  color: #707270;
+  color: var(--g-muted);
   font-size: 0.68rem;
   padding: 0.3rem 0;
   cursor: pointer;
