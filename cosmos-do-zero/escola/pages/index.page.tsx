@@ -1,1 +1,1 @@
-export { default } from '../src/components/museu/Museum';
+export { default } from '../src/components/guia/Guia';

@@ -1,0 +1,205 @@
+import { useEffect, useState, type ComponentType } from 'react';
+import dynamic from 'next/dynamic';
+import Head from 'next/head';
+import CosmosHeader from '../CosmosHeader';
+import { acts, scenes, ui, type SceneId } from './copy';
+import type { Lang } from './shared';
+
+const box = (ratio: string) =>
+  function Placeholder() {
+    return <div className="gx-toy-loading" style={{ aspectRatio: ratio }} aria-hidden="true" />;
+  };
+
+// Cada brinquedo é carregado só no navegador; o texto da página chega pronto no HTML.
+const toys: Record<SceneId, ComponentType<{ lang: Lang }>> = {
+  'terra-lua': dynamic(() => import('./toys/TerraLua'), { ssr: false, loading: box('1012 / 470') }),
+  sol: dynamic(() => import('./toys/Sol'), { ssr: false, loading: box('1 / 1') }),
+  'luz-do-sol': dynamic(() => import('./toys/LuzDoSol'), { ssr: false, loading: box('1000 / 400') }),
+  'sistema-solar': dynamic(() => import('./toys/RaioDeLuz'), { ssr: false, loading: box('16 / 7') }),
+  'proxima-centauri': dynamic(() => import('./toys/Moeda'), { ssr: false, loading: box('16 / 9') }),
+  'buraco-negro': dynamic(() => import('./toys/BuracoNegro'), { ssr: false, loading: box('16 / 9') }),
+  'via-lactea': dynamic(() => import('./toys/ViaLactea'), { ssr: false, loading: box('1536 / 876') }),
+  'teia-cosmica': dynamic(() => import('./toys/Teia'), { ssr: false, loading: box('16 / 9') }),
+  expansao: dynamic(() => import('./toys/Expansao'), { ssr: false, loading: box('1000 / 560') }),
+  'luz-fossil': dynamic(() => import('./toys/OlharLonge'), { ssr: false, loading: box('16 / 9') }),
+  'como-medimos': dynamic(() => import('./toys/Lampadas'), { ssr: false, loading: box('16 / 8') }),
+};
+
+function useActiveScene() {
+  const [active, setActive] = useState<string>('');
+  useEffect(() => {
+    const els = scenes.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return active;
+}
+
+export default function Guia() {
+  const [lang, setLang] = useState<Lang>(0);
+  const active = useActiveScene();
+  const t = (pair: [string, string]) => pair[lang];
+
+  useEffect(() => {
+    document.documentElement.dataset.ready = 'true';
+    try {
+      if (localStorage.getItem('cosmos-museum-lang') === 'en') setLang(1);
+    } catch {}
+    // Endereços antigos do museu (#voce, #sol, #buraco-negro…) caem na parada mais próxima.
+    function follow() {
+      const hash = decodeURIComponent(location.hash.slice(1));
+      if (!hash) return;
+      if (hash === 'programa') {
+        location.replace('/programa/#programa');
+        return;
+      }
+      const scene = scenes.find((s) => s.id === hash || s.aliases.includes(hash));
+      if (scene && scene.id !== hash) {
+        history.replaceState(null, '', '#' + scene.id);
+        document.getElementById(scene.id)?.scrollIntoView();
+      }
+    }
+    follow();
+    window.addEventListener('hashchange', follow);
+    return () => window.removeEventListener('hashchange', follow);
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang ? 'en' : 'pt-BR';
+  }, [lang]);
+  function switchLang(next: Lang) {
+    setLang(next);
+    try {
+      localStorage.setItem('cosmos-museum-lang', next ? 'en' : 'pt');
+    } catch {}
+  }
+
+  return (
+    <div id="cosmos-guia" lang={lang ? 'en' : 'pt-BR'}>
+      <Head>
+        <title>{t(ui.title)}</title>
+        <meta name="description" content={t(ui.description)} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#08090a" />
+        <link rel="icon" href="/simbolo.svg" />
+        <link rel="canonical" href="https://cosmos.denerpereira.com.br/" />
+      </Head>
+      <a href="#guia-main" className="gx-skip">
+        {t(ui.skip)}
+      </a>
+      <CosmosHeader section="museum" lang={lang} onLanguageChange={switchLang} />
+
+      <nav className="gx-rail" aria-label={lang ? 'Stops on the journey' : 'Paradas da viagem'}>
+        <ol>
+          {scenes.map((s) => (
+            <li key={s.id}>
+              <a href={'#' + s.id} aria-current={active === s.id ? 'step' : undefined}>
+                <span>{t(s.short)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <main id="guia-main" className="gx-main">
+        <section className="gx-hero" aria-labelledby="gx-hero-title">
+          <div className="gx-hero-copy">
+            <p className="gx-kicker">{t(ui.kicker)}</p>
+            <h1 id="gx-hero-title">{t(ui.heroTitle)}</h1>
+            <p className="gx-hero-lead">{t(ui.heroLead)}</p>
+            <a className="gx-btn gx-btn-big" href={'#' + scenes[0].id}>
+              {t(ui.start)} <span aria-hidden="true">↓</span>
+            </a>
+            <ol className="gx-acts">
+              {acts.map((a) => (
+                <li key={a.id}>
+                  <a href={'#' + scenes.find((s) => s.act === a.id)!.id}>{t(a.name)}</a>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <figure className="gx-hero-art">
+            <img
+              src="/museu/fotografias/luz-608.webp"
+              srcSet="/museu/fotografias/luz-608.webp 608w, /museu/fotografias/luz.webp 1536w"
+              sizes="(max-width: 800px) 80vw, 520px"
+              width={1536}
+              height={1536}
+              alt={lang ? 'The Moon passing in front of Earth, photographed from deep space.' : 'A Lua passando na frente da Terra, fotografada do espaço profundo.'}
+              fetchPriority="high"
+            />
+            <figcaption>
+              <a href="https://epic.gsfc.nasa.gov/galleries/2015/lunar_transit">DSCOVR/EPIC · NASA/NOAA</a>
+            </figcaption>
+          </figure>
+        </section>
+
+        {scenes.map((s, i) => {
+          const Toy = toys[s.id];
+          const act = acts.find((a) => a.id === s.act)!;
+          const firstOfAct = i === 0 || scenes[i - 1].act !== s.act;
+          const next = scenes[i + 1];
+          return (
+            <section key={s.id} id={s.id} className="gx-scene" aria-labelledby={s.id + '-q'} data-act={s.act}>
+              {firstOfAct && (
+                <p className="gx-act-title">
+                  <span>{t(act.name)}</span>
+                </p>
+              )}
+              <div className="gx-scene-grid">
+                <header className="gx-scene-head">
+                  <p className="gx-stop">{t(s.short)}</p>
+                  <h2 id={s.id + '-q'}>{t(s.question)}</h2>
+                  <p className="gx-lead">{t(s.lead)}</p>
+                </header>
+                <div className="gx-stagewrap">
+                  <Toy lang={lang} />
+                </div>
+                <aside className="gx-idea">
+                  <h3>{t(ui.idea)}</h3>
+                  <p>{t(s.takeaway)}</p>
+                  {s.credit && (
+                    <p className="gx-credit">
+                      {s.credit.href ? <a href={s.credit.href}>{t(s.credit.text)}</a> : t(s.credit.text)}
+                    </p>
+                  )}
+                </aside>
+              </div>
+              {next && (
+                <a className="gx-next" href={'#' + next.id}>
+                  <span>{t(ui.next)}</span> {t(next.short)} <span aria-hidden="true">↓</span>
+                </a>
+              )}
+            </section>
+          );
+        })}
+
+        <section className="gx-end" aria-labelledby="gx-end-title">
+          <h2 id="gx-end-title">{t(ui.endTitle)}</h2>
+          <p>{t(ui.endLead)}</p>
+          <div className="gx-end-links">
+            <a className="gx-btn" href="#guia-main" onClick={() => window.scrollTo({ top: 0 })}>
+              {t(ui.endAgain)}
+            </a>
+            <a className="gx-btn gx-btn-quiet" href="/programa/">
+              {t(ui.endSchool)}
+            </a>
+            <a className="gx-link" href="/fontes/">
+              {t(ui.endSources)}
+            </a>
+          </div>
+        </section>
+      </main>
+      <footer className="gx-footer">
+        <span>Cosmos do Zero · Dener Pereira</span>
+        <a href="/escala/">{lang ? 'The scale of the Universe, with measurements' : 'A régua do Universo, com medidas'}</a>
+        <a href="/fontes/">{t(ui.endSources)}</a>
+      </footer>
+    </div>
+  );
+}

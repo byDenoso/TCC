@@ -27,8 +27,9 @@ type Props = {
 };
 
 const destinations = [
-  ['/', 'Museu', 'Museum'],
+  ['/', 'Guia', 'Guide'],
   ['/programa/', 'Escola', 'School (PT)'],
+  ['/escala/', 'Régua do Universo', 'Scale of the Universe'],
   ['/trilhas/', 'Trilhas', 'Courses (PT)'],
   ['/laboratorios/', 'Laboratórios', 'Labs (PT)'],
   ['/explorador/', 'Explorador', 'Explorer (PT)'],
@@ -68,7 +69,7 @@ export default function CosmosHeader({ section, lang = 0, onLanguageChange, chil
         <nav className="cz-primary" aria-label={lang ? 'Primary navigation' : 'Navegação principal'}>
           {destinations.slice(0, 2).map(([url, pt, en]) => (
             <a key={url} href={url} aria-current={path === url ? 'page' : undefined}
-              data-active={(section === 'museum') === (url === '/')}>{lang ? en : pt}</a>
+              data-active={url === '/' ? path === '/' : section === 'school'}>{lang ? en : pt}</a>
           ))}
           {children}
         </nav>

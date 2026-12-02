@@ -864,7 +864,7 @@ export default function Museum() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#08090a" />
         <link rel="icon" href="/simbolo.svg" />
-        <link rel="canonical" href="https://cosmos.denerpereira.com.br/" />
+        <link rel="canonical" href="https://cosmos.denerpereira.com.br/escala/" />
       </Head>
 
       <a href="#museum-main" className="mu-skip">

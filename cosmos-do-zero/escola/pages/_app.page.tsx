@@ -11,9 +11,10 @@ import '../styles/identidade.css';
 import '../styles/motion.css';
 import '../styles/museum.css';
 import '../styles/cosmos-shell.css';
+import '../styles/guia.css';
 import { Frame } from '../src/components/Frame';
 export default function App({ Component, pageProps, router }: AppProps) {
-  if (router.pathname === '/') return <Component {...pageProps} />;
+  if (router.pathname === '/' || router.pathname === '/escala') return <Component {...pageProps} />;
   return (
     <Frame>
       <Component {...pageProps} />
