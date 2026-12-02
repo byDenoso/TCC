@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <pattern id="blocks" width="55" height="43" patternUnits="userSpaceOnUse" patternTransform="rotate(-13)">
+      <rect x="3" y="3" width="48" height="36" rx="4" fill="#292d34"/>
+      <path d="M11 11h9v9h-9zm14 0h18v8H25zm-14 13h31v8H11z" fill="#383c43"/>
+    </pattern>
+    <pattern id="parks" width="160" height="126" patternUnits="userSpaceOnUse" patternTransform="rotate(-13)">
+      <rect x="7" y="12" width="41" height="29" rx="3" fill="#2e423b"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="480" fill="#181b20"/>
+  <rect width="800" height="480" fill="url(#blocks)"/>
+  <rect width="800" height="480" fill="url(#parks)"/>
+  <path d="M-8 352Q140 337 212 283T422 226 603 176 830 108" stroke="#171d23" stroke-width="42"/>
+  <path d="M-8 352Q140 337 212 283T422 226 603 176 830 108" stroke="#355868" stroke-width="31"/>
+  <path d="m222 208 22 100m298-144 35 95" stroke="#777b7a" stroke-width="7"/>
+  <path d="m132 315 499-155" stroke="#171717" stroke-width="8"/>
+  <path d="m132 315 499-155" stroke="#ffe1a7" stroke-width="3"/>
+  <g fill="#171717" stroke="#ffe1a7" stroke-width="3"><circle cx="132" cy="315" r="8"/><circle cx="631" cy="160" r="8"/></g>
+  <g font-family="sans-serif" fill="#fff1d6" text-anchor="middle">
+    <rect x="353" y="207" width="72" height="34" rx="8" fill="#151518"/><text x="389" y="230" font-size="19">10 km</text>
+    <text x="132" y="344" font-size="17">A</text><text x="631" y="141" font-size="17">B</text>
+  </g>
+</svg>

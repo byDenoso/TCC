@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <radialGradient id="light"><stop stop-color="#fff4d7"/><stop offset=".1" stop-color="#ffd07c"/><stop offset="1" stop-color="#efae6b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="field" x2="1" y2=".15"><stop stop-color="#fff1cf" stop-opacity=".34"/><stop offset="1" stop-color="#efbe84" stop-opacity=".06"/></linearGradient>
+    <pattern id="ticks" width="48" height="20" patternUnits="userSpaceOnUse" x="105" y="310"><path d="M0 0v12" stroke="#a5a7ab" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="800" height="480" fill="#101317"/>
+  <path d="M105 213 680 92q25 121 0 242Z" fill="url(#field)"/>
+  <g stroke="#d0ac7b" stroke-width="2">
+    <path d="M248 183q6 30 0 60" opacity=".4"/><path d="M392 153q12 60 0 120" opacity=".5"/>
+    <path d="M536 122q19 91 0 182" opacity=".7"/><path d="M680 92q25 121 0 242"/>
+  </g>
+  <circle cx="105" cy="213" r="36" fill="url(#light)"/><circle cx="105" cy="213" r="3.5" fill="#fff3cc"/>
+  <path d="M105 310h576" stroke="#c3c5ca"/><rect x="105" y="310" width="577" height="20" fill="url(#ticks)"/>
+  <g fill="#e4e4e4" font-family="sans-serif" text-anchor="middle" font-size="17"><text x="105" y="352">0</text><text x="249" y="352">¼</text><text x="393" y="352">½</text><text x="537" y="352">¾</text><text x="681" y="352">1</text></g>
+</svg>

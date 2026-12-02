@@ -10,12 +10,12 @@ export function Opening({ lang }: { lang: Language }) {
       <div className="mu-opening-copy">
         <p className="mu-kicker">{lang ? 'Interactive museum' : 'Museu interativo'}</p>
         <h1 id="opening-title" tabIndex={-1}>
-          {lang ? 'From you to the edge of the observable Universe' : 'De você ao horizonte do Universo'}
+          {lang ? 'From a proton to the cosmic horizon' : 'Do próton ao horizonte do Universo'}
         </h1>
         <p>
           {lang
-            ? 'Start at a human height. Travel through the Solar System, nearby stars and galaxies until you reach the oldest light we can see.'
-            : 'Comece à altura de uma pessoa. Atravesse o Sistema Solar, as estrelas vizinhas e as galáxias até chegar à luz mais antiga que podemos ver.'}
+            ? 'Start at your own height. Scroll down towards the stars and galaxies, or up towards cells, atoms and protons.'
+            : 'Comece à sua altura. Role para baixo em direção às estrelas e galáxias, ou para cima em direção às células, aos átomos e aos prótons.'}
         </p>
         <a className="mu-primary-action" href={'#' + journey[0].anchor}>
           {lang ? 'Start the journey' : 'Começar a viagem'} <span aria-hidden="true">→</span>
@@ -146,24 +146,25 @@ export function JourneyProgress({ stop, lang }: { stop: Stop; lang: Language }) 
   );
 }
 
-export function Finale({ lang }: { lang: Language }) {
+export function Finale({ lang, embedded = false }: { lang: Language; embedded?: boolean }) {
   return (
     <div className="mu-finale">
       <div className="mu-finale-top">
         <a href={'#' + journey[journey.length - 1].anchor}>
           {lang ? '← Back to fossil light' : '← Voltar à luz fóssil'}
         </a>
-        <RouteMenu lang={lang} value={final.anchor} />
+        {!embedded && <RouteMenu lang={lang} value={final.anchor} />}
       </div>
       <p className="mu-kicker">{lang ? 'Final chapter' : 'Capítulo final'}</p>
-      <h1 id="station-title" tabIndex={-1}>
+      <h2 id={embedded ? 'mu-ending-heading' : 'station-title'} tabIndex={-1}>
         {final.title[lang]}
-      </h1>
+      </h2>
       <p className="mu-story">{final.story[lang]}</p>
+      <p className="mu-human-comparison">{final.comparison[lang]}</p>
       {final.image && (
         <figure className="mu-final-map">
           <div>
-            <img src={final.image} width="1120" height="433" alt={final.description?.[lang]} />
+            <img loading="lazy" src={final.image} width="1120" height="433" alt={final.description?.[lang]} />
             <span className="mu-nature">{lang ? 'Observation' : 'Observação'}</span>
           </div>
           <figcaption>
@@ -173,6 +174,9 @@ export function Finale({ lang }: { lang: Language }) {
         </figure>
       )}
       <Measurement lang={lang} />
+      <p className="mu-open-question">
+        {lang ? 'Is the Universe accelerating as we thought?' : 'O Universo acelera como pensávamos?'}
+      </p>
       <div className="mu-finale-links">
         <a className="mu-primary-action" href={'/aulas/' + final.lesson + '/'}>
           {lang ? 'Study this lesson (PT)' : 'Aprofundar na aula'} <span aria-hidden="true">→</span>

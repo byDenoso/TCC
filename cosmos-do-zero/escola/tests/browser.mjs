@@ -301,7 +301,7 @@ try {
   await verifyPremium(browser, base);
   checks.push('Interface premium: bento, carregamento de imagens, movimento reduzido e quatro larguras');
   await verifyViagem(browser, base);
-  checks.push('Museu e Escola: catálogo, doze aulas, navegação sem JavaScript e links de retorno');
+  checks.push('Museu e Escola: catálogo, aulas correspondentes, navegação sem JavaScript e links de retorno');
   await verifyMobileUsability(browser, base);
   checks.push('Usabilidade mobile: alvos de toque, leitura de gráficos, menu e largura');
   await verifySiteMotion(browser, base);

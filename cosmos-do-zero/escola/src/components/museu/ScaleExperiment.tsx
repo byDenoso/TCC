@@ -14,6 +14,9 @@ const proximaYears = meters('proxima-centauri') / lightYear;
 const discYears = meters('via-lactea') / lightYear;
 const mint = '#adf1d8', amber = '#ffc786', muted = '#728a87';
 const controls: Record<string, Control> = {
+  cidade: { min: 2, max: 10, step: .5, start: 5, label: ['Velocidade da caminhada (km/h)', 'Walking speed (km/h)'] },
+  terra: { min: 15, max: 180, step: 15, start: 90, label: ['Ângulo percorrido sobre o globo (°)', 'Angle travelled around the globe (°)'] },
+  'ano-luz': { min: 1, max: 12, step: 1, start: 12, label: ['Meses de viagem da luz', 'Months of light travel'] },
   humano: { min: 50, max: 230, step: 1, start: Math.round(100 * meters('humano')), label: ['Altura da pessoa (cm)', 'Person’s height (cm)'] },
   celula: { min: 1, max: 15, step: 1, start: 5, label: ['Hemácias lado a lado', 'Red blood cells side by side'] },
   proton: { min: 1, max: 10, step: 1, start: 1, label: ['Comprimento (fm)', 'Length (fm)'] },
@@ -36,6 +39,39 @@ function Model({ id, lang, value, inputId }: { id: string; lang: Lang; value: nu
   const n = (x: number, digits = 3) => x.toLocaleString(pt ? 'pt-BR' : 'en-US', { maximumSignificantDigits: digits });
   let figure: ReactNode, result: string, caption: string;
   switch (id) {
+    case 'cidade': {
+      const km = meters('cidade') / 1000;
+      const minutes = km * 60 / value;
+      result = `${n(minutes)} min`;
+      caption = pt ? 'Tempo para cruzar dez quilômetros em linha reta, mantendo a velocidade escolhida. Cada quadrado representa um quilômetro de lado.' : 'Time to cross ten kilometres in a straight line at the chosen speed. Each square is one kilometre wide.';
+      figure = <>{Array.from({length: 10}, (_, i) => <rect key={i} x={28 + i * 30} y="49" width="30" height="30" fill="none" stroke={muted}/>)}
+        <path d="M28 64h300" stroke={mint} strokeWidth="2"/><circle cx="28" cy="64" r="4" fill={amber}/><circle cx="328" cy="64" r="4" fill={amber}/>
+        <text x="28" y="102">0 km</text><text x="328" y="102" textAnchor="end">10 km</text></>;
+      break;
+    }
+    case 'terra': {
+      const angle = value * Math.PI / 180;
+      const radiusKm = meters('terra') / 2000;
+      const endX = 178 + 44 * Math.cos(angle);
+      const endY = 65 - 44 * Math.sin(angle);
+      result = `≈ ${n(radiusKm * angle)} km`;
+      caption = pt ? 'A curva mede um arco na superfície de uma Terra esférica com raio de 6.371 km. A 180°, percorremos meia volta.' : 'The arc measures distance along a spherical Earth with radius 6,371 km. At 180°, you have travelled halfway around.';
+      figure = <><circle cx="178" cy="65" r="44" fill="#253946" stroke={muted}/>
+        <path d={`M222 65 A44 44 0 0 0 ${endX} ${endY}`} stroke={mint} strokeWidth="4" fill="none"/>
+        <path d={`M222 65 H178 L${endX} ${endY}`} stroke={amber} fill="none"/>
+        <text x="250" y="73">{value}°</text></>;
+      break;
+    }
+    case 'ano-luz': {
+      const km = meters('ano-luz') * value / 12000;
+      const x = 34 + 24 * value;
+      result = `≈ ${n(km / 1e9)} ${pt ? 'bilhões de km' : 'billion km'}`;
+      caption = pt ? 'Cada marca representa um doze avos do ano juliano de 365,25 dias. A luz avança a 299.792,458 km/s no vácuo.' : 'Each mark represents one twelfth of a 365.25-day Julian year. Light travels at 299,792.458 km/s in a vacuum.';
+      figure = <><path d="M34 68h288" stroke={muted}/>{Array.from({length: 13}, (_, i) => <path key={i} d={`M${34+i*24} 62v12`} stroke={muted}/>)}
+        <path d={`M34 68H${x}`} stroke={mint} strokeWidth="3"/><path d={`M${x-3} 49 q8 19 0 38`} stroke={amber} strokeWidth="3" fill="none"/>
+        <text x="34" y="104">0</text><text x="322" y="104" textAnchor="end">{pt ? '1 ano-luz' : '1 light-year'}</text></>;
+      break;
+    }
     case 'humano': {
       const height = 90 * value / 230;
       result = pt ? `≈ ${n(value * 10000 / cellMicrons)} diâmetros de hemácia` : `≈ ${n(value * 10000 / cellMicrons)} red blood cell diameters`;

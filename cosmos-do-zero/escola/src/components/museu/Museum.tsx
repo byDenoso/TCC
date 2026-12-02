@@ -1,4 +1,13 @@
-import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Component,
+  memo,
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import dynamic from 'next/dynamic';
 import Head from 'next/head';
 import CosmosHeader from '../CosmosHeader';
@@ -7,11 +16,30 @@ import { estacoes } from '../viagem/estacoes';
 import { stops, journey, micro, final, findStop, type Stop } from './catalog';
 import { Experiment } from './Experiment';
 import { useMuseumMotion, useStageCamera } from './StageMotion';
+import {
+  levels,
+  minimum as min,
+  maximum as max,
+  nearestLevel,
+  travelPixels,
+  useScaleScroll,
+} from './useScaleScroll';
+import AudioControls from './AudioControls';
 
 const Palco = dynamic(() => import('../viagem/Palco'), { ssr: false });
 const ScaleScene = dynamic(() => import('./ScaleScene'), { ssr: false });
 const ScaleExperiment = dynamic(() => import('./ScaleExperiment'));
-const scaleSceneIds = new Set(['humano', 'celula', 'atomo', 'proton', 'proxima-centauri', 'via-lactea']);
+const scaleSceneIds = new Set([
+  'humano',
+  'celula',
+  'atomo',
+  'proton',
+  'proxima-centauri',
+  'via-lactea',
+  'cidade',
+  'terra',
+  'ano-luz',
+]);
 
 class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => void }, { failed: boolean }> {
   state = { failed: false };
@@ -25,11 +53,8 @@ class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => vo
     return this.state.failed ? null : this.props.children;
   }
 }
-const levels = stops.map((s) => Math.log10(s.meters));
 const imageSizes = '(max-width: 800px) calc(100vw - 2rem), (max-width: 1536px) 62vw, 920px';
 const formats = [new Intl.NumberFormat('pt-BR'), new Intl.NumberFormat('en-US')];
-const min = -15,
-  max = levels[levels.length - 1];
 const initials = Object.fromEntries(estacoes.map((s) => [s.id, s.controle.inicial]));
 
 const power = (n: number) => String(n).replace(/[-0-9]/g, (c) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
@@ -96,6 +121,39 @@ function Micro({ stop, lang }: { stop: Stop; lang: 0 | 1 }) {
     </div>
   );
 }
+const ExhibitImage = memo(function ExhibitImage({ stop, priority }: { stop: Stop; priority: boolean }) {
+  const [loaded, setLoaded] = useState(false);
+  const full = stop.image!;
+  const hasPreview = Boolean(stop.thumb && stop.thumb !== full);
+  const medium = stop.id === 'saturno' ? '/museu/fotografias/saturno-832.webp 832w, ' : '';
+  return (
+    <>
+      {hasPreview && <img className="mu-preview-image" src={stop.thumb} alt="" draggable={false} />}
+      <img
+        src={full}
+        srcSet={
+          stop.width
+            ? `${full.replace('.webp', '-608.webp')} 608w, ${medium}${full} ${stop.width}w`
+            : undefined
+        }
+        sizes={stop.width ? imageSizes : undefined}
+        width={stop.width ?? 1200}
+        height={stop.height ?? 750}
+        alt=""
+        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
+        draggable={false}
+        style={hasPreview ? { opacity: loaded ? 1 : 0 } : undefined}
+        onLoad={hasPreview ? () => setLoaded(true) : undefined}
+      />
+    </>
+  );
+});
+const StationExperiment = memo(Experiment);
+const StationScaleExperiment = memo(ScaleExperiment);
+const Progress = memo(JourneyProgress);
+const NextStation = memo(ContinueJourney);
+const Epilogue = memo(Finale);
 function Artwork({ log, lang, stop }: { log: number; lang: 0 | 1; stop: Stop }) {
   let right = levels.findIndex((l) => l > log);
   if (right === -1) right = levels.length - 1;
@@ -110,10 +168,11 @@ function Artwork({ log, lang, stop }: { log: number; lang: 0 | 1; stop: Stop }) 
         {ids.map((i) => {
           const s = stops[i],
             alpha = left === right ? 1 : i === left ? 1 - fraction : fraction;
-          const middleSize = s.id === 'saturno' ? '/museu/fotografias/saturno-832.webp 832w, ' : '';
+
           return (
             <div
               className="mu-layer"
+              data-layer-id={s.id}
               key={s.id}
               style={{
                 opacity: alpha,
@@ -121,25 +180,7 @@ function Artwork({ log, lang, stop }: { log: number; lang: 0 | 1; stop: Stop }) 
                   'scale(' + Math.exp(Math.max(-0.65, Math.min(0.65, (levels[i] - log) * 0.18))) + ')',
               }}
             >
-              {s.image ? (
-                <img
-                  src={s.image}
-                  srcSet={
-                    s.width
-                      ? `${s.image.replace('.webp', '-608.webp')} 608w, ${middleSize}${s.image} ${s.width}w`
-                      : undefined
-                  }
-                  sizes={s.width ? imageSizes : undefined}
-                  width={s.width ?? 1200}
-                  height={s.height ?? 750}
-                  alt=""
-                  fetchPriority={s === stop ? 'high' : 'auto'}
-                  decoding="async"
-                  draggable={false}
-                />
-              ) : (
-                <Micro stop={s} lang={lang} />
-              )}
+              {s.image ? <ExhibitImage stop={s} priority={s === stop} /> : <Micro stop={s} lang={lang} />}
               {s.id === 'teia-cosmica' && (
                 <>
                   <img
@@ -167,6 +208,58 @@ function Artwork({ log, lang, stop }: { log: number; lang: 0 | 1; stop: Stop }) 
     </div>
   );
 }
+function HumanReference({ log, lang }: { log: number; lang: 0 | 1 }) {
+  // A 120 CSS-pixel reference span represents the currently selected length.
+  const pixels = (120 * journey[0].meters) / 10 ** log;
+  if (pixels < 1) {
+    const description = lang
+      ? 'You are 1.7 metres tall. At this scale your height would be smaller than one pixel.'
+      : 'Você tem 1,7 metro de altura. Nesta escala, sua altura ocuparia menos de um pixel.';
+    return (
+      <div className="mu-human-ref mu-human-point" role="img" aria-label={description} title={description}>
+        <i aria-hidden="true" />
+        <span>{lang ? 'You · 1.7 m' : 'Você · 1,7 m'}</span>
+      </div>
+    );
+  }
+  const oversize = pixels > 125;
+  return (
+    <div
+      className="mu-human-ref"
+      role="img"
+      aria-label={
+        oversize
+          ? lang
+            ? 'Your height exceeds this reference span.'
+            : 'Sua altura excede o comprimento de referência.'
+          : lang
+            ? 'Your height, 1.7 metres at the selected scale.'
+            : 'Sua altura, 1,7 metro na escala selecionada.'
+      }
+    >
+      <div className="mu-human-window">
+        {oversize ? (
+          <i />
+        ) : (
+          <svg height={pixels} viewBox="0 0 12 30" fill="currentColor">
+            <circle cx="6" cy="3" r="2.4" />
+            <path d="M4 7h4l3 9-1.6.6-2.2-6.2.5 8L8.7 29H7l-1-9-1 9H3.3l1-10.6.5-8-2.2 6.2-1.6-.6z" />
+          </svg>
+        )}
+      </div>
+      <span>
+        {oversize
+          ? lang
+            ? '1.7 m exceeds this span'
+            : '1,7 m excede esta escala'
+          : lang
+            ? 'You · 1.7 m'
+            : 'Você · 1,7 m'}
+      </span>
+    </div>
+  );
+}
+
 function MetricRuler({ log, lang }: { log: number; lang: 0 | 1 }) {
   const decade = Math.floor(log),
     phase = log - decade;
@@ -189,103 +282,55 @@ type Motion = ReturnType<typeof useMuseumMotion>;
 type View = 'opening' | 'final' | Stop;
 function Chapter({
   destinationStop,
+  showEnding,
   visit,
   lang,
   motion,
   onStation,
 }: {
   destinationStop: Stop;
+  showEnding: boolean;
   visit: number;
   lang: Language;
   motion: Motion;
   onStation: (id: string) => void;
 }) {
   const txt = (pt: string, en: string) => (lang ? en : pt);
-  const [log, setLog] = useState(levels[stops.indexOf(destinationStop)]);
+  const { track, ending, log, inEnding, move, save } = useScaleScroll(
+    stops.indexOf(destinationStop),
+    visit,
+    !motion.enabled,
+    showEnding,
+  );
   const [live, setLive] = useState(false);
-  const [freeZoom, setFreeZoom] = useState(false);
+  const [inspect, setInspect] = useState(false);
+  const reading = useRef<HTMLDivElement>(null);
   const [compare, setCompare] = useState(false);
   const [values, setValues] = useState(initials);
   const [glError, setGlError] = useState(false);
   const [ready, setReady] = useState<string | null>(null);
   const { stage, visible } = useStageCamera(motion.enabled, live || compare);
-  const enabledRef = useRef(motion.enabled);
-  const destination = useRef<number | null>(null);
-  const frame = useRef(0),
-    current = useRef(log);
-  const apply = useCallback((x: number) => {
-    const v = Math.max(min, Math.min(max, x));
-    current.current = v;
-    setLog(v);
-  }, []);
+  const nearest = nearestLevel(log);
+  const s = stops[nearest];
+  const onMotion = useRef(log);
+  function slide(value: number) {
+    move(value);
+  }
   useEffect(() => {
-    enabledRef.current = motion.enabled;
-    if (!motion.enabled && destination.current !== null) {
-      cancelAnimationFrame(frame.current);
-      apply(destination.current);
-      destination.current = null;
-    }
-  }, [motion.enabled, apply]);
-  const jump = useCallback(
-    (i: number, animate: boolean) => {
-      cancelAnimationFrame(frame.current);
-      setFreeZoom(false);
-      setCompare(false);
+    if (Math.abs(log - onMotion.current) > 0.04) {
       setLive(false);
-      setGlError(false);
-      const end = levels[i];
-      const start = current.current;
-      destination.current = null;
-      if (
-        start === end ||
-        !animate ||
-        !enabledRef.current ||
-        matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        apply(end);
-        return;
-      }
-      destination.current = end;
-      const begin = performance.now(),
-        duration = Math.min(950, 250 + Math.abs(end - start) * 32);
-      const draw = (now: number) => {
-        const t = Math.min(1, (now - begin) / duration);
-        apply(start + (end - start) * (t * t * (3 - 2 * t)));
-        if (t < 1) frame.current = requestAnimationFrame(draw);
-        else destination.current = null;
-      };
-      frame.current = requestAnimationFrame(draw);
-    },
-    [apply],
-  );
-
+      setCompare(false);
+      onMotion.current = log;
+    }
+  }, [log]);
   useEffect(() => {
-    jump(stops.indexOf(destinationStop), true);
-    return () => cancelAnimationFrame(frame.current);
-  }, [destinationStop, visit, jump]);
-  const nearest = levels.reduce(
-    (best, l, i) => (Math.abs(l - log) < Math.abs(levels[best] - log) ? i : best),
-    0,
-  );
-  const s = freeZoom ? stops[nearest] : destinationStop;
-  function slide(v: number) {
-    setFreeZoom(true);
-    destination.current = null;
-    cancelAnimationFrame(frame.current);
-    setCompare(false);
-    setLive(false);
+    setInspect(false);
     setGlError(false);
-    apply(v);
-  }
-  function saveScale() {
-    const ix = levels.reduce(
-      (best, length, i) =>
-        Math.abs(length - current.current) < Math.abs(levels[best] - current.current) ? i : best,
-      0,
-    );
-    history.replaceState(null, '', '#' + stops[ix].anchor);
-  }
-
+  }, [s.id]);
+  const changeExperiment = useCallback(
+    (v: number) => setValues((previous) => ({ ...previous, [s.id]: v })),
+    [s.id],
+  );
   const scene = estacoes.find((e) => e.id === s.id);
   const scaleScene = scaleSceneIds.has(s.id);
   const sceneReady = useCallback(() => setReady(s.id), [s.id]);
@@ -295,12 +340,21 @@ function Chapter({
   }, []);
   const experimentRef = useRef<HTMLElement>(null);
   function goExperiment() {
-    experimentRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
-    experimentRef.current
-      ?.querySelector<HTMLInputElement>('input[type=range]')
-      ?.focus({ preventScroll: true });
+    setInspect(true);
+    requestAnimationFrame(() => {
+      if (reading.current && experimentRef.current) {
+        const top =
+          experimentRef.current.getBoundingClientRect().top -
+          reading.current.getBoundingClientRect().top +
+          reading.current.scrollTop;
+        reading.current.scrollTo({ top: Math.max(0, top - 46), behavior: 'instant' });
+        experimentRef.current
+          .querySelector<HTMLInputElement>('input[type=range]')
+          ?.focus({ preventScroll: true });
+      }
+    });
   }
-  useEffect(() => onStation(s.id), [s.id, onStation]);
+  useEffect(() => onStation(inEnding ? final.anchor : s.id), [inEnding, s.id, onStation]);
   useEffect(() => {
     if (!live || ready === s.id) return;
     const timeout = window.setTimeout(() => {
@@ -333,308 +387,381 @@ function Chapter({
 
   return (
     <>
-      <JourneyProgress stop={s} lang={lang} />
-      <article className="mu-chapter" aria-labelledby="station-title">
-        <div className="mu-chapter-heading">
-          <div>
-            <h1 id="station-title" tabIndex={-1}>
-              {s.title[lang]}
-            </h1>
-            {s === journey[0] && (
-              <a className="mu-micro-link" href={'#' + micro[micro.length - 1].anchor}>
-                {txt('Explorar a trilha microscópica', 'Explore the microscopic trail')}{' '}
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M3 3l8 8M5 11h6V5" />
-                </svg>
-              </a>
-            )}
+      <div
+        ref={track}
+        className="mu-scroll-track"
+        style={{ '--mu-travel': travelPixels + 'px' } as CSSProperties}
+        data-angle={log}
+      >
+        <div className="mu-scroll-console" data-inspect={inspect}>
+          <div className="mu-rail-tools">
+            <Progress stop={s} lang={lang} />
+            <details className="mu-sound-panel">
+              <summary>{txt('Áudio', 'Audio')}</summary>
+              <AudioControls log={log} lang={lang} station={inEnding ? final : s} />
+            </details>
           </div>
-          <dl className="mu-fact">
-            <dt>{s.subject[lang]}</dt>
-            <dd>{s.measure[lang]}</dd>
-          </dl>
-        </div>
-        <figure className="mu-plate" data-comparison={compare}>
-          <div
-            ref={stage}
-            className="mu-figure"
-            data-active-view={s.id}
-            data-visible={visible}
-            data-live={live}
-          >
-            <div aria-hidden={(live && ready === s.id) || undefined}>
-              <Artwork log={log} lang={lang} stop={s} />
+          <article className="mu-chapter" aria-labelledby="station-title">
+            <div className="mu-chapter-heading">
+              <div>
+                <h1 id="station-title" tabIndex={-1}>
+                  {s.title[lang]}
+                </h1>
+                {s === journey[0] && (
+                  <a className="mu-micro-link" href={'#' + micro[micro.length - 1].anchor}>
+                    {txt('Explorar a trilha microscópica', 'Explore the microscopic trail')}{' '}
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 3l8 8M5 11h6V5" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+              <dl className="mu-fact">
+                <dt>{s.subject[lang]}</dt>
+                <dd>{s.measure[lang]}</dd>
+              </dl>
             </div>
-            <span className="mu-nature">
-              {live || compare
-                ? txt('Simulação', 'Simulation')
-                : s.nature === 'observation' || s.nature === 'map'
-                  ? txt('Observação', 'Observation')
-                  : s.nature === 'simulation'
+            <figure className="mu-plate" data-comparison={compare}>
+              <div
+                ref={stage}
+                className="mu-figure"
+                data-active-view={s.id}
+                data-visible={visible}
+                data-live={live}
+              >
+                <div aria-hidden={(live && ready === s.id) || undefined}>
+                  <Artwork log={log} lang={lang} stop={s} />
+                </div>
+                {!live && !compare && <HumanReference log={log} lang={lang} />}
+                <span className="mu-nature">
+                  {live || compare
                     ? txt('Simulação', 'Simulation')
-                    : txt('Diagrama', 'Diagram')}
-            </span>
-            {compare && (
-              <div className="mu-eht-plate">
-                <span className="mu-nature">{txt('Observação', 'Observation')}</span>
-                <img
-                  src="/museu/fotografias/sgr-a-eht.webp"
-                  width="920"
-                  height="920"
-                  alt={txt(
-                    'Um anel alaranjado envolve o centro escuro de Sagitário A* na reconstrução do EHT.',
-                    'An orange ring surrounds the dark centre of Sagittarius A* in the EHT reconstruction.',
+                    : s.nature === 'observation' || s.nature === 'map'
+                      ? txt('Observação', 'Observation')
+                      : s.nature === 'simulation'
+                        ? txt('Simulação', 'Simulation')
+                        : txt('Diagrama', 'Diagram')}
+                </span>
+                {compare && (
+                  <div className="mu-eht-plate">
+                    <span className="mu-nature">{txt('Observação', 'Observation')}</span>
+                    <img
+                      src="/museu/fotografias/sgr-a-eht.webp"
+                      width="920"
+                      height="920"
+                      alt={txt(
+                        'Um anel alaranjado envolve o centro escuro de Sagitário A* na reconstrução do EHT.',
+                        'An orange ring surrounds the dark centre of Sagittarius A* in the EHT reconstruction.',
+                      )}
+                    />
+                  </div>
+                )}
+                <div
+                  className="mu-camera-pad"
+                  role="group"
+                  tabIndex={motion.enabled && !live && !compare ? 0 : -1}
+                  aria-hidden={live || compare || undefined}
+                  aria-label={txt(
+                    'Mover a câmera. Use as setas ou arraste na horizontal. Início centraliza a vista.',
+                    'Move the camera. Use the arrow keys or drag horizontally. Home centres the view.',
                   )}
                 />
-              </div>
-            )}
-            <div
-              className="mu-camera-pad"
-              role="group"
-              tabIndex={motion.enabled && !live && !compare ? 0 : -1}
-              aria-hidden={live || compare || undefined}
-              aria-label={txt(
-                'Mover a câmera. Use as setas ou arraste na horizontal. Início centraliza a vista.',
-                'Move the camera. Use the arrow keys or drag horizontally. Home centres the view.',
-              )}
-            />
 
-            {live && (scene || scaleScene) && (
-              <div
-                className="mu-gl"
-                data-scene-ready={ready === s.id}
-                aria-label={txt('Modelo 3D de ', '3D model of ') + s.name[lang]}
-                role={scaleScene ? 'group' : 'img'}
-              >
-                <SceneBoundary onFailure={failScene}>
-                  {scene ? (
-                    <Palco
-                      id={s.id}
-                      valor={values[s.id]}
-                      movimento={motion.enabled && visible && ready === s.id}
-                      tracadoEstatico={s.id === 'buraco-negro'}
-                      deslocamento={0}
-                      ativo={visible}
-                      onPronto={setReady}
-                    />
-                  ) : (
-                    <ScaleScene
-                      id={s.id}
-                      lang={lang}
-                      motion={motion.enabled && visible}
-                      onReady={sceneReady}
-                    />
-                  )}
-                </SceneBoundary>
-              </div>
-            )}
-
-            {live && ready !== s.id && (
-              <p className="mu-gl-error" role="status">
-                {txt('Carregando o modelo 3D…', 'Loading the 3D model…')}
-              </p>
-            )}
-            {glError && (
-              <p className="mu-gl-error" role="status">
-                {txt(
-                  'O modelo 3D não carregou neste aparelho. Imagem da estação exibida.',
-                  'The 3D model could not load on this device. Showing the station image.',
+                {live && (scene || scaleScene) && (
+                  <div
+                    className="mu-gl"
+                    data-scene-ready={ready === s.id}
+                    aria-label={txt('Modelo 3D de ', '3D model of ') + s.name[lang]}
+                    role={scaleScene ? 'group' : 'img'}
+                  >
+                    <SceneBoundary onFailure={failScene}>
+                      {scene ? (
+                        <Palco
+                          id={s.id}
+                          valor={values[s.id]}
+                          movimento={motion.enabled && visible && ready === s.id}
+                          tracadoEstatico={s.id === 'buraco-negro'}
+                          deslocamento={0}
+                          ativo={visible}
+                          onPronto={setReady}
+                        />
+                      ) : (
+                        <ScaleScene
+                          id={s.id}
+                          lang={lang}
+                          motion={motion.enabled && visible}
+                          onReady={sceneReady}
+                        />
+                      )}
+                    </SceneBoundary>
+                  </div>
                 )}
-              </p>
-            )}
-          </div>
-          <figcaption className="mu-plate-caption">
-            {compare ? (
-              <div className="mu-compare-legend">
-                <p>
-                  <strong>{txt('Modelo do disco', 'Disc model')}</strong>
-                  {txt(
-                    'Simulação da luz ao redor de um buraco negro sem rotação.',
-                    'Simulated light around a non-rotating black hole.',
-                  )}
-                </p>
-                <p>
-                  <strong>{txt('Sagitário A* · EHT', 'Sagittarius A* · EHT')}</strong>
-                  {txt('Reconstrução em ondas de rádio.', 'Reconstruction from radio waves.')}{' '}
-                  <a href="https://www.eso.org/public/images/eso2208-eht-mwa/">EHT Collaboration</a>
-                </p>
-              </div>
-            ) : (
-              <div className="mu-plate-record">
-                <strong>{live ? txt('Modelo 3D interativo', 'Interactive 3D model') : s.plate[lang]}</strong>
-                {live ? (
-                  <span>
-                    {s.id === 'buraco-negro'
-                      ? txt('Traçado de raios', 'Ray tracing')
-                      : scaleScene
-                        ? txt(
-                            'Geometria tridimensional · Cosmos do Zero',
-                            'Three-dimensional geometry · Cosmos do Zero',
-                          )
-                        : 'Blender · Cosmos do Zero'}
-                  </span>
-                ) : s.archive ? (
-                  <span>
-                    <a href={s.archive}>{s.credit[lang]}</a>
-                    {s.licence && (
-                      <>
-                        {' '}
-                        · <a href={s.licence.url}>{s.licence.name}</a>
-                      </>
+
+                {live && ready !== s.id && (
+                  <p className="mu-gl-error" role="status">
+                    {txt('Carregando o modelo 3D…', 'Loading the 3D model…')}
+                  </p>
+                )}
+                {glError && (
+                  <p className="mu-gl-error" role="status">
+                    {txt(
+                      'O modelo 3D não carregou neste aparelho. Imagem da estação exibida.',
+                      'The 3D model could not load on this device. Showing the station image.',
                     )}
-                  </span>
-                ) : (
-                  <span>{s.credit[lang]}</span>
+                  </p>
                 )}
               </div>
-            )}
-            <div className="mu-plate-tools">
-              <button
-                type="button"
-                className="mu-motion-toggle"
-                aria-pressed={motion.enabled}
-                disabled={motion.reduced}
-                onClick={motion.toggle}
-              >
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-                  {motion.enabled ? <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" /> : <path d="m4 2 9 6-9 6z" />}
-                </svg>
-                {motion.reduced
-                  ? txt('Movimento reduzido', 'Reduced motion')
-                  : motion.enabled
-                    ? txt('Pausar movimento', 'Pause motion')
-                    : txt('Animar cena', 'Animate scene')}
-              </button>
-              {(scene || scaleScene) && (
-                <button type="button" className="mu-live" aria-pressed={live} onClick={toggleLive}>
-                  {live ? txt('Fechar 3D', 'Close 3D') : txt('Ver em 3D', 'View in 3D')}
-                </button>
-              )}
-              {(scene || scaleScene) && (
+              <figcaption className="mu-plate-caption">
+                {compare ? (
+                  <div className="mu-compare-legend">
+                    <p>
+                      <strong>{txt('Modelo do disco', 'Disc model')}</strong>
+                      {txt(
+                        'Simulação da luz ao redor de um buraco negro sem rotação.',
+                        'Simulated light around a non-rotating black hole.',
+                      )}
+                    </p>
+                    <p>
+                      <strong>{txt('Sagitário A* · EHT', 'Sagittarius A* · EHT')}</strong>
+                      {txt('Reconstrução em ondas de rádio.', 'Reconstruction from radio waves.')}{' '}
+                      <a href="https://www.eso.org/public/images/eso2208-eht-mwa/">EHT Collaboration</a>
+                    </p>
+                  </div>
+                ) : (
+                  <div className="mu-plate-record">
+                    <strong>
+                      {live ? txt('Modelo 3D interativo', 'Interactive 3D model') : s.plate[lang]}
+                    </strong>
+                    {live ? (
+                      <span>
+                        {s.id === 'buraco-negro'
+                          ? txt('Traçado de raios', 'Ray tracing')
+                          : scaleScene
+                            ? txt(
+                                'Geometria tridimensional · Cosmos do Zero',
+                                'Three-dimensional geometry · Cosmos do Zero',
+                              )
+                            : 'Blender · Cosmos do Zero'}
+                      </span>
+                    ) : s.archive ? (
+                      <span>
+                        <a href={s.archive}>{s.credit[lang]}</a>
+                        {s.licence && (
+                          <>
+                            {' '}
+                            · <a href={s.licence.url}>{s.licence.name}</a>
+                          </>
+                        )}
+                      </span>
+                    ) : (
+                      <span>{s.credit[lang]}</span>
+                    )}
+                  </div>
+                )}
+                <div className="mu-plate-tools">
+                  <button
+                    type="button"
+                    className="mu-motion-toggle"
+                    aria-pressed={motion.enabled}
+                    disabled={motion.reduced}
+                    onClick={motion.toggle}
+                  >
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                      {motion.enabled ? (
+                        <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" />
+                      ) : (
+                        <path d="m4 2 9 6-9 6z" />
+                      )}
+                    </svg>
+                    {motion.reduced
+                      ? txt('Movimento reduzido', 'Reduced motion')
+                      : motion.enabled
+                        ? txt('Pausar movimento', 'Pause motion')
+                        : txt('Animar cena', 'Animate scene')}
+                  </button>
+                  {(scene || scaleScene) && (
+                    <button type="button" className="mu-live" aria-pressed={live} onClick={toggleLive}>
+                      {live ? txt('Fechar 3D', 'Close 3D') : txt('Ver em 3D', 'View in 3D')}
+                    </button>
+                  )}
+                  {(scene || scaleScene) && (
+                    <button
+                      type="button"
+                      className="mu-experiment-link"
+                      aria-controls="experiment"
+                      onClick={goExperiment}
+                    >
+                      {txt('Experimente a física', 'Try the physics')}
+                    </button>
+                  )}
+                  {s.id === 'buraco-negro' && (
+                    <button
+                      type="button"
+                      className="mu-observation-toggle"
+                      aria-pressed={compare}
+                      onClick={() => {
+                        setLive(false);
+                        setGlError(false);
+                        setCompare(!compare);
+                      }}
+                    >
+                      {compare
+                        ? txt('Fechar comparação', 'Close comparison')
+                        : txt('Comparar com o EHT', 'Compare with EHT')}
+                    </button>
+                  )}
+                </div>
+              </figcaption>
+            </figure>
+
+            <div
+              className="mu-chapter-reading"
+              ref={reading}
+              role="region"
+              aria-label={txt('Leitura e experimento desta escala', 'Reading and experiment at this scale')}
+              tabIndex={0}
+            >
+              {inspect && (
                 <button
+                  className="mu-return-scale"
                   type="button"
-                  className="mu-experiment-link"
-                  aria-controls="experiment"
-                  onClick={goExperiment}
-                >
-                  {txt('Experimente a física', 'Try the physics')}
-                </button>
-              )}
-              {s.id === 'buraco-negro' && (
-                <button
-                  type="button"
-                  className="mu-observation-toggle"
-                  aria-pressed={compare}
                   onClick={() => {
-                    setLive(false);
-                    setGlError(false);
-                    setCompare(!compare);
+                    setInspect(false);
+                    document.getElementById('cosmos-zoom')?.focus({ preventScroll: true });
                   }}
                 >
-                  {compare
-                    ? txt('Fechar comparação', 'Close comparison')
-                    : txt('Comparar com o EHT', 'Compare with EHT')}
+                  {txt('Voltar à escala', 'Back to the scale')}
                 </button>
               )}
-            </div>
-          </figcaption>
-        </figure>
-
-        <div className="mu-chapter-reading">
-          <section className="mu-copy">
-            <p className="mu-story">{s.story[lang]}</p>
-            <p className="mu-lesson-links">
-              <a href={'/aulas/' + s.lesson + '/'}>
-                {txt('Aprofundar na aula →', 'Study this lesson (PT) →')}
-              </a>{' '}
-              <a href={s.source}>{txt('Referência científica', 'Scientific reference')}</a>
-            </p>
-            {s.description && !live && !compare && (
-              <details key={s.id} className="mu-reading">
-                <summary>{txt('Sobre a imagem', 'About the image')}</summary>
-                <p>{s.description[lang]}</p>
-              </details>
-            )}
-          </section>
-          {(scene || scaleScene) && (
-            <section id="experiment" ref={experimentRef} className="mu-lab" aria-labelledby="mu-lab-title">
-              <h2 id="mu-lab-title">{txt('Experimente a física', 'Try the physics')}</h2>
-              {scene ? (
-                <Experiment
-                  id={s.id}
-                  lang={lang}
-                  value={values[s.id]}
-                  update={(v) => setValues((previous) => ({ ...previous, [s.id]: v }))}
-                />
-              ) : (
-                <ScaleExperiment key={s.id} id={s.id} lang={lang} />
+              <section className="mu-copy">
+                {!inspect && (
+                  <button
+                    className="mu-read-more"
+                    onClick={() => {
+                      setInspect(true);
+                      requestAnimationFrame(() => {
+                        reading.current?.scrollTo({ top: 0, behavior: 'instant' });
+                        reading.current?.focus({ preventScroll: true });
+                      });
+                    }}
+                    type="button"
+                  >
+                    {txt('Ler', 'Read')}
+                  </button>
+                )}
+                <p className="mu-human-comparison">{s.comparison[lang]}</p>
+                <p className="mu-story">{s.story[lang]}</p>
+                <p className="mu-lesson-links">
+                  <a href={'/aulas/' + s.lesson + '/'}>
+                    {txt('Aprofundar na aula →', 'Study this lesson (PT) →')}
+                  </a>{' '}
+                  <a href={s.source}>{txt('Referência científica', 'Scientific reference')}</a>
+                </p>
+                {s.description && !live && !compare && (
+                  <details key={s.id} className="mu-reading">
+                    <summary>{txt('Sobre a imagem', 'About the image')}</summary>
+                    <p>{s.description[lang]}</p>
+                  </details>
+                )}
+              </section>
+              {(scene || scaleScene) && (
+                <section
+                  id="experiment"
+                  ref={experimentRef}
+                  className="mu-lab"
+                  aria-labelledby="mu-lab-title"
+                >
+                  <h2 id="mu-lab-title">{txt('Experimente a física', 'Try the physics')}</h2>
+                  {scene ? (
+                    <StationExperiment id={s.id} lang={lang} value={values[s.id]} update={changeExperiment} />
+                  ) : (
+                    <StationScaleExperiment key={s.id} id={s.id} lang={lang} />
+                  )}
+                </section>
               )}
-            </section>
-          )}
+            </div>
+          </article>
+          <section className="mu-controls" aria-label={txt('Navegar pela escala', 'Navigate the scale')}>
+            <div className="mu-control-head">
+              <label htmlFor="cosmos-zoom">
+                {txt(
+                  'Role para viajar · arraste a régua para saltar',
+                  'Scroll to travel · drag the scale to jump',
+                )}
+              </label>
+              <span className="mu-scale-caption">
+                {s.subject[lang]} · <strong>{s.measure[lang]}</strong>
+              </span>
+            </div>
+            <div className="mu-scale-position">
+              <span>{txt('Comprimento selecionado', 'Selected length')}</span>
+              <output htmlFor="cosmos-zoom">
+                {Math.abs(log - Math.log10(s.meters)) < 1e-8 ? s.measure[lang] : notation(10 ** log, lang)}
+              </output>
+            </div>
+            <div
+              className="mu-metric"
+              aria-label={txt(
+                'Régua de comprimento independente do enquadramento',
+                'Length ruler independent of image framing',
+              )}
+            >
+              <MetricRuler log={log} lang={lang} />
+            </div>
+            <input
+              id="cosmos-zoom"
+              type="range"
+              min={min}
+              max={max}
+              step="any"
+              value={log}
+              aria-valuetext={notation(10 ** log, lang)}
+              onChange={(e) => slide(Number(e.target.value))}
+              onKeyDown={(e) => {
+                const deltas: Record<string, number> = {
+                  ArrowLeft: -0.05,
+                  ArrowDown: -0.05,
+                  ArrowRight: 0.05,
+                  ArrowUp: 0.05,
+                  PageUp: 1,
+                  PageDown: -1,
+                };
+                if (e.key in deltas || e.key === 'Home' || e.key === 'End') {
+                  e.preventDefault();
+                  const step = motion.enabled
+                    ? log + deltas[e.key]
+                    : levels[Math.min(levels.length - 1, Math.max(0, nearest + Math.sign(deltas[e.key])))];
+                  slide(e.key === 'Home' ? min : e.key === 'End' ? max : step);
+                }
+              }}
+              onPointerUp={save}
+              onBlur={save}
+            />
+            <div className="mu-ends">
+              <span>10⁻¹⁵ m · {txt('Próton', 'Proton')}</span>
+              <a
+                href={'#' + journey[0].anchor}
+                className="mu-human-tick"
+                style={{ left: ((Math.log10(journey[0].meters) - min) / (max - min)) * 100 + '%' }}
+              >
+                {txt('Você', 'You')}
+              </a>
+              <span>{txt('Universo observável', 'Observable Universe')}</span>
+            </div>
+          </section>
+          <NextStation stop={s} lang={lang} />
         </div>
-      </article>
-      <section className="mu-controls" aria-label={txt('Navegar pela escala', 'Navigate the scale')}>
-        <div className="mu-control-head">
-          <label htmlFor="cosmos-zoom">{txt('Escala contínua', 'Continuous scale')}</label>
-          <span className="mu-scale-caption">
-            {s.subject[lang]} · <strong>{s.measure[lang]}</strong>
-          </span>
-        </div>
-        <div className="mu-scale-position">
-          <span>{txt('Comprimento selecionado', 'Selected length')}</span>
-          <output htmlFor="cosmos-zoom">
-            {Math.abs(log - Math.log10(s.meters)) < 1e-8 ? s.measure[lang] : notation(10 ** log, lang)}
-          </output>
-        </div>
-        <div
-          className="mu-metric"
-          aria-label={txt(
-            'Régua de comprimento independente do enquadramento',
-            'Length ruler independent of image framing',
-          )}
-        >
-          <MetricRuler log={log} lang={lang} />
-        </div>
-        <input
-          id="cosmos-zoom"
-          type="range"
-          min={min}
-          max={max}
-          step="any"
-          value={log}
-          aria-valuetext={notation(10 ** log, lang)}
-          onChange={(e) => slide(Number(e.target.value))}
-          onKeyDown={(e) => {
-            const deltas: Record<string, number> = {
-              ArrowLeft: -0.05,
-              ArrowDown: -0.05,
-              ArrowRight: 0.05,
-              ArrowUp: 0.05,
-              PageUp: 1,
-              PageDown: -1,
-            };
-            if (e.key in deltas || e.key === 'Home' || e.key === 'End') {
-              e.preventDefault();
-              slide(e.key === 'Home' ? min : e.key === 'End' ? max : current.current + deltas[e.key]);
-              saveScale();
-            }
-          }}
-          onPointerUp={saveScale}
-          onBlur={saveScale}
-        />
-        <div className="mu-ends">
-          <span>10⁻¹⁵ m · {txt('Próton', 'Proton')}</span>
-          <span>{txt('Universo observável', 'Observable Universe')}</span>
-        </div>
-      </section>
-      <ContinueJourney stop={s} lang={lang} />
+      </div>
+      <div ref={ending} className="mu-after-horizon">
+        <Epilogue lang={lang} embedded />
+      </div>
     </>
   );
 }
@@ -669,17 +796,39 @@ export default function Museum() {
         setActiveId(stop.id);
       }
       navigationFocus.current = event ? document.activeElement : null;
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
     }
     locate();
+    function revisit(event: MouseEvent) {
+      const target =
+        event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+      if (!target || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button !== 0)
+        return;
+      const hash = target.hash.slice(1);
+      if (
+        target.hash === location.hash &&
+        (findStop(hash) || hash === final.anchor || final.aliases.includes(hash))
+      ) {
+        event.preventDefault();
+        locate(new HashChangeEvent('hashchange'));
+      }
+    }
+    document.addEventListener('click', revisit);
     window.addEventListener('hashchange', locate);
-    return () => window.removeEventListener('hashchange', locate);
+    return () => {
+      document.removeEventListener('click', revisit);
+      window.removeEventListener('hashchange', locate);
+    };
   }, []);
   useEffect(() => {
     const previous = navigationFocus.current;
     navigationFocus.current = null;
     if (previous && (document.activeElement === previous || document.activeElement === document.body)) {
-      document.getElementById(view === 'opening' ? 'opening-title' : 'station-title')?.focus({preventScroll: true});
+      document
+        .getElementById(
+          view === 'opening' ? 'opening-title' : view === 'final' ? 'mu-ending-heading' : 'station-title',
+        )
+        ?.focus({ preventScroll: true });
     }
   }, [view, visit]);
   useEffect(() => {
@@ -694,7 +843,7 @@ export default function Museum() {
       localStorage.setItem('cosmos-museum-lang', next ? 'en' : 'pt');
     } catch {}
   }
-  const screen = typeof view === 'string' ? view : 'station';
+  const screen = view === 'opening' ? 'opening' : activeId === final.anchor ? 'final' : 'station';
   return (
     <div
       id="cosmos-museum"
@@ -730,10 +879,15 @@ export default function Museum() {
         </noscript>
         {view === 'opening' ? (
           <Opening lang={lang} />
-        ) : view === 'final' ? (
-          <Finale lang={lang} />
         ) : (
-          <Chapter destinationStop={view} visit={visit} lang={lang} motion={motion} onStation={setActiveId} />
+          <Chapter
+            destinationStop={view === 'final' ? journey[journey.length - 1] : view}
+            showEnding={view === 'final'}
+            visit={visit}
+            lang={lang}
+            motion={motion}
+            onStation={setActiveId}
+          />
         )}
       </main>
       <footer className="mu-footer">

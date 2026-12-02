@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { journey as catalog } from '../src/components/museu/catalog.ts';
 
-/** Static discovery and navigation between the twelve museum stations and their school lessons. */
+/** Static discovery and navigation between the museum stations and their school lessons. */
 export async function verifyViagem(browser, base) {
   const context = await browser.newContext({
     javaScriptEnabled: false,
@@ -12,7 +12,7 @@ export async function verifyViagem(browser, base) {
     const page = await context.newPage();
     await page.goto(base + '/programa/');
     const stations = page.locator('.school-catalog li');
-    assert.equal(await stations.count(), 12);
+    assert.equal(await stations.count(), catalog.length);
     assert.equal(await page.locator('.viagem-palco').count(), 0);
     for (const [index, chapter] of catalog.entries()) {
       const row = stations.nth(index);
@@ -20,6 +20,8 @@ export async function verifyViagem(browser, base) {
       assert.equal(await row.locator('h3').innerText(), chapter.name[0]);
       assert.equal(await row.locator('.school-station-title span').innerText(), chapter.measure[0]);
       assert.equal(await row.locator('.school-stop-link').getAttribute('href'), '/#' + chapter.anchor);
+      assert.equal(await row.locator('.school-station-title small').innerText(), chapter.subject[0]);
+      assert.equal(await row.locator('.school-station-title p').innerText(), chapter.comparison[0]);
       const path = '/aulas/' + chapter.lesson + '/';
       assert.equal(await row.locator('.school-lesson').getAttribute('href'), path);
       const lesson = await context.newPage();

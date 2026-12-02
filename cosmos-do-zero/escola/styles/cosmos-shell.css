@@ -144,6 +144,8 @@ body:has(.cosmos-school) { background: #0b0c0e; }
   border-bottom: 1px solid var(--line);
 }
 .school-station-title h3 { margin: 0 0 .3rem; font-size: clamp(1.15rem, 2.3vw, 1.55rem); }
+.school-station-title small { display: block; margin: .15rem 0 .35rem; color: var(--muted); font-size: .78rem; }
+.school-station-title p { margin: .4rem 0 0; max-width: 49ch; font-size: .88rem; color: var(--muted); line-height: 1.45; }
 .school-station-title span { color: var(--muted); font: .81rem/1.4 var(--mono); }
 .school-catalog a { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
 .school-catalog .school-stop-link { color: var(--muted); font-size: .88rem; }

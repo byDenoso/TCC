@@ -1,9 +1,12 @@
-import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Vector2, MathUtils, type Group } from 'three';
+import { Vector2, MathUtils, Matrix4, type Group, type InstancedMesh } from 'three';
 import styles from './ScaleScene.module.css';
 
 const names = {
+  cidade: ['Malha urbana com um trajeto reto de dez quilômetros', 'City grid with a ten-kilometre straight route'],
+  terra: ['Terra com equador e meridianos de referência', 'Earth with its equator and reference meridians'],
+  'ano-luz': ['Quatro frentes esféricas de luz após um quarto, meio, três quartos e um ano', 'Four spherical light fronts after a quarter, half, three quarters and one year'],
   humano: ['Silhueta de 1,7 metro', 'A 1.7-metre silhouette'],
   celula: ['Forma bicôncava de uma hemácia', 'The biconcave shape of a red blood cell'],
   atomo: ['Núcleo e nuvem eletrônica esquemática', 'Schematic nucleus and electron cloud'],
@@ -88,6 +91,58 @@ function Proton() {
   </>;
 }
 
+function City() {
+  const buildings = useRef<InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const mesh = buildings.current;
+    if (!mesh) return;
+    const matrix = new Matrix4();
+    [-.54, -.30, .30, .54].forEach((z, row) => {
+      for (let column = 0; column < 10; column++) {
+        const height = .09 + .06 * ((row + 3 * column) % 5);
+        matrix.makeScale(.14, height, .16).setPosition(-.9 + .2 * column, -.08 + height / 2, z);
+        mesh.setMatrixAt(row * 10 + column, matrix);
+      }
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+  }, []);
+  return <group rotation={[.43, .1, 0]}>
+    <mesh position={[0, -.13, 0]}>
+      <boxGeometry args={[2.2, .1, 1.38]} /><meshStandardMaterial color="#37404b" />
+    </mesh>
+    <instancedMesh ref={buildings} args={[undefined, undefined, 40]}>
+      <boxGeometry/><meshStandardMaterial color="#797f88"/>
+    </instancedMesh>
+    <mesh position={[0, -.05, 0]}>
+      <boxGeometry args={[2, .023, .028]}/><meshBasicMaterial color="#f8d79c"/>
+    </mesh>
+    {[-1,1].map(x=><Orb key={x} position={[x,-.04,0]} radius={.045} colour="#fff1c8"/>)}
+  </group>;
+}
+
+function Earth() {
+  return <group scale={[1, .99665, 1]} rotation={[0, 0, -.22]}>
+    <Orb position={[0,0,0]} radius={.84} colour="#497a95"/>
+    {[0, Math.PI / 3, 2 * Math.PI / 3].map(angle => <mesh key={angle} rotation={[0, angle, 0]}>
+      <torusGeometry args={[.847,.007,4,48]}/><meshBasicMaterial color="#a0bdc3"/>
+    </mesh>)}
+    <mesh rotation={[Math.PI/2,0,0]}>
+      <torusGeometry args={[.854,.012,5,64]}/><meshBasicMaterial color="#f8d79c"/>
+    </mesh>
+  </group>;
+}
+
+function LightFronts() {
+  return <>
+    <Orb position={[0,0,0]} radius={.045} colour="#fff8cd"/>
+    {[.24,.48,.72,.96].map((radius,i) => <mesh key={radius}>
+      <sphereGeometry args={[radius, 14, 8]}/>
+      <meshBasicMaterial color={i===3 ? '#f8d79c' : '#a9c3d2'} wireframe transparent opacity={i===3 ? .38 : .24} depthWrite={false}/>
+    </mesh>)}
+  </>;
+}
+
 function Neighbours() {
   return <>
     <Orb position={[-.91, 0, 0]} radius={.21} colour="#ffdb9a" />
@@ -131,7 +186,7 @@ function Galaxy() {
   </group>;
 }
 
-const models = { humano: Human, celula: Cell, atomo: Atom, proton: Proton, 'proxima-centauri': Neighbours, 'via-lactea': Galaxy };
+const models = { cidade: City, terra: Earth, 'ano-luz': LightFronts, humano: Human, celula: Cell, atomo: Atom, proton: Proton, 'proxima-centauri': Neighbours, 'via-lactea': Galaxy };
 
 function Model({ id, view, motion, onReady }: { id: Scene; view: View; motion: boolean; onReady: () => void }) {
   const group = useRef<Group>(null);

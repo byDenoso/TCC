@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { journey } from '../src/components/museu/catalog.ts';
 
 /** Mobile reflow and touch contracts; scientific values and desktop axes remain unchanged. */
 export async function verifyMobileUsability(browser, base) {
@@ -33,7 +34,7 @@ export async function verifyMobileUsability(browser, base) {
       await reflow();
       const links = page.locator('.school-catalog li a');
       const heights = await links.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
-      assert.equal(heights.length, 24, 'Duas ações em cada uma das doze estações');
+      assert.equal(heights.length, journey.length * 2, 'Duas ações por estação');
       assert(heights.every(height => height >= 44), 'Escola: links móveis de ao menos 44 px');
     }
     await page.setViewportSize({ width: 390, height: 740 });

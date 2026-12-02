@@ -14,6 +14,8 @@ export function getStaticProps() {
       anchor: stop.anchor,
       name: stop.name[0],
       measure: stop.measure[0],
+      subject: stop.subject[0],
+      comparison: stop.comparison[0],
       slug: stop.lesson,
       title,
     };
@@ -51,7 +53,11 @@ export default function Program({ stations }: { stations: Station[] }) {
         <ol className="school-catalog">
           {stations.map(s => (
             <li key={s.anchor} id={s.anchor} data-station={s.anchor}>
-              <div className="school-station-title"><h3>{s.name}</h3><span>{s.measure}</span></div>
+              <div className="school-station-title">
+                <h3>{s.name}</h3>
+                <span>{s.measure}</span> <small>{s.subject}</small>
+                <p>{s.comparison}</p>
+              </div>
               <a className="school-lesson" href={'/aulas/' + s.slug + '/'}>{s.title}</a>
               <a className="school-stop-link" href={'/#' + s.anchor} aria-label={'Ver ' + s.name + ' no Museu'}>Ver no Museu</a>
             </li>
