@@ -53,6 +53,19 @@ async function setRange(el, value) {
 const checks = [];
 try {
   await page('/');
+  await p.locator('.cz-disclosure summary').click();
+  await p.getByRole('link', { name: 'História do Universo', exact: true }).click();
+  await p.waitForURL(base + '/universo/');
+  assert.equal(await p.locator('main .scene').count(), 8);
+  await p.waitForFunction(() => [...document.querySelectorAll('.scene')].every((scene) => scene.dataset.motion === 'finished'));
+  assert.equal(await p.locator('#motion').isVisible(), false);
+  await p.locator('#inicio summary').press('Enter');
+  assert.equal(await p.locator('#inicio details').getAttribute('open'), '');
+  await p.keyboard.press('Escape');
+  await p.locator('#next').click();
+  await p.waitForFunction(() => document.activeElement?.id === 'atomos-title');
+  checks.push('História do Universo: link, oito cenas, movimento reduzido, fontes e navegação');
+  await page('/');
   const guide = p.locator('#cosmos-guia');
   assert.equal(await guide.locator('.gx-scene').count(), 11, 'Onze paradas no guia');
   await p.getByRole('link', { name: 'Começar pela Lua' }).click();

@@ -26,6 +26,7 @@ writeFileSync('src/server/lab-bank.json', JSON.stringify(bench) + '\n');
 const origin = 'https://cosmos.denerpereira.com.br';
 const paths = [
   '/',
+  '/universo/',
   '/trilhas/',
   '/laboratorios/',
   '/explorador/',

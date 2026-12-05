@@ -29,6 +29,7 @@ type Props = {
 const destinations = [
   ['/', 'Guia', 'Guide'],
   ['/programa/', 'Escola', 'School (PT)'],
+  ['/universo/', 'História do Universo', 'History of the Universe (PT)'],
   ['/escala/', 'Régua do Universo', 'Scale of the Universe'],
   ['/trilhas/', 'Trilhas', 'Courses (PT)'],
   ['/laboratorios/', 'Laboratórios', 'Labs (PT)'],
