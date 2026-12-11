@@ -9,6 +9,7 @@ import {
 import { promisify } from 'node:util';
 import bank from './answer-bank.json' with { type: 'json' };
 import labBank from './lab-bank.json' with { type: 'json' };
+import stations from './stations.json' with { type: 'json' };
 const scrypt = promisify(scryptCallback);
 const hash = (s) => createHash('sha256').update(s).digest('hex');
 export class ApiError extends Error {
@@ -166,6 +167,13 @@ async function sanitizeEvent(db, e, allowPast) {
       score: items.filter(([k, l]) => correct(l.exercise, answers[k])).length,
       total: items.length,
     };
+  }
+  // Discovery events are separate from graded exercises and certificate eligibility.
+  if (stations.includes(e.lesson)) {
+    if (e.kind === 'open' || e.kind === 'discovery') return { ...v, value: '' };
+    if ((e.kind === 'favorite' && ['yes','no'].includes(v.value)) ||
+        (e.kind === 'note' && v.value.length <= 2400)) return v;
+    fail(400, 'Atividade de viagem inválida.');
   }
   let exercise = Object.hasOwn(bank, e.lesson) ? bank[e.lesson].exercise : null;
   if (!exercise) {

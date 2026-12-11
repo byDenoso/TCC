@@ -17,6 +17,7 @@ export default function LabList() {
         <a className="btn light" href="/laboratorios/expansao/">
           Começar pela expansão cosmológica
         </a>
+        <a className="jr-alt" href="/mapa/">Experiências sem fórmulas →</a>
       </Lead>
       <div className="wrap block">
         {groups.map(([name, a, b]) => (

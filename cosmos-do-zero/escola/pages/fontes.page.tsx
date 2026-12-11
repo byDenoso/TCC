@@ -1,3 +1,4 @@
+import {sources as references} from '../src/journey/book'
 import { atlasMedia } from '../src/components/explorer/atlas-media';
 import { stations } from '../src/components/explorer/explorer-data';
 import { Lead, Meta } from '../src/components/Frame';
@@ -33,6 +34,11 @@ export default function Sources({ sources }: { sources: { name: string; url: str
         text="Cada aula e bancada indica a referência usada para a relação física. Gráficos gerados pela escola identificam os modelos e suas aproximações."
       />
       <div className="wrap reading block prose">
+        <h2>A viagem em dez capítulos</h2>
+        <p>Saturno usa textura ilustrativa do JPL/Caltech distribuída pela <a href="https://science.nasa.gov/3d-resources/saturn/">NASA</a>. O Cosmos calcula a visão da câmera, a luz e as sombras. A inclinação indica a posição do observador em relação aos anéis. O movimento de câmera e a rotação têm tempo ilustrativo.</p>
+        <p><a href={references.sky[1]}>Nebulosa do Caranguejo</a> · cinco observações em cores atribuídas. Rádio, NSF/NRAO/VLA. Infravermelho, NASA/JPL/Caltech. Visível, NASA/STScI. Ultravioleta, ESA/XMM-Newton. Raios X, NASA/CXC/SAO. <a href="https://chandra.harvard.edu/photo/image_use.html">Uso de imagens do Chandra</a>.</p>
+        <p>A trilha musical original é sintetizada no aparelho. As ondas sonoras da aula sobre a régua cósmica se propagam no plasma primordial.</p>
+        <ul>{Object.values(references).map(([title,url])=><li key={url}><a href={url}>{title}</a></li>)}</ul>
         <h2>Imagens e simulações</h2>
         <p>
           A fotografia de M51 é de NASA, ESA, S. Beckwith (STScI) e The Hubble Heritage Team

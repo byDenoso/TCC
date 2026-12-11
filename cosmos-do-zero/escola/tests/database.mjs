@@ -51,6 +51,13 @@ try {
   await run('record', { event: event('favorite', slug, 'yes') });
   await run('import', { events: [attempt, attempt] });
   eq((await run('session')).data.entries.length, 4);
+  const station = 'viagem-orbita';
+  const visits = [event('open',station,''),event('favorite',station,'yes'),event('note',station,'A queda'),event('discovery',station,'')];
+  await run('import',{events:visits});
+  eq((await run('session')).data.entries.filter(e=>e.lesson===station).map(e=>e.kind),visits.map(e=>e.kind));
+  eq((await run('session',{},tokenOther)).data.entries.length,0);
+  await rejected(()=>run('record',{event:event('attempt',station,'1')}),400);
+  await rejected(()=>run('record',{event:event('discovery',slug,'')}),400);
   await rejected(() => run('admin'), 403);
   await rejected(() => run('certificate', { level: 1 }), 409);
   const db = await database();

@@ -35,3 +35,24 @@ Use uma base isolada para os testes PostgreSQL. O teste cria duas contas tempor�
     BASE_URL=http://127.0.0.1:4173 node tests/explorer.mjs
 
 O workflow de Pages constrói e testa a escola antes da implantação no domínio configurado no repositório. O projeto cosmos-do-zero na Vercel usa esta subpasta como raiz e o preset Next.js. O commit anterior e seu histórico preservam a implementação Astro e os dados originais das imagens.
+
+## Viagem interativa
+
+A página inicial leva ao percurso guiado ou ao mapa em /mapa/. As 36 rotas /viagem/[id]/ são geradas a partir de src/journey/book.ts. Cada estação declara pergunta, pista visual, previsão, experiência, explicação, analogia e seu limite, evidência, fonte, tipo de visualização e descoberta. Os controles ficam em instruments.ts, a física em physics.ts e o desenho em scene.ts. Stage.tsx coordena reprodução, gestos e comparação. A régua, o guia, o explorador, os laboratórios e o currículo MDX continuam acessíveis. As relações com o currículo ficam em bridges.ts.
+
+Os marcos do calendário e os destinos estelares são aproximações. A lente usa uma massa pontual. Os raios no entorno do buraco negro seguem geodésicas de Schwarzschild no plano da órbita. O disco é uma ilustração. A expansão com passas é uma analogia geométrica e a oficina de universos usa crescimento linear idealizado. Nenhuma dessas cenas faz inferência de parâmetros a partir de catálogos. As cinco fotografias multibanda são do [acervo Chandra](https://chandra.harvard.edu/photo/2017/crab/more.html). Os créditos por banda estão na aula e nas fontes.
+
+O teste de interface exercita as 36 estações, compara pixels antes e depois da manipulação, registra fotos e verifica a retomada. Os dois primeiros modos executam axe. Para medir o ritmo de desenho, execute o último comando isolado com o servidor em execução e sem outros testes concorrentes.
+
+    export BASE_URL=http://127.0.0.1:4173
+    node tests/journey-browser.mjs desktop
+    node tests/journey-browser.mjs mobile
+    node tests/journey-browser.mjs webkit
+    node tests/journey-performance.mjs
+
+## Migração e reversão
+
+1. A distribuição anterior, no commit 362f91ec3bf5bc4f264ab375c1a642e2f4df5fc9, é a referência para as URLs e a estrutura de dados.
+2. O gerador do banco produz, antes da verificação e dos builds, a lista permitida de IDs viagem-*. A nova trilha acrescenta eventos de descoberta. Eles são separados das respostas avaliadas. O caderno e os favoritos reutilizam os canais existentes. Os identificadores das aulas e as chaves antigas continuam válidos.
+3. A posição dos controles é guardada localmente por origem, perfil e estação. Para testar contas, use o build do servidor com um PostgreSQL de teste. A navegação estática mantém os dados de visitante na mesma origem.
+4. Para reverter, reverta o commit da viagem com git revert na branch cosmos-do-zero e execute as verificações acima antes de enviar. A Vercel também pode promover a implantação anterior. Preserve o banco e o armazenamento dos visitantes. Os dados novos ficam disponíveis quando a versão com a viagem for reativada.

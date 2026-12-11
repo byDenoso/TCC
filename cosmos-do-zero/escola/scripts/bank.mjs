@@ -24,7 +24,10 @@ const bench = Object.fromEntries(
 );
 writeFileSync('src/server/lab-bank.json', JSON.stringify(bench) + '\n');
 const origin = 'https://cosmos.denerpereira.com.br';
+const {book} = await import('../src/journey/book.ts')
+writeFileSync('src/server/stations.json', JSON.stringify(book.map(s=>'viagem-'+s.id))+'\n');
 const paths = [
+  '/mapa/', '/programa/', '/escala/', ...book.map(s=>'/viagem/'+s.id+'/'),
   '/',
   '/universo/',
   '/trilhas/',

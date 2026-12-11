@@ -26,7 +26,8 @@ export default function HeroSky({
   const updateView = useRef<() => void>(() => {});
   const id = useId();
   const [degrees, setDegrees] = useState(initialAngle);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(true);
+  const [orbit,setOrbit] = useState(false);
   const [live, setLive] = useState(false);
   const [posterDegrees, setPosterDegrees] = useState(initialAngle);
 
@@ -40,7 +41,7 @@ export default function HeroSky({
       if (!drawing.current) return;
       const width = Math.max(
         1,
-        Math.min(1500, Math.round(surface.clientWidth * Math.min(1.4, window.devicePixelRatio || 1)))
+        Math.min(navigator.hardwareConcurrency<=4?900:1600, Math.round(surface.clientWidth * Math.min(1.4, window.devicePixelRatio || 1)))
       );
       surface.width = width;
       surface.height = Math.round(width * 0.56);
@@ -110,11 +111,15 @@ export default function HeroSky({
           size();
           mode.current = 'live';
           setLive(true);
+          if(!reduced.matches && navigator.hardwareConcurrency>4 && !frame.current && target.current===initialAngle)setOrbit(true);
         })
         .catch(() => {
           if (mounted.current) usePosters();
         });
     };
+    let timer=0;
+    if(!reduced.matches&&navigator.hardwareConcurrency>4)
+      timer=window.setTimeout(()=>updateView.current(),1250);
     const observer = new ResizeObserver(size);
     observer.observe(surface);
     const lost = () => {
@@ -127,6 +132,7 @@ export default function HeroSky({
     };
     surface.addEventListener('webglcontextlost', lost);
     return () => {
+      window.clearTimeout(timer);
       mounted.current = false;
       observer.disconnect();
       surface.removeEventListener('webglcontextlost', lost);
@@ -138,7 +144,26 @@ export default function HeroSky({
     };
   }, [assetRoot]);
 
+  useEffect(()=>{
+    if(!orbit) return;
+    let raf=0,active=false,start=0,last=0;
+    const run=(now:number)=>{
+      if(!active||document.hidden)return;
+      if(!start) start=now;
+      if(now-last>15&&!frame.current){
+        const time=(now-start)/1000;
+        drawing.current?.paint(displayed.current+Math.sin(time*.21)*.55,.45+time*.02);
+        last=now;
+      }
+      raf=requestAnimationFrame(run)
+    }
+    const wake=()=>{cancelAnimationFrame(raf);if(active&&!document.hidden)raf=requestAnimationFrame(run)}
+    const io=new IntersectionObserver(([entry])=>{active=entry.isIntersecting;wake()})
+    io.observe(panel.current!);document.addEventListener('visibilitychange',wake)
+    return ()=>{io.disconnect();document.removeEventListener('visibilitychange',wake);cancelAnimationFrame(raf);drawing.current?.paint(target.current)}
+  },[orbit])
   function change(deg: number) {
+    setOrbit(false)
     const next = snapAngle(deg);
     if (next === target.current) return;
     target.current = next;
@@ -213,6 +238,7 @@ export default function HeroSky({
       </div>
       {ready && (
         <div className="cosmos-sky__instrument">
+          <div className="jr-sat"><strong>{en?'Saturn':'Saturno'}</strong><span>{en?'Interactive model':'Modelo interativo'}</span></div>
           <label
             htmlFor={id}
             title={en ? 'Drag Saturn or use the arrow keys' : 'Arraste Saturno ou use as setas no controle'}
@@ -242,6 +268,7 @@ export default function HeroSky({
             onChange={(e) => change(Number(e.target.value))}
           />
           <output htmlFor={id}>{degrees}°</output>
+          {live&&<button type="button" className="jr-rotate" aria-pressed={orbit} onClick={()=>setOrbit(!orbit)}>{orbit?(en?'Pause':'Pausar'):(en?'Rotate':'Girar')}</button>}
         </div>
       )}
     </div>

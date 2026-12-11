@@ -1,5 +1,5 @@
 import { grade, type Question } from './school.ts';
-export type Action = 'open' | 'attempt' | 'favorite' | 'note' | 'assessment' | 'lab';
+export type Action = 'open' | 'attempt' | 'favorite' | 'note' | 'assessment' | 'lab' | 'discovery';
 export type Entry = {
   id: string;
   at: number;
@@ -15,7 +15,7 @@ export function scoreExam(items: ExamItem[], answers: Record<string, string>) {
   return items.reduce((n, i) => n + Number(grade(i.exercise, answers[i.slug])), 0);
 }
 export function summarize(entries: Entry[], now = Date.now()) {
-  const done = new Set<string>(),
+  const done = new Set<string>(), discoveries = new Set<string>(),
     favorites = new Set<string>(),
     notes: Record<string, string> = {},
     due: Record<string, number> = {},
@@ -23,6 +23,7 @@ export function summarize(entries: Entry[], now = Date.now()) {
   let latest = '';
   for (const e of entries) {
     if (e.kind === 'open') latest = e.lesson;
+    if (e.kind === 'discovery') discoveries.add(e.lesson);
     if (e.kind === 'favorite') {
       if (e.value === 'yes') favorites.add(e.lesson);
       else favorites.delete(e.lesson);
@@ -36,7 +37,7 @@ export function summarize(entries: Entry[], now = Date.now()) {
     }
   }
   return {
-    done,
+    done, discoveries,
     favorites,
     notes,
     latest,

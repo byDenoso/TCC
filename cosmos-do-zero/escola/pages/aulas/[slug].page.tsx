@@ -1,3 +1,5 @@
+import {bridges} from '../../src/journey/bridges'
+import {findStop,route} from '../../src/journey/book'
 import { stops, final } from '../../src/components/museu/catalog';
 import { Meta } from '../../src/components/Frame';
 import { Exercise, StudyTools, PublishedNote } from '../../src/components/Study';
@@ -35,6 +37,7 @@ export default function Article({
   prev: Ref;
   next: Ref;
 }) {
+  const visual=findStop(bridges[l.slug])
   const lab = labs.find((b) => b.id === l.lab)!;
   return (
     <>
@@ -51,6 +54,7 @@ export default function Article({
             </span>
             <h1>{l.title}</h1>
             <p className="deck">{l.objective}</p>
+            {visual && <a className="jr-related" href={route(visual.id)}>Explorar sem fórmulas · {visual.name} →</a>}
             {museum && <a className="school-museum-return" href={'/#' + museum.anchor}>Ver {museum.name} no Museu</a>}
           </header>
           <LessonScene lesson={l} />

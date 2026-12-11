@@ -12,6 +12,7 @@ import {
   useStudent,
 } from '../src/lib/student';
 import { chapters } from '../src/lib/legacy';
+import { book, findStop, route } from '../src/journey/book';
 import { summarize } from '../src/lib/records';
 export function getStaticProps() {
   return { props: { all: cards() } };
@@ -176,7 +177,9 @@ export default function Panel({ all }: { all: Card[] }) {
     } catch {}
   }, []);
   const resume = lookup.get(stats.latest) ?? all[0];
-  const label = (id: string) => lookup.get(id)?.title ?? id;
+  const stop = (id: string) => id.startsWith('viagem-') ? findStop(id.slice(7)) : undefined;
+  const label = (id: string) => stop(id)?.name ?? lookup.get(id)?.title ?? id;
+  const url = (id:string) => stop(id) ? route(id.slice(7)) : '/aulas/'+id+'/';
   return (
     <>
       <Meta title="Meu espaço" />
@@ -185,13 +188,14 @@ export default function Panel({ all }: { all: Card[] }) {
         title="Meu espaço"
         text="Retome a última aula e acompanhe os conceitos que já praticou."
       >
-        <a className="btn light" href={'/aulas/' + resume.slug + '/'}>
+        <a className="btn light" href={stop(stats.latest) ? url(stats.latest) : url(resume.slug)}>
           {stats.latest ? 'Retomar aula' : 'Começar a aprender'}
         </a>
       </Lead>
       <div className="wrap block panel-grid">
         <div>
           <h2>Seu percurso</h2>
+          <p><a href="/mapa/">Viagem sem fórmulas · {stats.discoveries.size} de {book.length} descobertas</a></p>
           {s.loaded ? (
             <p>
               {stats.done.size} de {all.length} aulas com exercício resolvido · {stats.attempts.length}{' '}
@@ -256,7 +260,7 @@ export default function Panel({ all }: { all: Card[] }) {
                 {!stats.favorites.size && <p>Use “Favoritar” na aula que deseja guardar.</p>}
                 {[...stats.favorites].map((id) => (
                   <p key={id}>
-                    <a href={'/aulas/' + id + '/'}>{label(id)}</a>
+                    <a href={url(id)}>{label(id)}</a>
                   </p>
                 ))}
               </>
@@ -269,7 +273,7 @@ export default function Panel({ all }: { all: Card[] }) {
                   .map(([id, v]) => (
                     <div key={id}>
                       <h3>
-                        <a href={'/aulas/' + id + '/'}>{label(id)}</a>
+                        <a href={url(id)}>{label(id)}</a>
                       </h3>
                       <p>{v}</p>
                     </div>
@@ -280,7 +284,7 @@ export default function Panel({ all }: { all: Card[] }) {
               <>
                 {!s.entries.length && <p>Abra sua primeira aula para iniciar o histórico.</p>}
                 {s.entries
-                  .filter((e) => e.kind === 'open' || e.kind === 'attempt' || e.kind === 'lab')
+                  .filter((e) => e.kind === 'open' || e.kind === 'attempt' || e.kind === 'lab' || e.kind === 'discovery')
                   .slice(-60)
                   .reverse()
                   .map((e) => (
@@ -290,12 +294,12 @@ export default function Panel({ all }: { all: Card[] }) {
                         href={
                           e.kind === 'lab'
                             ? '/laboratorios/' + e.lesson + '/'
-                            : '/aulas/' + e.lesson + '/'
+                            : url(e.lesson)
                         }
                       >
                         {label(e.lesson)}
                       </a>{' '}
-                      · {e.kind === 'open' ? 'Leitura' : e.correct ? 'Acerto' : 'Tentativa'}
+                      · {e.kind === 'open' ? 'Leitura' : e.kind === 'discovery' ? 'Descoberta' : e.correct ? 'Acerto' : 'Tentativa'}
                     </p>
                   ))}
               </>

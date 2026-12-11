@@ -34,6 +34,7 @@ export default function Program({ stations, courses }: ReturnType<typeof getStat
           <h1>Escola</h1>
           <p className="deck">Como medimos a distância de uma estrela? O que uma órbita revela sobre a massa de uma galáxia? Explore essas perguntas com as aulas e os laboratórios.</p>
           <div className="editorial-actions">
+            <a className="text-link" href="/mapa/">Viagem sem fórmulas</a>
             <a className="btn dark" href="#aulas-por-estacao">Aulas por estação</a>
             <a className="text-link" href="#programa">Percursos de estudo</a>
           </div>

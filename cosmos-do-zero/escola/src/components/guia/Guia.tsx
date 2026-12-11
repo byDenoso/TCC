@@ -1,3 +1,4 @@
+import {Highlights,Invitation,Icon} from '../../journey/navigation';
 import HeroSky from '../hero/HeroSky';
 import { useEffect, useState, type ComponentType } from 'react';
 import dynamic from 'next/dynamic';
@@ -86,7 +87,7 @@ export default function Guia() {
         <title>{t(ui.title)}</title>
         <meta name="description" content={t(ui.description)} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#08090a" />
+        <meta name="theme-color" content="#070e1a" />
         <link rel="icon" href="/simbolo.svg" />
         <link rel="canonical" href="https://cosmos.denerpereira.com.br/" />
       </Head>
@@ -95,7 +96,7 @@ export default function Guia() {
       </a>
       <CosmosHeader section="museum" lang={lang} onLanguageChange={switchLang} />
 
-      <nav className="gx-rail" aria-label={lang ? 'Stops on the journey' : 'Paradas da viagem'}>
+      <nav className="gx-rail" hidden={!active} aria-label={lang ? 'Stops on the journey' : 'Paradas da viagem'}>
         <ol>
           {scenes.map((s) => (
             <li key={s.id}>
@@ -111,24 +112,16 @@ export default function Guia() {
         <section className="gx-hero" aria-labelledby="gx-hero-title">
           <HeroSky en={!!lang} />
           <div className="gx-hero-copy">
-            <p className="gx-kicker">{lang ? 'Visual guide  /  11 stops' : 'Guia visual  /  11 paradas'}</p>
-            <h1 id="gx-hero-title"><span>{lang ? 'The Universe,' : 'O Universo,'}</span>{' '}<em>{lang ? 'without formulas' : 'sem fórmulas'}</em></h1>
-            <p className="gx-hero-lead">{lang ? 'From the Moon to the oldest light in the Universe. Drag, compare and discover how we measure the sky.' : 'Da Lua à luz mais antiga do Universo. Arraste, compare e descubra como medimos o céu.'}</p>
-            <div className="orbit-actions"><a className="gx-btn gx-btn-big" href={'#' + scenes[0].id}>
-              {t(ui.start)} <span aria-hidden="true">↓</span>
-            </a>
-            <a href="/programa/#programa">{lang ? 'Study paths (PT)' : 'Trilhas de estudo'} →</a>
-            </div>
-            <ol className="gx-acts">
-              {acts.map((a) => (
-                <li key={a.id}>
-                  <a href={'#' + scenes.find((s) => s.act === a.id)!.id}>{t(a.name)}</a>
-                </li>
-              ))}
-            </ol>
+            <p className="jr-eyebrow jr-sign"><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0" fill="currentColor"/></svg>{lang ? 'Interactive astronomy school' : 'Escola interativa de astronomia'}</p>
+            <h1 id="gx-hero-title"><span>{lang ? 'The Universe,' : 'O Universo,'}</span>{' '}<em>{lang ? 'without formulas' : 'sem fórmulas.'}</em></h1>
+            <p className="gx-hero-lead">{lang ? 'A journey from home to the edge of what we know.' : 'Uma viagem da sua casa às fronteiras do que conhecemos.'}</p>
+            <Invitation en={!!lang}/>
           </div>
-          <div className="saturn-label">{lang ? 'Saturn · Interactive model' : 'Saturno · Modelo interativo'}</div>
+          <a className="jr-hero-link" href="#destaques"><Icon n="down"/>{lang?'Discover the experiences':'Conheça as experiências'}</a>
         </section>
+        <div id="destaques"><Highlights en={!!lang}/></div>
+        <section className="jr-guide"><div><p className="jr-eyebrow">{lang?'Visual guide · 11 stops':'Guia visual · 11 paradas'}</p><h2>{lang?'A closer look':'Uma pausa para observar'}</h2></div>
+        <a className="jr-free" href="#terra-lua">{t(ui.start)}<Icon n="down"/></a></section>
 
         {scenes.map((s, i) => {
           const Toy = toys[s.id];

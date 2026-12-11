@@ -1,3 +1,4 @@
+import { Sound } from '../journey/navigation';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useRouter } from 'next/router';
 
@@ -27,7 +28,8 @@ type Props = {
 };
 
 const destinations = [
-  ['/', 'Guia', 'Guide'],
+  ['/', 'Início', 'Home'],
+  ['/mapa/', 'Mapa da viagem', 'Journey map (PT)'],
   ['/programa/', 'Escola', 'School (PT)'],
   ['/universo/', 'História do Universo', 'History of the Universe (PT)'],
   ['/escala/', 'Régua do Universo', 'Scale of the Universe'],
@@ -77,12 +79,14 @@ export default function CosmosHeader({ section, lang = 0, onLanguageChange, chil
         <nav className="cz-primary" aria-label={lang ? 'Primary navigation' : 'Navegação principal'}>
           {destinations.slice(0, 2).map(([url, pt, en]) => (
             <a key={url} href={url} aria-current={path === url ? 'page' : undefined}
-              data-active={url === '/' ? path === '/' : section === 'school'}>{lang ? en : pt}</a>
+              data-active={path === url || (url==='/mapa/' && path.startsWith('/viagem/'))}>{lang ? en : pt}</a>
           ))}
+          <a className="orbit-nav" href="/programa/">{lang ? 'School (PT)' : 'Escola'}</a>
           <a className="orbit-nav" href="/laboratorios/">{lang ? 'Labs (PT)' : 'Laboratórios'}</a>
-          <a className="orbit-nav" href="/explorador/">{lang ? 'Explorer (PT)' : 'Explorador'}</a>
+          <a className="orbit-nav" href="/painel/">{lang ? 'My space (PT)' : 'Meu espaço'}</a>
           {children}
         </nav>
+        <Sound en={!!lang}/>
         {onLanguageChange && <div className="cz-desktop-languages">{langControls()}</div>}
         <details className="mobile-disclosure cz-disclosure" ref={menu} onKeyDown={event => {
           if (event.key === 'Escape' && menu.current?.open) {

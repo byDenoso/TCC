@@ -7,3 +7,4 @@ test-results/
 /src/server/answer-bank.json
 /public/sitemap.xml
 /src/server/lab-bank.json
+/src/server/stations.json

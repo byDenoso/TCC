@@ -14,7 +14,7 @@ uniform float longitude;
 uniform vec2 size;
 const float pi = 3.14159265359;
 const float flattening = .904;
-const vec3 sun = vec3(-.688, .492, .534);
+const vec3 sun = normalize(vec3(-.74, .465, .453));
 
 float band(float inner, float outer, float radius, float soft) {
   return smoothstep(inner-soft,inner+soft,radius)*(1.-smoothstep(outer-soft,outer+soft,radius));
@@ -82,7 +82,11 @@ void main() {
     float belts=.5+.5*sin(13.*lat + .25*sin(29.*lat));
     vec3 cream=mix(vec3(.61,.45,.34),vec3(1.03,.87,.68),smoothstep(.41,.83,lum));
     cream*=.87+.17*lum+.025*belts+.016*sin(95.*lat+.6*sin(lon*3.)+.7*sin(lat*22.));
-    cream+= (map-vec3(lum))*.42;
+    // Fine zonal shear on the rotating, oblate surface. These bands are illustrative.
+    float jet=lat+.0027*sin(11.*lon+12.*lat)+.0018*sin(19.*lon-37.*lat);
+    cream+= (map-vec3(lum))*.49;
+    cream*=1.+.014*sin(192.*jet+.46*sin(82.*jet))+.006*sin(380.*jet);
+    cream=mix(cream,cream*vec3(.73,.86,1.1),smoothstep(.83,1.54,abs(lat)));
     float nl=dot(n,sun), nv=max(0.,dot(n,camera));
     float light=pow(clamp(nl+.028,0.,1.),.57);
     float rayDist=-p.y/sun.y;
@@ -105,7 +109,7 @@ void main() {
       float textureTone=.65+.24*intervalNoise(r*71.)+.16*intervalNoise(r*267.);
       float ash=.62+.12*sin(32.*r)+.14*sin(13.*r);
       vec3 ring=mix(vec3(.49,.54,.60),vec3(.84,.78,.66),clamp(ash-.40*smoothstep(1.87,2.1,r),0.,1.));
-      ring*=textureTone*(.75+.2*smoothstep(1.5,1.7,r));
+      ring*=textureTone*(.75+.2*smoothstep(1.5,1.7,r))*(.97+.065*dot(normalize(p.xz),normalize(sun.xz)));
       float shadow=planetShadow(p);
       ring=mix(ring*vec3(.16,.21,.31),ring,shadow);
       float alpha=opacity+result.a*(1.-opacity);
