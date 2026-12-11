@@ -43,6 +43,31 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
   const lab = labs.find((l) => l.id === id)!;
   const formatParameter = (value: number, i: number) => formatLabParameter(id, i, value);
   const initial = useMemo(() => lab.parameters.map((p) => p.initial), [lab]);
+  const bench = useRef<HTMLDivElement>(null);
+  const [collapsed, collapse] = useState(false);
+  const [immersive, immerse] = useState(false);
+  const controlsId = useId();
+  useEffect(() => {
+    if (!immersive) return;
+    const stop = (event: KeyboardEvent) => { if (event.key === 'Escape') immerse(false); };
+    const sync = () => { if (!document.fullscreenElement) immerse(false); };
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('keydown', stop);
+    return () => {
+      document.removeEventListener('fullscreenchange', sync);
+      document.removeEventListener('keydown', stop);
+    };
+  }, [immersive]);
+  function expand() {
+    if (immersive) {
+      if (document.fullscreenElement === bench.current) void document.exitFullscreen();
+      immerse(false);
+    } else {
+      immerse(true);
+      // Retain the full-window layout on devices without native fullscreen.
+      bench.current?.requestFullscreen?.().catch(() => {});
+    }
+  }
   const stage = useRef<HTMLDivElement>(null);
   const orbital = id === 'orbitas';
   const expansion = id === 'expansao';
@@ -217,6 +242,12 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
   const caption = <p className="caption">{scene.caption}</p>;
   return (
     <div className={'laboratory' + (mini ? ' mini' : '') + (expansion ? ' laboratory--expansion' : '')}>
+      <div className="orbit-bench" ref={bench} data-immersive={immersive} data-collapsed={collapsed}>
+      {!mini && <div className="bench-actions">
+        <strong>{lab.title}</strong>
+        <button type="button" aria-expanded={!collapsed} aria-controls={controlsId} onClick={() => collapse(!collapsed)}>{collapsed ? 'Mostrar parâmetros' : 'Ocultar parâmetros'}</button>
+        <button type="button" aria-pressed={immersive} onClick={expand}>{immersive ? 'Sair da tela cheia' : 'Tela cheia'}</button>
+      </div>}
       <div className="lab-body">
         <div className="lab-visual" ref={stage}>
           <div className="scene-toolbar">
@@ -377,7 +408,7 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
           </div>
           {error && <p role="status">{error}</p>}
         </div>
-        <div className="controls">
+        <div className="controls" hidden={collapsed} id={controlsId}>
           <span className="kicker">Parâmetros físicos</span>
           {lab.parameters.map((p, i) => (
             <label key={p.label}>
@@ -412,7 +443,7 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
           <div className="metric" aria-live={expansion ? (playing ? 'off' : 'polite') : undefined} aria-atomic={expansion || undefined}>
             <span>{scene.metric.label}</span>
             <strong>
-              {compact(scene.metric.value)} <small>{scene.metric.unit}</small>
+              <b className="orbit-number" key={playing ? 'motion' : scene.metric.value}>{compact(scene.metric.value)}</b> <small>{scene.metric.unit}</small>
             </strong>
             {scene.secondaryMetric && (
               <span className="expansion-redshift">
@@ -463,11 +494,14 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
             </button>
             <button onClick={reset}>Reiniciar</button>
           </div>
+          {baseline && !mini && <p className="orbit-delta">Referência {compact(baseline.metric.value)} {baseline.metric.unit} · Δ {compact(scene.metric.value - baseline.metric.value)} {scene.metric.unit}</p>}
         </div>
+        {!mini && plot}
+      </div>
       </div>
       {!mini && (
         <>
-          {expansion ? plot : caption}
+          {caption}
           {baseline && (
             <p className="compare-key">
               Curva tracejada · referência fixa com{' '}
@@ -475,7 +509,7 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
               {baseline.metric.label} = {compact(baseline.metric.value)} {baseline.metric.unit}.
             </p>
           )}
-          {expansion ? caption : plot}
+
           <LabChallenge lab={lab} values={values} onMeasure={measure} />
           <aside className="method">
             <h3>Hipóteses e limites</h3>

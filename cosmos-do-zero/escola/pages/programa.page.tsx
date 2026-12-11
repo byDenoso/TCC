@@ -1,9 +1,9 @@
 import { Meta } from '../src/components/Frame';
-import { LevelCard } from '../src/components/Catalog';
+import { Journey } from '../src/components/Catalog';
 import { MetodoPesquisa } from '../src/components/pesquisa/MetodoPesquisa';
 import { journey } from '../src/components/museu/catalog';
 import { cards } from '../src/lib/content';
-import { levels } from '../src/lib/school';
+
 
 export function getStaticProps() {
   const lessons = new Map(cards().map(lesson => [lesson.slug, lesson.title]));
@@ -20,12 +20,12 @@ export function getStaticProps() {
       title,
     };
   });
-  return { props: { stations } };
+  return { props: { stations, courses: cards().map(({slug, title, level}) => ({slug, title, level})) } };
 }
 
 type Station = ReturnType<typeof getStaticProps>['props']['stations'][number];
 
-export default function Program({ stations }: { stations: Station[] }) {
+export default function Program({ stations, courses }: ReturnType<typeof getStaticProps>['props']) {
   return (
     <>
       <Meta title="Escola" desc="Estude a física de cada estação do Museu. Escolha uma aula, aprofunde os cálculos e experimente os laboratórios." />
@@ -43,6 +43,13 @@ export default function Program({ stations }: { stations: Station[] }) {
           <figcaption>NGC 1300 · <a href="https://esahubble.org/images/opo0501a/">Telescópio Hubble / NASA e ESA</a></figcaption>
         </figure>
       </header>
+      <section className="wrap block" id="programa">
+        <div className="section-title">
+          <h2>Percursos de estudo</h2>
+          <a className="text-link" href="/trilhas/">Ver todas as disciplinas</a>
+        </div>
+        <Journey courses={courses} />
+      </section>
       <section className="wrap school-lessons" aria-labelledby="aulas-por-estacao">
         <div className="section-title">
           <div>
@@ -63,15 +70,6 @@ export default function Program({ stations }: { stations: Station[] }) {
             </li>
           ))}
         </ol>
-      </section>
-      <section className="wrap block" id="programa">
-        <div className="section-title">
-          <h2>Percursos de estudo</h2>
-          <a className="text-link" href="/trilhas/">Ver todas as disciplinas</a>
-        </div>
-        <div className="level-grid">
-          {levels.map((level, i) => <LevelCard i={i} key={level.name} />)}
-        </div>
       </section>
       <MetodoPesquisa />
     </>

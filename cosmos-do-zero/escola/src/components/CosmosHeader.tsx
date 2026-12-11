@@ -39,6 +39,13 @@ const destinations = [
 ] as const;
 
 export default function CosmosHeader({ section, lang = 0, onLanguageChange, children }: Props) {
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const sync = () => header.current?.toggleAttribute('data-scrolled', window.scrollY > 16);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    return () => window.removeEventListener('scroll', sync);
+  }, []);
   const menu = useRef<HTMLDetailsElement>(null);
   const router = useRouter();
   const path = (router.asPath.split(/[?#]/)[0] || '/').replace(/\/?$/, '/');
@@ -62,7 +69,7 @@ export default function CosmosHeader({ section, lang = 0, onLanguageChange, chil
     </div>
   );
   return (
-    <header className="cz-header" data-section={section}>
+    <header ref={header} className="cz-header" data-section={section}>
       <div className="cz-header-inner">
         <a className="cz-brand" href="/" aria-label={lang ? 'Cosmos do Zero, home' : 'Cosmos do Zero, início'}>
           <OrbitMark /><span>Cosmos<span className="cz-brand-end"> do Zero</span></span>
@@ -72,6 +79,8 @@ export default function CosmosHeader({ section, lang = 0, onLanguageChange, chil
             <a key={url} href={url} aria-current={path === url ? 'page' : undefined}
               data-active={url === '/' ? path === '/' : section === 'school'}>{lang ? en : pt}</a>
           ))}
+          <a className="orbit-nav" href="/laboratorios/">{lang ? 'Labs (PT)' : 'Laboratórios'}</a>
+          <a className="orbit-nav" href="/explorador/">{lang ? 'Explorer (PT)' : 'Explorador'}</a>
           {children}
         </nav>
         {onLanguageChange && <div className="cz-desktop-languages">{langControls()}</div>}

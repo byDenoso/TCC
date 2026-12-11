@@ -1,11 +1,36 @@
 import { useState } from 'react';
 import { CourseImage } from './CourseImage';
 import { canon, levels, type Card } from '../lib/school';
-import { usePublished } from '../lib/student';
-export function LevelCard({ i }: { i: number }) {
+import { summarize } from '../lib/records';
+import { usePublished, useStudent } from '../lib/student';
+export function Journey({ courses }: { courses: Pick<Card, 'level' | 'slug' | 'title'>[] }) {
+  const { entries } = useStudent();
+  const { done, latest } = summarize(entries);
+  const next = courses.find(c => c.slug === latest && !done.has(c.slug)) ?? courses.find(c => !done.has(c.slug));
+  return <>
+    <a className="orbit-resume" href={next ? '/aulas/' + next.slug + '/' : '/painel/'}>
+      <small>{next ? (latest ? 'Continuar estudando' : 'Primeira aula') : 'Percurso concluído'}</small>
+      <strong>{next?.title ?? 'Rever meu progresso'} →</strong>
+    </a>
+    <nav className="orbit-stops" aria-label="Níveis de estudo">
+      <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 30 Q250 -18 500 30 T1000 30" fill="none" stroke="currentColor" />
+      </svg>
+      {levels.map((level, i) => <a href={'#nivel-' + (i+1)} key={level.name}
+        aria-label={level.name} aria-current={next?.level === i+1 ? 'step' : undefined}>0{i+1}</a>)}
+    </nav>
+    <div className="level-grid">
+      {levels.map((level, i) => {
+        const list = courses.filter(c => c.level === i+1);
+        return <LevelCard key={level.name} i={i} progress={[list.filter(c => done.has(c.slug)).length, list.length]} />;
+      })}
+    </div>
+  </>;
+}
+export function LevelCard({ i, progress }: { i: number; progress?: [number, number] }) {
   const l = levels[i];
   return (
-    <a className="level-card" href={'/niveis/' + (i + 1) + '/'}>
+    <a id={'nivel-' + (i+1)} className="level-card" href={'/niveis/' + (i + 1) + '/'}>
       <div className="card-art">
         <CourseImage
           file={l.image}
@@ -23,6 +48,10 @@ export function LevelCard({ i }: { i: number }) {
       <div className="card-copy">
         <h3>{l.name}</h3>
         <p>{l.blurb}</p>
+        {progress && <div className="orbit-progress">
+          <progress value={progress[0]} max={progress[1]} aria-label={l.name} />
+          <span>{progress[0]} / {progress[1]} aulas</span>
+        </div>}
       </div>
     </a>
   );

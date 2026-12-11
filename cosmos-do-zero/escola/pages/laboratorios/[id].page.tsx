@@ -21,9 +21,17 @@ export default function Lab({ id, lessons }: { id: string; lessons: Card[] }) {
   return (
     <>
       <Meta title={l.title} />
-      <Lead tag="Laboratório / Simulação didática" title={l.title} text={l.description} />
+      <div className="bench-title"><Lead tag="Laboratório / Simulação didática" title={l.title} text={l.description} /></div>
       <section className={id === 'expansao' ? 'wrap block expansion-block' : 'wrap block'}>
         <LabView key={id} id={id} />
+        <aside className="orbit-paper">
+          <small>NEXO Research Institute</small>
+          <h2>Como os pesquisadores testam isso?</h2>
+          <p>{['expansao','fator-de-escala','energia-escura'].includes(id)
+            ? 'Veja como as distâncias de supernovas e as medidas do DESI ajudam a reconstruir a expansão do Universo.'
+            : 'Veja quais dados, hipóteses e limites entram nas análises do instituto.'}</p>
+          <a href={'https://nexoresearch.org/pt/' + (['expansao','fator-de-escala','energia-escura'].includes(id) ? 'research/expansion' : 'results')}>Explorar a pesquisa ↗</a>
+        </aside>
         {lessons.length > 0 && (
           <section className="block">
             <h2>Aulas relacionadas</h2>

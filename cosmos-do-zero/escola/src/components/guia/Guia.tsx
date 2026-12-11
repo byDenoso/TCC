@@ -1,3 +1,4 @@
+import HeroSky from '../hero/HeroSky';
 import { useEffect, useState, type ComponentType } from 'react';
 import dynamic from 'next/dynamic';
 import Head from 'next/head';
@@ -108,13 +109,16 @@ export default function Guia() {
 
       <main id="guia-main" className="gx-main">
         <section className="gx-hero" aria-labelledby="gx-hero-title">
+          <HeroSky en={!!lang} />
           <div className="gx-hero-copy">
-            <p className="gx-kicker">{t(ui.kicker)}</p>
-            <h1 id="gx-hero-title">{t(ui.heroTitle)}</h1>
-            <p className="gx-hero-lead">{t(ui.heroLead)}</p>
-            <a className="gx-btn gx-btn-big" href={'#' + scenes[0].id}>
+            <p className="gx-kicker">{lang ? 'Visual guide  /  11 stops' : 'Guia visual  /  11 paradas'}</p>
+            <h1 id="gx-hero-title"><span>{lang ? 'The Universe,' : 'O Universo,'}</span>{' '}<em>{lang ? 'without formulas' : 'sem fórmulas'}</em></h1>
+            <p className="gx-hero-lead">{lang ? 'From the Moon to the oldest light in the Universe. Drag, compare and discover how we measure the sky.' : 'Da Lua à luz mais antiga do Universo. Arraste, compare e descubra como medimos o céu.'}</p>
+            <div className="orbit-actions"><a className="gx-btn gx-btn-big" href={'#' + scenes[0].id}>
               {t(ui.start)} <span aria-hidden="true">↓</span>
             </a>
+            <a href="/programa/#programa">{lang ? 'Study paths (PT)' : 'Trilhas de estudo'} →</a>
+            </div>
             <ol className="gx-acts">
               {acts.map((a) => (
                 <li key={a.id}>
@@ -123,20 +127,7 @@ export default function Guia() {
               ))}
             </ol>
           </div>
-          <figure className="gx-hero-art">
-            <img
-              src="/museu/fotografias/luz-608.webp"
-              srcSet="/museu/fotografias/luz-608.webp 608w, /museu/fotografias/luz.webp 1536w"
-              sizes="(max-width: 800px) 80vw, 520px"
-              width={1536}
-              height={1536}
-              alt={lang ? 'The Moon passing in front of Earth, photographed from deep space.' : 'A Lua passando na frente da Terra, fotografada do espaço profundo.'}
-              fetchPriority="high"
-            />
-            <figcaption>
-              <a href="https://epic.gsfc.nasa.gov/galleries/2015/lunar_transit">DSCOVR/EPIC · NASA/NOAA</a>
-            </figcaption>
-          </figure>
+          <div className="saturn-label">{lang ? 'Saturn · Interactive model' : 'Saturno · Modelo interativo'}</div>
         </section>
 
         {scenes.map((s, i) => {
@@ -163,6 +154,7 @@ export default function Guia() {
                 <aside className="gx-idea">
                   <h3>{t(ui.idea)}</h3>
                   <p>{t(s.takeaway)}</p>
+                  {s.id === 'expansao' && <a className="orbit-lab-link" href="/laboratorios/expansao/">{lang ? 'Try the expansion lab (PT)' : 'Testar a expansão'} →</a>}
                   {s.credit && (
                     <p className="gx-credit">
                       {s.credit.href ? <a href={s.credit.href}>{t(s.credit.text)}</a> : t(s.credit.text)}
