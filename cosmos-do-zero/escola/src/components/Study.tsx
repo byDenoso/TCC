@@ -45,7 +45,7 @@ export function AnswerInput({
     </label>
   );
 }
-export function Exercise({ lesson }: { lesson: Lesson }) {
+export function Exercise({ lesson,hint }: { lesson: Lesson;hint?:string }) {
   const [value, setValue] = useState(''),
     [feedback, setFeedback] = useState(''),
     [busy, setBusy] = useState(false),
@@ -64,7 +64,7 @@ export function Exercise({ lesson }: { lesson: Lesson }) {
             const ok = grade(q, value);
             const result = await record({ kind: 'attempt', lesson: lesson.slug, value, correct: ok });
             setCorrect(!!result.correct);
-            setFeedback((result.correct ? 'Resposta correta. ' : 'Revise o cálculo. ') + q.feedback);
+            setFeedback((result.correct ? 'Resposta correta. ' : 'Vamos conferir juntos. ') + q.feedback);
           } catch (err) {
             setCorrect(false);
             setFeedback((err as Error).message);
@@ -85,6 +85,12 @@ export function Exercise({ lesson }: { lesson: Lesson }) {
             }}
           />
         </fieldset>
+        {hint && (
+          <details className="first-hint">
+            <summary>Quero uma pista</summary>
+            <p>{hint}</p>
+          </details>
+        )}
         <button className="btn dark" disabled={!value.trim() || busy}>
           {busy ? 'Registrando…' : 'Verificar resposta'}
         </button>

@@ -289,16 +289,9 @@ export default function Stage({ s, storage, steps, onObservation }: Props) {
         <div className="jr-topline">
           <span>{s.kind}</span>
           <div>
-            {control(
-              'Diminuir zoom',
-              'minus',
-              () => set({ ...view, zoom: zoom - 0.5, x: 0, y: 0 }),
-              zoom <= 1,
-            )}
+            {control('Diminuir zoom', 'minus', () => set({ ...view, zoom: zoom - 0.5, x: 0, y: 0 }), zoom <= 1)}
             {control('Aumentar zoom', 'plus', () => set({ ...view, zoom: zoom + 0.5 }), zoom >= 3)}
-            {control(full ? 'Sair da tela cheia' : 'Tela cheia', full ? 'small' : 'full', () =>
-              expand(!full),
-            )}
+            {control(full ? 'Sair da tela cheia' : 'Tela cheia', full ? 'small' : 'full', () => expand(!full))}
           </div>
         </div>
         <div className="jr-fields" data-compare={!!saved} ref={field}>
@@ -397,31 +390,38 @@ export default function Stage({ s, storage, steps, onObservation }: Props) {
             <Icon n="down" />
           </summary>
           <p>{s.tryIt}</p>
-          {steps && (
-            <div className="jr-trial">
-              <p>
-                {steps.length === goals.length
-                  ? 'Observações completas. Reveja os cenários.'
-                  : 'Use os controles ou escolha uma cena para conferir.'}
-              </p>
-              <div className="jr-presets">
-                {goals.map((goal, index) => (
-                  <button
-                    key={goal.label}
-                    type="button"
-                    onClick={() => {
-                      play(false);
-                      speed(1);
-                      inspect({ ...defaults(id), v: [...goal.v], t: goal.t });
-                    }}
-                  >
-                    {steps.includes(index) && <Icon n="check" />}
-                    {goal.label}
-                  </button>
-                ))}
-              </div>
+          <div className="jr-trial">
+            <p role="status">
+              {steps === null
+                ? 'Experimente uma cena pronta ou ajuste os controles abaixo.'
+                : steps.length === goals.length
+                  ? s.key
+                  : steps.length
+                    ? 'Compare agora com a outra cena.'
+                    : 'Escolha uma cena para conferir sua previsão.'}
+            </p>
+            <div className="jr-presets">
+              {goals.map((goal, index) => (
+                <button
+                  key={goal.label}
+                  type="button"
+                  aria-pressed={goal.accepts(v, t)}
+                  onClick={() => {
+                    play(false);
+                    speed(1);
+                    inspect({ ...defaults(id), v: [...goal.v], t: goal.t });
+                    const bounds = canvas.current?.getBoundingClientRect();
+                    if (!full && bounds && (bounds.bottom < 120 || bounds.top > innerHeight)) {
+                      stage.current?.scrollIntoView({ block: 'start' });
+                    }
+                  }}
+                >
+                  {steps?.includes(index) && <Icon n="check" />}
+                  {goal.label}
+                </button>
+              ))}
             </div>
-          )}
+          </div>
           {values.map((k, i) => (
             <label key={i} className="jr-knob">
               <span>

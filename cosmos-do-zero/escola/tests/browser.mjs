@@ -122,6 +122,7 @@ try {
   await p.getByText('Minhas anotações', { exact: true }).click();
   await p.getByRole('textbox', { name: 'Anotação sobre a aula' }).fill('A luz fornece uma régua de tempo.');
   await p.getByRole('button', { name: 'Salvar anotação' }).click();
+  await p.getByText('Tentar o exercício da trilha', { exact: true }).click();
   await p.locator('.answer-label input').fill(String(bank[slug].exercise.answer));
   await p.getByRole('button', { name: 'Verificar resposta' }).click();
   await p.getByRole('status').filter({ hasText: 'Resposta correta' }).waitFor();
@@ -274,6 +275,7 @@ try {
     await p.waitForURL('**/trilhas/');
     await page('/aulas/entropia-fotons-e-neutrinos/');
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.getByText('Ver o cálculo e o exemplo resolvido', { exact: true }).click();
     const figures = await p.locator('.katex-display').evaluateAll((nodes) =>
       nodes
         .filter((el) => el.scrollWidth > el.clientWidth + 1)

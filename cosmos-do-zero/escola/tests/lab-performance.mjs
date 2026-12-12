@@ -25,6 +25,12 @@ export async function verifyLabPerformance(browser, base) {
     const open = async path => {
       await page.goto(base + path, { waitUntil: 'domcontentloaded' });
       const canvas = page.locator('.lab-webgl canvas');
+      if (path.startsWith('/aulas/')) {
+        // The interactive graph precedes the 3D scene. Mount only on first view.
+        await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
+        assert.equal(await canvas.count(), 0, 'No 3D scene before the lesson viewport reaches it.');
+        await page.locator('#cena').scrollIntoViewIfNeeded();
+      }
       await canvas.waitFor({ timeout: 30000 });
       await canvas.scrollIntoViewIfNeeded();
       return canvas;

@@ -41,6 +41,11 @@ try {
   for (const s of book) {
     await page.goto(base + '/viagem/' + s.id + '/', { waitUntil: 'domcontentloaded' });
     await stage.waitFor();
+    const free = stage.locator('.jr-trial button').first();
+    await tap(free);
+    assert.equal(await free.getAttribute('aria-pressed'), 'true', s.id);
+    assert.equal(await stage.locator('.jr-trial button svg').count(), 0, s.id);
+    await tap(stage.getByRole('button', { name: 'Reiniciar', exact: true }));
     await tap(page.locator('.jr-predict summary'));
     for (const right of [true, false]) {
       const answer = right ? s.yes : s.no;

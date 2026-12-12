@@ -13,7 +13,7 @@ export async function verifyLessonScenes(browser, base) {
       const response = await page.goto(base + '/aulas/' + slug + '/', { waitUntil: 'domcontentloaded' });
       assert.equal(response.status(), 200);
       const panel = page.locator('#visual[data-lesson-visual="thermo"][data-lesson-lab="' + id + '"]');
-      await panel.scrollIntoViewIfNeeded();
+      await panel.locator('#cena').scrollIntoViewIfNeeded();
       await panel.locator('canvas').waitFor({ timeout: 30000 });
       await panel.locator('[data-renderer="worker"]').waitFor({timeout:30000});
       assert.match(await panel.innerText(), labels);
