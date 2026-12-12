@@ -107,6 +107,33 @@ export function camera(screen: HTMLElement, repaint: () => void) {
     g.drawImage(pic, x - w / 2, y - h / 2, w, h);
     g.restore();
   }
+  // Sample consecutive frames only. Pauses for reading do not count as slow frames.
+  let nativeSize = 0,
+    rollingSize = 0,
+    lastDraw = 0,
+    slow = 0,
+    sharpen = 0,
+    idle = false;
+  function resolution() {
+    const now = performance.now(),
+      elapsed = now - lastDraw;
+    lastDraw = now;
+    if (elapsed > 180) slow = 0;
+    else slow = elapsed > 36 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow >= 5 && rollingSize > 360) {
+      rollingSize = Math.max(360, Math.round(rollingSize * 0.68));
+      slow = 0;
+    }
+    const size = idle ? nativeSize : rollingSize;
+    if (globe.width !== size) globe.width = globe.height = size;
+    clearTimeout(sharpen);
+    if (!idle && size < nativeSize)
+      sharpen = window.setTimeout(() => {
+        idle = true;
+        repaint();
+      }, 240);
+    idle = false;
+  }
   function resize() {
     const { width: w, height: h } = screen.getBoundingClientRect();
     small = w <= 760;
@@ -119,10 +146,14 @@ export function camera(screen: HTMLElement, repaint: () => void) {
       cv.width = Math.max(1, span);
       cv.height = Math.max(1, Math.round((span * 550) / 900));
     }
-    globe.width = globe.height = Math.min(
-      navigator.hardwareConcurrency < 5 ? 720 : 1270,
-      Math.round((small ? w * 0.99 : w * 0.68) * dpr),
-    );
+    nativeSize =
+      rollingSize =
+      globe.width =
+      globe.height =
+        Math.min(
+          navigator.hardwareConcurrency < 5 ? 720 : 1270,
+          Math.round((small ? w * 0.99 : w * 0.68) * dpr),
+        );
     last = -1;
   }
   function prepare(x: Cut) {
@@ -170,7 +201,7 @@ export function camera(screen: HTMLElement, repaint: () => void) {
       '%,0) scale(' +
       (1.04 + 0.037 * Math.sin(path * 0.56)) +
       ')';
-    const lead = withWorld && !opening ? 1 - ease(0.115, 0.178, p) : 0;
+    const lead = withWorld && !opening ? 1 - ease(0.085, 0.137, p) : 0;
     const art = opening ? fade : lead * fade;
     sight.style.opacity = opening ? '0' : String((1 - lead) * fade);
     const label = lead > 0.55 || opening ? a.credit : x.kind;
@@ -179,6 +210,7 @@ export function camera(screen: HTMLElement, repaint: () => void) {
       'translate3d(0,' + (1 - fade) * (p < 0.5 ? 3 : -3) + '%,0) scale(' + (1 - (1 - fade) * 0.08) + ')';
     desc.style.opacity = String(fade);
     if (art > 0.001) {
+      if (a.world && renderer.ready()) resolution();
       const gl =
         a.world &&
         renderer.show(
@@ -241,6 +273,7 @@ export function camera(screen: HTMLElement, repaint: () => void) {
   }
   resize();
   function suspend() {
+    clearTimeout(sharpen);
     renderer.suspend();
     scene?.dispose();
     scene = null;

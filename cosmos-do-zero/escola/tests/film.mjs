@@ -50,6 +50,25 @@ try {
   await page.locator('.film-menu a[href="#aula-118"]').click();
   await page.waitForSelector('.film-screen[data-shot=graph]');
   assert.equal(await page.locator('.film-count').innerText(), 'Aula 118 / 118');
+  // A tap on play near the end should reach the epilogue, even without another scroll.
+  await page.locator('#aula-118').evaluate((el) => {
+    const h = document.querySelector('.film-screen').offsetHeight;
+    scrollTo({
+      top: scrollY + el.getBoundingClientRect().bottom - h * (innerWidth <= 760 ? 0.675 : 0.49) - 10,
+      behavior: 'instant',
+    });
+  });
+  await page.locator('.film-keys [aria-label="Reproduzir viagem"]').click();
+  await page.waitForFunction(
+    () =>
+      location.hash === '#fim-da-viagem' &&
+      document.getElementById('fim-da-viagem').getBoundingClientRect().top < innerHeight * 0.25,
+  );
+  await page.waitForFunction(
+    () => document.getElementById('fim-da-viagem').getBoundingClientRect().top < innerHeight * 0.1,
+  );
+  await page.evaluate(() => (location.hash = 'aula-118'));
+  await page.waitForSelector('.film[data-in-view]');
   await page.locator('.film-scrub').press('Home');
   await page.waitForSelector('.film-screen[data-scene="capitulo-1"]');
   const cuts = await page.evaluate(

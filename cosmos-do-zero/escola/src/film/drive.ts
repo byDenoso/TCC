@@ -93,8 +93,14 @@ export function drive(
       if (stamp) desired += Math.min(70, now - stamp) * speed * rate;
       stamp = now;
       window.scrollTo({ top: desired, behavior: 'instant' });
-      if (desired >= end - height * 0.23) stop();
-      else request();
+      if (desired + focus >= end - 1) {
+        stop();
+        history.replaceState(history.state, '', '#fim-da-viagem');
+        document.getElementById('fim-da-viagem')?.scrollIntoView({
+          behavior: media.matches ? 'instant' : 'smooth',
+          block: 'center',
+        });
+      } else request();
     }
     const y = window.scrollY,
       pointer = y + focus;
@@ -170,7 +176,7 @@ export function drive(
       localStorage.setItem(bookmark, JSON.stringify([cuts[i].id, Math.round(p * 1000) / 1000]));
     } catch {}
   }
-  function seek(i: number, p = 0.255, historyEntry = false) {
+  function seek(i: number, p?: number, historyEntry = false) {
     if (dirty) measure();
     stop();
     clearTimeout(save);
@@ -185,7 +191,15 @@ export function drive(
       return;
     }
     if (historyEntry) history.replaceState(history.state, '', '#' + anchor(cuts[i]));
-    desired = position(i, p);
+    desired = position(i, p ?? (cuts[i].n ? 0.245 : 0.47));
+    // Explicit jumps must show the whole question below the sticky image.
+    // Scrubbing and saved positions deliberately preserve the exact frame.
+    if (p === undefined && screen.clientWidth <= 760) {
+      const band = parseFloat(getComputedStyle(screen, '::before').height);
+      const first = items[i].querySelector('.film-kicker')!.getBoundingClientRect().top + scrollY;
+      const limit = first - band - 12;
+      if (Number.isFinite(limit)) desired = Math.max(position(i, 0.09), Math.min(desired, limit));
+    }
     window.scrollTo({ top: desired, behavior: 'instant' });
     request();
   }
@@ -196,7 +210,7 @@ export function drive(
       return;
     }
     const i = cuts.findIndex((c) => anchor(c) === t);
-    if (i >= 0) seek(i, cuts[i].n ? 0.255 : 0.46);
+    if (i >= 0) seek(i);
   }
   const resize = () => {
     dirty = true;
@@ -226,7 +240,7 @@ export function drive(
       return;
     if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
       ev.preventDefault();
-      seek(at + (ev.key === 'ArrowRight' ? 1 : -1), 0.265, true);
+      seek(at + (ev.key === 'ArrowRight' ? 1 : -1), undefined, true);
     } else if (ev.key === ' ') {
       ev.preventDefault();
       toggle();

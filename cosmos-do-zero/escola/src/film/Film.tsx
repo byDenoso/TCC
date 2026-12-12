@@ -174,7 +174,7 @@ export default function Film({ cuts, handle }: { cuts: Cut[]; handle: MutableRef
       handle.current = null;
     };
   }, [cuts, handle]);
-  const go = (i: number) => handle.current?.seek(i, cuts[i]?.n ? 0.245 : 0.47, true);
+  const go = (i: number) => handle.current?.seek(i, undefined, true);
   return (
     <section ref={root} className="film" aria-label="A viagem contínua" lang="pt-BR">
       <div className="film-screen">
