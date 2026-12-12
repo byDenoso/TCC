@@ -56,3 +56,14 @@ O teste de interface exercita as 36 estações, compara pixels antes e depois da
 2. O gerador do banco produz, antes da verificação e dos builds, a lista permitida de IDs viagem-*. A nova trilha acrescenta eventos de descoberta. Eles são separados das respostas avaliadas. O caderno e os favoritos reutilizam os canais existentes. Os identificadores das aulas e as chaves antigas continuam válidos.
 3. A posição dos controles é guardada localmente por origem, perfil e estação. Para testar contas, use o build do servidor com um PostgreSQL de teste. A navegação estática mantém os dados de visitante na mesma origem.
 4. Para reverter, reverta o commit da viagem com git revert na branch cosmos-do-zero e execute as verificações acima antes de enviar. A Vercel também pode promover a implantação anterior. Preserve o banco e o armazenamento dos visitantes. Os dados novos ficam disponíveis quando a versão com a viagem for reativada.
+
+## Como conferir a física das aulas
+
+O comando `npm test` refaz os gabaritos e os pontos dos gráficos a partir das condições de cada exercício em `tests/curriculum-physics.test.mjs`. Ao alterar uma condição no MDX, confira também a fórmula de referência desse teste. A validação só cobre as hipóteses declaradas em cada modelo.
+
+As durações da fusão central de hidrogênio seguem a [tabela 2 de Ekström et al.](https://arxiv.org/abs/1110.5049) para estrelas sem rotação, com fração inicial em massa de elementos além de H e He de 0,014. A interpolação usa logaritmos da massa e da duração entre 1 e 40 massas solares. Os destinos ilustrados representam exemplos. Os testes em `tests/observations.test.ts` incluem essa grade, o limite de captura da luz, a lente pontual, a área de trânsito, o crescimento linear e os resultados das amostras simuladas.
+
+Cada previsão em `src/journey/experiments.ts` exige uma ou duas observações. A confirmação ocorre após o desenho da cena, inclusive para fotografias sob demanda. A posição dos controles e as observações feitas ficam separadas por estação e perfil no navegador. Com a distribuição servida em BASE_URL e Chromium e WebKit do Playwright instalados, confira as duas escolhas de todas as estações e a retomada da primeira previsão.
+
+    node tests/predictions.mjs desktop
+    node tests/predictions.mjs webkit

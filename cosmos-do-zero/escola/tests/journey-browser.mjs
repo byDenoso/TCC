@@ -161,7 +161,9 @@ try {
   await getButton('Abrir caderno').click();
   await page.locator('.jr-notes textarea').fill('Uma queda que acompanha a Terra.');
   await getButton('Salvar anotação').click();
-  await getButton('Entender a experiência').click();
+  // A explicação de órbita foi aberta na primeira visita e deve permanecer aberta.
+  await getButton('Recolher explicação').waitFor();
+  assert(await page.locator('.jr-story').isVisible());
   await getButton('Registrar descoberta').click();
   await page.locator('.jr-conclusion a').waitFor();
   await page.reload();

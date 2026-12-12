@@ -1,5 +1,5 @@
 import type { Id } from './book';
-import { corCorpoNegro, periodoAnos } from '../components/viagem/fisica';
+import { corCorpoNegro, periodoAnos, picoWienNm } from '../components/viagem/fisica';
 import { PLANETAS_REFERENCIA } from '../lib/astro-reference';
 import * as P from './physics';
 import { filters, lineSet, sizes, span, scenarios, visibility, num } from './instruments';
@@ -32,6 +32,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
     bodies: P.XY[][] = [],
     trail: P.XY[] = [],
     disposed = false;
+  let photoReady = true;
   function photo(url: string, x: number, y: number, w: number, h: number, opacity = 1) {
     let img = pictures.get(url);
     if (!img) {
@@ -42,7 +43,10 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
       img.src = url;
       pictures.set(url, img);
     }
-    if (!img.naturalWidth) return;
+    if (!img.naturalWidth) {
+      photoReady = false;
+      return;
+    }
     c.save();
     c.globalAlpha *= clamp(opacity);
     c.drawImage(img, x - w / 2, y - h / 2, w, h);
@@ -76,9 +80,10 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
   }
   function arrow(x: number, y: number, u: number, v: number, color = gold, w = 3) {
     line(x, y, u, v, color, w);
-    const theta = atan2(v - y, u - x);
+    const theta = atan2(v - y, u - x),
+      head = Math.min(10, hypot(v - y, u - x) * 0.55);
     for (const s of [-1, 1])
-      line(u, v, u - 10 * cos(theta + s * 0.55), v - 10 * sin(theta + s * 0.55), color, w);
+      line(u, v, u - head * cos(theta + s * 0.55), v - head * sin(theta + s * 0.55), color, w);
   }
   function curve(fn: (f: number) => P.XY, col = ice, w = 2.5, n = 150) {
     c.beginPath();
@@ -91,14 +96,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
     c.strokeStyle = col;
     c.stroke();
   }
-  function label(
-    s: string,
-    x: number,
-    y: number,
-    color = ice,
-    size = 24,
-    align: CanvasTextAlign = 'center',
-  ) {
+  function label(s: string, x: number, y: number, color = ice, size = 24, align: CanvasTextAlign = 'center') {
     c.save();
     c.textAlign = align;
     c.font = `500 ${size}px "Inter Variable",sans-serif`;
@@ -224,18 +222,21 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
     c.restore();
     ring(x, y, r, ice, 1.6);
   }
-  function spectrum(x: number, y: number, w: number) {
+  function spectrum(x: number, y: number, w: number, minNm = 380) {
     const g = c.createLinearGradient(x, 0, x + w, 0);
-    for (const [i, col] of [
-      '#674aab',
-      '#477fff',
-      '#55d9f4',
-      '#80e29a',
-      '#ebe17c',
-      '#ff9f54',
-      '#bf463b',
-    ].entries())
-      g.addColorStop(i / 6, col);
+    // Approximate display colours at their wavelengths, in nm.
+
+    for (const [nm, col] of [
+      [380, '#674aab'],
+      [450, '#477fff'],
+      [490, '#55d9f4'],
+      [535, '#80e29a'],
+      [580, '#ebe17c'],
+      [610, '#ff9f54'],
+      [665, '#bf463b'],
+      [750, '#5e1a1a'],
+    ] as const)
+      g.addColorStop((nm - minNm) / (750 - minNm), col);
     c.fillStyle = g;
     c.fillRect(x, y, w, 48);
   }
@@ -264,6 +265,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
   c.globalAlpha = 1;
   c = main;
   function draw({ id, v, t, zoom, x, y }: Field) {
+    photoReady = true;
     const [a, b, d] = v,
       phi = t * tau;
     c.setTransform(canvas.width / 900, 0, 0, canvas.height / 550, 0, 0);
@@ -320,11 +322,12 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
                 if (salt(l + j) > 0.42)
                   line(X + 4, 448 - h + l * 12, X + w - 6, 448 - h + l * 12, gold + '9a', 2);
             }
-          } else if (i === 3) earth(450, 275, 183);
-          else if (i === 4) {
+          } else if (i === 3) {
+            if (z < 3) earth(450, 275, 183);
+          } else if (i === 4) {
             ring(450, 275, 325, faint, 1.4, 0.6);
-            earth(450, 275, 24);
-            sphere(775, 275, 7, ice);
+            if (z > 4) earth(450, 275, (325 * 6371) / 384400);
+            sphere(775, 275, (325 * 1737.4) / 384400, ice);
           } else if (i === 5) {
             sphere(450, 275, 22, gold, true);
             PLANETAS_REFERENCIA.forEach((q, j) => {
@@ -333,8 +336,16 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
               ring(450, 275, r, faint, 1, 0.62);
               sphere(450 + r * cos(f), 275 + r * sin(f) * 0.62, j < 4 ? 5 : 11, j === 2 ? blue : gold);
             });
-          } else if (i === 6) galaxy(450, 275, 310, t);
-          else if (i === 7) {
+          } else if (i === 6) {
+            galaxy(450, 275, 310, t);
+            // Schematic position at ~26 kly from the centre of a ~100 kly stellar disk.
+            const d = 310 * 0.52;
+            const u = 450 + d * cos(-0.29),
+              w = 275 + d * sin(-0.29);
+            ring(u, w, 12, gold, 2);
+            line(u + 8, w - 9, 673, 136, gold);
+            label('Posição do Sol', 685, 120, gold, 22);
+          } else if (i === 7) {
             galaxy(262, 347, 115, 0);
             galaxy(610, 186, 139, 0.4, 0.47);
             galaxy(683, 345, 55, 2, 0.81);
@@ -353,6 +364,8 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
           }
           c.restore();
         }
+        // A single Earth shrinks continuously until both orbital scales agree.
+        if (z >= 3 && z <= 4) earth(450, 275, 183 * ((325 * 6371) / 384400 / 183) ** (z - 3));
         break;
       }
       case 'lua': {
@@ -360,7 +373,14 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
           w = 265 - 179 * sin(phi);
         for (let i = 0; i < 5; i++) arrow(500, 114 + 75 * i, 451, 114 + 75 * i, gold, 2);
         ring(257, 265, 179, ice, 1.5);
-        earth(257, 265, 57);
+        // The same parallel sunlight illuminates both bodies from the right.
+        circle(257, 265, 57, '#102643');
+        c.beginPath();
+        c.arc(257, 265, 57, -PI / 2, PI / 2);
+        c.fillStyle = '#538ac5';
+        c.fill();
+        ring(257, 265, 57, ice);
+        label('Terra', 257, 272, white, 21);
         circle(u, w, 24, '#30425a');
         c.fillStyle = white;
         c.beginPath();
@@ -391,7 +411,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         const q = P.tidal(a),
           angle = 0.44 * sin(phi),
           r = 116,
-          distance = 223 + 113 * (a - 0.6);
+          distance = 298 + 110 * (a - 0.6);
         c.save();
         c.translate(374, 270);
         c.rotate(angle);
@@ -403,10 +423,10 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         c.setLineDash([4, 6]);
         ring(0, 0, r, ice + '8a');
         c.setLineDash([]);
-        const length = 16 + 15 * q;
+        const length = 20 * q;
         for (const side of [-1, 1]) {
           arrow(side * (r + stretch + 4), 0, side * (r + stretch + 4 + length), 0, gold, 4);
-          arrow(0, side * (r + length * 0.6), 0, side * (r - stretch * 0.42), ice, 4);
+          arrow(0, side * (r - stretch * 0.42 + length / 2), 0, side * (r - stretch * 0.42), ice, 4);
         }
         sphere(distance, 0, 31, '#c4c4c5');
         label('Lua', distance, -55, ice);
@@ -466,8 +486,15 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         sphere(229, 250, 129, col, true);
         wave(409, 250, 419, 65, 580000 / a, t * 6, col);
         spectrum(115, 426, 670);
-        const pos = clamp((2897772 / a - 380) / 370);
-        arrow(115 + 670 * pos, 388, 115 + 670 * pos, 421, white);
+        const pos = (picoWienNm(a) - 380) / 370;
+        if (pos >= 0 && pos <= 1) arrow(115 + 670 * pos, 388, 115 + 670 * pos, 421, white);
+        else if (pos < 0) {
+          arrow(115, 450, 52, 450, white);
+          label('UV', 56, 423, white, 20);
+        } else {
+          arrow(785, 450, 848, 450, white);
+          label('IV', 844, 423, white, 20);
+        }
         label('Violeta', 115, 512);
         label('Vermelho', 785, 512);
         break;
@@ -477,7 +504,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         label('Luz da estrela', 450, 116);
         label(a ? 'Hidrogênio' : 'Sódio', 450, 335, gold);
         for (const y of [153, 369]) {
-          spectrum(90, y, 720);
+          spectrum(90, y, 720, 350);
           for (const nm of lineSet[y === 153 ? 1 : a]) {
             const x = lx(nm + (y === 153 ? 0 : b));
             line(x, y, x, y + 48, ink, 6);
@@ -494,11 +521,20 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
       }
       case 'desvio': {
         const factor = P.shift(b / 100, !!a);
+        const received = a ? span(factor, t) : factor;
         if (a) mesh(48 * span(factor, t));
         const X = 127 - (a ? 0 : b * 1.38) * t;
         sphere(X, 272, 31, gold, true);
         wave(232, 154, 560, 44, 82, 3 * t, gold);
-        wave(232, 371, 560, 44, 82 * (a ? span(factor, t) : factor), 3 * t, factor > 1 ? red : blue);
+        wave(
+          232,
+          371,
+          560,
+          44,
+          82 * received,
+          (3 * t) / received,
+          received === 1 ? gold : received > 1 ? red : blue,
+        );
         label('Na emissão', 480, 70, gold);
         label(a ? 'Em viagem' : 'Na chegada', 480, 487);
         if (!a && b) arrow(127, 335, 127 - b * 1.38, 335, ice);
@@ -537,7 +573,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
           glow(450, 275, 92, gold, 0.8);
           circle(450, 275, r, '#00020a');
           c.setLineDash([4, 5]);
-          ring(450, 275, 1.5 * r, white, 2);
+          ring(450, 275, P.photonOrbit * r, white, 2);
           c.setLineDash([]);
           drawTrack(trail, r, t);
           line(450, 275, 450 + b * r, 275, ice, 1);
@@ -565,8 +601,8 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         break;
       }
       case 'lente': {
-        const s = a * 1.32,
-          einstein = 133 * sqrt(b);
+        const s = P.lensOffset(a),
+          einstein = P.einsteinRadius(b);
         const key = a + '/' + b;
         if (!lensLayer || cache !== key) {
           cache = key;
@@ -574,32 +610,35 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
           c = lensLayer;
           c.clearRect(0, 0, 900, 550);
           if (b) galaxy(450, 275, 74 * sqrt(b), 0, 0.91, true, 390);
-          for (let i = 1; i < 2600; i++) {
-            const r = 19 * sqrt(salt(i + 9)),
-              f = i * 2.39996,
-              dx = s + r * cos(f),
-              dy = r * sin(f),
-              l = hypot(dx, dy) || 0.001;
-            const images = b ? P.lensImages(l, einstein ** 2) : [l];
-            for (const dist of images)
-              circle(
-                450 + (dist * dx) / l,
-                275 + (dist * dy) / l,
-                1.7,
-                r < 7 ? white : r < 13 ? '#a6deffcb' : '#439fea70',
-              );
-          }
-
+          // Trace image rays backwards, so magnification changes solid angle,
+          // not the brightness of a source element. Smooth the limb by 1 px.
+          const reach =
+            Math.ceil((abs(s) + P.lensRadius + hypot(abs(s) + P.lensRadius, 2 * einstein)) / 2) + 2;
+          const side = 2 * reach;
+          const img = c.getImageData(450 - reach, 275 - reach, side, side);
+          const extent = P.lensRadius ** 2;
+          for (let j = 0; j < side; j++)
+            for (let i = 0; i < side; i++) {
+              const d2 = P.sourceDistanceSq(i - reach + 0.5, j - reach + 0.5, s, einstein ** 2);
+              if (d2 > extent) continue;
+              const k = 4 * (i + j * side);
+              const f = 1 - d2 / extent;
+              img.data[k] = 55 + 184 * f * f;
+              img.data[k + 1] = 150 + 97 * f;
+              img.data[k + 2] = 255;
+              img.data[k + 3] = 255 * clamp(f * 10);
+            }
+          c.putImageData(img, 450 - reach, 275 - reach);
           c = main;
         }
         c.drawImage(lensLayer.canvas, 0, 0);
         line(439 + s, 275, 461 + s, 275, gold, 2);
         line(450 + s, 264, 450 + s, 286, gold, 2);
-        ring(450 + s, 275, 19 + 7 * t, gold + '90');
+        ring(450 + s, 275, P.lensRadius, gold + (t < 0.5 ? '90' : 'be'));
         break;
       }
       case 'fusao': {
-        const r = 152 + (a - 15) * 4;
+        const r = 152;
         glow(450, 275, 2 * r, '#e77142', 0.8);
         circle(450, 275, r, '#ff944023');
         ring(450, 275, r, gold);
@@ -617,14 +656,14 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
           arrow(...at(r + 69), ...at(r + 12), ice);
           arrow(...at(r - 92), ...at(r - 92 + (57 * a) / 15), gold);
         }
-        label('Pressão', 117, 260, gold);
+        label('Força da pressão', 127, 260, gold);
         label('Gravidade', 774, 260);
         break;
       }
       case 'estrela': {
         const giant = t >= 0.65,
           late = t >= 0.83,
-          heavy = a >= 8;
+          heavy = P.collapseExample(a);
         if (t < 0.12 || late) {
           for (let i = 0; i < 330; i++) {
             const f = tau * salt(i * 3),
@@ -650,7 +689,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
           glow(450, 275, 222, heavy ? gold : ice, 0.6);
           sphere(450, 275, heavy ? 55 : 21, white, true);
           ring(450, 275, 88 + 1230 * (t - 0.83), ice, 2);
-        } else if (a < 23) {
+        } else if (!P.darkRemnantExample(a)) {
           sphere(450, 275, heavy ? 8 : 17, ice, true);
           if (heavy)
             for (const s of [-1, 1])
@@ -685,6 +724,13 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         });
         for (const sign of [-1, 1])
           glow(450 + sign * (t * 8 - 4) * 70, 275 + sign * a * 70, 72, sign === 1 ? ice : gold, 0.85);
+        label(
+          P.displaced(bodies, a, j) + ' de ' + bodies.length + ' além de 2 unidades do núcleo de origem',
+          450,
+          521,
+          white,
+          21,
+        );
         break;
       }
       case 'rede':
@@ -711,9 +757,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
             const h = f + (a ? 0 : tau / 24);
             label(
               a === 0
-                ? ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'][
-                    i / 10
-                  ]
+                ? ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'][i / 10]
                 : String(Math.round(([0, 31, 24, 60, 15, 60][a] * i) / 120)),
               450 + 216 * cos(h),
               281 + 216 * sin(h),
@@ -782,29 +826,64 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         break;
       }
       case 'plasma': {
-        const group = t < 0.32 ? 1 : t < 0.68 ? 3 : 6;
-        for (let i = 0; i < 180; i++) {
-          const j = Math.floor(i / group),
-            f = ((i % group) * tau) / group + phi * (1 + salt(j)),
-            k = group === 1 ? 0 : group === 3 ? 7 : 16;
-          const x = 450 + (salt(j + 1) - 0.5) * (510 + 252 * t) + k * cos(f) + 25 * sin(j + phi),
-            y = 275 + (salt(j + 345) - 0.5) * (218 + 210 * t) + k * sin(f) + 12 * cos(j + phi);
-          circle(x, y, group === 1 ? 4 : 6, i % 3 === 0 ? red : ice);
-          if (i % group === 0 && group > 1) ring(x, y, group === 3 ? 20 : 30, gold + '83');
+        // Count 64 nucleons after confinement. Four alpha particles contain
+        // 16 of them (roughly one quarter by mass), leaving 48 protons.
+        if (t >= 0.32) {
+          const bound = t >= 0.68;
+          for (let i = 0; i < P.nucleons; i++) {
+            const alpha = bound && i >= P.freeHydrogen;
+            const j = alpha ? P.freeHydrogen + Math.floor((i - P.freeHydrogen) / 4) : i;
+            const angle = phi + (i * PI) / 2;
+            const x = 80 + 740 * salt(j + 8) + 12 * sin(phi + j);
+            const y = 85 + 343 * salt(j + 174) + 8 * cos(phi + j);
+            if (alpha && i % 4 === 0) ring(x, y, 24, gold, 2);
+            circle(
+              x + (alpha ? 10 * cos(angle) : 0),
+              y + (alpha ? 10 * sin(angle) : 0),
+              7,
+              i >= P.freeHydrogen && i % 2 ? ice : red,
+            );
+          }
+          label(
+            bound
+              ? P.freeHydrogen + ' núcleos de hidrogênio e ' + P.helium + ' de hélio'
+              : 'Prótons e nêutrons',
+            450,
+            510,
+            white,
+          );
+          circle(285, 39, 7, red);
+          label('Próton', 346, 46, white, 21);
+          circle(487, 39, 7, ice);
+          label('Nêutron', 557, 46, white, 21);
+        } else {
+          for (let i = 0; i < 3 * P.nucleons; i++) {
+            const x = 82 + 732 * salt(i + 123) + 24 * sin(i + phi);
+            const y = 54 + 364 * salt(i + 43) + 12 * cos(i + phi);
+            circle(x, y, 4, [red, ice, gold][i % 3]);
+          }
+          label('Quarks e glúons · esquema', 450, 509, white);
         }
-        if (a) for (let i = 0; i < 6; i++) wave(65, 85 + 79 * i, 770, 9, 24 + 101 * t, phi, gold + 'bd');
+        if (a) for (let i = 0; i < 5; i++) wave(65, 90 + 85 * i, 770, 9, 24 + 101 * t, phi, gold + '80');
         break;
       }
       case 'nevoa': {
         const f = visibility(t);
-        photo('/museu/fotografias/planck-cmb-mapa.webp', 450, 275, 804, 402, Math.max(0, f - 0.04));
-        for (let i = 0; i < Math.round(2 * a * (1 - f)); i++) {
+        photo(
+          '/museu/fotografias/planck-cmb-mapa.webp',
+          450,
+          275,
+          804,
+          (804 * 432) / 900,
+          Math.max(0, f - 0.04),
+        );
+        for (let i = 0; i < Math.round(200 * P.opacity(t, a)); i++) {
           const x = 55 + 790 * salt(i) + 10 * sin(phi + i),
             y = 45 + 454 * salt(i + 35);
           glow(x, y, 63, '#bcd7ee', 0.27);
           circle(x, y, 3, white);
         }
-        const h = Math.round(((34 * a) / 100) * (1 - f));
+        const h = Math.round(34 * P.opacity(t, a));
         curve(
           (u) => [61 + u * 770, 275 + 130 * (1 - f) * sin(Math.floor(u * (h + 1) + 0.1) * 27)],
           gold,
@@ -815,10 +894,12 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         break;
       }
       case 'foton': {
-        mesh(28 + 74 * t);
         const f = P.photon(t);
+        const stretch =
+          f.expansion <= 2 ? f.expansion : 2 + (6 * Math.log(f.expansion / 2)) / Math.log(1090 / 2);
+        mesh(24 * stretch);
         glow(82, 275, 210, '#ff9755', 0.7);
-        wave(88, 275, 720, 65, 19 + 178 * t * t, t * 12, gold);
+        wave(88, 275, 720, 65, 24 * stretch, (720 * t) / (24 * stretch), gold);
         dot(88 + t * 720, 275, 7, white);
         earth(816, 275, 25);
         label(a ? num(f.temp) + ' K' : num(f.wave) + ' µm', 450, 139, white, 33);
@@ -841,7 +922,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
           c.rotate(-0.29);
           dot(a * 14 * cos(f), 0.81 * a * 14 * sin(f), 6, col);
           c.restore();
-          label(j ? 'Com halo' : 'Só luz', x, 340, col);
+          label(j ? (h ? 'Com halo' : 'Sem halo') : 'Matéria luminosa', x, 340, col);
           line(x - 155, 485, x + 165, 485);
           line(x - 155, 485, x - 155, 366);
           curve((u) => [x - 155 + 320 * u, 485 - P.speedAt(10 * u, h) * 0.43], col, 3);
@@ -937,7 +1018,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         break;
       }
       case 'eco': {
-        const wave = clamp(t / 0.55),
+        const wave = P.echoScale(t),
           r = (172 * wave) / a;
         glow(265, 263, 238, blue, 0.3);
         glow(265, 263, 46, gold, 0.9);
@@ -951,8 +1032,9 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         line(265, 263, 265 + r, 263, gold);
         line(524, 396, 840, 396);
         line(524, 396, 524, 118);
-        label('Pares', 524, 93);
-        label('Separação', 680, 448);
+        label('Excesso de pares', 642, 93);
+        label('Separação comóvel', 681, 448);
+        label('Tamanho angular', 265, 509, gold, 22);
         curve(
           (f) => [
             525 + 307 * f,
@@ -967,36 +1049,36 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
       case 'evidencia':
       case 'hubble': {
         const hub = id === 'hubble';
-        const mark = (x: number) => (hub ? 121 + (x - 59) * 33 : 347 + 48 * x);
-        const rows = hub
-          ? ([
-              ['Luz antiga', 67.4, 0.5],
-              ['Escala local', P.hLocal(a), 1.04 / (1 + a / 100)],
-            ] as const)
-          : ([
-              ['Instrumento A', 0, 5 / sqrt(a)],
-              ['Instrumento B', b, 5 / sqrt(a)],
-            ] as const);
-        line(75, 444, 836, 444);
-        for (let i = hub ? 60 : -4; i <= (hub ? 80 : 8); i += 2) {
+        const n = P.fractionAt(t, a);
+        const mark = (x: number) => (hub ? 121 + (x - 59) * 33 : 440 + (x - 2) * 22);
+        line(65, 444, 845, 444);
+        for (let i = hub ? 60 : -14; i <= (hub ? 80 : 20); i += 2) {
           line(mark(i), 444, mark(i), 454);
-          label(String(i), mark(i), 485, ice, 22);
+          label(String(i), mark(i), 485, ice, 20);
         }
-        rows.forEach(([name, q, e], i) => {
+        for (const i of [0, 1]) {
           const y = 163 + 168 * i,
             col = i ? gold : ice;
-          label(name, 94, y - 61, col, 24, 'left');
-          if (!hub)
-            for (let j = 0; j < Math.floor(a * t); j++) {
-              const x = mark(q + 5 * (salt(j + i * 89) + salt(j + 127) - 1) * 2.45);
-              if (x > 65 && x < 832) circle(x, y - 28 - 20 * salt(j + 14), 2.9, col + '99');
-            }
+          const name = hub
+            ? i
+              ? 'Escala local' + (a ? ' · hipótese' : '')
+              : 'Planck · modelo padrão'
+            : i
+              ? 'Instrumento B'
+              : 'Instrumento A';
+          label(name, 94, y - 81, col, 24, 'left');
+          const sample = hub ? null : P.sample(i, n, i * b);
+          const q = hub ? (i ? P.hLocal(a) : P.planck.h) : sample?.mean;
+          const e = hub ? (i ? P.shoes.sigma / (1 + a / 100) : P.planck.sigma) : sample?.error;
+          if (q == null || e == null) continue;
+          sample?.values.forEach((x, j) => circle(mark(x), y - 25 - 20 * salt(j + 14), 3, col + '99'));
           line(mark(q - e), y, mark(q + e), y, col, 5);
           for (const u of [-1, 1]) line(mark(q + u * e), y - 13, mark(q + u * e), y + 13, col, 3);
           dot(mark(q), y, 9, col);
-          label(num(q), mark(q), y + 46, col);
+          label(num(q) + ' ± ' + num(e), clamp(mark(q), 130, 760), y + 46, col);
           if (hub) ring(mark(q), y, 11 + 15 * t, col + 'af');
-        });
+        }
+        label(hub ? 'km/s por megaparsec' : 'Leitura em unidades do instrumento', 450, 526, ice, 20);
         break;
       }
       case 'escuro': {
@@ -1039,7 +1121,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
       case 'vida': {
         const r = a / 100,
           bright = (f: number) => 380 + P.occultation(r, b, (f - 0.5) * 3.4) * 1690;
-        sphere(450, 180, 118, gold, true);
+        circle(450, 180, 118, gold);
         circle(450 + 118 * (t - 0.5) * 3.4, 180 - 118 * b, 118 * r, ink);
         label('Brilho', 89, 387, ice, 23);
         line(150, 380, 815, 380, faint);
@@ -1054,6 +1136,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
       }
     }
     c.restore();
+    return photoReady;
   }
   return {
     draw,

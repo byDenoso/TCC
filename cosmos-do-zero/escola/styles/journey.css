@@ -1339,3 +1339,17 @@
     top: 0;
   }
 }
+
+.jr-trial {
+  border-block: 1px solid var(--jr-rule);
+  padding: 0.7rem 0 1rem;
+  margin: 1rem 0;
+}
+.jr-trial .jr-presets button {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  padding-block: .65rem;
+  text-align: left;
+}
+.jr-trial button svg { color: var(--jr-gold); flex-shrink:0; }

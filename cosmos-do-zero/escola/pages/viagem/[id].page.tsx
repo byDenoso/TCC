@@ -7,6 +7,7 @@ import {
   chapters,
   code,
   sources,
+  further,
   route,
   research,
   lab,
@@ -14,6 +15,7 @@ import {
   type Id,
 } from '../../src/journey/book';
 import { Icon, useTravel } from '../../src/journey/navigation';
+import { observations } from '../../src/journey/experiments';
 import { record } from '../../src/lib/student';
 import { bands, credit } from '../../src/journey/instruments';
 const Stage = dynamic(() => import('../../src/journey/Stage'), {
@@ -29,13 +31,13 @@ const statusOfEvidence: Partial<Record<Id, string>> = {
   encontro: 'Cenário possível',
   nevoa: 'Mapa observado e transição ilustrada',
   halo: 'Evidência de massa adicional',
-  aceleracao: 'Evidência observacional',
+  aceleracao: 'Aceleração inferida de observações · curvas ilustrativas',
   universo: 'Modelo para explorar hipóteses',
-  hubble: 'Divergência entre medidas',
-  escuro: 'Hipótese em teste',
+  hubble: 'Medida local e inferência cosmológica',
+  escuro: 'Hipótese ilustrada e observação independente',
   destinos: 'Cenários especulativos',
   sementes: 'Hipótese de crescimento',
-  vida: 'Evidência de um trânsito',
+  vida: 'Curva de trânsito simulada',
 };
 export function getStaticPaths() {
   return { paths: book.map((s) => ({ params: { id: s.id } })), fallback: false };
@@ -55,7 +57,8 @@ function Lesson({ s }: { s: Stop }) {
     fav = stats.favorites.has(key),
     done = stats.discoveries.has(key);
   const [choice, select] = useState(''),
-    [changed, change] = useState(false),
+    [steps, observe] = useState<number[]>([]),
+    [trialKey, remember] = useState(''),
     [status, notify] = useState(''),
     [note, write] = useState<string | null>(null),
     [busy, setBusy] = useState(false),
@@ -65,6 +68,36 @@ function Lesson({ s }: { s: Stop }) {
       ? 'conta-' + student.account.name
       : 'visitante-local'
     : '';
+  const goals = observations[s.id];
+  const checked = steps.length === goals.length;
+  const prediction = useRef<HTMLDetailsElement>(null);
+  const trialStorage = storage ? 'cosmos-trial:1:' + storage + ':' + s.id : '';
+  useEffect(() => {
+    if (!trialStorage) return;
+    let data;
+    try {
+      data = JSON.parse(localStorage.getItem(trialStorage) || 'null');
+    } catch {}
+    const choice = data?.answer === s.yes || data?.answer === s.no ? data.answer : '';
+    select(choice);
+    observe(
+      choice && Array.isArray(data?.steps)
+        ? goals.flatMap((g, i) => (data.steps.includes(g.label) ? [i] : []))
+        : [],
+    );
+    reveal(data?.seen === true);
+    if (prediction.current) prediction.current.open = !!choice;
+    remember(trialStorage);
+  }, [trialStorage, s, goals]);
+  useEffect(() => {
+    if (!trialKey || trialKey !== trialStorage) return;
+    try {
+      localStorage.setItem(
+        trialKey,
+        JSON.stringify({ answer: choice, steps: steps.map((i) => goals[i].label), seen }),
+      );
+    } catch {}
+  }, [trialKey, trialStorage, choice, steps, goals, seen]);
   const opened = useRef(false),
     entry = useRef<HTMLDetailsElement>(null);
   const options = i % 3 === 1 || i % 5 === 2 ? [s.no, s.yes] : [s.yes, s.no];
@@ -134,7 +167,7 @@ function Lesson({ s }: { s: Stop }) {
         </nav>
         <h1>{s.q}</h1>
         <p className="jr-intro">{s.observe}</p>
-        <details className="jr-predict">
+        <details className="jr-predict" ref={prediction}>
           <summary>
             <span>Faça uma previsão</span>
             {s.predict}
@@ -147,7 +180,7 @@ function Lesson({ s }: { s: Stop }) {
                 aria-pressed={choice === answer}
                 onClick={() => {
                   select(answer);
-                  change(false);
+                  observe([]);
                 }}
               >
                 {answer}
@@ -156,15 +189,21 @@ function Lesson({ s }: { s: Stop }) {
           </div>
           {choice && (
             <p role="status">
-              {changed
+              {checked
                 ? (choice === s.yes
-                    ? 'Sua previsão coincide com o modelo. '
-                    : 'Compare com o que o modelo mostra. ') + s.reason
-                : 'Mude uma condição na cena para conferir.'}
+                    ? 'Sua previsão coincide com o que vimos. '
+                    : 'Compare sua previsão com o resultado. ') + s.reason
+                : 'Para conferir, observe ' +
+                  (steps.length ? 'também a próxima cena' : 'a experiência') +
+                  '. ' +
+                  goals
+                    .filter((_, j) => !steps.includes(j))
+                    .map((g) => g.label)
+                    .join(' · ')}
             </p>
           )}
         </details>
-        <Stage s={s} storage={storage} onChange={() => change(true)} />
+        <Stage s={s} storage={storage} steps={choice ? steps : null} onObservation={observe} />
         <div className="jr-bottom">
           <div className="jr-between jr-explain">
             <div>
@@ -200,12 +239,11 @@ function Lesson({ s }: { s: Stop }) {
                       ))}
                     </ul>
                   )}
-                  {s.id === 'hubble' && (
-                    <p>
-                      <a href="https://arxiv.org/abs/1807.06209">Planck 2018</a> ·{' '}
-                      <a href="https://arxiv.org/abs/2112.04510">SH0ES 2022</a>
+                  {further[s.id]?.map((ref) => (
+                    <p key={ref}>
+                      <a href={sources[ref][1]}>{sources[ref][0]} ↗</a>
                     </p>
-                  )}
+                  ))}
                   {s.id === 'endereco' && (
                     <p>
                       <a href="/escala/">Abrir a régua de escalas</a>

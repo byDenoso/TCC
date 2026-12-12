@@ -4,6 +4,7 @@ import { useInView } from '../components/guia/shared';
 import { tools, knobs, show, indexAt, duration, start, reading, timeLabel, span } from './instruments';
 import { Icon } from './navigation';
 import { buildScene } from './scene';
+import { observations, observed, pauseAt } from './experiments';
 import { clamp, calendarEvents, atEvent, year, dateAt } from './physics';
 
 type View = { v: number[]; t: number; x: number; y: number; zoom: number };
@@ -20,7 +21,7 @@ const presets: Partial<Record<Id, [string, number][]>> = {
     ['Distante', 5],
   ],
   estrela: [
-    ['Sol', 1],
+    ['1 massa solar', 1],
     ['15 sóis', 15],
     ['35 sóis', 35],
   ],
@@ -30,9 +31,30 @@ const presets: Partial<Record<Id, [string, number][]>> = {
   ],
   assinatura: [['Alinhar a régua', 0]],
 };
-type Props = { s: Stop; storage: string; onChange: () => void };
-export default function Stage({ s, storage, onChange }: Props) {
+type Props = { s: Stop; storage: string; steps: number[] | null; onObservation: (next: number[]) => void };
+export default function Stage({ s, storage, steps, onObservation }: Props) {
   const id = s.id;
+  const goals = observations[id];
+  const trial = useRef({ steps, onObservation });
+  trial.current = { steps, onObservation };
+  const awaitingPaint = useRef<View | null>(null);
+  function inspect(next: View) {
+    awaitingPaint.current = trial.current.steps ? next : null;
+    set(next);
+  }
+  function paint() {
+    const shown = state.current;
+    const painted = scene.current?.draw({ ...shown, id });
+    if (!painted || awaitingPaint.current !== shown) return;
+    awaitingPaint.current = null;
+    const { steps, onObservation } = trial.current;
+    if (!steps) return;
+    const next = observed(id, steps, shown);
+    if (next !== steps) {
+      onObservation(next);
+      play(false);
+    }
+  }
   const [view, set] = useState<View>(() => defaults(id)),
     [rate, speed] = useState(1),
     [playing, play] = useState(false),
@@ -86,7 +108,6 @@ export default function Stage({ s, storage, onChange }: Props) {
   }, [saveKey, storage, id]);
   useEffect(() => {
     const cv = canvas.current!;
-    const paint = () => scene.current?.draw({ ...state.current, id });
     const engine = buildScene(cv, paint);
     scene.current = engine;
     const resize = () => {
@@ -112,7 +133,7 @@ export default function Stage({ s, storage, onChange }: Props) {
     };
   }, [id]);
   useEffect(() => {
-    scene.current?.draw({ ...view, id });
+    paint();
   }, [view, id]);
   useEffect(() => {
     if (!saved || !refCanvas.current) return;
@@ -131,13 +152,15 @@ export default function Stage({ s, storage, onChange }: Props) {
         return;
       }
       const prev = state.current;
-      const next = clamp(prev.t + (last ? ((now - last) * rate) / (duration(id, prev.v) * 1000) : 0));
+      const target = clamp(prev.t + (last ? ((now - last) * rate) / (duration(id, prev.v) * 1000) : 0));
+      const steps = trial.current.steps;
+      const next = steps ? pauseAt(id, steps, prev, target) : target;
       last = now;
       const nv = [...prev.v];
       if (id === 'endereco') nv[0] = Math.round(next * 9);
       if (id === 'janelas') nv[0] = indexAt(5, next);
       if (id === 'lua') nv[0] = Math.round(next * 8) % 8;
-      set({ ...prev, t: next, v: nv });
+      if (next !== prev.t) inspect({ ...prev, t: next, v: nv });
       if (next === 1) play(false);
       else frame = requestAnimationFrame(tick);
     }
@@ -183,13 +206,12 @@ export default function Stage({ s, storage, onChange }: Props) {
   }, [full]);
   function seek(time: number) {
     play(false);
-    onChange();
     const t = clamp(time),
       nv = [...v];
     if (id === 'endereco') nv[0] = Math.round(t * 9);
     if (id === 'janelas') nv[0] = indexAt(5, t);
     if (id === 'lua') nv[0] = Math.round(t * 8) % 8;
-    set({ ...view, t, v: nv });
+    if (t !== view.t) inspect({ ...view, t, v: nv });
   }
   function change(i: number, n: number) {
     const nv = [...v];
@@ -201,18 +223,16 @@ export default function Stage({ s, storage, onChange }: Props) {
       pos = 0;
       if (i === 2 && n === 1) speed(1);
     }
-    if (id === 'desvio' && !i) nv[1] = Math.max(0, Math.min(50, nv[1]));
+    if (id === 'desvio' && !i) nv[1] = n ? Math.max(0, nv[1]) : Math.min(50, nv[1]);
     if (id === 'calendario') pos = n === 0 ? 0.667 : 0;
     if (id === 'expansao' && i === 2 && t === 0) pos = 1;
     if (id === 'lua') pos = n / 8;
-    set({ ...view, v: nv, t: pos });
-    onChange();
+    inspect({ ...view, v: nv, t: pos });
     play(false);
   }
   function run() {
     if (!playing && t >= 1) seek(0);
     play(!playing);
-    onChange();
   }
   function pointer(e: PointerEvent<HTMLCanvasElement>, first = false) {
     const box = e.currentTarget.getBoundingClientRect(),
@@ -337,7 +357,7 @@ export default function Stage({ s, storage, onChange }: Props) {
               <Icon n={playing ? 'pause' : 'play'} />
               <span>{playing ? 'Pausar' : action}</span>
             </button>
-            {control('Avançar', 'next', () => seek(t + 0.05))}
+            {control('Avançar', 'next', () => seek(steps ? pauseAt(id, steps, view, t + 0.05) : t + 0.05))}
             <select
               aria-label="Velocidade de reprodução"
               value={rate}
@@ -377,6 +397,31 @@ export default function Stage({ s, storage, onChange }: Props) {
             <Icon n="down" />
           </summary>
           <p>{s.tryIt}</p>
+          {steps && (
+            <div className="jr-trial">
+              <p>
+                {steps.length === goals.length
+                  ? 'Observações completas. Reveja os cenários.'
+                  : 'Use os controles ou escolha uma cena para conferir.'}
+              </p>
+              <div className="jr-presets">
+                {goals.map((goal, index) => (
+                  <button
+                    key={goal.label}
+                    type="button"
+                    onClick={() => {
+                      play(false);
+                      speed(1);
+                      inspect({ ...defaults(id), v: [...goal.v], t: goal.t });
+                    }}
+                  >
+                    {steps.includes(index) && <Icon n="check" />}
+                    {goal.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {values.map((k, i) => (
             <label key={i} className="jr-knob">
               <span>
@@ -425,9 +470,8 @@ export default function Stage({ s, storage, onChange }: Props) {
                     sec = atEvent(i),
                     idx = i > 9 ? 5 : i > 8 ? 4 : i > 7 ? 1 : 0,
                     from = dateAt(0, idx);
-                  set({ ...view, v: [idx], t: clamp((sec - from + 0.000001) / (year - from)) });
+                  inspect({ ...view, v: [idx], t: clamp((sec - from + 0.000001) / (year - from)) });
                   play(false);
-                  onChange();
                 }}
               >
                 <option value="">Escolha um marco</option>
