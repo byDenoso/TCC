@@ -1,3 +1,4 @@
+import { lunarDisk } from './lunar-disk';
 import type { Id } from './book';
 import { corCorpoNegro, periodoAnos, picoWienNm } from '../components/viagem/fisica';
 import { PLANETAS_REFERENCIA } from '../lib/astro-reference';
@@ -20,10 +21,10 @@ const texture = () => {
   cv.height = 550;
   return cv.getContext('2d', { willReadFrequently: true })!;
 };
-export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
+export function buildScene(canvas: HTMLCanvasElement, redraw: () => void, film = false) {
   // Particle fields consist of many tiny, overlapping glyphs. Prefer raster surfaces
   // for the instrument and its layers, including browsers with a software GPU.
-  const main = canvas.getContext('2d', { alpha: false, willReadFrequently: true })!,
+  const main = canvas.getContext('2d', { alpha: film, willReadFrequently: true })!,
     sky = texture(),
     pictures = new Map<string, HTMLImageElement>();
   let c = sky,
@@ -33,7 +34,8 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
     trail: P.XY[] = [],
     disposed = false;
   let photoReady = true;
-  function photo(url: string, x: number, y: number, w: number, h: number, opacity = 1) {
+  let moon: ReturnType<typeof lunarDisk> | undefined;
+  function image(url: string) {
     let img = pictures.get(url);
     if (!img) {
       img = new Image();
@@ -43,6 +45,10 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
       img.src = url;
       pictures.set(url, img);
     }
+    return img;
+  }
+  function photo(url: string, x: number, y: number, w: number, h: number, opacity = 1) {
+    const img = image(url);
     if (!img.naturalWidth) {
       photoReady = false;
       return;
@@ -192,12 +198,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
     c.rect(450 - w / 2, 32, w, 475);
     c.clip();
     points.forEach(([x, y, u, v], i) =>
-      circle(
-        x + (u - x) * contrast,
-        y + (v - y) * contrast,
-        i % 7 ? 1.25 : 2.25,
-        i % 13 ? '#bfdeffbd' : gold,
-      ),
+      circle(x + (u - x) * contrast, y + (v - y) * contrast, i % 7 ? 1.25 : 2.25, i % 13 ? '#bfdeffbd' : gold),
     );
     for (const [x, y] of nodes) glow(x, y, 42, blue, 0.33 * contrast);
     c.restore();
@@ -220,7 +221,13 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
     c.clip();
     photo('/atlas/terra.webp', x, y, r * 2.55, r * 2.55);
     c.restore();
-    ring(x, y, r, ice, 1.6);
+    const limb = c.createRadialGradient(x, y, 0.87 * r, x, y, 1.065 * r);
+    limb.addColorStop(0, '#61b2ff00');
+    limb.addColorStop(0.59, '#61b2ff44');
+    limb.addColorStop(0.665, '#bfe6ffac');
+    limb.addColorStop(0.73, '#469cf348');
+    limb.addColorStop(1, '#469cf300');
+    circle(x, y, r * 1.065, limb);
   }
   function spectrum(x: number, y: number, w: number, minNm = 380) {
     const g = c.createLinearGradient(x, 0, x + w, 0);
@@ -269,9 +276,12 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
     const [a, b, d] = v,
       phi = t * tau;
     c.setTransform(canvas.width / 900, 0, 0, canvas.height / 550, 0, 0);
-    c.fillStyle = '#040b16';
-    c.fillRect(0, 0, 900, 550);
-    c.drawImage(sky.canvas, 0, 0);
+    if (film) c.clearRect(0, 0, 900, 550);
+    else {
+      c.fillStyle = '#040b16';
+      c.fillRect(0, 0, 900, 550);
+      c.drawImage(sky.canvas, 0, 0);
+    }
     c.save();
     c.translate(450 + x, 275 + y);
     c.scale(zoom, zoom);
@@ -305,12 +315,16 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
             glow(482, 409, 92, ice, 0.7);
           } else if (i === 1) {
             line(172, 462, 728, 462, ice);
-            circle(450, 129, 36, ice);
-            for (const sign of [-1, 1]) {
-              line(450, 200, 450 + sign * 75, 302, ice, 26);
-              line(450, 295, 450 + sign * 42, 445, ice, 35);
-            }
-            line(450, 201, 450, 291, ice, 74);
+            // One silhouette, so the dissolve from the drop has no overlapping limbs.
+            const silhouette = new Path2D(
+              'M 438 145 Q 422 135 425 111 C 425 78 475 78 475 111 Q 477 135 462 145 L 464 155 Q 500 160 502 179 L 511 226 L 525 290 Q 519 298 509 292 L 484 215 L 481 264 L 487 309 L 494 442 L 508 452 L 506 462 L 467 462 L 451 309 L 433 462 L 394 462 L 392 452 L 406 442 L 413 309 L 419 264 L 416 215 L 391 292 Q 381 298 375 290 L 389 226 L 398 179 Q 400 160 436 155 Z',
+            );
+            const body = c.createLinearGradient(391, 170, 502, 201);
+            body.addColorStop(0, '#d1eeff');
+            body.addColorStop(0.32, '#7fadd2');
+            body.addColorStop(1, '#305884');
+            c.fillStyle = body;
+            c.fill(silhouette);
           } else if (i === 2) {
             for (let j = 0; j < 95; j++) {
               const w = 10 + salt(j + 42) * 60,
@@ -388,17 +402,20 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
         c.fill();
         glow(678, 265, 164, ice, 0.18);
         circle(678, 265, 117, '#172338');
-        for (let j = -116; j <= 116; j++) {
-          const r = sqrt(117 ** 2 - j * j);
-          if (P.lunar(t) > 0.00001)
-            line(
-              678 + (t > 0.5 ? -1 : 1) * cos(phi) * r,
-              265 + j,
-              678 + (t > 0.5 ? -1 : 1) * r,
-              265 + j,
-              white,
-              1.7,
-            );
+        if (!moon) {
+          const albedo = image('/filme/lua.webp'),
+            relief = image('/filme/relevo.webp');
+          if (albedo.naturalWidth && relief.naturalWidth) moon = lunarDisk(albedo, relief);
+        }
+        if (moon) {
+          c.drawImage(moon(phi), 561, 148, 234, 234);
+        } else {
+          photoReady = false;
+          const sign = t > 0.5 ? -1 : 1;
+          for (let j = -116; j <= 116; j++) {
+            const r = sign * sqrt(117 ** 2 - j * j);
+            if (P.lunar(t) > 0.00001) line(678 + cos(phi) * r, 265 + j, 678 + r, 265 + j, white, 1.7);
+          }
         }
         ring(678, 265, 117, ice);
         label('Vista de cima', 257, 507);
@@ -455,6 +472,23 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
           line(u, 468, u, 468 - (i % 10 ? 12 : 25), ice);
         }
         line(626 - r2, 468, 626 - r2 + 2 * r2 * t, 468, gold, 4);
+        if (a === 2) {
+          // Lay equal-width Earth discs across the mean diameter of Jupiter.
+          // Partial coverage at the last tick preserves the non-integer ratio.
+          const left = 626 - r2;
+          c.save();
+          c.beginPath();
+          c.rect(left, 256 - r1 - 2, 2 * r2 * t, 2 * r1 + 4);
+          c.clip();
+          for (let i = 0; i < sizes[a]; i++) {
+            const x = left + r1 * (1 + 2 * i);
+            earth(x, 256, r1);
+            ring(x, 256, r1, white, 1.1);
+          }
+          c.restore();
+          line(left, 256 + r1 + 8, left + 2 * r2 * t, 256 + r1 + 8, gold, 3);
+          dot(left + 2 * r2 * t, 468, 7, gold);
+        }
         label('Terra', 180, 62);
         label(['Lua', 'Terra', 'Júpiter', 'Sol'][a], 626, 62, gold);
         break;
@@ -612,8 +646,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
           if (b) galaxy(450, 275, 74 * sqrt(b), 0, 0.91, true, 390);
           // Trace image rays backwards, so magnification changes solid angle,
           // not the brightness of a source element. Smooth the limb by 1 px.
-          const reach =
-            Math.ceil((abs(s) + P.lensRadius + hypot(abs(s) + P.lensRadius, 2 * einstein)) / 2) + 2;
+          const reach = Math.ceil((abs(s) + P.lensRadius + hypot(abs(s) + P.lensRadius, 2 * einstein)) / 2) + 2;
           const side = 2 * reach;
           const img = c.getImageData(450 - reach, 275 - reach, side, side);
           const extent = P.lensRadius ** 2;
@@ -805,13 +838,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
           const [u, v] = uv(b),
             [x, y] = uv(i);
           line(u, v, x, y, a ? gold : '#523012', 3);
-          label(
-            num(Math.hypot(u - x, v - y) / 64, 1),
-            u + (x - u) * 0.68,
-            v + (y - v) * 0.68 - 14,
-            white,
-            20,
-          );
+          label(num(Math.hypot(u - x, v - y) / 64, 1), u + (x - u) * 0.68, v + (y - v) * 0.68 - 14, white, 20);
         }
         for (let i = 0; i < 9; i++) {
           const [x, y] = uv(i);
@@ -1144,6 +1171,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void) {
       disposed = true;
       pictures.forEach((img) => (img.onload = null));
       pictures.clear();
+      moon = undefined;
       sky.canvas.width = 0;
       if (lensLayer) lensLayer.canvas.width = 0;
       bodies = [];

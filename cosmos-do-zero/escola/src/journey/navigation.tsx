@@ -118,12 +118,12 @@ export function useTravel() {
       : undefined;
   return { student, stats, resume, recent, visualNext };
 }
-export function Invitation({ en }: { en: boolean }) {
+export function Invitation({ en,film=false }: { en: boolean;film?:boolean }) {
   const { resume, visualNext } = useTravel();
   return (
     <div className="jr-invite">
       <a className="jr-action" href={resume || route(book[0].id)}>
-        {resume
+        {film&&!resume?(en?'Interactive lessons (PT)':'Aulas interativas'):resume
           ? en
             ? 'Continue (PT)'
             : 'Continuar de onde parei'
@@ -141,7 +141,7 @@ export function Invitation({ en }: { en: boolean }) {
           {en ? 'Next station (PT)' : 'Só estações'} · {visualNext.name}
         </a>
       )}
-      {resume && (
+      {resume && !film && (
         <a className="jr-start" href={route(book[0].id)}>
           {en ? 'Start over (PT)' : 'Começar a viagem'}
         </a>

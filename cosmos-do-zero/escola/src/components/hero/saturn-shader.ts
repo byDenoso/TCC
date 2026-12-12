@@ -8,7 +8,7 @@ void main() { uv = corner; gl_Position = vec4(corner, 0., 1.); }
 export const fragment = `
 precision highp float;
 varying vec2 uv;
-uniform sampler2D surfaceMap;
+uniform sampler2D surfaceMap,ringMap;
 uniform float elevation;
 uniform float longitude;
 uniform vec2 size;
@@ -30,9 +30,10 @@ float depth(float r, float footprint) {
   float a = .67 * band(2.024,2.269,r,.004);
   a *= 1.-.86 * band(2.207,2.218,r,.002);
   float f = .17 * band(2.319,2.327,r,.002);
+  vec4 stripe=texture2D(ringMap,vec2((r-1.11)/1.21,.5));
   float grain = .72+.45*intervalNoise(r*128.)+.20*intervalNoise(r*630.)*(1.-smoothstep(.0007,.008,footprint));
   grain += .12*sin(r*172.+.37*sin(r*542.)) + .07*sin(r*629.+1.72);
-  return max(0.,(c+b+a+f)*grain + .047*band(1.95,2.03,r,.009));
+  return max(0.,(c+b+a)*mix(grain,.48+.8*stripe.a,.63)+f*grain+.026*band(1.95,2.03,r,.009));
 }
 vec2 ellipsoid(vec3 o, vec3 d, float k) {
   vec3 axis=vec3(1.,1./flattening,1.)/k;
@@ -88,7 +89,8 @@ void main() {
     cream*=1.+.014*sin(192.*jet+.46*sin(82.*jet))+.006*sin(380.*jet);
     cream=mix(cream,cream*vec3(.73,.86,1.1),smoothstep(.83,1.54,abs(lat)));
     float nl=dot(n,sun), nv=max(0.,dot(n,camera));
-    float light=pow(clamp(nl+.028,0.,1.),.57);
+    float light=pow(clamp(nl+.018,0.,1.),.62)*(.74+.26*pow(nv,.48));
+    cream=mix(cream, map*vec3(1.10,1.05,1.02),.32);
     float rayDist=-p.y/sun.y;
     if(rayDist>0.) {
       float rr=length((p+sun*rayDist).xz);
@@ -96,7 +98,8 @@ void main() {
       light*=mix(.23,1.,exp(-od/sun.y));
     }
     vec3 night=vec3(.040,.063,.108)*(.65+.5*max(0.,n.y)+.2*(1.-nv));
-    vec3 color=night+cream*light*.94;
+    float bounce=.033*exp(-5.*abs(lat))*max(0.,-nl);
+    vec3 color=night*.68+cream*(light*.98+bounce);
     color+=vec3(.15,.116,.084)*pow(1.-nv,3.)*clamp(nl+.2,0.,1.);
     result=vec4(color,1.);
   }
@@ -109,6 +112,7 @@ void main() {
       float textureTone=.65+.24*intervalNoise(r*71.)+.16*intervalNoise(r*267.);
       float ash=.62+.12*sin(32.*r)+.14*sin(13.*r);
       vec3 ring=mix(vec3(.49,.54,.60),vec3(.84,.78,.66),clamp(ash-.40*smoothstep(1.87,2.1,r),0.,1.));
+      ring=mix(ring,texture2D(ringMap,vec2((r-1.11)/1.21,.5)).rgb*vec3(.99,1.03,1.14),.43);
       ring*=textureTone*(.75+.2*smoothstep(1.5,1.7,r))*(.97+.065*dot(normalize(p.xz),normalize(sun.xz)));
       float shadow=planetShadow(p);
       ring=mix(ring*vec3(.16,.21,.31),ring,shadow);

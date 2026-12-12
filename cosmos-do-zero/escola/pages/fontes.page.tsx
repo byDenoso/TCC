@@ -39,6 +39,10 @@ export default function Sources({ sources }: { sources: { name: string; url: str
         <p><a href={references.sky[1]}>Nebulosa do Caranguejo</a> · cinco observações em cores atribuídas. Rádio, NSF/NRAO/VLA. Infravermelho, NASA/JPL/Caltech. Visível, NASA/STScI. Ultravioleta, ESA/XMM-Newton. Raios X, NASA/CXC/SAO. <a href="https://chandra.harvard.edu/photo/image_use.html">Uso de imagens do Chandra</a>.</p>
         <p>A trilha musical original é sintetizada no aparelho. As ondas sonoras da aula sobre a régua cósmica se propagam no plasma primordial.</p>
         <ul>{Object.values(references).map(([title,url])=><li key={url}><a href={url}>{title}</a></li>)}</ul>
+        <h2 id="cinema">A viagem contínua</h2>
+        <p>As cenas iniciais da Terra, de Júpiter e da Lua projetam mapas em superfícies tridimensionais. A iluminação, a posição da câmera, a atmosfera, o fundo estelar e a evolução do tempo são ilustrativos. O Sol aparece em cores atribuídas. Nos dispositivos sem aceleração gráfica, as aberturas usam imagens do acervo. O perfil dos anéis de Saturno vem do modelo do acervo e a opacidade é aproximada.</p>
+        <p>As imagens de Órion, NGC 1300, M51, Virgem e Andrômeda e o mapa de temperatura do Planck são observações. O enquadramento de cada abertura varia enquanto você lê. Fontes e licenças estão listadas abaixo.</p>
+        <p>Os desenhos dos aprofundamentos são esquemas sem escala. A linha dos gráficos liga amostras do modelo de cada aula. O círculo claro marca o início. Entre duas amostras, a posição do ponto dourado e os números são aproximações por interpolação linear. As variáveis de contagem aparecem como pontos separados. A aula completa apresenta as hipóteses e os créditos de cada experiência.</p>
         <h2>Imagens e simulações</h2>
         <p>
           A fotografia de M51 é de NASA, ESA, S. Beckwith (STScI) e The Hubble Heritage Team

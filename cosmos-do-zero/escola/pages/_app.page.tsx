@@ -17,6 +17,7 @@ import '../styles/orbit.css';
 import '../styles/journey.css';
 import '../styles/learn.css';
 import '../styles/path.css';
+import '../styles/film.css';
 import { Frame } from '../src/components/Frame';
 export default function App({ Component, pageProps, router }: AppProps) {
   if (router.pathname === '/' || router.pathname === '/escala') return <Component {...pageProps} />;

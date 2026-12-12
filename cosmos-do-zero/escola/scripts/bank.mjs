@@ -1,3 +1,4 @@
+import './maps.mjs';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 const lessons = readdirSync('content')
   .filter((x) => x.endsWith('.mdx'))
