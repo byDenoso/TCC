@@ -187,6 +187,8 @@ async function sanitizeEvent(db, e, allowPast) {
     if (!p) fail(400, 'Aula desconhecida.');
     if (p.question) exercise = { answer: Number(p.answer), tolerance: p.tolerance };
   }
+  // Reading a lesson is independent of grading, exam scores and certificates.
+  if (e.kind === 'read' && Object.hasOwn(bank, e.lesson) && ['yes', 'no'].includes(v.value)) return v;
   if (e.kind === 'attempt') {
     if (!exercise || !v.value.trim() || v.value.length > 100) fail(400, 'Resposta inválida.');
     return { ...v, correct: correct(exercise, v.value) };

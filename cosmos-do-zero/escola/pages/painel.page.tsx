@@ -2,17 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Meta, Lead } from '../src/components/Frame';
 import { cards } from '../src/lib/content';
 import { levels, type Card } from '../src/lib/school';
-import {
-  api,
-  CLASSROOM,
-  guestCount,
-  importGuest,
-  isPages,
-  loadStudent,
-  useStudent,
-} from '../src/lib/student';
+import { api, CLASSROOM, guestCount, importGuest, isPages, loadStudent, useStudent } from '../src/lib/student';
 import { chapters } from '../src/lib/legacy';
 import { book, findStop, route } from '../src/journey/book';
+import { resumePlace, itinerary, completed } from '../src/journey/bridges';
 import { summarize } from '../src/lib/records';
 export function getStaticProps() {
   return { props: { all: cards() } };
@@ -85,8 +78,8 @@ function Account() {
         </a>
       ) : ready === false ? (
         <p className="notice">
-          O cadastro e a sincronização entre dispositivos aguardam a conexão do banco da escola. Você já
-          pode estudar e registrar seu progresso aqui.
+          O cadastro e a sincronização entre dispositivos aguardam a conexão do banco da escola. Você já pode
+          estudar e registrar seu progresso aqui.
         </p>
       ) : (
         <form
@@ -176,10 +169,10 @@ export default function Panel({ all }: { all: Card[] }) {
       if (Array.isArray(stored)) setLegacy(stored.filter((x) => Object.hasOwn(chapters, x)));
     } catch {}
   }, []);
-  const resume = lookup.get(stats.latest) ?? all[0];
-  const stop = (id: string) => id.startsWith('viagem-') ? findStop(id.slice(7)) : undefined;
+  const resume = resumePlace(stats);
+  const stop = (id: string) => (id.startsWith('viagem-') ? findStop(id.slice(7)) : undefined);
   const label = (id: string) => stop(id)?.name ?? lookup.get(id)?.title ?? id;
-  const url = (id:string) => stop(id) ? route(id.slice(7)) : '/aulas/'+id+'/';
+  const url = (id: string) => (stop(id) ? route(id.slice(7)) : '/aulas/' + id + '/');
   return (
     <>
       <Meta title="Meu espaço" />
@@ -188,22 +181,35 @@ export default function Panel({ all }: { all: Card[] }) {
         title="Meu espaço"
         text="Retome a última aula e acompanhe os conceitos que já praticou."
       >
-        <a className="btn light" href={stop(stats.latest) ? url(stats.latest) : url(resume.slug)}>
-          {stats.latest ? 'Retomar aula' : 'Começar a aprender'}
+        <a className="btn light" href={resume?.href ?? (stats.latest ? '/mapa/' : itinerary[0].href)}>
+          {resume
+            ? 'Continuar · Aula ' + resume.number + ' de ' + itinerary.length
+            : stats.latest
+              ? 'Rever a jornada'
+              : 'Começar a aprender'}
         </a>
       </Lead>
       <div className="wrap block panel-grid">
         <div>
           <h2>Seu percurso</h2>
-          <p><a href="/mapa/">Viagem sem fórmulas · {stats.discoveries.size} de {book.length} descobertas</a></p>
+          <p>
+            <a href="/mapa/#jornada">
+              Jornada completa · {itinerary.filter((p) => completed(p, stats)).length} de {itinerary.length}{' '}
+              aulas concluídas
+            </a>
+          </p>
+          <p>
+            {stats.discoveries.size} de {book.length} descobertas registradas nas estações
+          </p>
           {s.loaded ? (
             <p>
               {stats.done.size} de {all.length} aulas com exercício resolvido · {stats.attempts.length}{' '}
-              tentativas
+              {stats.attempts.length === 1 ? 'tentativa' : 'tentativas'}
             </p>
           ) : (
             <p>Carregando seu progresso…</p>
           )}
+          <h3>Exercícios por nível</h3>
           <div className="progress-list">
             {levels.map((l, i) => {
               const items = all.filter((a) => a.level === i + 1);
@@ -243,10 +249,7 @@ export default function Panel({ all }: { all: Card[] }) {
             {sel === 'Revisão' && (
               <>
                 {!stats.reviews.length && (
-                  <p>
-                    Nenhuma revisão vencida. Uma resposta correta agenda o próximo encontro com o
-                    conceito.
-                  </p>
+                  <p>Nenhuma revisão vencida. Uma resposta correta agenda o próximo encontro com o conceito.</p>
                 )}
                 {stats.reviews.map((id) => (
                   <p key={id}>
@@ -284,22 +287,26 @@ export default function Panel({ all }: { all: Card[] }) {
               <>
                 {!s.entries.length && <p>Abra sua primeira aula para iniciar o histórico.</p>}
                 {s.entries
-                  .filter((e) => e.kind === 'open' || e.kind === 'attempt' || e.kind === 'lab' || e.kind === 'discovery')
+                  .filter(
+                    (e) =>
+                      e.kind === 'open' || e.kind === 'attempt' || e.kind === 'lab' || e.kind === 'discovery',
+                  )
                   .slice(-60)
                   .reverse()
                   .map((e) => (
                     <p key={e.id}>
                       <small>{new Date(e.at).toLocaleDateString('pt-BR')}</small> ·{' '}
-                      <a
-                        href={
-                          e.kind === 'lab'
-                            ? '/laboratorios/' + e.lesson + '/'
-                            : url(e.lesson)
-                        }
-                      >
+                      <a href={e.kind === 'lab' ? '/laboratorios/' + e.lesson + '/' : url(e.lesson)}>
                         {label(e.lesson)}
                       </a>{' '}
-                      · {e.kind === 'open' ? 'Leitura' : e.kind === 'discovery' ? 'Descoberta' : e.correct ? 'Acerto' : 'Tentativa'}
+                      ·{' '}
+                      {e.kind === 'open'
+                        ? 'Leitura'
+                        : e.kind === 'discovery'
+                          ? 'Descoberta'
+                          : e.correct
+                            ? 'Acerto'
+                            : 'Tentativa'}
                     </p>
                   ))}
               </>
@@ -325,15 +332,13 @@ export default function Panel({ all }: { all: Card[] }) {
                 {s.entries.some((e) => e.kind === 'lab' && e.correct) && (
                   <p>
                     ✦ Experimentos reproduzidos ·{' '}
-                    {
-                      new Set(
-                        s.entries.filter((e) => e.kind === 'lab' && e.correct).map((e) => e.lesson)
-                      ).size
-                    }{' '}
+                    {new Set(s.entries.filter((e) => e.kind === 'lab' && e.correct).map((e) => e.lesson)).size}{' '}
                     de 15 bancadas
                   </p>
                 )}
-                {!stats.done.size && <p>Resolva um exercício para conquistar seu primeiro registro.</p>}
+                {!stats.done.size && (
+                  <p>Ao resolver um exercício, você também registra o progresso para o certificado.</p>
+                )}
                 {stats.done.size > 0 && <p>✦ Primeiro conceito aplicado · exercício resolvido</p>}
                 {levels.map((l, i) => {
                   const full = all.filter((a) => a.level === i + 1).every((a) => stats.done.has(a.slug));

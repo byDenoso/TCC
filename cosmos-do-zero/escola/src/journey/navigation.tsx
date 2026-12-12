@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useStudent } from '../lib/student';
 import { summarize } from '../lib/records';
 import { book, chapters, code, findStop, route } from './book';
+import { byKey, completed, itinerary, resumePlace } from './bridges';
+import type { Destination } from './thread';
 const paths = {
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   compass: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM16 8l-3 5-5 3 3-5z',
@@ -104,23 +106,20 @@ export function Sound({ en = false }: { en?: boolean }) {
 export function useTravel() {
   const student = useStudent(),
     stats = summarize(student.entries),
-    recent = stats.latest.startsWith('viagem-') ? findStop(stats.latest.slice(7)) : undefined;
-  const next =
-    recent && stats.discoveries.has(stats.latest)
-      ? (book.find((s, i) => i > book.indexOf(recent) && !stats.discoveries.has('viagem-' + s.id)) ??
-        book.find((s) => !stats.discoveries.has('viagem-' + s.id)))
-      : recent;
-  const resume = next
-    ? route(next.id)
-    : stats.latest && !recent
-      ? '/aulas/' + stats.latest + '/'
-      : recent
-        ? '/mapa/'
-        : '';
-  return { student, stats, resume, recent };
+    current = byKey.get(stats.latest),
+    target = resumePlace(stats),
+    recent = findStop(target?.group ?? current?.group ?? ''),
+    resume = target?.href ?? (current ? '/mapa/' : '');
+  const visualNext =
+    current?.station && stats.discoveries.has(current.key)
+      ? book
+          .slice(book.findIndex((x) => x.id === current.group) + 1)
+          .find((s) => !stats.discoveries.has('viagem-' + s.id))
+      : undefined;
+  return { student, stats, resume, recent, visualNext };
 }
 export function Invitation({ en }: { en: boolean }) {
-  const { resume } = useTravel();
+  const { resume, visualNext } = useTravel();
   return (
     <div className="jr-invite">
       <a className="jr-action" href={resume || route(book[0].id)}>
@@ -137,6 +136,11 @@ export function Invitation({ en }: { en: boolean }) {
         <Icon n="compass" />
         {en ? 'Explore freely (PT)' : 'Explorar livremente'}
       </a>
+      {visualNext && (
+        <a className="jr-start" href={route(visualNext.id)}>
+          {en ? 'Next station (PT)' : 'Só estações'} · {visualNext.name}
+        </a>
+      )}
       {resume && (
         <a className="jr-start" href={route(book[0].id)}>
           {en ? 'Start over (PT)' : 'Começar a viagem'}
@@ -175,10 +179,7 @@ export function Highlights({ en }: { en: boolean }) {
       <div className="jr-between">
         <h2>{en ? 'Featured experiences' : 'Experiências em destaque'}</h2>
         <div>
-          <button
-            onClick={() => turn(-1)}
-            aria-label={en ? 'Previous experiences' : 'Experiências anteriores'}
-          >
+          <button onClick={() => turn(-1)} aria-label={en ? 'Previous experiences' : 'Experiências anteriores'}>
             <Icon n="left" />
           </button>
           <button onClick={() => turn(1)} aria-label={en ? 'Next experiences' : 'Próximas experiências'}>
@@ -203,14 +204,18 @@ export function Highlights({ en }: { en: boolean }) {
     </section>
   );
 }
-export function OrbitMap() {
+export function OrbitMap({ places }: { places: Destination[] }) {
   const { stats, resume, recent } = useTravel(),
     [page, setPage] = useState(1);
   useEffect(() => {
     const follow = () => {
-      const i = Number(location.hash.slice(1));
-      if (i >= 1 && i <= 10 && Number.isInteger(i)) setPage(i);
-      else if (recent) setPage(recent.ch);
+      const i = Number(location.hash.slice(1).replace(/^capitulo-/, ''));
+      if (i >= 1 && i <= 10 && Number.isInteger(i)) {
+        setPage(i);
+        if (location.hash.startsWith('#capitulo-')) {
+          requestAnimationFrame(() => document.getElementById('capitulo-' + i)?.scrollIntoView());
+        }
+      } else if (recent) setPage(recent.ch);
     };
     follow();
     window.addEventListener('hashchange', follow);
@@ -223,6 +228,9 @@ export function OrbitMap() {
         <div>
           <p className="jr-eyebrow">Exploração livre</p>
           <h1>Mapa da viagem</h1>
+          <p className="path-map-intro">
+            {itinerary.length} aulas em 10 capítulos · 36 estações e 82 aprofundamentos
+          </p>
         </div>
         <a className="jr-action" href={resume && resume != '/mapa/' ? resume : route(book[0].id)}>
           {resume && resume != '/mapa/' ? 'Continuar de onde parei' : 'Começar a viagem'}
@@ -276,11 +284,7 @@ export function OrbitMap() {
           {list.map((s, i) => (
             <a key={s.id} href={route(s.id)}>
               <small>
-                {stats.discoveries.has('viagem-' + s.id) ? (
-                  <span aria-label="Concluída">✓</span>
-                ) : (
-                  code(i + 1)
-                )}
+                {stats.discoveries.has('viagem-' + s.id) ? <span aria-label="Concluída">✓</span> : code(i + 1)}
               </small>
               {s.name}
               <Icon n="arrow" />
@@ -297,24 +301,48 @@ export function OrbitMap() {
             </a>
           </div>
           <p>
-            {stats.discoveries.size} de {book.length} descobertas · <a href="/painel/">Meu espaço</a>
+            {stats.discoveries.size} de {book.length} descobertas · {stats.done.size} de{' '}
+            {itinerary.length - book.length} exercícios · <a href="/painel/">Meu espaço</a>
           </p>
         </div>
       </div>
-      <h2>Todos os capítulos</h2>
+      <h2 id="jornada">Jornada completa</h2>
+      <p>
+        Comece por uma pergunta. Nas estações, registre a descoberta. Nos aprofundamentos, conclua a leitura ou
+        resolva o exercício. Os cálculos são opcionais.
+      </p>
       <div className="jr-list">
         {chapters.map((name, i) => (
-          <details key={name}>
+          <details id={'capitulo-' + (i + 1)} key={name} open={i + 1 === page}>
             <summary>
               <small>{code(i + 1)}</small>
               {name}
               <Icon n="down" />
             </summary>
-            {book
-              .filter((s) => s.ch === i + 1)
-              .map((s) => (
-                <a key={s.id} href={route(s.id)}>
-                  {s.name}
+            {places
+              .filter((p) => p.chapter === i + 1)
+              .map((p) => (
+                <a
+                  className={p.station ? 'path-map-stop' : 'path-map-extra'}
+                  href={p.href}
+                  key={p.key}
+                  aria-current={p.href === resume ? 'step' : undefined}
+                >
+                  <span>{p.number}</span>
+                  <span>
+                    {p.question}
+                    {completed(p, stats) && (
+                      <small>
+                        {' '}
+                        ·{' '}
+                        {p.station
+                          ? 'Descoberta registrada'
+                          : stats.done.has(p.key)
+                            ? 'Exercício resolvido'
+                            : 'Leitura concluída'}
+                      </small>
+                    )}
+                  </span>
                   <Icon n="arrow" />
                 </a>
               ))}
@@ -324,6 +352,7 @@ export function OrbitMap() {
       <div className="jr-links">
         <a href="/#terra-lua">Guia visual · PT / EN</a>
         <a href="/escala/">Régua do Universo</a>
+        <a href="/trilhas/">Buscar uma aula</a>
         <a href="/programa/">Aprofundamento com cálculos</a>
         <a href="/explorador/">Atlas interativo</a>
       </div>

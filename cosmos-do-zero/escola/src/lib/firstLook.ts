@@ -50,7 +50,7 @@ export const firstLook: Record<LessonVisualSlug, FirstLook> = {
       'Uma esteira leva um robô três metros para a frente por segundo. Ele anda um metro para trás sobre ela no mesmo tempo. O que vê quem ficou no chão?',
     answer: 'O robô avança',
     other: 'O robô recua',
-    why: 'A cada segundo a esteira ganha três metros e o robô devolve um. Visto do chão ele ainda avança dois. A posição depende de onde está o observador.',
+    why: 'A cada segundo a esteira ganha três metros e o robô devolve um. Visto do chão ele ainda avança dois. O movimento que descrevemos depende da referência escolhida.',
     hint: 'Agora o robô anda para trás tão depressa quanto a esteira avança. Acompanhe uma marca no piso durante um segundo.',
     x: 'Tempo (s)',
     y: 'Posição no chão (m)',
@@ -63,10 +63,10 @@ export const firstLook: Record<LessonVisualSlug, FirstLook> = {
       'Solte uma bolinha a 10 centímetros do chão e depois a 40. Sem a resistência do ar, como muda o tempo de queda?',
     answer: 'Dobra',
     other: 'Quadruplica',
-    why: 'A bolinha ganha velocidade. Em duas vezes o tempo, percorre quatro vezes o caminho. O gráfico mostra como o tempo varia com a altura. Para essa queda, o cronômetro marcaria cerca de 0,14 e 0,28 segundo.',
+    why: 'A bolinha ganha velocidade. Em duas vezes o tempo, percorre quatro vezes o caminho. O cronômetro do modelo marca cerca de 0,14 segundo para 10 cm e 0,28 segundo para 40 cm.',
     hint: 'Troque o comprimento por metros e a aceleração por metros por segundo ao quadrado. Veja qual combinação acaba em segundos.',
-    x: 'Comprimento (m)',
-    y: 'Escala de tempo (s)',
+    x: 'Altura da queda (m)',
+    y: 'Tempo até o chão (s)',
   },
   'medir-com-a-luz': {
     start: 1.0,
@@ -362,7 +362,7 @@ export const firstLook: Record<LessonVisualSlug, FirstLook> = {
       'Duas estrelas começam a brilhar juntas. Uma nasce com a massa do Sol e a outra com o dobro. Qual passa menos tempo transformando hidrogênio em hélio no centro?',
     answer: 'A mais massiva',
     other: 'A menos massiva',
-    why: 'A estrela mais massiva tem mais combustível, mas o consome muito mais depressa. O gráfico estima esse tempo apenas entre uma e duas massas solares. A simulação da viagem usa modelos estelares mais detalhados.',
+    why: 'A estrela mais massiva tem mais combustível, mas o consome muito mais depressa. A curva adota 10 bilhões de anos como referência para uma massa solar. As duas barras comparam essa estimativa com a evolução calculada pelo modelo de Genebra.',
     hint: 'O exercício dá o próprio ritmo de consumo. Compare a reserva de combustível e a energia emitida por segundo antes de usar os dez bilhões de anos.',
     x: 'Massa inicial em sóis',
     y: 'Tempo estimado (bilhões de anos)',
@@ -383,7 +383,7 @@ export const firstLook: Record<LessonVisualSlug, FirstLook> = {
   'temperatura-pela-cor-da-estrela': {
     start: 3000.0,
     end: 6000.0,
-    question: 'Como medir o calor de uma estrela pela luz?',
+    question: 'Como estimar a temperatura de uma estrela pela luz?',
     imagine:
       'Imagine separar a luz em faixas de mesma largura, do violeta ao vermelho e além. Se a temperatura dobrar, para onde migra o máximo de emissão?',
     answer: 'Para ondas mais curtas',
@@ -812,12 +812,12 @@ export const firstLook: Record<LessonVisualSlug, FirstLook> = {
   'quando-as-densidades-se-igualam': {
     start: 0.0,
     end: 0.5,
-    question: 'Quando matéria e energia escura empataram?',
+    question: 'Como a matéria se tornou menos abundante por volume que a energia escura?',
     imagine:
       'Hoje a energia escura domina no modelo da aula. Ao recuar no tempo, o que acontece com a quantidade de matéria por volume em relação à energia escura?',
     answer: 'A matéria ganha importância',
     other: 'A matéria perde importância',
-    why: 'Um volume menor concentrava mais matéria. A energia escura deste modelo mantém sua densidade. O empate acontece quando a razão cruza um. O início da aceleração é outro acontecimento.',
+    why: 'Um volume menor concentrava mais matéria. A energia escura deste modelo mantém sua densidade. As duas densidades empatam quando a curva cruza 1. Neste modelo isso ocorre depois que a expansão começa a acelerar.',
     hint: 'A pergunta troca as frações atuais. Descubra por quanto a densidade da matéria precisa crescer para se igualar à outra antes de voltar ao desvio da luz.',
     x: 'Alongamento relativo da luz',
     y: 'Razão das densidades de matéria e energia escura',
@@ -931,11 +931,11 @@ export const firstLook: Record<LessonVisualSlug, FirstLook> = {
     end: 72.0,
     question: 'Um resultado pode favorecer duas respostas por igual?',
     imagine:
-      'O instrumento simulado deu 70. Dois modelos preveem 68 e 72. Se erros para cima e para baixo forem igualmente comuns neste modelo, qual previsão combina melhor com o dado?',
+      'O instrumento simulado deu 70. Dois modelos preveem 68 e 72. Se desvios de mesmo tamanho para cima e para baixo forem igualmente prováveis, qual previsão combina melhor com o dado?',
     answer: 'As duas empatam',
     other: 'A de 72',
     why: 'As duas previsões estão igualmente afastadas de 70. Por isso ficam na mesma altura. A curva mostra a compatibilidade do dado com cada previsão. A conclusão também pode usar informação anterior, desde que ela seja independente.',
-    hint: 'A informação anterior e a nova medida têm a mesma incerteza. Pense em onde fica o centro quando as duas recebem o mesmo peso.',
+    hint: 'Agora os números mudam de papel. O 68 é uma estimativa anterior e o 72 é uma nova medida. As duas têm a mesma incerteza. Onde fica o centro se ambas recebem o mesmo peso?',
     x: 'Ritmo de expansão testado (km/s/Mpc)',
     y: 'Compatibilidade relativa com o dado',
   },
@@ -1007,7 +1007,7 @@ export const firstLook: Record<LessonVisualSlug, FirstLook> = {
   'horizonte-sonoro-do-arrasto': {
     start: 0.0004,
     end: 0.0008,
-    question: 'Por quanto tempo o som pôde viajar no Universo jovem?',
+    question: 'Até onde o som viajou no Universo jovem?',
     imagine:
       'Ondas de pressão se propagavam no gás quente misturado à luz. Se esse movimento conjunto durasse até uma escala maior do Universo, que distância a onda alcançaria no mapa que acompanha a expansão?',
     answer: 'Uma distância maior',

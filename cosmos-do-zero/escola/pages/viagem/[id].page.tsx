@@ -1,6 +1,8 @@
 import { useRef, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import { thread, type Thread } from '../../src/journey/thread';
+import { StarClocks } from '../../src/journey/StarClocks';
+import { Passage } from '../../src/journey/Passage';
 import { Meta } from '../../src/components/Frame';
 import {
   book,
@@ -43,15 +45,13 @@ export function getStaticPaths() {
   return { paths: book.map((s) => ({ params: { id: s.id } })), fallback: false };
 }
 export function getStaticProps({ params }: { params: { id: string } }) {
-  return { props: { id: params.id } };
+  return { props: { id: params.id, path: thread('viagem-' + params.id) } };
 }
-export default function Journey({ id }: { id: Id }) {
-  return <Lesson key={id} s={book.find((s) => s.id === id)!} />;
+export default function Journey({ id, path }: { id: Id; path: Thread }) {
+  return <Lesson key={id} path={path} s={book.find((s) => s.id === id)!} />;
 }
-function Lesson({ s }: { s: Stop }) {
+function Lesson({ s, path }: { s: Stop; path: Thread }) {
   const i = book.indexOf(s),
-    next = book[i + 1],
-    prev = book[i - 1],
     key = 'viagem-' + s.id;
   const { stats, student } = useTravel(),
     fav = stats.favorites.has(key),
@@ -63,11 +63,7 @@ function Lesson({ s }: { s: Stop }) {
     [note, write] = useState<string | null>(null),
     [busy, setBusy] = useState(false),
     [seen, reveal] = useState(false);
-  const storage = student.loaded
-    ? student.account
-      ? 'conta-' + student.account.name
-      : 'visitante-local'
-    : '';
+  const storage = student.loaded ? (student.account ? 'conta-' + student.account.name : 'visitante-local') : '';
   const goals = observations[s.id];
   const checked = steps.length === goals.length;
   const prediction = useRef<HTMLDetailsElement>(null);
@@ -134,7 +130,7 @@ function Lesson({ s }: { s: Stop }) {
       <Meta title={s.name} desc={s.q + ' ' + s.observe} />
       <article className="jr-wrap jr-lesson">
         <nav className="jr-between jr-crumb" aria-label="Percurso">
-          <a href={'/mapa/#' + s.ch}>
+          <a href={'/mapa/#capitulo-' + s.ch}>
             <Icon n="compass" />
             {code(s.ch)} · {chapters[s.ch - 1]}
           </a>
@@ -161,7 +157,7 @@ function Lesson({ s }: { s: Stop }) {
               <Icon n="note" />
             </button>
             <span>
-              {code(i + 1)} / {book.length}
+              Aula {path.here.number} de {path.total}
             </span>
           </div>
         </nav>
@@ -218,6 +214,7 @@ function Lesson({ s }: { s: Stop }) {
           {show && (
             <section className="jr-story">
               <p className="jr-insight">{s.reason}</p>
+              {s.id === 'estrela' && <StarClocks mass={1} simple={10} />}
               <div className="jr-compare">
                 <section>
                   <h3>Imagine a cena</h3>
@@ -311,23 +308,7 @@ function Lesson({ s }: { s: Stop }) {
           <p className="jr-status" role="status">
             {student.sync || status}
           </p>
-          <div className="jr-between jr-continue">
-            {prev ? (
-              <Link href={route(prev.id)}>
-                <Icon n="left" />
-                {prev.name}
-              </Link>
-            ) : (
-              <a href="/mapa/">Ver o mapa</a>
-            )}
-            <Link href={next ? route(next.id) : '/mapa/'}>
-              <small>{next ? 'A seguir · ' + next.name : 'Fim da viagem'}</small>
-              <strong>
-                {next?.q ?? 'Revisitar o mapa da viagem'}
-                <Icon n="arrow" />
-              </strong>
-            </Link>
-          </div>
+          <Passage path={path} />
         </div>
       </article>
     </div>

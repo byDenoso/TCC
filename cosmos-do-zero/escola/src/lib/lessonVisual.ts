@@ -103,3 +103,22 @@ export function visualScene(slug: string): string | null {
 export const lessonVisualPresets: Readonly<Record<string, string>> = {
   "solucao-potencia-do-fator-de-escala": "Somente matéria",
 };
+
+// Both sides of a recommendation use this list. The historical lab field also
+// exists in archived lessons and is not evidence that a model fits the question.
+const complementary: Partial<Record<LessonVisualSlug,string>> = {
+  'velocidade-de-escape': 'gravitacao',
+  'medir-uma-franja': 'ondas',
+  'a-ultima-orbita-circular-estavel': 'buracos-negros',
+  'meia-vida-e-relogio-proprio': 'relatividade',
+  'medir-gravidade-com-duas-massas': 'gravitacao',
+  'velocidade-peculiar-na-escala-local': 'expansao',
+  'historia-de-uma-equacao-de-estado': 'energia-escura',
+  'modos-de-crescimento': 'estruturas',
+  'degenerescencia-regua-e-hubble': 'expansao',
+};
+export function relatedLab(slug:string) {
+ const scene=visualScene(slug);
+ if (scene && !scene.startsWith('termo-')) return scene;
+ return complementary[slug as LessonVisualSlug];
+}

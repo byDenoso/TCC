@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { FirstLook } from '../lib/firstLook';
 import { compact, isDiscreteLessonGraph, type Lesson } from '../lib/school';
+import { Friction } from './Friction';
+import { StarClocks } from '../journey/StarClocks';
 import { Plot } from './Plot';
 
 // Comparing two existing samples never changes the curriculum or assessment.
@@ -74,6 +76,12 @@ export function GuidedGraph({ lesson, guide: g }: { lesson: Lesson; guide: First
         discrete={isDiscreteLessonGraph(slug)}
         reader={{ point, from, read }}
       />
+      {slug === 'quando-o-atrito-cede' && (
+        <Friction pull={points[point][0]} resistance={points[point][1]} limit={points[points.length - 1][0]} />
+      )}
+      {slug === 'quanto-tempo-dura-uma-estrela' && (
+        <StarClocks mass={points[point][0]} simple={points[point][1]} />
+      )}
       <details className="first-meta">
         <summary>O que o gráfico representa?</summary>
         <p>{graph.caption}</p>

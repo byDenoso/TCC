@@ -1,0 +1,329 @@
+/* The same numbered path runs through stations, lessons, the map and resume. */
+.path-position,
+.path-count,
+.path-return {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+.guided-lesson a.path-position,
+.path-count,
+.path-next > span:first-child {
+  color: #e9d1a3;
+  font: 0.83rem/1.45 var(--mono);
+  letter-spacing: 0.02em;
+}
+.guided-lesson a.path-position {
+  min-height: 44px;
+  margin: 0 0 0.65rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #30435a;
+  text-decoration: none;
+}
+.guided-lesson a.path-position:hover {
+  color: #fff;
+}
+.path-position span:last-child {
+  color: #c4d7eb;
+}
+.path-passage {
+  border-top: 1px solid #30435a;
+  margin: 2.25rem 0 1.5rem;
+  padding-top: 1.25rem;
+  min-width: 0;
+}
+.path-count > span:nth-child(2) {
+  height: 3px;
+  flex: 1;
+  background: #293c54;
+  display: block;
+}
+.path-count i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #bcdef7, #e9d1a3);
+}
+.path-passage a {
+  color: #bcdef7;
+  text-underline-offset: 0.22em;
+  min-height: 44px;
+  line-height: 1.4;
+}
+.path-passage a:hover {
+  color: #fff;
+}
+.path-passage .path-count a,
+.path-return a,
+.path-topics a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 0.94rem;
+}
+.path-passage > p {
+  max-width: 65ch;
+  color: #dfebfa;
+  line-height: 1.65;
+  margin: 1rem 0 1.4rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+}
+.path-passage .path-next {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.45rem 1rem;
+  background: linear-gradient(105deg, #13273d, #0a1423);
+  border: 1px solid #496682;
+  border-radius: 12px;
+  text-decoration: none;
+  padding: clamp(1rem, 2.6vw, 1.7rem);
+}
+.path-next strong {
+  grid-column: 1;
+  font-size: clamp(1.12rem, 1.9vw, 1.52rem);
+  color: #f5f8ff;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  font-weight: 540;
+  text-wrap: balance;
+}
+.path-next span:last-child {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  font-size: 1.65rem;
+}
+.path-passage .path-next:hover {
+  border-color: #bcdef7;
+}
+.path-passage .path-return {
+  margin-top: 0.7rem;
+}
+.path-topics {
+  margin-top: 0.75rem;
+  border-bottom: 1px solid #273546;
+}
+.path-topics summary {
+  font-size: 1rem;
+  letter-spacing: normal;
+  color: #dfebfa;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 48px;
+  padding: 0.6rem 0;
+}
+.jr-page .path-topics summary::after {
+  content: '+';
+  color: #bcdef7;
+  margin-left: auto;
+}
+.jr-page .path-topics[open] summary::after {
+  content: '−';
+}
+.path-topics a {
+  width: 100%;
+  border-top: 1px solid #273546;
+  gap: 1rem;
+  padding: 0.7rem 0.25rem;
+}
+.path-topics a span,
+.jr-list a > span:first-child {
+  font: 0.83rem var(--mono);
+  color: #e9d1a3;
+}
+.path-passage p.path-balance {
+  font-size: 0.96rem;
+  color: #c0d3e7;
+  padding-left: 1rem;
+  border-left: 2px solid #e9d1a3;
+}
+.jr-page .path-map-intro {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #c0d3e7;
+  max-width: 52ch;
+}
+.jr-list a.path-map-stop,
+.jr-list a.path-map-extra {
+  display: grid;
+  grid-template-columns: 2.15rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  padding: 0.85rem 0.25rem;
+  line-height: 1.45;
+}
+.jr-list a.path-map-stop {
+  color: #f5f8ff;
+  font-weight: 570;
+  font-size: 1.06rem;
+}
+.jr-list a.path-map-extra {
+  color: #c0d3e7;
+}
+.jr-list a[aria-current='step'] {
+  color: #e9d1a3;
+}
+.jr-list a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.jr-list a small {
+  color: #e9d1a3;
+  font-size: 0.82rem;
+}
+.jr-list a svg {
+  flex-shrink: 0;
+}
+.star-clocks,
+.pull-demo {
+  margin: 1.2rem 0 0;
+  padding: clamp(0.8rem, 2.2vw, 1.5rem);
+  border: 1px solid #334a63;
+  border-radius: 14px;
+  background: #0c1829;
+  color: #f5f8ff;
+}
+.star-clocks figcaption,
+.pull-demo figcaption {
+  display: grid;
+  gap: 0.38rem;
+  color: #f5f8ff;
+  font-size: 1.05rem;
+  font-weight: 520;
+  line-height: 1.36;
+}
+.star-clocks figcaption span,
+.star-clocks a {
+  font-size: 0.92rem;
+  color: #bcdef7;
+  font-weight: 400;
+}
+.star-clocks p,
+.pull-demo p,
+.jr-story .star-clocks p {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #c5d8eb;
+  margin: 1rem 0 0;
+}
+.star-clocks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 0.2em;
+}
+.clock-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  color: #e9d1a3;
+  font-size: 0.97rem;
+  margin: 1.1rem 0;
+}
+.clock-line + .clock-line {
+  color: #bcdef7;
+}
+.clock-line b {
+  font: 0.9rem/1.45 var(--mono);
+}
+.clock-line span:last-child {
+  width: 100%;
+  height: 8px;
+  border-radius: 5px;
+  background: #213449;
+}
+.clock-line i {
+  display: block;
+  background: currentColor;
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.16s ease;
+}
+.pull-demo svg {
+  width: 100%;
+  max-width: 500px;
+  display: block;
+  margin: 0.5rem auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .clock-line i {
+    transition: none;
+  }
+}
+@media (max-width: 620px) {
+  .path-return {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+  .path-count {
+    gap: 0.5rem;
+  }
+  .path-position span {
+    font-size: 0.78rem;
+  }
+  .jr-crumb > div {
+    white-space: nowrap;
+  }
+  .jr-crumb {
+    flex-wrap: wrap;
+    gap: 0.1rem 0.6rem;
+  }
+  .jr-crumb > div {
+    margin-left: auto;
+  }
+  .path-passage .path-next {
+    gap: 0.5rem;
+  }
+}
+.jr-crumb > div > span {
+  display: inline;
+  font-size: 0.79rem;
+}
+@media (max-width: 600px) {
+  .jr-page .jr-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.4rem;
+  }
+  .jr-page .jr-crumb > div {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+}
+.jr-list details[id],
+#jornada {
+  scroll-margin-top: 6rem;
+}
+.guided-lesson summary {
+  list-style: none;
+}
+.guided-lesson summary::-webkit-details-marker {
+  display: none;
+}
+.guided-lesson summary::before {
+  content: '';
+  display: inline-block;
+  width: 0.47em;
+  height: 0.47em;
+  margin: 0 0.8em 0.11em 0.12em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+.guided-lesson details[open] > summary::before {
+  transform: rotate(45deg);
+}
+.guided-lesson .study-tools .path-read {
+  color: #e9d1a3;
+  min-height: 44px;
+  border: 1px solid #776b56;
+}
+.guided-lesson .study-tools .path-read[aria-pressed='true'] {
+  background: #152b40;
+  color: #bcdef7;
+  border-color: #698aa4;
+}

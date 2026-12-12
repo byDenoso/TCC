@@ -105,7 +105,18 @@ export type Lesson = {
   exercise: Question;
   graph: { xLabel: string; yLabel: string; points: [number, number][]; caption: string };
 };
-export type Card = Pick<Lesson, 'slug' | 'level' | 'subject' | 'order' | 'title' | 'objective'>;
+export type Card = Pick<Lesson, 'slug' | 'level' | 'subject' | 'order' | 'title' | 'objective'> & {
+  formalTitle?: string;
+  example?: string;
+};
+export function matchesText(fields:string[], query:string) {
+  const words=(text:string)=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9α-ω₀-₉]+/g) ?? [];
+  const haystack=words(fields.join(' '));
+  return words(query).every(term=>haystack.some(word=>word.startsWith(term)));
+}
+export function matchesLesson(card:Card, query:string) {
+  return matchesText([card.title,card.formalTitle??'',card.subject,card.objective,card.example??''],query);
+}
 
 // These graphs have integer-valued independent variables. Lines between samples
 // would imply physically undefined intermediate states.

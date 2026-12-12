@@ -58,6 +58,12 @@ try {
   eq((await run('session',{},tokenOther)).data.entries.length,0);
   await rejected(()=>run('record',{event:event('attempt',station,'1')}),400);
   await rejected(()=>run('record',{event:event('discovery',slug,'')}),400);
+  const reading = { ...event('read', slug, 'yes'), correct: true };
+  eq((await run('record', { event: reading })).data.event.correct, undefined);
+  await run('import', { events: [reading] });
+  eq((await run('session')).data.entries.filter(e => e.kind === 'read').map(e=>e.value), ['yes']);
+  await rejected(() => run('record', {event: event('read', station, 'yes')}), 400);
+  await rejected(() => run('record', {event: event('read', slug, 'wrong')}), 400);
   await rejected(() => run('admin'), 403);
   await rejected(() => run('certificate', { level: 1 }), 409);
   const db = await database();

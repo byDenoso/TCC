@@ -7,6 +7,8 @@ import * as runtime from 'react/jsx-runtime';
 import { createElement, type ComponentProps } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { rank, type Lesson, type Card } from './school';
+import { firstLook } from './firstLook';
+import type { LessonVisualSlug } from './lessonVisual';
 let loaded: { meta: Lesson; body: string }[] | undefined;
 export function curriculum() {
   if (loaded) return loaded;
@@ -23,10 +25,11 @@ export function curriculum() {
     .sort((a, b) => rank(a.meta) - rank(b.meta));
   return loaded;
 }
-export function cards(): Card[] {
+export function cards(searchable = false): Card[] {
   return curriculum().map(({ meta: m }) => ({
     slug: m.slug,
-    title: m.title,
+    title: firstLook[m.slug as LessonVisualSlug].question,
+    ...(searchable ? { formalTitle: m.title, example: firstLook[m.slug as LessonVisualSlug].imagine } : {}),
     level: m.level,
     subject: m.subject,
     order: m.order,
@@ -48,9 +51,9 @@ export async function renderBody(body: string) {
             'span',
             props.className === 'katex-display'
               ? { ...props, tabIndex: 0, role: 'group', 'aria-label': 'Equação' }
-              : props
+              : props,
           ),
       },
-    })
+    }),
   );
 }

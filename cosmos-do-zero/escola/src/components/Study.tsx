@@ -45,7 +45,7 @@ export function AnswerInput({
     </label>
   );
 }
-export function Exercise({ lesson,hint }: { lesson: Lesson;hint?:string }) {
+export function Exercise({ lesson, hint }: { lesson: Lesson; hint?: string }) {
   const [value, setValue] = useState(''),
     [feedback, setFeedback] = useState(''),
     [busy, setBusy] = useState(false),
@@ -116,12 +116,36 @@ export function StudyTools({ slug }: { slug: string }) {
     logged.current = key;
     record({ kind: 'open', lesson: slug, value: '' }).catch((e) => setMsg(e.message));
   }, [slug, student.loaded, student.account?.name]);
+  const [saving, setSaving] = useState(false);
+  const read = stats.read.has(slug);
   const saved = stats.notes[slug] ?? '';
   useEffect(() => {
     setNote(saved);
   }, [slug, saved]);
   return (
     <div className="study-tools">
+      {stats.done.has(slug) ? (
+        <span>Aula concluída · exercício resolvido</span>
+      ) : (
+        <button
+          className="small-btn path-read"
+          aria-pressed={read}
+          disabled={!student.loaded || saving}
+          onClick={async () => {
+            setSaving(true);
+            try {
+              await record({ kind: 'read', lesson: slug, value: read ? 'no' : 'yes' });
+              setMsg(read ? 'Aula reaberta.' : 'Leitura registrada. O exercício continua disponível.');
+            } catch (e) {
+              setMsg((e as Error).message);
+            } finally {
+              setSaving(false);
+            }
+          }}
+        >
+          {read ? 'Leitura concluída · desfazer' : 'Concluir leitura'}
+        </button>
+      )}
       <button
         className="small-btn"
         aria-pressed={stats.favorites.has(slug)}

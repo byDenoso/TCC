@@ -190,7 +190,7 @@ export const book = [
     'Escreva seu endereço começando pela rua e termine pelo planeta. Cada linha abrange a anterior.',
     'Os limites de uma galáxia são difusos. O alcance da nossa visão depende do tempo que a luz teve para viajar.',
     'Satélites fotografam a Terra de fora. Para desenhar a Via Láctea por dentro, usamos distâncias e movimentos de estrelas medidos por missões como Gaia.',
-    'O limite do Universo observável é o alcance dos sinais que já puderam chegar até nós.',
+    'Seu endereço se estende da Terra à Via Láctea e ao Universo observável. O limite do que vemos depende da luz que já chegou até nós.',
     'group',
   ),
   stop(
@@ -200,7 +200,7 @@ export const book = [
     model,
     'moon',
     'Por que a Lua muda de forma?',
-    'À esquerda, veja a Lua dar a volta na Terra. À direita, veja a mesma Lua como aparece no nosso céu. A luz vem da direita.',
+    'À esquerda, veja a Lua dar a volta na Terra. À direita, veja a mesma Lua como aparece no nosso céu. A luz do Sol vem da direita.',
     'Na posição oposta ao Sol, qual face aparece?',
     'Cheia',
     'Nova',
@@ -209,7 +209,7 @@ export const book = [
     'Ilumine uma bola com uma luminária. Caminhe em volta da bola sem mexer na luz.',
     'A luz do Sol chega em raios quase paralelos. A órbita real é inclinada e a velocidade varia. Aqui usamos um ciclo uniforme e omitimos os eclipses. A orientação vista no céu depende de onde e quando você olha.',
     'A sequência de fases se repete em cerca de 29 dias e meio. A sombra da Terra entra em cena durante um eclipse lunar.',
-    'As fases registram o nosso ponto de vista.',
+    'Vemos porções diferentes da metade da Lua iluminada pelo Sol. Essa mudança de perspectiva produz as fases.',
   ),
   stop(
     2,
@@ -227,7 +227,7 @@ export const book = [
     'É como alinhar moedas sobre a mesa para medir a largura de um prato.',
     'A fila compara uma dimensão. Preencher um volume exige muitas outras camadas.',
     'Sondas e observações dos discos, combinadas com as distâncias medidas, permitem estimar os raios dos planetas.',
-    'Um objeto pequeno no céu pode ser enorme e estar longe.',
+    'Quase onze Terras cabem em fila no diâmetro de Júpiter. A comparação mede largura.',
   ),
   stop(
     2,
@@ -245,7 +245,7 @@ export const book = [
     'Uma carta conta o que acontecia no dia em que foi escrita. A luz carrega uma notícia de outra época.',
     'No vácuo, todo pulso local de luz viaja à mesma velocidade. Usamos distâncias fixas, de centro a centro. A volta supõe uma resposta imediata e ideal. O relógio de 6 segundos desacelera o trajeto lunar e acelera os mais longos.',
     'Refletores deixados na Lua devolvem pulsos de laser. O intervalo entre a saída e a volta revela a distância até eles.',
-    'Olhar para longe é receber uma notícia antiga.',
+    'Se o Sol piscasse, perceberíamos cerca de oito minutos depois. A luz da Lua chega em pouco mais de um segundo.',
   ),
   stop(
     3,
@@ -253,9 +253,9 @@ export const book = [
     'A cor do calor',
     model,
     'wien',
-    'Que pista a cor de uma estrela dá sobre seu calor?',
+    'O que a cor de uma estrela revela sobre sua temperatura?',
     'Veja a estrela, a onda e a faixa de cores. A seta marca onde a estrela emite mais energia ao compararmos faixas de mesma largura.',
-    'Ao aquecer, onde fica o pico?',
+    'Ao aquecer a estrela, para onde vai o pico de emissão?',
     'Em ondas mais curtas',
     'Em ondas mais longas',
     'Passe de 3.000 para 6.000 K. Observe a distância entre dois topos da onda e veja de que lado a seta entra no arco de cores.',
@@ -263,7 +263,7 @@ export const book = [
     'Uma resistência elétrica aquecida começa a brilhar em vermelho e pode chegar ao branco.',
     'Estrelas têm atmosferas que absorvem parte da luz. A tela só aproxima as cores e mostra uma onda de cada vez.',
     'Astrônomos comparam a distribuição de brilho de várias cores com modelos de atmosferas estelares. Poeira no caminho também pode avermelhar uma estrela.',
-    'O intervalo entre cristas é o comprimento de onda.',
+    'Em faixas de igual largura de comprimento de onda, o pico de emissão de uma estrela mais quente fica em ondas mais curtas.',
   ),
   stop(
     3,
@@ -281,7 +281,7 @@ export const book = [
     'Compare os dentes de duas chaves. A sequência importa mais que um único dente.',
     'Temperatura, pressão e movimento alteram a aparência das linhas. Aqui alargamos os traços e usamos poucas linhas. Deslizar a régua desloca todas pela mesma quantidade. Um movimento real alteraria cada comprimento na mesma proporção.',
     'No século XIX, Kirchhoff e Bunsen ligaram linhas vistas na luz solar às de substâncias estudadas em laboratório.',
-    'A luz traz uma amostra da composição da estrela.',
+    'O conjunto de riscos escuros identifica elementos que absorveram luz na atmosfera da estrela.',
   ),
   stop(
     3,
@@ -299,7 +299,7 @@ export const book = [
     'Uma sirene muda de tom ao passar. Já marcas em um elástico se separam quando ele estica.',
     'O som viaja no ar. Luz dispensa ar, e o espaço não é borracha. Os dois efeitos podem se combinar.',
     'Comparamos conjuntos inteiros de linhas de galáxias com os padrões de laboratório. A distância ajuda a interpretar a origem do desvio.',
-    'Um mesmo desvio pode guardar mais de uma história.',
+    'O movimento da fonte e a expansão do espaço podem mudar o comprimento de onda recebido. O contexto permite distinguir as causas.',
     'expansion',
   ),
   stop(
@@ -318,7 +318,7 @@ export const book = [
     'Imagine ouvir um conjunto de instrumentos e isolar um de cada vez.',
     'Um mesmo processo pode emitir em várias faixas. As cores foram atribuídas para tornar a radiação visível e os instrumentos têm resoluções distintas.',
     'A luz da explosão foi registrada na Terra em 1054. VLA, Spitzer, Hubble, XMM-Newton e Chandra revelam o remanescente de hoje.',
-    'Nossos olhos captam uma fatia estreita do céu.',
+    'Cada faixa de luz revela uma parte da nebulosa. No rádio e nos raios X, a região brilhante tem extensões diferentes.',
   ),
   stop(
     4,
@@ -336,7 +336,7 @@ export const book = [
     'Imagine uma pedra lançada do alto de uma montanha tão alta que o ar já quase desapareceu.',
     'Usamos uma Terra esférica, imóvel e sem ar, com lançamento a 1.600 km do solo. O escape vale para a Terra isolada.',
     'Satélites e tripulantes caem juntos. Estar em queda livre explica a sensação de flutuar mesmo sob forte gravidade.',
-    'Uma órbita é uma queda que acompanha a curva do mundo.',
+    'Em órbita, a esfera cai continuamente enquanto avança. A superfície da Terra se curva para longe dela.',
   ),
   stop(
     4,
@@ -354,7 +354,7 @@ export const book = [
     'Uma fila de corredores se estica se cada pessoa da frente acelerar um pouco mais.',
     'As setas mostram a primeira aproximação, simétrica. A água também se move de lado. A figura exagera a deformação e omite continentes, rotação, o Sol e ressonâncias.',
     'Marégrafos registram ritmos ligados à Lua e ao Sol. A forma da costa muda a altura e o horário das marés.',
-    'É a diferença de atração que deforma o oceano.',
+    'A atração da Lua varia de um lado da Terra ao outro. Em relação ao centro, o oceano se alonga nas duas direções.',
   ),
   stop(
     4,
@@ -372,7 +372,7 @@ export const book = [
     'Uma rota traçada sobre um globo pode parecer curva no mapa plano.',
     'A depressão só sugere a geometria. Não existe um fundo que puxe o corpo para baixo. A trajetória aqui segue a gravidade de Newton com centro suavizado.',
     'A precessão da órbita de Mercúrio e os relógios de satélites permitem testar efeitos relativísticos.',
-    'A geometria também participa do movimento.',
+    'Neste modelo, uma massa maior desvia mais a passagem. A malha ilustra a ideia de curvatura.',
   ),
   stop(
     4,
@@ -390,7 +390,7 @@ export const book = [
     'Olhe uma lâmpada através do pé de uma taça. O vidro pode multiplicar ou esticar a imagem.',
     'A lente gravitacional desvia a luz pela geometria. O cálculo usa uma massa pontual, fonte extensa e lente fina. Galáxias reais raramente têm simetria perfeita.',
     'Imagens de arcos com os mesmos espectros e detalhes repetidos revelam que estamos vendo a mesma fonte.',
-    'A luz de fundo permite mapear a massa da frente.',
+    'A luz de uma galáxia pode chegar por vários caminhos. Se o alinhamento for preciso, as imagens podem formar um anel.',
     'growth',
   ),
   stop(
@@ -409,7 +409,7 @@ export const book = [
     'Pense no ar de uma bola, que sustenta a superfície quando você a aperta.',
     'Variamos a temperatura mantendo a densidade inicial fixa. Uma estrela real se reajusta. Os lampejos só sugerem como a frequência das reações muda. A fusão depende de efeitos quânticos e é rara no Sol.',
     'Detectores na Terra registram neutrinos produzidos nas reações do interior solar. Eles atravessam as camadas da estrela quase sem interagir.',
-    'A fusão repõe a energia que a estrela irradia.',
+    'A pressão aumenta em direção ao centro e sustenta as camadas contra a gravidade. A fusão repõe a energia que a estrela irradia.',
   ),
   stop(
     5,
@@ -423,11 +423,11 @@ export const book = [
     'A mais massiva',
     'A parecida com o Sol',
     'Compare o tempo de fusão indicado abaixo de cada estrela. Depois avance até o fim e procure o que restou.',
-    'No modelo sem rotação, o hidrogênio central dura cerca de 11 milhões de anos com 15 massas solares e 8,5 bilhões com uma massa solar. Uma como o Sol incha em gigante vermelha, perde as camadas externas e deixa uma anã branca. Um núcleo maciço pode colapsar.',
+    'Na simulação de Genebra sem rotação, o hidrogênio central dura cerca de 11 milhões de anos com 15 massas solares e 8,54 bilhões com uma massa solar. Uma como o Sol incha em gigante vermelha, perde as camadas externas e deixa uma anã branca. Um núcleo maciço pode colapsar.',
     'Um fogão com um botijão maior ainda pode ficar sem gás antes se todas as bocas estiverem altas.',
     'Os tempos vêm de modelos de Genebra com composição próxima à solar, interpolados entre massas. A estimativa para uma massa solar é do modelo, sem ajuste específico ao Sol. Cada desenho é um caminho possível. Ventos, rotação e companheiras também influenciam o remanescente. A régua de cenas não marca intervalos iguais de tempo.',
     'Aglomerados mostram estrelas de mesma idade em etapas diferentes. Espectros de supernovas revelam elementos como oxigênio e cálcio que voltam ao espaço.',
-    'Parte do que compõe o seu corpo foi fabricada em estrelas.',
+    'Uma estrela mais massiva pode esgotar o hidrogênio central antes. Ela consome o combustível muito mais depressa.',
   ),
   stop(
     5,
@@ -445,7 +445,7 @@ export const book = [
     'Uma correnteza com uma queda ajuda a imaginar um ponto sem retorno.',
     'A luz local mantém sua velocidade. A curva é calculada para um buraco negro sem rotação, em corte equatorial. O círculo tracejado fica a 1,5 raio do horizonte a partir do centro. Essa órbita instável difere tanto da mira crítica, de quase 2,5981 raios, quanto do anel visto numa imagem. Manter um relógio parado exige propulsão.',
     'O Event Horizon Telescope mediu anéis largos de emissão ao redor de M87* e de Sagitário A*. Eles incluem a luz do gás, sem isolar os finíssimos anéis de fótons.',
-    'A região escura pode ser estudada pela luz que escapa.',
+    'No modelo sem rotação, uma diferença mínima no caminho de entrada separa a captura da luz de uma trajetória que escapa.',
   ),
   stop(
     6,
@@ -463,7 +463,7 @@ export const book = [
     'Um cruzamento pode manter uma fila no mesmo lugar enquanto os carros passam por ela.',
     'O trânsito sugere um padrão coletivo. Braços espirais também podem surgir e se desfazer. A animação mostra formas possíveis, sem calcular sua origem.',
     'Fotografias mostram discos vistos de frente e de perfil. O desvio da luz de lados opostos revela a rotação.',
-    'A forma que vemos depende da história e do ângulo de visão.',
+    'Uma espiral vista de perfil pode parecer uma linha. A aparência depende da forma da galáxia e da direção do olhar.',
     'galaxies',
   ),
   stop(
@@ -482,7 +482,7 @@ export const book = [
     'Duas multidões podem se misturar e seguir caminhos novos.',
     'Os núcleos percorrem retas impostas. As estrelas sentem ambas as atrações. Faltam o gás e a reação dos núcleos. A orientação e a velocidade também importam. O futuro da Via Láctea e de Andrômeda continua incerto.',
     'Hubble e Gaia medem movimentos sutis de Andrômeda. Pequenas mudanças na velocidade lateral levam a previsões diferentes.',
-    'Uma aproximação observada admite mais de um futuro.',
+    'A passagem redistribui as órbitas e pode arrancar estrelas das bordas. O resultado depende da trajetória do encontro.',
     'group',
   ),
   stop(
@@ -501,7 +501,7 @@ export const book = [
     'À noite, cidades e estradas desenham regiões densas entre áreas pouco iluminadas.',
     'Os fios cósmicos são matéria distribuída. O desenho usa pontos sintéticos e mostra uma fatia. Cada levantamento também tem limites de sensibilidade.',
     'O DESI mede espectros de muitas galáxias. A direção no céu e uma estimativa de distância permitem construir mapas tridimensionais.',
-    'O contorno de um mapa também conta como observamos.',
+    'Uma borda no mapa pode ser o limite da observação. Ampliar a cobertura ajuda a distinguir esse corte de um vazio real.',
     'growth',
   ),
   stop(
@@ -520,7 +520,7 @@ export const book = [
     'Cada dia desse calendário imaginário vale quase 38 milhões de anos.',
     'As datas vêm de idades aproximadas e de um ano de 365 dias. Os marcos das primeiras estrelas, galáxias e formas de vida representam épocas aproximadas. Vestígios de vida indicam que ela já existia, sem datar sua origem.',
     'A idade cósmica é inferida de observações como o mapa do Planck sob um modelo de expansão. Meteoritos trazem um relógio independente para o Sistema Solar.',
-    'Toda a nossa história escrita cabe nos segundos finais.',
+    'Na escala de um ano cósmico, o Sistema Solar aparece por volta de setembro. Nossa espécie ocupa só os últimos minutos de dezembro.',
   ),
   stop(
     7,
@@ -538,7 +538,7 @@ export const book = [
     'No pão, a massa aumenta o espaço entre as passas, que mantêm o próprio tamanho.',
     'O pão tem bordas e cresce no forno. A expansão do espaço dispensa um exterior. O tamanho de sistemas ligados pela gravidade não precisa acompanhar a expansão. Dentro do Grupo Local, a Via Láctea e Andrômeda se aproximam.',
     'Lemaître relacionou a expansão às velocidades das galáxias. Hubble comparou distâncias e desvios da luz em 1929. Hoje medimos a relação em várias épocas.',
-    'Um padrão de afastamento pode ser visto de qualquer galáxia.',
+    'Na expansão homogênea, qualquer galáxia que acompanhe o fluxo vê as demais se afastarem em média. O padrão dispensa um centro espacial.',
     'expansion',
   ),
   stop(
@@ -557,7 +557,7 @@ export const book = [
     'Ao esfriar, um caldo pode deixar que pequenos cristais permaneçam inteiros.',
     'As ligações nucleares têm outra origem. O desenho reserva cerca de um quarto da massa nuclear ao hélio. Omite traços de outros núcleos e as reações intermediárias. Uma expansão inicial muito rápida, a inflação, é uma hipótese sobre uma etapa anterior.',
     'Mede-se o hélio em gás pouco enriquecido por estrelas. A abundância de deutério em nuvens distantes também testa a formação primordial de núcleos.',
-    'Os núcleos vieram muito antes dos átomos completos.',
+    'Os primeiros núcleos de hélio se formaram nos minutos iniciais. Os núcleos de hidrogênio continuaram mais numerosos.',
   ),
   stop(
     7,
@@ -575,7 +575,7 @@ export const book = [
     'É como ver os postes de uma estrada quando a neblina se dissipa.',
     'No plasma, elétrons livres desviavam a luz. O processo foi gradual. Alterar a quantidade de gás aqui só muda o espalhamento ilustrado. Na natureza, a densidade também altera a formação de átomos.',
     'O fundo da cena é um mapa do céu inteiro construído a partir das observações de Planck. As cores ampliam minúsculas diferenças de temperatura na radiação cósmica de fundo.',
-    'Vemos um retrato da época em que o Universo ficou transparente.',
+    'Com a formação de átomos neutros, sobraram menos elétrons livres para espalhar a luz. O Universo ficou transparente para essa radiação.',
     'radiation',
   ),
   stop(
@@ -594,7 +594,7 @@ export const book = [
     'Pontos desenhados numa fita elástica se afastam quando a fita estica.',
     'A temperatura é do conjunto de fótons. A onda escolhida vai de 1,06 micrômetro a cerca de 1,16 milímetro. Após a primeira duplicação comprimimos o desenho. O percurso segue a expansão, sem atribuir um relógio ao fóton.',
     'O satélite COBE mediu a distribuição de energia dessa radiação, hoje equivalente à de um corpo a cerca de 2,73 graus acima do zero absoluto.',
-    'A luz antiga guarda a expansão que atravessou.',
+    'A expansão alongou a luz da última dispersão. Hoje recebemos essa radiação principalmente em micro-ondas.',
     'radiation',
   ),
   stop(
@@ -613,7 +613,7 @@ export const book = [
     'Cronometrar um giro permite estimar a força que mantém uma bola presa a uma corda.',
     'A gravidade age à distância. Usamos distribuições esféricas ideais. Gás pouco luminoso, geometria e a lei de gravidade também entram no teste real.',
     'Vera Rubin, Kent Ford e outros mediram velocidades em galáxias espirais. Lentes e a radiação de fundo trazem evidências adicionais de matéria escura.',
-    'Podemos estimar a gravidade de algo sem conhecer sua composição.',
+    'Uma distribuição extensa de massa adicional pode manter altas as velocidades na borda. A luz sozinha não revela toda essa massa.',
     'growth',
   ),
   stop(
@@ -632,7 +632,7 @@ export const book = [
     'Compare as marcas deixadas por uma bicicleta a cada segundo em uma descida.',
     'As curvas são exemplos cinemáticos. A expansão muda as separações em larga escala, sem motor nem estrada. Uma taxa por unidade de distância pode cair mesmo com aceleração.',
     'Duas equipes anunciaram no fim dos anos 1990 que supernovas distantes pareciam mais fracas do que se esperava em modelos desacelerados. Outras medidas reforçaram a inferência.',
-    'A aceleração é uma conclusão sobre a história das distâncias.',
+    'Quando uma mesma separação cresce por trechos cada vez maiores em intervalos iguais de tempo, a expansão está acelerando.',
     'expansion',
   ),
   stop(
@@ -651,7 +651,7 @@ export const book = [
     'Pequenos sulcos em terreno molhado podem canalizar água e ficar mais fundos.',
     'Escolhemos a expansão à mão e calculamos o crescimento de pequenas diferenças de densidade. A matéria e a atração afetam apenas essas diferenças. Na natureza também afetam a expansão. Os pontos ilustram o contraste e não preveem galáxias individuais.',
     'Comparamos as irregularidades vistas pelo Planck com mapas posteriores de galáxias e lentes para perguntar se houve tempo para crescer.',
-    'Uma história plausível precisa explicar o começo e o resultado.',
+    'No modelo, a gravidade amplifica pequenos excessos de matéria. O ritmo da expansão e as condições iniciais influenciam o resultado.',
     'growth',
   ),
   stop(
@@ -670,7 +670,7 @@ export const book = [
     'Dois baldes sob a mesma chuva recolhem quantidades diferentes se suas bocas têm áreas diferentes.',
     'A eficiência aqui é ideal. Céu, ruído, turbulência e qualidade óptica também limitam o que vemos.',
     'Astrônomos observam estrelas de brilho conhecido para medir quanta luz o instrumento realmente registra.',
-    'Antes de interpretar uma imagem, precisamos conhecer o instrumento.',
+    'Dobrar o diâmetro quadruplica a área do espelho. Nas mesmas condições, esperamos recolher quatro vezes mais luz.',
   ),
   stop(
     9,
@@ -688,7 +688,7 @@ export const book = [
     'Os dois olhos fazem o papel da Terra em lados opostos da órbita. A paralaxe anual corresponde à metade do maior salto angular entre essas posições.',
     'Na astronomia o ângulo é minúsculo. Ampliamos o salto e alinhamos a órbita para obter o maior efeito. Também é preciso separar o movimento próprio da estrela.',
     'Bessel publicou em 1838 uma distância por paralaxe para 61 Cygni. Gaia mede mudanças angulares em uma enorme amostra de estrelas.',
-    'A órbita da Terra fornece uma régua para medir distâncias estelares.',
+    'O dedo ficou parado. Mudar o ponto de vista cria um salto aparente, maior para objetos próximos.',
     'group',
   ),
   stop(
@@ -707,7 +707,7 @@ export const book = [
     'Imagine postes idênticos numa rua longa. Os mais distantes parecem fracos.',
     'Supernovas do tipo Ia precisam de correções pela cor e pela história do brilho. A tela usa geometria local sem poeira. Em cosmologia usamos a distância de luminosidade.',
     'Henrietta Leavitt mostrou que o ritmo de pulsação de certas estrelas indica sua luminosidade relativa. Essas estrelas ajudam a calibrar supernovas em galáxias próximas.',
-    'Uma distância confiável nasce de uma sequência de comparações.',
+    'Uma luz fraca pode estar longe ou emitir pouco. Se conhecemos a potência emitida, o brilho recebido ajuda a medir a distância.',
     'expansion',
   ),
   stop(
@@ -726,7 +726,7 @@ export const book = [
     'Um toque na água espalha ondas. Imagine que uma fotografia conserve o raio de uma delas.',
     'Havia muitas ondas sobrepostas. O gráfico ilustra um excesso estatístico ampliado. O fim do arrasto ocorreu um pouco depois da última dispersão da luz. Os ângulos usam a aproximação de uma régua pequena vista de longe.',
     'O DESI mede distâncias em unidades da régua. Sua calibração depende do modelo. Com os dados de Planck e o modelo padrão, ela equivale hoje a cerca de 147 milhões de parsecs, ou 480 milhões de anos-luz.',
-    'Uma escala comum permite comparar diferentes épocas.',
+    'A onda primordial deixou uma separação ligeiramente mais frequente entre pares de galáxias. Esse padrão serve de régua cósmica.',
     'expansion',
   ),
   stop(
@@ -745,7 +745,7 @@ export const book = [
     'Ao usar uma régua com o zero gasto, medir a mesa cem vezes preserva o mesmo problema.',
     'Incertezas reais podem ser correlacionadas ou assimétricas. As séries usam ruído simulado, com desvio padrão de cinco unidades e um viés ajustável em B. Cada repetição reapresenta as mesmas leituras para facilitar a comparação.',
     'Observatórios comparam instrumentos, repetem análises e verificam se recuperam sinais de intensidade conhecida. A previsão precisa sobreviver a esses controles.',
-    'Uma medida fica mais forte quando sabemos como ela poderia falhar.',
+    'Repetir leituras independentes reduz a incerteza aleatória da média. Um erro comum de calibração pode permanecer.',
   ),
   stop(
     10,
@@ -763,7 +763,7 @@ export const book = [
     'Se a mesma viagem parece mais longa, percorremos menos viagens completas por hora a uma velocidade fixa.',
     'Os números são exemplos publicados de dois métodos. O deslocamento manual testa sensibilidade e não identifica um erro real.',
     'Planck 2018 inferiu 67,4 ± 0,5 e SH0ES 2022 mediu 73,04 ± 1,04 quilômetros por segundo por megaparsec. As margens representam um desvio padrão. Um megaparsec corresponde a cerca de 3,26 milhões de anos-luz.',
-    'Calibração, hipóteses do modelo e nova física precisam de testes distintos.',
+    'As duas estimativas usam caminhos e hipóteses diferentes. A diferença entre elas continua sendo uma questão de pesquisa.',
     'expansion',
   ),
   stop(
@@ -782,7 +782,7 @@ export const book = [
     'Em uma peneira, dois ingredientes misturados podem seguir para lugares diferentes.',
     'A separação surge das interações durante o encontro. As lentes respondem à massa projetada de todos os componentes. O halo azul é só uma hipótese ilustrada. O controle de atraso não mede a intensidade de uma interação real.',
     'No Aglomerado da Bala, observações em raios X e por lentes revelam um deslocamento entre gás e massa. A natureza microscópica da matéria escura continua aberta.',
-    'Medir como algo se move já restringe o que pode ser.',
+    'No cenário simulado, o gás fica para trás e a maior parte da massa segue adiante. As lentes gravitacionais permitem testar essa separação.',
     'growth',
   ),
   stop(
@@ -801,7 +801,7 @@ export const book = [
     'Duas bicicletas passam lado a lado na mesma velocidade, mas a estrada à frente de cada uma muda.',
     'As três curvas são exemplos matemáticos para um intervalo limitado. Uma expansão que desacelera pode continuar para sempre. A reversão é especulativa. O desenho não atribui probabilidades.',
     'Mapas como os do DESI e supernovas comparam épocas passadas. Identificar a natureza da energia escura exige testar como os resultados dependem dos dados e do modelo.',
-    'O futuro depende de propriedades que ainda tentamos medir.',
+    'Mesmo partindo do mesmo ritmo hoje, histórias de expansão diferentes podem levar a futuros distintos.',
     'expansion',
   ),
   stop(
@@ -820,7 +820,7 @@ export const book = [
     'Uma planta que dobra a área de folhas a cada estação pode cobrir um jardim em pouco tempo.',
     'O tempo de crescimento escolhido é ilustrativo e vale só durante a fase ativa. A alimentação pode falhar, a luz empurra o gás e fusões mudam a massa. A massa das sementes iniciais é incerta.',
     'Espectros de quasares e de galáxias jovens obtidos com grandes telescópios, incluindo o Webb, permitem estimar distâncias e investigar massas. Brilho sozinho permite várias interpretações.',
-    'O tempo disponível limita as possíveis histórias das primeiras galáxias.',
+    'Com o mesmo tempo de alimentação, uma semente maior conserva vantagem. A massa final também depende de quanto tempo houve gás disponível.',
     'galaxies',
   ),
   stop(
@@ -839,7 +839,7 @@ export const book = [
     'Um inseto passando diante de uma lâmpada intercepta parte da luz.',
     'Supomos uma estrela uniforme. Manchas, outras estrelas e nuvens atmosféricas complicam a interpretação. Ver uma queda ou detectar um gás isolado não demonstra vida.',
     'Kepler e TESS mediram quedas periódicas. O Webb investiga atmosferas. Até onde sabemos, a Terra segue como nosso único exemplo de um mundo habitado.',
-    'Se alguém observasse nosso Sol de longe, que pista a Terra deixaria?',
+    'Um planeta em trânsito reduz o brilho da estrela. Medir esse sinal revela pistas sobre o planeta. A presença de vida exige outras evidências.',
   ),
 ];
 export type Stop = (typeof book)[number];

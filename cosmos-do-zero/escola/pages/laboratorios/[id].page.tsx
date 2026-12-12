@@ -2,19 +2,14 @@ import { Lead, Meta } from '../../src/components/Frame';
 import { LabView } from '../../src/components/Laboratory';
 import { labs } from '../../src/lib/model';
 import { cards } from '../../src/lib/content';
-import { curriculum } from '../../src/lib/content';
+import { relatedLab } from '../../src/lib/lessonVisual';
 import { LessonList } from '../../src/components/Catalog';
 import type { Card } from '../../src/lib/school';
 export function getStaticPaths() {
   return { paths: labs.map((l) => ({ params: { id: l.id } })), fallback: false };
 }
 export function getStaticProps({ params }: { params: { id: string } }) {
-  const ids = new Set(
-    curriculum()
-      .filter((x) => x.meta.lab === params.id)
-      .map((x) => x.meta.slug)
-  );
-  return { props: { id: params.id, lessons: cards().filter((c) => ids.has(c.slug)) } };
+  return { props: { id: params.id, lessons: cards().filter((c) => relatedLab(c.slug) === params.id) } };
 }
 export default function Lab({ id, lessons }: { id: string; lessons: Card[] }) {
   const l = labs.find((p) => p.id === id)!;
