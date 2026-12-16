@@ -11,6 +11,9 @@ import { labs } from '../../src/lib/model';
 import { LessonScene } from '../../src/components/LessonScene';
 import { relatedLab, visualScene, type LessonVisualSlug } from '../../src/lib/lessonVisual';
 import { firstLook } from '../../src/lib/firstLook';
+import dynamic from 'next/dynamic';
+
+const KeplerScroll = dynamic(() => import('../../src/components/KeplerScroll'));
 
 export function getStaticPaths() {
   return { paths: curriculum().map(({ meta }) => ({ params: { slug: meta.slug } })), fallback: false };
@@ -73,6 +76,7 @@ export default function Article({
           <LessonScene lesson={l}>
             <GuidedGraph lesson={l} guide={guide} />
           </LessonScene>
+          {l.slug === 'o-periodo-revela-a-orbita' && <KeplerScroll />}
           <StudyTools slug={l.slug} />
           <section id="resumo" className="prose">
             <p className="kicker">Para guardar</p>
