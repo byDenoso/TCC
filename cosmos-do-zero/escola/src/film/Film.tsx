@@ -1,10 +1,10 @@
-import { memo, useEffect, useRef, useState, type MutableRefObject } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import { Icon } from '../journey/navigation';
 import { book, sources, chapters, code } from '../journey/book';
 import { record, useStudent } from '../lib/student';
 import { compact } from '../lib/school';
 import { summarize } from '../lib/records';
-import { anchor, type Cut } from './cut';
+import { anchor, chapterStops, type Cut } from './cut';
 import { drive } from './drive';
 
 function Prediction({ cut }: { cut: Cut }) {
@@ -145,7 +145,7 @@ const Story = memo(function Story({ cuts, handle }: { cuts: Cut[]; handle: Mutab
           <section key={c.id} id={anchor(c)} className="film-item film-title" aria-label={'Capítulo ' + c.ch}>
             <div>
               <p className="film-kicker">
-                Capítulo {code(c.ch)} <i /> 10
+                Capítulo {code(c.ch)} de {code(chapters.length)} <i />
               </p>
               <h2>{c.title}</h2>
               <p>{c.lead}</p>
@@ -166,6 +166,17 @@ export default function Film({ cuts, handle }: { cuts: Cut[]; handle: MutableRef
     [rate, speed] = useState(1),
     [opened, open] = useState(false);
   const cut = cuts[index];
+  const markers = useMemo(() => chapterStops(cuts), [cuts]);
+  // Only scroll the panel, not the long document behind the dialog.
+  useEffect(() => {
+    const panel = dialog.current;
+    if (!opened || !panel?.open) return;
+    const current = panel.querySelector<HTMLElement>('a[aria-current="step"]');
+    if (!current) return;
+    const row = current.getBoundingClientRect();
+    panel.scrollTop += row.top - panel.getBoundingClientRect().top -
+      Math.max(80, (panel.clientHeight - row.height) / 2);
+  }, [opened]);
   useEffect(() => {
     const engine = drive(root.current!, cuts, set, run);
     handle.current = engine;
@@ -218,6 +229,11 @@ export default function Film({ cuts, handle }: { cuts: Cut[]; handle: MutableRef
               }
             }}
           />
+          <div className="film-landmarks" aria-hidden="true">
+            {markers.map(({ ch, at }) => (
+              <i key={ch} style={{ left: at + '%' }} data-current={ch === cut.ch} />
+            ))}
+          </div>
           <button
             className="film-contents"
             aria-label={'Abrir capítulos. Capítulo ' + cut.ch + ' · ' + chapters[cut.ch - 1]}
@@ -235,7 +251,7 @@ export default function Film({ cuts, handle }: { cuts: Cut[]; handle: MutableRef
             </span>
             <Icon n="down" />
           </button>
-          <span className="film-count">
+          <span className="film-count" key={cut.id}>
             {cut.n ? 'Aula ' + cut.n + ' / 118' : 'Cap. ' + code(cut.ch) + ' / 10'}
           </span>
           <div className="film-keys">
@@ -243,6 +259,7 @@ export default function Film({ cuts, handle }: { cuts: Cut[]; handle: MutableRef
               <Icon n="back" />
             </button>
             <button
+              data-playing={playing}
               aria-label={playing ? 'Pausar viagem' : 'Reproduzir viagem'}
               title={playing ? 'Pausar viagem' : 'Avançar automaticamente'}
               onClick={() => handle.current?.toggle()}
@@ -285,13 +302,14 @@ export default function Film({ cuts, handle }: { cuts: Cut[]; handle: MutableRef
             </button>
           </header>
           {opened &&
-            chapters.map((name, j) => (
-              <details key={name} open={j + 1 === cut.ch}>
+            markers.map(({ ch, first, last }) => (
+              <details key={ch} open={ch === cut.ch}>
                 <summary>
-                  {code(j + 1)} · {name}
+                  <span>{code(ch)} · {chapters[ch - 1]}</span>
+                  <small>Aulas {first}–{last}</small>
                 </summary>
                 {cuts.map((c, i) =>
-                  c.ch !== j + 1 ? null : (
+                  c.ch !== ch ? null : (
                     <a
                       key={c.id}
                       aria-current={i === index ? 'step' : undefined}

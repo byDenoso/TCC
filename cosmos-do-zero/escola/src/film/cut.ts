@@ -88,3 +88,20 @@ export function frame(id: Id, p: number) {
   return { v, t };
 }
 export const anchor = (c: Cut) => (c.n ? 'aula-' + c.n : 'capitulo-' + c.ch);
+
+/** Landmarks use the same coordinate as the scrubber: one unit per cut,
+ * including prologues. Actual chapter lengths vary. Never key these by pixels. */
+export function chapterStops(cuts: readonly Pick<Cut, 'n' | 'ch'>[]) {
+  return cuts.flatMap((item, index) => {
+    if (item.n) return [];
+    let end = index;
+    while (end + 1 < cuts.length && cuts[end + 1].n) end++;
+    if (end === index) return [];
+    return [{
+      ch: item.ch,
+      at: (100 * index) / cuts.length,
+      first: cuts[index + 1].n,
+      last: cuts[end].n,
+    }];
+  });
+}

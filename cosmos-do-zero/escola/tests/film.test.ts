@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { filmScript } from '../src/film/script.ts';
-import { anchor, frame } from '../src/film/cut.ts';
+import { anchor, chapterStops, frame } from '../src/film/cut.ts';
 import { directory } from '../src/journey/thread.ts';
 import { observations } from '../src/journey/experiments.ts';
 import { tools, reading } from '../src/journey/instruments.ts';
@@ -77,4 +77,22 @@ test('os 36 trechos animados alcançam as observações das bancadas e podem ser
         id + ' · ' + o.label,
       );
   }
+});
+
+test('a régua usa o início real de cada capítulo sem alterar o roteiro', () => {
+  const before = cuts.map(anchor);
+  const markers = chapterStops(cuts);
+  assert.equal(markers.length, 10);
+  const covered: number[] = [];
+  for (const marker of markers) {
+    const start = cuts.findIndex((c) => c.ch === marker.ch);
+    assert.equal(marker.at, (start * 100) / cuts.length);
+    const span = cuts.filter((c) => c.ch === marker.ch && c.n);
+    assert.equal(marker.first, span[0].n);
+    assert.equal(marker.last, span.at(-1)!.n);
+    for (let n = marker.first; n <= marker.last; n++) covered.push(n);
+  }
+  assert.deepEqual(covered, shots.map((c) => c.n));
+  assert.deepEqual(cuts.map(anchor), before);
+  assert.deepEqual(chapterStops([]), []);
 });

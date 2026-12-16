@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import type { SaturnPaint } from './saturn-gl';
 
 const initialAngle = 24;
@@ -129,9 +129,21 @@ export default function HeroSky({
     let timer = 0;
     if (!reduced.matches && navigator.hardwareConcurrency > 4)
       timer = window.setTimeout(() => updateView.current(), 1250);
+    // The page may stay open for a whole class as a device preference changes.
+    const settle = () => {
+      if (!reduced.matches) return;
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame.current);
+      frame.current = 0;
+      setOrbit(false);
+      displayed.current = target.current;
+      drawing.current?.paint(target.current);
+    };
+    reduced.addEventListener('change', settle);
     const observer = new ResizeObserver(size);
     observer.observe(surface);
     const lost = () => {
+      setOrbit(false);
       cancelAnimationFrame(frame.current);
       frame.current = 0;
       drawing.current = null;
@@ -143,6 +155,7 @@ export default function HeroSky({
     return () => {
       window.clearTimeout(timer);
       mounted.current = false;
+      reduced.removeEventListener('change', settle);
       observer.disconnect();
       surface.removeEventListener('webglcontextlost', lost);
       cancelAnimationFrame(frame.current);
@@ -284,7 +297,13 @@ export default function HeroSky({
               aria-hidden="true"
             >
               <circle cx="12" cy="12" r="5.2" />
-              <ellipse cx="12" cy="12" rx="10.5" ry="3.1" transform="rotate(-25 12 12)" />
+              <ellipse
+                cx="12"
+                cy="12"
+                rx="10.5"
+                ry={Number((10.5 * Math.sin((degrees * Math.PI) / 180)).toFixed(3))}
+                transform="rotate(-25 12 12)"
+              />
             </svg>
             <span>{en ? 'Ring tilt' : 'Inclinação dos anéis'}</span>
           </label>
@@ -298,6 +317,7 @@ export default function HeroSky({
             max="44"
             step="4"
             value={degrees}
+            style={{ '--tilt': ((degrees - 12) / 32) * 100 + '%' } as CSSProperties}
             onChange={(e) => change(Number(e.target.value))}
           />
           <output htmlFor={id}>{degrees}°</output>
