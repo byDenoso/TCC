@@ -186,7 +186,8 @@ export default function Guia({ cuts }: { cuts: Cut[] }) {
           </div>
           <a className="jr-hero-link" href="#capitulo-1">
             <Icon n="down" />
-            {lang ? 'Scroll · 10 chapters in Portuguese' : 'Role para viajar · 10 capítulos · 118 aulas'}
+            <span>{lang ? 'Scroll' : 'Role para viajar'}</span>
+            <span>{lang ? '10 chapters in Portuguese' : '10 capítulos · 118 aulas'}</span>
           </a>
         </section>
         <Film cuts={cuts} handle={engine} />

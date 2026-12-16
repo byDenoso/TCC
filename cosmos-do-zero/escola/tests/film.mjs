@@ -33,6 +33,24 @@ try {
   await page.goto(base + '/', { waitUntil: 'load' });
   await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
   await page.evaluate(() => document.fonts.ready);
+  // The initial headline and Saturn control must both work without motion.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const tilt = page.locator('.gx-hero .cosmos-sky__instrument input');
+  const shape = page.locator('.gx-hero .cosmos-sky__instrument label ellipse');
+  const atRest = await shape.getAttribute('ry');
+  await tilt.press('ArrowRight');
+  assert.equal(await tilt.inputValue(), '28');
+  assert.notEqual(await shape.getAttribute('ry'), atRest);
+  await tilt.press('ArrowLeft');
+  assert.equal(await tilt.inputValue(), '24');
+  assert.equal(await shape.getAttribute('ry'), atRest);
+  assert.equal(await page.locator('.film-start').evaluate((el) => getComputedStyle(el).animationName), 'none');
+  assert.equal(await page.locator('.film-landmarks i').count(), 10);
+  assert.equal(await page.locator('.film-landmarks').getAttribute('aria-hidden'), 'true');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  const planet = await page.locator('.gx-hero .cosmos-sky__world').boundingBox();
+  assert.ok(planet && planet.x >= -1 && planet.x + planet.width <= page.viewportSize().width + 1);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.locator('.film-primary').click();
   await page.waitForSelector('.film[data-in-view] .film-screen[data-scene="capitulo-1"]');
   await page.locator('.film-keys button[aria-label="Reproduzir viagem"]').click();
@@ -50,6 +68,14 @@ try {
   await page.locator('.film-menu a[href="#aula-118"]').click();
   await page.waitForSelector('.film-screen[data-shot=graph]');
   assert.equal(await page.locator('.film-count').innerText(), 'Aula 118 / 118');
+  await page.locator('.film-contents').click();
+  await page.waitForFunction(() => {
+    const menu = document.querySelector('.film-menu[open]');
+    const row = menu?.querySelector('a[aria-current="step"]')?.getBoundingClientRect();
+    return row && row.top >= menu.querySelector('header').getBoundingClientRect().bottom &&
+      row.bottom <= menu.getBoundingClientRect().bottom;
+  });
+  await page.keyboard.press('Escape');
   // A tap on play near the end should reach the epilogue, even without another scroll.
   await page.locator('#aula-118').evaluate((el) => {
     const h = document.querySelector('.film-screen').offsetHeight;
@@ -182,6 +208,16 @@ try {
   await page.locator('.film-primary').click();
   await page.waitForFunction((id) => document.querySelector('.film-screen').dataset.scene === id, cuts[44].id);
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => { location.hash = 'aula-2'; });
+  await page.waitForSelector('.film-screen[data-scene="escolha-do-referencial"]');
+  await page.locator('.film-keys button[aria-label="Próxima"]').click();
+  await page.waitForSelector('.film-screen[data-scene="inclinacao-posicao-tempo"]');
+  await page.waitForFunction(
+    () => JSON.parse(localStorage.getItem('cosmos:cinema:1') || '[]')[0] === 'inclinacao-posicao-tempo',
+  );
+  await page.reload();
+  await page.waitForSelector('.film-screen[data-scene="inclinacao-posicao-tempo"]');
+  assert.equal(await page.locator('.film-count').innerText(), 'Aula 3 / 118');
   await page.locator('.film-contents').click();
   const violations = await new AxeBuilder({ page })
     .include('.film-menu')
