@@ -1,0 +1,310 @@
+/* Modo aula: identidade dos vídeos do NEXO (creme, azul NEXO, laranja só para dirigir a atenção). */
+.aula-pagina {
+  --aula-creme: #f7f3e8;
+  --aula-tinta: #1d2a33;
+  --aula-azul: #1f5f8b;
+  --aula-laranja: #e0782f;
+  padding-block: 1.5rem 3rem;
+  max-width: 1120px;
+}
+.aula-pagina h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  margin: 0.2rem 0 1rem;
+}
+.aula-piloto {
+  color: var(--aula-laranja);
+}
+.aula-player {
+  --aula-creme: #f7f3e8;
+  --aula-tinta: #1d2a33;
+  --aula-azul: #1f5f8b;
+  --aula-laranja: #e0782f;
+}
+.aula-palco {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--aula-creme);
+  border: 1px solid #1d2a3322;
+  overflow: hidden;
+}
+.aula-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+}
+.aula-rotulo {
+  font-size: 19px;
+  fill: var(--aula-tinta);
+}
+.aula-leitura {
+  font: 600 26px 'IBM Plex Mono', monospace;
+}
+.aula-selo {
+  font-size: 17px;
+  font-weight: 650;
+  fill: #fff;
+}
+.aula-titulo {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 44px;
+  fill: var(--aula-tinta);
+}
+.aula-titulo-pequeno {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 28px;
+  fill: var(--aula-tinta);
+}
+.aula-numero {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 120px;
+  font-weight: 600;
+}
+.aula-legenda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.aula-legenda p {
+  margin: 0 5%;
+  max-width: 46rem;
+  padding: 0.45em 0.8em;
+  background: #fffdf7e8;
+  color: var(--aula-tinta);
+  font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+  line-height: 1.35;
+  text-align: center;
+  animation: aula-entra 0.25s ease-out;
+}
+.aula-legenda mark {
+  background: linear-gradient(var(--aula-laranja), var(--aula-laranja)) left bottom / calc(var(--sub, 0) * 100%) 3px no-repeat;
+  color: inherit;
+  font-weight: 650;
+  padding-bottom: 2px;
+}
+@keyframes aula-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.aula-grande {
+  position: absolute;
+  inset: auto 0 16% 0;
+  margin: 0 auto;
+  width: max-content;
+  height: max-content;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--aula-azul);
+  color: #fff;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.aula-grande svg {
+  width: 28px;
+  fill: currentColor;
+}
+.aula-pergunta {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 5%;
+  color: var(--aula-tinta);
+  padding: 1.3rem 1.5rem;
+  background: #fffdf7f5;
+  border-top: 4px solid var(--aula-laranja);
+  box-shadow: 0 10px 40px #1d2a3326;
+  animation: aula-entra 0.3s ease-out;
+}
+.aula-pergunta h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 2.6vw, 1.7rem);
+  margin: 0.2rem 0 1rem;
+}
+.aula-pergunta > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.aula-pergunta button,
+.aula-pergunta a {
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--aula-azul);
+  background: #fff;
+  color: var(--aula-azul);
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.aula-pergunta button:hover,
+.aula-pergunta button:focus-visible {
+  background: var(--aula-azul);
+  color: #fff;
+}
+.aula-pergunta kbd {
+  font: 600 0.8rem 'IBM Plex Mono', monospace;
+  opacity: 0.7;
+  margin-right: 0.3rem;
+}
+.aula-kicker {
+  margin: 0;
+  color: var(--aula-laranja);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.aula-espera {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.8rem;
+  font-size: 0.8rem;
+  color: #6d7a80;
+}
+.aula-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  padding: 0.6rem 0.2rem;
+}
+.aula-controles > button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--aula-azul);
+  color: #fff;
+  cursor: pointer;
+}
+.aula-controles > button svg {
+  width: 22px;
+  fill: currentColor;
+}
+.aula-controles select {
+  font-size: 0.9rem;
+  padding: 0.3rem;
+}
+.aula-refs a {
+  color: inherit;
+}
+.aula-tempo {
+  font: 0.9rem 'IBM Plex Mono', monospace;
+  min-width: 6.5rem;
+}
+.aula-barra {
+  position: relative;
+  flex: 1 1 260px;
+}
+.aula-barra input {
+  width: 100%;
+  accent-color: var(--aula-laranja);
+}
+.aula-marca {
+  position: absolute;
+  top: -6px;
+  width: 2px;
+  height: 8px;
+  background: var(--aula-azul);
+  pointer-events: none;
+}
+.aula-marca-pergunta {
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--aula-laranja);
+}
+.aula-marca-pergunta.feita {
+  background: var(--aula-azul);
+}
+.aula-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+.aula-dica {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.aula-assistir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  padding: 0.55rem 1rem;
+  background: #1f5f8b;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+}
+.aula-assistir svg {
+  width: 18px;
+  fill: currentColor;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@media (max-width: 640px) {
+  /* no celular a legenda e a pergunta ficam abaixo do desenho, como num vídeo legendado */
+  .aula-palco {
+    aspect-ratio: auto;
+  }
+  .aula-svg {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .aula-legenda {
+    position: static;
+    min-height: 4.2em;
+    background: #fffdf7;
+  }
+  .aula-legenda p {
+    background: none;
+  }
+  .aula-pergunta {
+    position: static;
+    padding: 0.8rem;
+    box-shadow: none;
+  }
+  .aula-grande {
+    inset: 20% 0 auto 0;
+  }
+  .aula-rotulo {
+    font-size: 28px;
+  }
+  .aula-pergunta button {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.9rem;
+  }
+  .aula-legenda p {
+    font-size: 0.85rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aula-legenda p,
+  .aula-pergunta {
+    animation: none;
+  }
+}
