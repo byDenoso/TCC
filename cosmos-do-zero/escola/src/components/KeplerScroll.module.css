@@ -1,0 +1,86 @@
+.panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin: 2rem 0;
+  padding-block: clamp(1rem, 3vw, 2rem);
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.chart {
+  min-width: 0;
+  color: var(--ink);
+}
+
+.chart svg {
+  display: block;
+  margin-inline: auto;
+  width: min(100%, 21rem);
+  width: min(100%, 21rem, 46svh);
+  height: auto;
+}
+
+.guides {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 2 3;
+  opacity: .55;
+}
+
+.inner { color: var(--c-teal, var(--ink)); }
+.outer { color: var(--blue, var(--ink)); }
+
+.start {
+  fill: currentColor;
+  font: 11px var(--mono);
+  letter-spacing: .1em;
+}
+
+.readings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: .5rem 1rem;
+  font: 400 .88rem/1.5 var(--mono);
+}
+
+.readings b {
+  display: inline-block;
+  min-width: 6ch;
+  text-align: end;
+  font-weight: 500;
+}
+
+.caption {
+  min-width: 0;
+  font: 400 1rem/1.55 var(--sans);
+  color: var(--ink);
+}
+
+.eyebrow {
+  display: block;
+  color: var(--blue, var(--ink));
+  font: .8rem/1.5 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.caption > strong {
+  display: block;
+  margin-block: .5rem .75rem;
+  font: 560 clamp(1.35rem, 2.8vw, 1.85rem)/1.15 var(--sans);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.caption .note, .caption .hint {
+  color: var(--muted);
+  font-size: .91rem;
+}
+
+.caption .hint {
+  padding-inline-start: .75rem;
+  border-inline-start: 2px solid var(--blue, var(--ink));
+}
