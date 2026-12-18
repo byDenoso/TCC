@@ -99,7 +99,12 @@ jobs:
       - name: Ler a escola no domínio público
         run: |
           for i in {1..30}; do
-            if curl -fsSL https://cosmos.denerpereira.com.br/ | grep -F 'id="cosmos-guia"' > /dev/null; then exit 0; fi
+            if curl -fsSL https://cosmos.denerpereira.com.br/ -o /tmp/cosmos-public.html &&
+               grep -Fq 'id="aula-3"' /tmp/cosmos-public.html &&
+               grep -Fq 'id="aula-118"' /tmp/cosmos-public.html &&
+               test "$(grep -oE 'id="aula-[0-9]+"' /tmp/cosmos-public.html | sort -u | wc -l)" -eq 118; then
+              exit 0
+            fi
             sleep 5
           done
           exit 1

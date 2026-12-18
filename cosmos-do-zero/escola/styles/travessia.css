@@ -534,6 +534,14 @@ body:has(.ex .horizon-full) .pocket {
   left: 100%;
   background: #dae1e6;
 }
+.ex .separation span,
+.ex .local-group b,
+.ex [data-stop='6'] .locator {
+  background-color: #071321;
+  color: #fff;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
 .ex .separation span {
   margin-top: 27px;
   translate: -50% 0;
