@@ -1,3 +1,5 @@
+import { Still } from './Quadro';
+import { NextStep, specials, light } from './Imersao';
 import { keep, position, recordStep } from './memoria';
 import { predictions } from './Pistas';
 import { Address } from './Descoberta';
@@ -69,7 +71,7 @@ const origins: Record<number, string> = {
   111: 'Arco simulado sobre imagem do Hubble',
 };
 const fixed: Record<number, number> = { 7: 10, 18: 5, 62: 100 };
-type Controls = { n: number; act: string[]; title: string };
+type Controls = { cinema?: boolean; n: number; act: string[]; title: string };
 function Verdict() {
   const host = useRef<HTMLDivElement>(null);
   const [answer, pick] = useState(-1);
@@ -101,7 +103,10 @@ function Verdict() {
                 aria-pressed={answer === i + 1}
                 onClick={() => {
                   pick(i + 1);
-                  if (i === 1) recordStep('camera');
+                  if (i === 1) {
+                    recordStep('camera');
+                    host.current?.closest('figure')?.classList.add('success');
+                  }
                 }}
               >
                 {v}
@@ -148,6 +153,8 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     renderer: typeof import('./cenas') | undefined;
   let scale = 0;
   let pending = 0;
+  const reveal = () => display.classList.add('reveal');
+  host.closest('article')?.querySelector('.guess')?.addEventListener('click', reveal);
   const storeValue = () => {
     clearTimeout(pending);
     pending = 0;
@@ -182,6 +189,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
 
     if (goal) {
       const success = +bar.value >= goal.from && +bar.value <= goal.to;
+      if (success && prior === false && engaged && ![75, 117, 118].includes(n)) light(n);
       if (prior !== success) {
         prior = success;
         for (const tip of tips) {
@@ -241,6 +249,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     draw();
   }
   function engage() {
+    display.classList.add('reveal');
     if (video && !engaged) {
       video.dataset.manual = 'yes';
       video.pause();
@@ -257,8 +266,14 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     }
     bar.value = String(Math.round(Math.max(0, Math.min(100, v))));
     status();
-    if (n === 75 && +bar.value >= 99 && display.dataset.variant !== 'yes') recordStep('eclipse');
-    if (n === 117 && Math.abs(+bar.value - 50) <= 3) recordStep('transit');
+    if (n === 75 && +bar.value >= 99 && display.dataset.variant !== 'yes') {
+      recordStep('eclipse');
+      host.classList.add('success');
+    }
+    if (n === 117 && Math.abs(+bar.value - 50) <= 3) {
+      recordStep('transit');
+      host.classList.add('success');
+    }
     if (!playFrame) remember();
     engage();
   }
@@ -438,6 +453,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     window.clearTimeout(preload);
     stop();
     flush();
+    host.closest('article')?.querySelector('.guess')?.removeEventListener('click', reveal);
     window.removeEventListener('pagehide', flush);
     linked.dispose();
     cancelAnimationFrame(frame);
@@ -449,7 +465,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     document.removeEventListener('visibilitychange', hidden);
   };
 }
-export default function Experimento({ n, act, title }: Controls) {
+export default function Experimento({ n, act, title, cinema = false }: Controls) {
   const ref = useRef<HTMLElement>(null),
     range = useRef<HTMLInputElement>(null),
     modal = useRef<HTMLDialogElement>(null);
@@ -490,14 +506,7 @@ export default function Experimento({ n, act, title }: Controls) {
     <figure className={full ? 'ex-view horizon-full' : 'ex-view'} ref={ref}>
       <div className="lens">
         <div className="ex-window">
-          <img
-            alt={title}
-            src={asset(n === 50 ? '/viagem/buraco-negro-1200.webp' : '/observatorio/' + n + '.webp')}
-            loading="lazy"
-            decoding="async"
-            width="960"
-            height="540"
-          />
+          <Still n={n} alt={'Ilustração artística · ' + title} />
           {film && (
             <>
               <video
@@ -646,6 +655,28 @@ export default function Experimento({ n, act, title }: Controls) {
           </div>
         )}
       </div>
+      {cinema && (
+        <div className="cinema-actions">
+          <button data-screen={n} aria-label={'Cinema · ' + (specials[n] || title)}>
+            <span aria-hidden="true" className="play-shape"></span> {specials[n] || 'Ver em modo cinema'}
+          </button>
+          {n !== 50 && (
+            <button
+              className="original-view"
+              onClick={() => {
+                const view = ref.current?.querySelector('.ex-window');
+                if (view) {
+                  ref.current?.querySelector<HTMLButtonElement>('.play-lab.running')?.click();
+                  view.classList.remove('reveal');
+                }
+              }}
+            >
+              Rever imagem
+            </button>
+          )}
+          <NextStep n={n} />
+        </div>
+      )}
       <Extras n={n} />
       {n === 118 && <Verdict />}
       {n === 50 && !open && (
@@ -660,7 +691,7 @@ export default function Experimento({ n, act, title }: Controls) {
             A faixa vem do lado de trás do disco. A gravidade desvia a luz no caminho até você.
           </span>
         )}
-        <small>{origins[n] || 'Ilustração interativa'}</small>
+        <small>Arte ilustrativa · {origins[n] || 'Ilustração interativa'}</small>
         <Evidence n={n} />
         {n === 1 && <Address />}
       </figcaption>

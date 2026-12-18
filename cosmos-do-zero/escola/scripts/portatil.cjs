@@ -2,7 +2,7 @@ const fs = require('node:fs'),
   es = require('esbuild');
 const read = (p) => fs.readFileSync(p, 'utf8'),
   b64 = (p) => fs.readFileSync(p).toString('base64');
-const list = ['observatorio', 'luz']
+const list = ['observatorio', 'luz', 'caranguejo']
   .flatMap((d) => fs.readdirSync('public/' + d).map((x) => '/' + d + '/' + x))
   .concat([
     '/viagem/buraco-negro-1200.webp',
@@ -25,7 +25,7 @@ const css =
   ')}' +
   read('styles/observatorio.css') +
   read('styles/travessia.css') +
-  read('styles/viagem-viva.css');
+  read('styles/viagem-viva.css')+read('styles/orbita.css');
 es.build({
   stdin: {
     contents: `import {createRoot} from "react-dom/client";import Journey from "./src/observatorio/Journey";createRoot(document.getElementById('app')).render(<Journey {...window.course}/>);`,
@@ -41,6 +41,6 @@ es.build({
 }).then((r) =>
   fs.writeFileSync(
     process.argv[2] || 'Cosmos-Interativo.html',
-    `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmos do Zero · NEXO</title><style>${css}</style><div id="app"></div><script>history.scrollRestoration='manual';const media=${JSON.stringify(media)},urls={};globalThis.cosmosMedia=function(p){if(!media[p])throw Error(p);return urls[p] ||= URL.createObjectURL(new Blob([Uint8Array.from(atob(media[p]),c=>c.charCodeAt(0))],{type:p.endsWith('mp4')?'video/mp4':p.endsWith('glb')?'model/gltf-binary':'image/webp'}))};window.course=${JSON.stringify(app)};document.addEventListener('click',function(e){const link=e.target.closest('a[href^="/"]');if(link){link.target='_blank';link.rel='noopener';link.href='https://cosmos.denerpereira.com.br'+link.getAttribute('href')}},true);${r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')}</script></html>`,
+    `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmos do Zero · NEXO</title><style>${css}</style><div id="app"></div><script>history.scrollRestoration='manual';const media=${JSON.stringify(media)},urls={};globalThis.cosmosMedia=function(p){if(!media[p])throw Error(p);return urls[p] ||= URL.createObjectURL(new Blob([Uint8Array.from(atob(media[p]),c=>c.charCodeAt(0))],{type:p.endsWith('jpg')?'image/jpeg':p.endsWith('mp4')?'video/mp4':p.endsWith('glb')?'model/gltf-binary':'image/webp'}))};window.course=${JSON.stringify(app)};document.addEventListener('click',function(e){const link=e.target.closest('a[href^="/"]');if(link){link.target='_blank';link.rel='noopener';link.href='https://cosmos.denerpereira.com.br'+link.getAttribute('href')}},true);${r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')}</script></html>`,
   ),
 );

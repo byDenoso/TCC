@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { asset } from './assets';
+import { specials } from './Imersao';
 export const stops = [
   ['Saia de casa', 'Gire a Terra até encontrar o Brasil.', 'earth', 1],
   ['Dobre a luz', 'Faça uma galáxia virar um anel.', 'hubble-lens', 37],
   ['Atrás do buraco negro', 'Siga a luz que faz a curva.', 'hero-eclipse', 50],
-  ['Apague o Sol', 'Do eclipse à busca de outro planeta.', 'hero-eclipse', 75],
-  ['Um novo mundo', 'Encontre o planeta pela luz que falta.', 'webb-deep-field', 117],
+  ['Crie um eclipse', 'Do eclipse à busca de outro planeta.', 'hero-eclipse', 75],
+  ['Um novo mundo', 'Encontre o planeta pela luz que falta.', 'mundo-m', 117],
 ] as const;
 export function Shortcuts({ map = false }: { map?: boolean } = {}) {
   return (
@@ -18,12 +19,25 @@ export function Shortcuts({ map = false }: { map?: boolean } = {}) {
             ? 'Escolha um destino ou explore os capítulos abaixo.'
             : 'Toque em uma cena ou continue rolando para fazer a viagem inteira.'}
         </p>
+        {!map && (
+          <div className="reel">
+            <span>Cinema interativo</span>
+            {Object.entries(specials).map(([k, v]) => (
+              <button key={k} data-screen={k}>
+                <span aria-hidden="true" className="play-shape" /> {v}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="shortlist">
           {stops.map(([title, description, file, n]) => (
             <a key={n} href={(map ? '/' : '') + '#aula-' + n}>
               <img
                 loading="lazy"
-                src={asset(n === 50 ? '/viagem/buraco-negro-1200.webp' : '/luz/' + file + '.webp')}
+                src={map ? asset(n === 50 ? '/luz/queda-m.webp' : '/luz/' + file + '.webp') : undefined}
+                data-defer={
+                  map ? undefined : asset(n === 50 ? '/luz/queda-m.webp' : '/luz/' + file + '.webp')
+                }
                 alt=""
               />
               <strong>{title}</strong>

@@ -1,20 +1,10 @@
+import { Still } from './Quadro';
 import { keep, read } from './memoria';
 import { terms, score } from './busca';
 import { saved } from './Trilha';
 import { useEffect, useState, useRef } from 'react';
 import { asset } from './assets';
-const art = [
-  ['iss-sunrise', 'Terra em órbita · NASA'],
-  ['solar-system', 'Sistema Solar · ilustração'],
-  ['carina-cosmic-cliffs', 'Carina · Webb'],
-  ['hero-eclipse', 'Eclipse · ilustração'],
-  ['solar-system-880', 'Disco em formação · ilustração'],
-  ['galaxies', 'Encontro de galáxias · ilustração'],
-  ['primordial-880', 'Plasma primordial · ilustração'],
-  ['dark-matter', 'Halo de matéria escura · ilustração'],
-  ['webb-deep-field', 'Campo profundo · Webb'],
-  ['hubble-lens', 'Lente gravitacional · Hubble'],
-];
+const art = [1, 7, 15, 26, 47, 56, 75, 79, 89, 117];
 const intro = [
   'Da sua janela ao espaço',
   'A Terra como régua',
@@ -28,10 +18,11 @@ const intro = [
   'Perguntas em aberto',
 ];
 export function Banner({ i, name }: { i: number; name: string }) {
-  const [file, legend] = art[i];
   return (
     <div className="chapter-scene">
-      <img loading="lazy" decoding="async" src={asset('/luz/' + file + '.webp')} alt="" />
+      <div className="chapter-frame">
+        <Still deferred n={art[i]} alt="" />
+      </div>
       <div>
         <span className="kicker">{intro[i]}</span>
         <h2>{name}</h2>
@@ -53,12 +44,13 @@ export function Banner({ i, name }: { i: number; name: string }) {
           →
         </a>
       </div>
-      <small>{legend}</small>
+      <small>Ilustração artística · Cosmos do Zero</small>
     </div>
   );
 }
 export function Ocular() {
   const [seen, see] = useState(false);
+  const [near, load] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const [infra, setInfra] = useState(true);
   const [paused, pause] = useState(false);
@@ -96,6 +88,16 @@ export function Ocular() {
       target.style.setProperty('--oy', (100 * (sy - 111.5)) / 1080 + '%');
     }
     const ro = new ResizeObserver(() => place());
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          load(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '-4px 0px' },
+    );
+    io.observe(win);
     ro.observe(el);
     place();
     const save = () => keep('cosmos:orion', [sx, sy]);
@@ -116,7 +118,10 @@ export function Ocular() {
       );
       save();
     };
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      io.disconnect();
+    };
   }, []);
   return (
     <>
@@ -130,8 +135,9 @@ export function Ocular() {
         <div
           className="oculus"
           style={{
-            backgroundImage:
-              'url(' + asset(infra ? '/atlas/orion-short.webp' : '/atlas/orion-long.webp') + ')',
+            backgroundImage: near
+              ? 'url(' + asset(infra ? '/atlas/orion-short.webp' : '/atlas/orion-long.webp') + ')'
+              : undefined,
           }}
         >
           <div className="ticks" />
@@ -205,6 +211,9 @@ export function Find({
       : tab === 'Aulas'
         ? lessons.map((l) => [l.copy[0], '#aula-' + l.number])
         : chapters.map((c, i) => [c, '#capitulo-' + (i + 1)]);
+  if (q.includes('saturno')) list.unshift(['Saturno e seus anéis · Guia interativo', '/guia/']);
+  if (q.some((t) => ['vida', 'extraterrestre', 'alienigena'].includes(t)) && list[0]?.[1] === '#aula-117')
+    list[0][0] = 'Vida fora da Terra? Comece procurando planetas. O trânsito por si só não detecta vida.';
   useEffect(() => {
     const close = (e: Event) => {
       if (!menu.current?.contains(e.target as Node) && menu.current) menu.current.open = false;
@@ -234,7 +243,7 @@ export function Find({
       <div className="catalog">
         <input
           type="search"
-          placeholder="Busque Lua, GPS, galáxia…"
+          placeholder="Por que a Lua não cai?"
           aria-label="Buscar uma aula"
           value={search}
           onChange={(e) => set(e.target.value)}
@@ -261,7 +270,7 @@ export function Find({
             location.hash = 'aula-' + (1 + Math.floor(Math.random() * lessons.length));
           }}
         >
-          Me surpreenda ↗
+          Me surpreenda →
         </button>
         {show && !search && tab === 'Capítulos' && (
           <section className="quick-nav">
@@ -282,9 +291,9 @@ export function Find({
         {show && search.trim() && (
           <p role="status">
             {list.length === 1
-              ? 'Uma aula'
+              ? 'Um resultado'
               : list.length
-                ? list.length + ' aulas'
+                ? list.length + ' resultados'
                 : 'Tente uma destas perguntas'}
           </p>
         )}
@@ -300,11 +309,9 @@ export function Find({
                 }}
               >
                 {href.startsWith('#capitulo') && (
-                  <img
-                    loading="lazy"
-                    alt=""
-                    src={asset('/luz/' + art[Number(href.slice(10)) - 1][0] + '.webp')}
-                  />
+                  <span className="chapter-thumb">
+                    <Still n={art[Number(href.slice(10)) - 1]} alt="" />
+                  </span>
                 )}
                 {href === '#aula-26' && q.includes('lua')
                   ? 'Por que a Lua e a estação espacial continuam em órbita?'
@@ -326,12 +333,8 @@ export function Find({
           ))}
         {show && !search && tab === 'Capítulos' && (
           <section className="quick-nav">
-            <a href="/escala/">Escala</a>
-            <a href="/universo/">História</a>
-            <a href="/explorador/">Atlas</a>
             <a href="/guia/">Guia de Saturno</a>
             <a href="/programa/">Estudar</a>
-            <a href="/laboratorios/">Laboratórios</a>
             <a href="/trilhas/">Trilhas</a>
             <a href="/fontes/">Fontes</a>
           </section>

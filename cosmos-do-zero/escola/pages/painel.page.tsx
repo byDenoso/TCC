@@ -1,3 +1,4 @@
+import { SkyMap } from '../src/observatorio/Imersao';
 import { Resume } from '../src/observatorio/Ponte';
 import { Logbook } from '../src/observatorio/Diario';
 import { useEffect, useMemo, useState } from 'react';
@@ -202,7 +203,7 @@ export default function Panel({ all }: { all: Card[] }) {
         </Resume>
       </Lead>
       <div className="wrap">
-        <Logbook panel />
+        <SkyMap panel/><Logbook panel />
       </div>
       <div className="wrap block panel-grid">
         <div>

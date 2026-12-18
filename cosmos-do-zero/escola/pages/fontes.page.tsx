@@ -35,6 +35,7 @@ export default function Sources({ sources }: { sources: { name: string; url: str
       />
       <div className="wrap reading block prose">
         <h2>A viagem em dez capítulos</h2>
+        <p>As 118 cenas de abertura e as capas dos capítulos são ilustrações criadas com IA para o Cosmos do Zero. Os modelos interativos mostram os efeitos físicos com tamanhos, cores e tempos adaptados. As imagens observacionais têm os créditos dos respectivos instrumentos.</p>
         <p>Saturno usa textura ilustrativa do JPL/Caltech distribuída pela <a href="https://science.nasa.gov/3d-resources/saturn/">NASA</a>. O Cosmos calcula a visão da câmera, a luz e as sombras. A inclinação indica a posição do observador em relação aos anéis. O movimento de câmera e a rotação têm tempo ilustrativo.</p>
         <p><a href={references.sky[1]}>Nebulosa do Caranguejo</a> · cinco observações em cores atribuídas. Rádio, NSF/NRAO/VLA. Infravermelho, NASA/JPL/Caltech. Visível, NASA/STScI. Ultravioleta, ESA/XMM-Newton. Raios X, NASA/CXC/SAO. <a href="https://chandra.harvard.edu/photo/image_use.html">Uso de imagens do Chandra</a>.</p>
         <p>A trilha musical original é sintetizada no aparelho. As ondas sonoras da aula sobre a régua cósmica se propagam no plasma primordial.</p>

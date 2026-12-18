@@ -78,6 +78,7 @@ export function Logbook({ panel = false }: { panel?: boolean }) {
             Salvar cartão ↓
           </button>
         )}
+        {!panel && <a href="#meu-ceu">Ver meu céu →</a>}
         {message && <p role="status">{message}</p>}
       </div>
       <ol>
@@ -118,7 +119,7 @@ export function Route({ n }: { n: number }) {
           loading="lazy"
           alt=""
           src={asset(
-            n === 75 ? '/luz/star.webp' : n === 117 ? '/luz/webb-deep-field.webp' : '/observatorio/ceu.webp',
+            n === 75 ? '/luz/mundo-m.webp' : n === 117 ? '/luz/mundo.webp' : '/luz/horizonte-m.webp',
           )}
         />
         <span>

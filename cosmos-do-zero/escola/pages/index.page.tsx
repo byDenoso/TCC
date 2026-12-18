@@ -36,8 +36,6 @@ export default function Home(props: ReturnType<typeof getStaticProps>['props']) 
       <Head>
         <title>Cosmos do Zero · NEXO</title>
         <meta name="description" content="Uma viagem da Terra às fronteiras do Universo, sem fórmulas." />
-        <link rel="preload" as="image" href="/observatorio/ceu.webp" />
-        <link rel="preload" as="image" href="/atlas/orion-short.webp" fetchPriority="high" />
       </Head>
       <Journey {...props} />
     </>

@@ -1,0 +1,869 @@
+.ex .ex-flight {
+  height: auto;
+}
+.ex .ex-flight .ex-sticky {
+  position: relative;
+  top: auto;
+  height: max(680px, 100svh);
+  scroll-margin-top: 0;
+}
+.ex .launch {
+  position: relative;
+  isolation: isolate;
+  background: #010511;
+  color: #fff;
+  min-height: max(670px, 100svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: calc(42px + var(--top)) var(--g) 96px;
+}
+.ex .launch picture,
+.ex .launch picture:after,
+.ex .launch picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
+}
+.ex .launch picture {
+  overflow: hidden;
+}
+.ex .launch picture:after {
+  content: '';
+  background:
+    linear-gradient(90deg, rgba(0, 4, 14, 0.94), rgba(0, 6, 16, 0.74) 30%, transparent 68%),
+    linear-gradient(transparent 78%, #010412);
+}
+.ex .launch h1 {
+  color: white;
+  font:
+    670 clamp(64px, 7.6vw, 144px)/0.99 'Inter Variable',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.072em;
+  text-wrap: balance;
+  max-width: 9em;
+  margin: 20px 0;
+}
+.ex .launch h1 em {
+  font: inherit;
+  font-weight: 470;
+  color: #ffc486;
+}
+.ex .departure > span,
+.ex .reel > span,
+.theater .subtitle strong {
+  font:
+    600 12px/1.4 'IBM Plex Mono',
+    monospace;
+  color: #a6d8ff;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.ex .departure > span:before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 23px;
+  height: 1px;
+  background: currentColor;
+  margin-right: 9px;
+}
+.ex .launch p {
+  max-width: 25em;
+  color: #ddeaff;
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.ex .launch-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+.ex .launch-actions :is(a, button) {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 40px;
+  cursor: pointer;
+  padding: 0 12px;
+  color: white;
+}
+.ex .launch-actions :first-child {
+  background: #fff4dc;
+  color: #0a152d;
+  padding: 0 26px;
+  min-height: 57px;
+  box-shadow: 0 6px 40px #ffb85738;
+}
+.ex .launch-actions :first-child:hover {
+  background: #ffd899;
+}
+.ex .launch-actions span {
+  font-size: 1.4em;
+}
+.ex .launch small {
+  position: absolute;
+  right: 4vw;
+  bottom: 24px;
+  font-size: 12px;
+  color: #d5dded;
+}
+.ex .catalog input {
+  font-size: 16px;
+}
+.ex .reel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 26px 0;
+  scrollbar-width: thin;
+  padding-bottom: 12px;
+  scroll-snap-type: x proximity;
+}
+.ex .reel > span {
+  min-width: 120px;
+  color: #1249a0;
+}
+.ex .reel button {
+  display: block;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  padding: 11px 16px;
+  color: white;
+  background: #0e2345;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 560;
+  min-height: 46px;
+}
+.ex article .ex-view .cinema-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding: 6px 0;
+  position: relative;
+  z-index: 1;
+}
+.ex article .ex-view .cinema-actions :is(button, a) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 650;
+  text-align: left;
+  color: #073eaa;
+}
+.ex article.midnight .ex-view .cinema-actions :is(button, a) {
+  color: #abd9ff;
+}
+.ex article .ex-view .cinema-actions button span {
+  display: grid;
+  place-items: center;
+  background: #0a439c;
+  color: #fff;
+  width: 29px;
+  height: 29px;
+  border-radius: 100%;
+  font-size: 12px;
+}
+.ex article.midnight .ex-view .cinema-actions button span {
+  background: #edbd82;
+  color: #041636;
+}
+.ex article .ex-view .cinema-actions .next-discovery {
+  margin-left: auto;
+}
+.ex article .ex-view.success .cinema-actions .next-discovery {
+  background: #ffdc9e;
+  color: #0c1c37;
+  padding: 0 13px;
+  border-radius: 28px;
+}
+.ex .ex-window > .optics {
+  transition: opacity 0.3s;
+}
+.ex .ex-window:not(.reveal) > .optics {
+  opacity: 0 !important;
+}
+.ex .ex-window:not(.reveal):not(:has(video, .follow-ray)):after {
+  content: 'Toque para simular';
+  font:
+    570 13px/1.4 'Inter Variable',
+    sans-serif;
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  color: #fff;
+  background: #021127ce;
+  padding: 7px 12px;
+  border-radius: 25px;
+  pointer-events: none;
+}
+.ex .ex-view .cinema-actions .original-view {
+  display: none;
+}
+.ex .ex-view:has(.ex-window.reveal) .cinema-actions .original-view {
+  display: inline-flex;
+}
+.ex .ex-view .cinema-actions .original-view {
+  color: inherit;
+}
+.travel-dock {
+  display: none;
+}
+body:has(dialog.theater[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.theater {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  inset: 0;
+  background: #020712;
+  color: white;
+  color-scheme: dark;
+  overscroll-behavior: contain;
+  font:
+    500 16px/1.4 'Inter Variable',
+    Arial,
+    sans-serif;
+}
+.theater::backdrop {
+  background: #020712;
+}
+.theater .show {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 1240px;
+  min-height: 100dvh;
+  margin: auto;
+  padding: max(8px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  gap: 12px;
+  background: radial-gradient(ellipse at 50% 30%, #0d2242, transparent 70%);
+}
+.theater .show-top,
+.theater .transport > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.theater .show-top strong {
+  font-size: 14px;
+  text-align: center;
+  color: #dae8ff;
+}
+.theater button {
+  border: none;
+  border-radius: 32px;
+  min-width: 45px;
+  min-height: 45px;
+  cursor: pointer;
+  font:
+    600 15px/1.25 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.02em;
+  color: #eaf4ff;
+  background: #17263d;
+  padding: 8px 14px;
+}
+.theater button:disabled {
+  opacity: 0.4;
+}
+.theater .show-top button:first-child {
+  font-size: 24px;
+  padding: 4px;
+}
+.theater .sound {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+}
+.theater .sound i {
+  width: 2px;
+  height: 8px;
+  background: currentColor;
+}
+.theater .sound i:nth-child(2n) {
+  height: 16px;
+}
+.theater .sound i:nth-child(3) {
+  height: 22px;
+}
+.theater button:hover,
+.theater button[aria-pressed='true'] {
+  background: #265cd3;
+  color: #fff;
+}
+.theater .origin {
+  margin: auto;
+  width: min(94%, 410px);
+  text-align: left;
+}
+.theater .origin h2 {
+  font:
+    650 clamp(38px, 6.8vw, 60px)/1.02 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.055em;
+  color: white;
+  margin: 0 0 32px;
+}
+.theater .origin :is(input, button) {
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: 16px;
+  margin-top: 12px;
+  padding: 14px;
+  min-height: 50px;
+}
+.theater .origin input {
+  background: #050d20;
+  border: 1px solid #6889c8;
+  color: white;
+  font-size: 17px;
+}
+.theater .origin p {
+  color: #c3d8ec;
+  font-size: 15px;
+  min-height: 3em;
+}
+.theater .show button.primary,
+.theater .show button.primary:hover {
+  background: #ffe2ac;
+  color: #0a1835;
+}
+.theater .projection {
+  margin: auto;
+  position: relative;
+  width: min(100%, max(360px, 86dvh));
+  display: grid;
+  gap: 7px;
+}
+.theater .projection canvas {
+  width: 100%;
+  aspect-ratio: 16/9;
+  height: auto;
+  display: block;
+  touch-action: none;
+  border-radius: 17px;
+  cursor: ew-resize;
+}
+.theater small {
+  font-size: 12px;
+  color: #b7cee7;
+  display: block;
+  text-align: center;
+}
+.theater .subtitle {
+  text-align: center;
+  display: grid;
+  align-content: center;
+  min-height: 136px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.theater .subtitle strong {
+  color: #ffcf88;
+  letter-spacing: 0.1em;
+}
+.theater .subtitle p {
+  font:
+    540 clamp(20px, 2.45vw, 29px)/1.23 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.027em;
+  text-wrap: balance;
+  margin: 9px auto;
+  color: white;
+}
+.theater .transport {
+  width: min(100%, 600px);
+  margin: 0 auto;
+  text-align: center;
+  display: grid;
+  gap: 7px;
+}
+.theater .transport input {
+  margin: 0;
+  width: 100%;
+  height: 44px;
+  accent-color: #ffca87;
+  cursor: pointer;
+}
+.theater .transport > div {
+  gap: 5px;
+}
+.theater .transport > div:not(.destinations) button:nth-child(-n + 3) {
+  font-size: 22px;
+  padding: 6px 9px;
+}
+.theater .destinations button {
+  flex: 1;
+}
+.theater .transport small {
+  color: #ffcc95;
+}
+.theater :focus-visible,
+.travel-dock :focus-visible {
+  outline: 3px solid #ffcf7b;
+  outline-offset: 2px;
+}
+.star-map,
+.ex .star-map {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  grid-template-columns: minmax(255px, 397px) minmax(280px, 440px);
+  gap: 6vw;
+  padding: 64px 6vw;
+  margin: 35px auto;
+  background: #061126;
+  color: white;
+  scroll-margin-top: 70px;
+}
+.star-map canvas {
+  cursor: pointer;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 10px 50px #0003;
+}
+.star-map h2,
+.ex .star-map h2 {
+  margin: 0;
+  color: white;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+.star-map p,
+.ex .star-map p {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 18px 0;
+  color: #d8e5ff;
+}
+.star-map :is(select, a, button),
+.ex .star-map :is(select, a, button) {
+  display: block;
+  width: 100%;
+  border: 0;
+  box-sizing: border-box;
+  min-height: 48px;
+  border-radius: 30px;
+  padding: 14px 17px;
+  text-align: center;
+  font:
+    600 16px/1.4 'Inter Variable',
+    sans-serif;
+  margin: 10px 0;
+  background: #1e3556;
+  color: white;
+  cursor: pointer;
+}
+.star-map a,
+.ex .star-map a {
+  background: #ffdda1;
+  color: #10213b;
+}
+.star-map small,
+.ex .star-map small {
+  display: block;
+  color: #bfceed;
+  font-size: 13px;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  .ex .launch {
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: calc(var(--top) + clamp(28px, 6svh, 80px)) 22px calc(96px + env(safe-area-inset-bottom));
+    min-height: max(620px, 100svh);
+  }
+  .ex .launch picture:after {
+    background: linear-gradient(#02050a00 54%, #01051233 66%, #020610ee 94%);
+  }
+  .ex .launch h1 {
+    font-size: clamp(48px, min(14.25vw, 7.6svh), 78px);
+    margin: 16px auto;
+  }
+  .ex .launch p {
+    font-size: clamp(16px, 4.35vw, 20px);
+    max-width: 21em;
+    margin: 0 auto;
+  }
+  .ex .launch-actions {
+    flex-direction: column;
+    gap: 5px;
+    width: min(100%, 375px);
+  }
+  .ex .launch-actions :is(button, a) {
+    width: 100%;
+    font-size: 15px;
+  }
+  .ex .launch :is(small) {
+    bottom: 81px;
+    font-size: 10px;
+    right: 14px;
+  }
+  .ex .departure > span:before {
+    display: none;
+  }
+  .ex .ex-flight .ex-sticky {
+    height: max(668px, 100svh);
+  }
+  .ex .ex-view .cinema-actions {
+    margin-inline: 5%;
+    justify-content: space-between;
+  }
+  .ex article .ex-view .cinema-actions :is(button, a) {
+    font-size: 13px;
+  }
+  .travel-dock {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.45fr 1.22fr;
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    width: 100%;
+    box-sizing: border-box;
+    align-items: center;
+    z-index: 23;
+    padding: 5px 6px max(6px, env(safe-area-inset-bottom));
+    background: rgba(4, 14, 32, 0.96);
+    border-top: 1px solid #8fb3db40;
+    backdrop-filter: blur(15px);
+    transition: transform 0.22s ease;
+  }
+  .travel-dock :is(button, a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 53px;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    color: #ecf5ff;
+    background: none;
+    font:
+      550 clamp(10px, 2.88vw, 13px)/1.3 'Inter Variable',
+      Arial,
+      sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .travel-dock button:nth-child(3) svg {
+    color: #ffd397;
+  }
+  .travel-dock.away:not(:focus-within),
+  body:has(.ex header details[open], dialog[open], .horizon-full) .travel-dock {
+    transform: translateY(120%);
+  }
+  .ex footer {
+    padding-bottom: calc(102px + env(safe-area-inset-bottom));
+  }
+  html:has(.travel-dock) {
+    scroll-padding-bottom: 86px;
+  }
+  .ex .catalog {
+    max-height: calc(100dvh - 74px);
+    overscroll-behavior: contain;
+  }
+  .theater .show {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .theater .projection {
+    width: calc(100% + 24px);
+    margin: auto -12px;
+  }
+  .theater .projection canvas {
+    border-radius: 0;
+  }
+  .theater .subtitle {
+    min-height: 144px;
+  }
+  .theater .transport button {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+  .star-map,
+  .ex .star-map {
+    grid-template-columns: minmax(0, 415px);
+    gap: 32px;
+    padding: 40px 20px;
+  }
+}
+@media (max-width: 360px), (max-height: 710px) {
+  .theater .subtitle p {
+    font-size: 17px;
+  }
+  .theater .subtitle {
+    min-height: 108px;
+  }
+  .theater .show {
+    gap: 3px;
+  }
+  .theater .transport {
+    gap: 3px;
+  }
+  .theater .transport button {
+    font-size: 13px;
+  }
+  .theater .projection {
+    width: min(100%, 69dvh);
+    margin: auto;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .theater .show {
+    display: grid;
+    grid-template-columns: 52% 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 6px 18px;
+  }
+  .theater .show-top,
+  .theater .origin {
+    grid-column: 1/-1;
+  }
+  .theater .projection {
+    grid-row: 2/4;
+    width: 100%;
+    margin: auto;
+  }
+  .theater .subtitle {
+    min-height: 0;
+  }
+  .theater .subtitle p {
+    font-size: 16px;
+  }
+  .theater .transport {
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ex .ex-window > img,
+    .ex .chapter-scene > img,
+    .ex .launch picture > img {
+      animation: approach linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 95%;
+    }
+  }
+  .theater .projection canvas {
+    animation: appear 0.55s ease-out;
+  }
+}
+@keyframes approach {
+  from {
+    transform: scale(1.105);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .travel-dock,
+  .ex .ex-window > .optics {
+    transition: none;
+  }
+}
+.ex .ex-window img.film-still,
+.ex .chapter-frame img.film-still,
+.ex .catalog .chapter-thumb img.film-still {
+  position: absolute;
+  display: block;
+  inset: 50% auto auto 50%;
+  width: 206%;
+  height: auto;
+  aspect-ratio: 1;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  opacity: 1;
+  border-radius: 0;
+  object-fit: fill;
+  translate: calc(-1 * var(--cx)) calc(-1 * var(--cy));
+  transform-origin: var(--cx) var(--cy);
+}
+.ex .chapter-scene .chapter-frame {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  z-index: -2;
+  overflow: hidden;
+  container-type: size;
+  max-width: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  transform: none;
+}
+.ex .chapter-frame img.film-still {
+  width: max(206cqw, 314cqh);
+}
+.ex .catalog .chapter-thumb {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.ex .ex-window:not(.reveal) .stellar-titles {
+  display: none;
+}
+.ex .ex-window:has(video:not([style*='opacity: 1'])) .stellar-titles {
+  display: none;
+}
+.ex article .cinema-actions .original-view {
+  display: none !important;
+}
+.ex article .ex-view:has(.reveal) .cinema-actions .original-view {
+  display: inline-flex !important;
+}
+.ex .launch h1 em {
+  display: inline;
+  letter-spacing: inherit;
+  margin: 0;
+}
+.ex .launch h1 {
+  max-width: 8.6em;
+}
+.ex .launch .departure {
+  width: 100%;
+  max-width: 60em;
+}
+.ex .reel > span {
+  color: #addbff;
+}
+.ex .reel button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.play-shape:before {
+  content: '';
+  display: inline-block;
+  border: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  border-right: 0;
+  margin-left: 2px;
+}
+.pause-shape:before {
+  display: inline-block;
+  content: '';
+  width: 12px;
+  height: 14px;
+  border-inline: 4px solid currentColor;
+  box-sizing: border-box;
+}
+.ex .ex-window:not(.reveal):not(:has(video, .follow-ray)):after,
+.ex #aula-22 .ex-window:not(.reveal):after {
+  inset: auto auto 12px 12px;
+  transform: none;
+  aspect-ratio: auto;
+  width: auto;
+  border: 0;
+  box-shadow: none;
+}
+.ex .ex-window:has(.follow-ray):after {
+  content: none;
+}
+@media (max-width: 800px) {
+  .ex .launch h1 {
+    font-size: clamp(43px, min(12vw, 7svh), 72px);
+    max-width: 8.1em;
+    margin-inline: auto;
+  }
+  .ex header nav a.ex-start,
+  .ex header nav a.space-link {
+    display: none;
+  }
+  .ex header nav {
+    gap: 16px;
+  }
+  .ex header nav summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .ex .launch small {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+.theater .cinema-screen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 16/9;
+}
+.theater .cinema-title {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.theater .cinema-title img {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  max-width: none;
+  width: 206%;
+  height: auto;
+  translate: calc(-1 * var(--cx)) calc(-1 * var(--cy));
+}
+@media (prefers-reduced-motion: reduce) {
+  .theater .cinema-title {
+    display: none;
+  }
+}
+
+.ex .catalog a:after {
+  content: '→';
+}
+.ex .shortlist img:not([src]),
+.ex .chapter-frame img:not([src]),
+.ex .ex-hero > img:not([src]) {
+  visibility: hidden;
+}
+.ex .address input {
+  font-size: 16px;
+}

@@ -3,7 +3,7 @@ import data from './tess.json';
 import { asset } from './assets';
 export async function saveInvestigation() {
   const sky = new Image();
-  sky.src = asset('/observatorio/ceu.webp');
+  sky.src = asset('/luz/mundo.webp');
   await Promise.all([document.fonts.ready, sky.decode()]);
   const card = document.createElement('canvas');
   card.width = 1080;
@@ -11,7 +11,7 @@ export async function saveInvestigation() {
   const c = card.getContext('2d')!;
   c.fillStyle = '#030b1a';
   c.fillRect(0, 0, 1080, 1920);
-  c.drawImage(sky, -490, -90, 1870, 1242);
+  c.drawImage(sky, -562, -80, 2134, 1200);
   const shade = c.createLinearGradient(0, 0, 0, 1100);
   shade.addColorStop(0, '#030b1a88');
   shade.addColorStop(0.4, '#030b1a99');

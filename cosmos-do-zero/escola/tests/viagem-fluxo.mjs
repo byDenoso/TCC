@@ -61,7 +61,7 @@ try {
     assert.ok(await $('#aula-22 .ex-window').evaluate((e) => e.style.getPropertyValue('--ox')));
     await take('orion');
     await hit('#aula-22 .shadow-route a:first-child');
-    await p.waitForFunction(() => scrollY < 5);
+    await arrived('orion');
     assert.equal(await $('.finder').evaluate((e) => e.style.getPropertyValue('--pos')), chosen);
     await hit('.depart .second');
     await arrived('aula-75');

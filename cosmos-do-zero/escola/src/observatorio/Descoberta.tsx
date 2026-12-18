@@ -1,5 +1,5 @@
-import { recordStep } from './memoria';
-import { useState } from 'react';
+import { recordStep, keep, read } from './memoria';
+import { useState, useEffect } from 'react';
 import tess from './tess.json';
 import { asset } from './assets';
 export function Detective() {
@@ -76,6 +76,12 @@ export function Detective() {
 
 export function Address() {
   const [city, change] = useState('');
+  useEffect(() => {
+    const sync = () => change(read('cosmos:cidade', ''));
+    sync();
+    addEventListener('cosmos:cidade', sync);
+    return () => removeEventListener('cosmos:cidade', sync);
+  }, []);
   return (
     <div className="address">
       <label htmlFor="city">Seu endereço no Universo</label>
@@ -84,9 +90,12 @@ export function Address() {
         type="text"
         autoComplete="off"
         placeholder="Escreva sua cidade"
-        maxLength={38}
+        maxLength={42}
         value={city}
-        onChange={(e) => change(e.target.value)}
+        onChange={(e) => {
+          change(e.target.value);
+          keep('cosmos:cidade', e.target.value);
+        }}
       />
       {city.trim() && (
         <p>
@@ -120,9 +129,9 @@ export async function postcard(n: number, title: string) {
   const canvas = view.querySelector<HTMLCanvasElement>('.optics[data-drawn]');
   const src = view.querySelector<HTMLImageElement>('img')!;
   const city = document.querySelector<HTMLInputElement>('#city')?.value.trim();
-  const data = canvas || src;
+  const data = (view.classList.contains('reveal') && canvas) || src;
   const sky = new Image();
-  sky.src = asset('/observatorio/ceu.webp');
+  sky.src = asset('/luz/horizonte.webp');
   await Promise.all([src.decode(), sky.decode(), document.fonts.ready]);
   const card = document.createElement('canvas');
   card.width = 1080;
@@ -131,7 +140,7 @@ export async function postcard(n: number, title: string) {
   ctx.fillStyle = '#040b18';
   ctx.fillRect(0, 0, 1080, 1920);
   ctx.globalAlpha = 0.37;
-  ctx.drawImage(sky, -790, -60, 2650, 1800);
+  ctx.drawImage(sky, -100, 0, 1280, 1920);
   ctx.globalAlpha = 1;
   const fade = ctx.createLinearGradient(0, 0, 0, 1700);
   fade.addColorStop(0, '#03081250');
@@ -163,7 +172,14 @@ export async function postcard(n: number, title: string) {
   }
   text(line.trim(), 76, y, size, 720);
   const top = Math.max(694, y + 70);
-  ctx.drawImage(data, 0, top, 1080, 607.5);
+  if (data === src) {
+    const slot = (n - 1) % 6,
+      w = src.naturalWidth / 2.06,
+      h = (w * 9) / 16;
+    const x = (((slot % 2) + 0.5) * src.naturalWidth) / 2 - w / 2;
+    const sy = ((Math.floor(slot / 2) + 0.5) * src.naturalHeight) / 3 - h / 2;
+    ctx.drawImage(src, x, sy, w, h, 0, top, 1080, 607.5);
+  } else ctx.drawImage(data, 0, top, 1080, 607.5);
   y = top + 100 + 608;
   if (n === 1 && city) {
     text(city, 76, y, 64, 630, '#ffad69');

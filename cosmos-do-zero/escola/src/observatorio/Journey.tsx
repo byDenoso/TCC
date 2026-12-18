@@ -1,4 +1,6 @@
-import { Scales, driveFlight, Atmosphere } from './Travessia';
+import { Dock, Launch, SkyMap } from './Imersao';
+import Cinema from './Cinema';
+import { Atmosphere } from './Travessia';
 import { Pocket, Shortcuts } from './Trilha';
 import { Guess } from './Pistas';
 import { layout, notes } from './modos';
@@ -10,7 +12,7 @@ import { bookmark } from '../film/drive';
 import { keep, read, position } from './memoria';
 import { Logbook, Route } from './Diario';
 import { Detective } from './Descoberta';
-type Lesson = {
+export type Lesson = {
   number: number;
   key: string;
   chapter: number;
@@ -164,6 +166,22 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
   useEffect(() => {
     document.documentElement.dataset.ready = 'true';
     const cleanup = players();
+    const preload = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const image = entry.target.matches('img')
+            ? (entry.target as HTMLImageElement)
+            : entry.target.querySelector<HTMLImageElement>('img')!;
+          image.src = image.dataset.defer!;
+          preload.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '-4px 0px' },
+    );
+    document
+      .querySelectorAll('[data-defer]')
+      .forEach((el) => preload.observe(el.closest('.chapter-scene') || el));
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-lesson]'));
     let saved = 0;
     try {
@@ -171,6 +189,11 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       saved = lessons.find((s) => s.key === key)?.number || 0;
       setResume(saved);
     } catch {}
+    const watched = (e: Event) => {
+      saved = (e as CustomEvent).detail;
+      setResume(saved);
+    };
+    addEventListener('cosmos:filme', watched);
     const restored = new Set<number>();
     function restore(n: number) {
       if (restored.has(n)) return;
@@ -201,7 +224,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
         const row = el.closest<HTMLElement>('[data-lesson]');
         if (row) restore(Number(row.dataset.lesson));
         el.scrollIntoView({ behavior: 'instant' });
-        if (location.hash && el.matches('article,#tess,#diario,.ex-ch,#atalhos'))
+        if (location.hash && el.matches('article,#tess,#diario,.ex-ch,#atalhos,#meu-ceu,#orion'))
           el.focus({ preventScroll: true });
       }
     }
@@ -253,7 +276,12 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
     };
     schedule();
     addEventListener('scroll', schedule, { passive: true });
-    const cleanupFlight = driveFlight(hero.current!);
+    const head = document.querySelector('.ex header')!;
+    const intro = new IntersectionObserver(
+      ([entry]) => head.classList.toggle('in-space', entry.isIntersecting),
+      { rootMargin: '-55px 0px 0px' },
+    );
+    intro.observe(hero.current!);
     let previous = -1;
     const progress = () => {
       if (scrollY < innerHeight && previous !== saved) {
@@ -271,6 +299,8 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
     addEventListener('scroll', progress, { passive: true });
     return () => {
       cleanup();
+      preload.disconnect();
+      removeEventListener('cosmos:filme', watched);
       cancelFirst();
       inputEvents.forEach((e) => window.removeEventListener(e, cancelFirst));
       removeEventListener('scroll', progress);
@@ -278,153 +308,153 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       removeEventListener('scroll', schedule);
       removeEventListener('pagehide', saveCurrent);
       removeEventListener('hashchange', jump);
-      cleanupFlight();
+      intro.disconnect();
     };
   }, [lessons]);
   return (
-    <div className="ex" lang="pt-BR">
-      <header className="in-space">
-        <a className="ex-brand" href="#guia-main">
-          <i className="orbit-symbol" aria-hidden="true" />
-          NEXO <span>Cosmos do Zero</span>
-        </a>
-        <nav aria-label="Navegação principal">
-          <Atmosphere />
-          <Find chapters={chapters} lessons={lessons} />
-          <a className="ex-start" href="#atalhos">
-            Viagem
+    <>
+      {' '}
+      <div className="ex" lang="pt-BR">
+        <header className="in-space">
+          <a className="ex-brand" href="#guia-main">
+            <i className="orbit-symbol" aria-hidden="true" />
+            NEXO <span>Cosmos do Zero</span>
           </a>
-          <a className="space-link" aria-label="Meu espaço" href="/painel/">
-            <i aria-hidden="true">☆</i>
-            <span>Meu espaço</span>
-          </a>
-        </nav>
-      </header>
-      <main id="guia-main">
-        <div className="ex-flight" ref={hero}>
-          <div className="ex-sticky">
-            <section className="ex-layer ex-hero">
-              <img src={asset('/observatorio/ceu.webp')} alt="" fetchPriority="high" />
-              <div className="hero-copy">
-                <span className="ex-eyebrow">Cosmos do Zero</span>
-                <h1>
-                  O que a poeira <em>esconde?</em>
-                </h1>
-                <p>
-                  É o mesmo pedaço de céu. Troque a luz e procure uma estrela que quase desaparece. Arraste a
-                  lente para explorar.
-                </p>
-                <div className="depart">
-                  {resume > 0 ? (
-                    <a className="ex-resume" href={'#aula-' + resume}>
-                      Continuar →
-                    </a>
-                  ) : (
+          <nav aria-label="Navegação principal">
+            <Atmosphere />
+            <Find chapters={chapters} lessons={lessons} />
+            <a className="ex-start" href="#atalhos">
+              Viagem
+            </a>
+            <a className="space-link" aria-label="Meu espaço" href="/painel/">
+              <i aria-hidden="true">☆</i>
+              <span>Meu espaço</span>
+            </a>
+          </nav>
+        </header>
+        <main id="guia-main">
+          <div className="ex-flight" ref={hero}>
+            <Launch resume={resume} />
+            <div className="ex-sticky" id="orion" tabIndex={-1}>
+              <section className="ex-layer ex-hero">
+                <img data-defer={asset('/observatorio/ceu.webp')} alt="" loading="lazy" decoding="async" />
+                <div className="hero-copy">
+                  <span className="ex-eyebrow">Cosmos do Zero</span>
+                  <h1>
+                    O que a poeira <em>esconde?</em>
+                  </h1>
+                  <p>
+                    É o mesmo pedaço de céu. Troque a luz e procure uma estrela que quase desaparece. Arraste
+                    a lente para explorar.
+                  </p>
+                  <div className="depart">
                     <a href="#aula-22">Investigar Órion →</a>
-                  )}
-                  <a className="second" href="#aula-75">
-                    Apagar o Sol
-                  </a>
+                    <a className="second" href="#aula-75">
+                      Criar eclipse
+                    </a>
+                  </div>
                 </div>
-              </div>
-              <Ocular />
-              <small>Órion · Webb / NIRCam</small>
-            </section>
-            <Scales />
+                <Ocular />
+                <small>Órion · Webb / NIRCam</small>
+              </section>
+            </div>
           </div>
-        </div>
-        <Shortcuts />
-        {chapters.map((chapter, i) => (
-          <section key={chapter} className="ex-ch" tabIndex={-1} id={'capitulo-' + (i + 1)}>
-            <Banner i={i} name={chapter} />
-            {lessons
-              .filter((l) => l.chapter === i + 1)
-              .map(
-                ({
-                  number: n,
-                  copy: [title, lead, example, why, limit],
-                  act,
-                  key,
-                  href,
-                  invite,
-                  question,
-                }) => (
-                  <article
-                    tabIndex={-1}
-                    key={key}
-                    id={'aula-' + n}
-                    data-lesson={n}
-                    data-key={key}
-                    className={layout(n)}
-                  >
-                    <div className="ex-copy">
-                      <span className="kicker">{notes[n] || chapter}</span>
-                      <h3>{title}</h3>
-                      <p className="invitation">{invite}</p>
-                      <Guess n={n} />
-                    </div>
-                    <Experimento n={n} title={title} act={act} />
-                    <div className="after">
-                      <Pocket now={n} title={title} />
-                      <details>
-                        <summary>Mais detalhes</summary>
-                        <div>
-                          <p>
-                            <strong>{lead}</strong> {example}
-                            {n === 26 &&
-                              ' A Lua também cai em direção à Terra enquanto avança de lado. É assim que ela se mantém em órbita.'}
-                          </p>
-                          <p>{why}</p>
-                          <p>
-                            <strong>Até onde vale</strong> {limit}
-                          </p>
-                          <a href={href}>No acervo · {question} →</a>
-                        </div>
-                      </details>
-                    </div>
-                    {n === 22 && (
-                      <div className="shadow-route">
-                        <a href="#guia-main">
-                          <span>Rever meu ponto em Órion</span>
-                          <b>↑</b>
-                        </a>
-                        <a href="#aula-23">Seguir em ordem ↓</a>
+          <Shortcuts />
+          {chapters.map((chapter, i) => (
+            <section key={chapter} className="ex-ch" tabIndex={-1} id={'capitulo-' + (i + 1)}>
+              <Banner i={i} name={chapter} />
+              {lessons
+                .filter((l) => l.chapter === i + 1)
+                .map(
+                  ({
+                    number: n,
+                    copy: [title, lead, example, why, limit],
+                    act,
+                    key,
+                    href,
+                    invite,
+                    question,
+                  }) => (
+                    <article
+                      tabIndex={-1}
+                      key={key}
+                      id={'aula-' + n}
+                      data-lesson={n}
+                      data-key={key}
+                      className={layout(n)}
+                    >
+                      <div className="ex-copy">
+                        <span className="kicker">{notes[n] || chapter}</span>
+                        <h3>{title}</h3>
+                        <p className="invitation">{invite}</p>
+                        <Guess n={n} />
                       </div>
-                    )}
-                    <Route n={n} />
-                    {n === 117 && <Detective />}
-                  </article>
-                ),
-              )}
-          </section>
-        ))}
-        <div
-          className="flight-cut"
-          aria-hidden="true"
-          onAnimationEnd={(e) => {
-            if (e.animationName === 'crossfade') e.currentTarget.classList.remove('crossing');
-          }}
-        >
-          <i />
-        </div>
-        <Logbook />
-        <footer id="fim-da-viagem">
-          <h2>O que você vê em Órion agora?</h2>
-          <p>
-            Volte à primeira imagem. Escolha um ponto e mude a faixa de luz. A estrela sumiu ou foi a sua
-            maneira de olhar que mudou?
-          </p>
-          <a href="#guia-main">Voltar ao céu ↑</a> <a href="/guia/">Guia interativo →</a>{' '}
-          <a href="/programa/">
-            Escola<span aria-hidden="true"> →</span>
-          </a>{' '}
-          <a href="/fontes/">Fontes e créditos →</a>
-          <small>
-            Órion · NASA, ESA, CSA, M. McCaughrean e S. Pearson · Webb/NIRCam · CC BY-SA 3.0 IGO · recortes e
-            redimensionamento.
-          </small>
-        </footer>
-      </main>
-    </div>
+                      <Experimento cinema n={n} title={title} act={act} />
+                      <div className="after">
+                        <Pocket now={n} title={title} />
+                        <details>
+                          <summary>Mais detalhes</summary>
+                          <div>
+                            <p>
+                              <strong>{lead}</strong> {example}
+                              {n === 26 &&
+                                ' A Lua também cai em direção à Terra enquanto avança de lado. É assim que ela se mantém em órbita.'}
+                            </p>
+                            <p>{why}</p>
+                            <p>
+                              <strong>Até onde vale</strong> {limit}
+                            </p>
+                            <a href={href}>No acervo · {question} →</a>
+                          </div>
+                        </details>
+                      </div>
+                      {n === 22 && (
+                        <div className="shadow-route">
+                          <a href="#orion">
+                            <span>Rever meu ponto em Órion</span>
+                            <b>↑</b>
+                          </a>
+                          <a href="#aula-23">Seguir em ordem ↓</a>
+                        </div>
+                      )}
+                      <Route n={n} />
+                      {n === 117 && <Detective />}
+                    </article>
+                  ),
+                )}
+            </section>
+          ))}
+          <div
+            className="flight-cut"
+            aria-hidden="true"
+            onAnimationEnd={(e) => {
+              if (e.animationName === 'crossfade') e.currentTarget.classList.remove('crossing');
+            }}
+          >
+            <i />
+          </div>
+          <Logbook />
+          <SkyMap />
+          <footer id="fim-da-viagem">
+            <h2>O que você vê em Órion agora?</h2>
+            <p>
+              Volte à primeira imagem. Escolha um ponto e mude a faixa de luz. A estrela sumiu ou foi a sua
+              maneira de olhar que mudou?
+            </p>
+            <a href="#guia-main">Voltar ao início ↑</a> <a href="/guia/">Guia interativo →</a>{' '}
+            <a href="/programa/">
+              Escola<span aria-hidden="true"> →</span>
+            </a>{' '}
+            <a href="/fontes/">Fontes e créditos →</a>
+            <small>
+              Órion · NASA, ESA, CSA, M. McCaughrean e S. Pearson · Webb/NIRCam · CC BY-SA 3.0 IGO · recortes
+              e redimensionamento.
+            </small>
+          </footer>
+        </main>
+      </div>
+      <Dock />
+      <Cinema lessons={lessons} chapters={chapters} />
+    </>
   );
 }
