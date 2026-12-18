@@ -1,4 +1,6 @@
-import { Address, Detective } from './Descoberta';
+import { keep, position, recordStep } from './memoria';
+import { predictions } from './Pistas';
+import { Address } from './Descoberta';
 import { mode } from './modos';
 import { Switches, Extras, bindExperiment } from './Bancada';
 import { Evidence } from './Pistas';
@@ -87,9 +89,21 @@ function Verdict() {
       {answer >= 0 && (
         <>
           <strong>Qual ponto acompanha o céu?</strong>
+          <span className="camera-description">
+            Ao mover a câmera, o ponto rosa ficou no mesmo lugar da tela. O dourado se deslocou junto com as
+            estrelas.
+          </span>
           <div>
             {['Rosa', 'Dourado'].map((v, i) => (
-              <button key={v} className="mission" aria-pressed={answer === i + 1} onClick={() => pick(i + 1)}>
+              <button
+                key={v}
+                className="mission"
+                aria-pressed={answer === i + 1}
+                onClick={() => {
+                  pick(i + 1);
+                  if (i === 1) recordStep('camera');
+                }}
+              >
                 {v}
               </button>
             ))}
@@ -133,7 +147,24 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     engaged = false,
     renderer: typeof import('./cenas') | undefined;
   let scale = 0;
+  let pending = 0;
+  const storeValue = () => {
+    clearTimeout(pending);
+    pending = 0;
+    keep(position(n), Number(bar.value));
+    if (display.dataset.variant && [20, 51, 53, 75, 117, 118].includes(n))
+      keep('cosmos:vista:' + n, display.dataset.variant);
+  };
+  const flush = () => {
+    if (pending || playFrame) storeValue();
+  };
+  window.addEventListener('pagehide', flush);
+  const remember = () => {
+    clearTimeout(pending);
+    pending = window.setTimeout(storeValue, 180);
+  };
   function stop() {
+    if (playFrame && alive) remember();
     linked.abort();
     cancelAnimationFrame(playFrame);
     playFrame = 0;
@@ -226,6 +257,9 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     }
     bar.value = String(Math.round(Math.max(0, Math.min(100, v))));
     status();
+    if (n === 75 && +bar.value >= 99 && display.dataset.variant !== 'yes') recordStep('eclipse');
+    if (n === 117 && Math.abs(+bar.value - 50) <= 3) recordStep('transit');
+    if (!playFrame) remember();
     engage();
   }
   function animate() {
@@ -400,10 +434,12 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   media.addEventListener('change', stop);
   return () => {
     video?.removeEventListener('timeupdate', syncFilm);
-    linked.dispose();
     alive = false;
     window.clearTimeout(preload);
     stop();
+    flush();
+    window.removeEventListener('pagehide', flush);
+    linked.dispose();
     cancelAnimationFrame(frame);
     io.disconnect();
     visibility.disconnect();
@@ -436,6 +472,10 @@ export default function Experimento({ n, act, title }: Controls) {
     return () => window.removeEventListener('keydown', escape);
   }, [full]);
   const [ray, showRay] = useState(false);
+  const trace = () => {
+    showRay(!ray);
+    keep(position(50), ray ? 0 : 1);
+  };
   const film = films.includes(n);
   const kind = mode(n);
 
@@ -443,7 +483,7 @@ export default function Experimento({ n, act, title }: Controls) {
     <span role="status" className="experiment-goal">
       {targets[n].ask}
     </span>
-  ) : (
+  ) : predictions[n] ? null : (
     act[3]
   );
   return (
@@ -479,6 +519,16 @@ export default function Experimento({ n, act, title }: Controls) {
                 </div>
               )}
             </>
+          )}
+          {n === 50 && !open && (
+            <button
+              className="follow-ray"
+              aria-label="Seguir a faixa de luz"
+              aria-pressed={ray}
+              onClick={trace}
+            >
+              <i />
+            </button>
           )}
           {n === 50 && open && (
             <Suspense fallback={<span className="loading">Abrindo o modelo…</span>}>
@@ -599,16 +649,20 @@ export default function Experimento({ n, act, title }: Controls) {
       <Extras n={n} />
       {n === 118 && <Verdict />}
       {n === 50 && !open && (
-        <button className="mission" aria-pressed={ray} onClick={() => showRay(!ray)}>
-          {ray ? 'Ocultar trajeto ilustrativo' : 'Seguir a luz do lado oculto'}
+        <button className="mission" aria-pressed={ray} onClick={trace}>
+          {ray ? 'Ocultar trajeto ilustrativo' : 'De onde vem essa luz?'}
         </button>
       )}
       <figcaption id={'dica-' + n}>
         {tip}
+        {ray && !open && (
+          <span role="status">
+            A faixa vem do lado de trás do disco. A gravidade desvia a luz no caminho até você.
+          </span>
+        )}
         <small>{origins[n] || 'Ilustração interativa'}</small>
         <Evidence n={n} />
         {n === 1 && <Address />}
-        {n === 117 && <Detective />}
       </figcaption>
       {n !== 50 && (
         <dialog ref={modal} aria-label={act[0]} className="studio">

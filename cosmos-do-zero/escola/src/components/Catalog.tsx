@@ -1,3 +1,4 @@
+import { terms, score } from '../observatorio/busca';
 import { book, route, chapters } from '../journey/book';
 import { byKey, resumePlace, itinerary } from '../journey/bridges';
 import { useState } from 'react';
@@ -16,7 +17,9 @@ export function Journey({ courses }: { courses: Pick<Card, 'level' | 'slug' | 't
   return (
     <>
       <a className="orbit-resume" href={next?.href ?? '/painel/'}>
-        <small>{next ? (latest ? 'Continuar estudando' : 'Primeira aula') : 'Percurso concluído'}</small>
+        <small>
+          {next ? (latest ? 'Próxima atividade do acervo' : 'Comece pelos exercícios') : 'Percurso concluído'}
+        </small>
         <strong>{title ?? 'Rever meu progresso'} →</strong>
       </a>
       <nav className="orbit-stops" aria-label="Níveis de estudo">
@@ -104,13 +107,20 @@ export function LessonList({ items }: { items: Card[] }) {
 export function LibrarySearch({ all, heading }: { all: Card[]; heading?: React.ReactNode }) {
   const [s, setS] = useState(''),
     [lvl, setLvl] = useState(0);
+  const q = terms(s);
   const items = all
-    .filter((l) => (!lvl || l.level === lvl) && matchesLesson(l, s))
+    .filter(
+      (l) =>
+        (!lvl || l.level === lvl) &&
+        (matchesLesson(l, s) || score(byKey.get(l.slug)?.number || 0, [l.title, l.subject, l.objective], q)),
+    )
     .sort((a, b) => byKey.get(a.slug)!.number - byKey.get(b.slug)!.number);
   const stations = lvl
     ? []
-    : book.filter((stop) =>
-        matchesText([stop.q, stop.name, stop.observe, stop.predict, chapters[stop.ch - 1]], s),
+    : book.filter(
+        (stop) =>
+          matchesText([stop.q, stop.name, stop.observe, stop.predict, chapters[stop.ch - 1]], s) ||
+          score(byKey.get('viagem-' + stop.id)?.number || 0, [stop.q, stop.name, stop.observe], q),
       );
   const total = stations.length + items.length;
   const extra = usePublished().filter(

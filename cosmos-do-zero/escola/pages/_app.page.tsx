@@ -31,3 +31,4 @@ export default function App({ Component, pageProps, router }: AppProps) {
 }
 import '../styles/observatorio.css'
 import '../styles/travessia.css';
+import '../styles/viagem-viva.css';

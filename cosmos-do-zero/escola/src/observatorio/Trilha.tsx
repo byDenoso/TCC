@@ -3,20 +3,24 @@ import { asset } from './assets';
 export const stops = [
   ['Saia de casa', 'Gire a Terra até encontrar o Brasil.', 'earth', 1],
   ['Dobre a luz', 'Faça uma galáxia virar um anel.', 'hubble-lens', 37],
-  ['Na sombra', 'Veja o outro lado de um buraco negro.', 'hero-eclipse', 50],
-  ['Apague o Sol', 'Conduza a Lua até revelar a coroa.', 'star', 75],
+  ['Atrás do buraco negro', 'Siga a luz que faz a curva.', 'hero-eclipse', 50],
+  ['Apague o Sol', 'Do eclipse à busca de outro planeta.', 'hero-eclipse', 75],
   ['Um novo mundo', 'Encontre o planeta pela luz que falta.', 'webb-deep-field', 117],
 ] as const;
-export function Shortcuts() {
+export function Shortcuts({ map = false }: { map?: boolean } = {}) {
   return (
-    <section className="shortcut" id="atalhos">
+    <section className="shortcut" id="atalhos" tabIndex={-1}>
       <div>
-        <span className="kicker">Escolha sua primeira experiência</span>
+        <span className="kicker">Escolha uma experiência</span>
         <h2>Por onde você quer começar?</h2>
-        <p>Toque numa cena ou continue rolando para fazer a viagem inteira.</p>
+        <p>
+          {map
+            ? 'Escolha um destino ou explore os capítulos abaixo.'
+            : 'Toque em uma cena ou continue rolando para fazer a viagem inteira.'}
+        </p>
         <div className="shortlist">
           {stops.map(([title, description, file, n]) => (
-            <a key={n} href={'#aula-' + n}>
+            <a key={n} href={(map ? '/' : '') + '#aula-' + n}>
               <img
                 loading="lazy"
                 src={asset(n === 50 ? '/viagem/buraco-negro-1200.webp' : '/luz/' + file + '.webp')}
@@ -62,7 +66,7 @@ export function Pocket({ now, title }: { now: number; title: string }) {
     try {
       localStorage.setItem(storage, JSON.stringify(ns));
       mark(!marked);
-      tell(marked ? 'Removida das salvas' : 'Guardada em Capítulos › Salvas');
+      tell(marked ? 'Removida das salvas' : 'Guardada em Explorar › Salvas');
     } catch {
       tell('Seu navegador bloqueou o armazenamento');
     }

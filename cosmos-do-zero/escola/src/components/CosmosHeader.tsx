@@ -87,8 +87,9 @@ type Props = {
 };
 
 const destinations = [
-  ['/', 'Início', 'Home'],
-  ['/mapa/', 'Mapa da viagem', 'Journey map (PT)'],
+  ['/', 'Viagem', 'Journey'],
+  ['/mapa/', 'Explorar', 'Explore (PT)'],
+  ['/guia/', 'Guia de Saturno', 'Saturn guide'],
   ['/programa/', 'Escola', 'School (PT)'],
   ['/universo/', 'História do Universo', 'History of the Universe (PT)'],
   ['/escala/', 'Régua do Universo', 'Scale of the Universe'],
@@ -140,8 +141,6 @@ export default function CosmosHeader({ section, lang = 0, onLanguageChange, chil
             <a key={url} href={url} aria-current={path === url ? 'page' : undefined}
               data-active={path === url || (url==='/mapa/' && path.startsWith('/viagem/'))}>{lang ? en : pt}</a>
           ))}
-          <a className="orbit-nav" href="/programa/">{lang ? 'School (PT)' : 'Escola'}</a>
-          <a className="orbit-nav" href="/laboratorios/">{lang ? 'Labs (PT)' : 'Laboratórios'}</a>
           <a className="orbit-nav" href="/painel/">{lang ? 'My space (PT)' : 'Meu espaço'}</a>
           {children}
         </nav>

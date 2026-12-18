@@ -24,7 +24,8 @@ const css =
   b64('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') +
   ')}' +
   read('styles/observatorio.css') +
-  read('styles/travessia.css');
+  read('styles/travessia.css') +
+  read('styles/viagem-viva.css');
 es.build({
   stdin: {
     contents: `import {createRoot} from "react-dom/client";import Journey from "./src/observatorio/Journey";createRoot(document.getElementById('app')).render(<Journey {...window.course}/>);`,
@@ -37,22 +38,9 @@ es.build({
   minify: true,
   write: false,
   define: { 'process.env.NODE_ENV': '"production"' },
-  plugins: [
-    {
-      name: 'standalone',
-      setup(b) {
-        b.onLoad({ filter: /Journey\.tsx$/ }, ({ path }) => ({
-          loader: 'tsx',
-          contents: read(path)
-            .replace(/<a href=\{href\}>[^<]*<\/a>/, '')
-            .replace(/<a href="\/(guia|fontes)\/">[^<]*<\/a>/g, ''),
-        }));
-      },
-    },
-  ],
 }).then((r) =>
   fs.writeFileSync(
     process.argv[2] || 'Cosmos-Interativo.html',
-    `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmos do Zero · NEXO</title><style>${css}</style><div id="app"></div><script>const media=${JSON.stringify(media)},urls={};globalThis.cosmosMedia=function(p){if(!media[p])throw Error(p);return urls[p] ||= URL.createObjectURL(new Blob([Uint8Array.from(atob(media[p]),c=>c.charCodeAt(0))],{type:p.endsWith('mp4')?'video/mp4':p.endsWith('glb')?'model/gltf-binary':'image/webp'}))};window.course=${JSON.stringify(app)};${r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')}</script></html>`,
+    `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmos do Zero · NEXO</title><style>${css}</style><div id="app"></div><script>history.scrollRestoration='manual';const media=${JSON.stringify(media)},urls={};globalThis.cosmosMedia=function(p){if(!media[p])throw Error(p);return urls[p] ||= URL.createObjectURL(new Blob([Uint8Array.from(atob(media[p]),c=>c.charCodeAt(0))],{type:p.endsWith('mp4')?'video/mp4':p.endsWith('glb')?'model/gltf-binary':'image/webp'}))};window.course=${JSON.stringify(app)};document.addEventListener('click',function(e){const link=e.target.closest('a[href^="/"]');if(link){link.target='_blank';link.rel='noopener';link.href='https://cosmos.denerpereira.com.br'+link.getAttribute('href')}},true);${r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')}</script></html>`,
   ),
 );

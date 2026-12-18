@@ -1,3 +1,5 @@
+import { opening } from '../../src/observatorio/aberturas';
+import { ReturnLink } from '../../src/observatorio/Ponte';
 import { useEffect } from 'react';
 import { thread } from '../../src/journey/thread';
 import { Passage, Position } from '../../src/journey/Passage';
@@ -25,18 +27,21 @@ export async function getStaticProps({ params }: { params: { slug: string } }) {
   const guide = firstLook[v.meta.slug as LessonVisualSlug];
   const chapter = [...stops, final].find((stop) => stop.lesson === params.slug);
   const museum = chapter ? { anchor: chapter.anchor, name: chapter.name[0] } : null;
+  const path = thread(v.meta.slug);
   return {
     props: {
+      scene: opening(path.here.number),
       museum,
       guide,
       lesson: v.meta,
       html: await renderBody(v.body),
-      path: thread(v.meta.slug),
+      path,
     },
   };
 }
 
 export default function Article({
+  scene,
   lesson: l,
   guide,
   museum,
@@ -67,6 +72,7 @@ export default function Article({
         <article className="lesson">
           <header>
             <Position path={path} />
+            <ReturnLink number={path.here.number} title={scene} />
             <span className="subject">
               <a href={'/niveis/' + l.level + '/'}>{levels[l.level - 1].name}</a> · {l.subject}
             </span>

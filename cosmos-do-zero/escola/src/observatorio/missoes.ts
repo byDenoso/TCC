@@ -112,6 +112,6 @@ export const targets: Record<number, Target> = {
     84,
     100,
     'Acumule luz até destacar a fonte dentro do círculo.',
-    'O sinal apareceu. Agora seria hora de mudar a câmera de lugar e conferir se ele continua no céu.',
+    'Uma exposição longa ajuda a encontrar pontos fracos. Mover a câmera ajuda a descobrir de onde eles vêm.',
   ),
 };

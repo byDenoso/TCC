@@ -1,5 +1,5 @@
-html:has(.ex),
-body:has(.ex) {
+html:has(.ex > main > .ex-flight),
+body:has(.ex > main > .ex-flight) {
   background: white;
   color-scheme: light;
   scroll-behavior: auto;

@@ -7,15 +7,23 @@ import Journey from '../src/observatorio/Journey';
 export function getStaticProps() {
   const rows = readFileSync('src/observatorio/roteiro.txt', 'utf8').trim().split('\n');
   const actions = readFileSync('src/observatorio/gestos.txt', 'utf8').trim().split('\n');
-  if (rows.length !== directory.length) throw Error('Roteiro incompleto');
+  const invites = readFileSync('src/observatorio/convites.txt', 'utf8').trim().split('\n');
+  if (
+    rows.length !== directory.length ||
+    invites.length !== directory.length ||
+    actions.length !== directory.length
+  )
+    throw Error('Roteiro incompleto');
   return {
     props: {
       chapters,
-      lessons: directory.map(({ key, chapter, href, number }, i) => ({
+      lessons: directory.map(({ key, chapter, href, number, question }, i) => ({
         key,
         chapter,
         href,
         number,
+        invite: invites[i],
+        question,
         act: actions[i].split('|'),
         copy: rows[i].split('|'),
       })),

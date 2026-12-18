@@ -1,3 +1,5 @@
+import { keep, read } from './memoria';
+import { terms, score } from './busca';
 import { saved } from './Trilha';
 import { useEffect, useState, useRef } from 'react';
 import { asset } from './assets';
@@ -33,53 +35,86 @@ export function Banner({ i, name }: { i: number; name: string }) {
       <div>
         <span className="kicker">{intro[i]}</span>
         <h2>{name}</h2>
+        <a className="feature-link" href={'#aula-' + [1, 9, 22, 37, 50, 56, 75, 79, 91, 117][i]}>
+          {
+            [
+              'Encontrar o Brasil',
+              'Seguir o último clarão',
+              'Ver através da poeira',
+              'Dobrar a luz',
+              'Explorar um buraco negro',
+              'Cruzar duas galáxias',
+              'Criar um eclipse',
+              'Revelar matéria invisível',
+              'Medir com os olhos',
+              'Procurar um planeta',
+            ][i]
+          }{' '}
+          →
+        </a>
       </div>
       <small>{legend}</small>
     </div>
   );
 }
 export function Ocular() {
+  const [seen, see] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const [infra, setInfra] = useState(true);
   const [paused, pause] = useState(false);
   useEffect(() => {
     const el = ref.current!,
       win = el.closest('.ex-hero') as HTMLElement;
-    let px = innerWidth < 800 ? 0.54 : 0.35,
-      py = innerWidth < 800 ? 0.55 : 0.36;
-    function place() {
+    // Coordenadas no par de imagens registrado do Webb. A aula 22 usa a mesma referência.
+    const home = innerWidth <= 800 ? [875, 286] : [1305, 446];
+    const remembered = read<number[]>('cosmos:orion', home);
+    let [sx, sy] = remembered.length === 2 ? remembered : home;
+    const target = document.querySelector<HTMLElement>('#aula-22 .ex-window')!;
+    const clamp = (u: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, u));
+    function place(localX?: number, localY?: number) {
       const w = el.clientWidth,
         h = el.clientHeight,
         d = el.firstElementChild!.clientWidth;
-      const x = d / 2 + (w - d) * px,
-        y = d / 2 + (h - d) * py;
+      const bounds = el.getBoundingClientRect(),
+        pt = win.getBoundingClientRect();
+      const scale = Math.max(pt.width / 1920, pt.height / 1303);
+      const ox = pt.left + pt.width / 2 - bounds.left,
+        oy = pt.top + pt.height / 2 - bounds.top;
+      const x = clamp(localX ?? ox + (sx - 960) * scale, d / 2, w - d / 2);
+      const y = clamp(localY ?? oy + (sy - 651.5) * scale, d / 2, h - d / 2);
+      if (localX !== undefined) {
+        sx = clamp(960 + (x - ox) / scale, 32, 1888);
+        sy = clamp(651.5 + (y - oy) / scale, 146, 1157);
+      }
       el.style.setProperty('--left', x + 'px');
       el.style.setProperty('--above', y + 'px');
-      const pt = win.querySelector('img')!.getBoundingClientRect(),
-        bounds = el.getBoundingClientRect();
-      const scale = Math.max(pt.width / 1920, pt.height / 1303);
-      const cx = (bounds.left - pt.left + x - pt.width / 2) / scale;
-      const cy = (bounds.top - pt.top + y - pt.height / 2) / scale;
       const mag = scale * (pt.width < 760 ? 2.25 : 1.64);
       el.style.setProperty('--diameter', 1920 * mag + 'px');
-      el.style.setProperty('--pos', d / 2 - mag * (960 + cx) + 'px ' + (d / 2 - mag * (651.5 + cy)) + 'px');
+      el.style.setProperty('--pos', d / 2 - mag * sx + 'px ' + (d / 2 - mag * sy) + 'px');
+      // A comparação ocupa um quadro 16:9 centralizado na imagem de 1920 × 1303.
+      target.style.setProperty('--ox', (100 * sx) / 1920 + '%');
+      target.style.setProperty('--oy', (100 * (sy - 111.5)) / 1080 + '%');
     }
-    const ro = new ResizeObserver(place);
+    const ro = new ResizeObserver(() => place());
     ro.observe(el);
     place();
+    const save = () => keep('cosmos:orion', [sx, sy]);
     el.onpointerdown = el.onpointermove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch' && !e.buttons) return;
+      if (!e.buttons) return;
       const r = el.getBoundingClientRect();
-      px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-      py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-      place();
+      place(e.clientX - r.left, e.clientY - r.top);
     };
+    el.onpointerup = el.onpointercancel = save;
     el.onkeydown = (e) => {
       if (!e.key.startsWith('Arrow')) return;
       e.preventDefault();
-      px = Math.max(0, Math.min(1, px + (e.key === 'ArrowRight' ? 0.12 : e.key === 'ArrowLeft' ? -0.12 : 0)));
-      py = Math.max(0, Math.min(1, py + (e.key === 'ArrowDown' ? 0.12 : e.key === 'ArrowUp' ? -0.12 : 0)));
-      place();
+      const x = parseFloat(el.style.getPropertyValue('--left')),
+        y = parseFloat(el.style.getPropertyValue('--above'));
+      place(
+        x + (e.key === 'ArrowLeft' ? -16 : e.key === 'ArrowRight' ? 16 : 0),
+        y + (e.key === 'ArrowUp' ? -16 : e.key === 'ArrowDown' ? 16 : 0),
+      );
+      save();
     };
     return () => ro.disconnect();
   }, []);
@@ -100,16 +135,35 @@ export function Ocular() {
           }}
         >
           <div className="ticks" />
+          <span className="sight" />
           <b />
           <i />
         </div>
       </div>
       <div className="scope-caption">
-        <div>Arraste a lente em Órion</div>
-        <button aria-pressed={infra} onClick={() => setInfra(true)}>
+        <div role="status">
+          {seen
+            ? infra
+              ? 'Que pontos reapareceram?'
+              : 'A poeira ficou mais visível?'
+            : 'Troque a luz e olhe dentro do círculo.'}
+        </div>
+        <button
+          aria-pressed={infra}
+          onClick={() => {
+            if (!infra) see(true);
+            setInfra(true);
+          }}
+        >
           Ondas curtas
         </button>
-        <button aria-pressed={!infra} onClick={() => setInfra(false)}>
+        <button
+          aria-pressed={!infra}
+          onClick={() => {
+            see(true);
+            setInfra(false);
+          }}
+        >
           Ondas longas
         </button>
       </div>
@@ -131,7 +185,7 @@ export function Find({
   lessons,
   chapters,
 }: {
-  lessons: { number: number; copy: string[]; chapter: number }[];
+  lessons: { number: number; copy: string[]; chapter: number; question: string; invite: string }[];
   chapters: string[];
 }) {
   const menu = useRef<HTMLDetailsElement>(null);
@@ -139,15 +193,13 @@ export function Find({
   const [tab, choose] = useState('Capítulos');
   const [pins, read] = useState<number[]>([]);
   const [show, opened] = useState(false);
-  const clean = (s: string) =>
-    s
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
+  const q = terms(search);
   const list = search.trim()
     ? lessons
-        .filter((l) => clean(l.copy.join(' ')).includes(clean(search.trim())))
-        .map((l) => [l.copy[0], '#aula-' + l.number])
+        .map((l) => ({ l, rank: score(l.number, [...l.copy, l.invite, l.question], q) }))
+        .filter((r) => r.rank > 0)
+        .sort((a, b) => b.rank - a.rank)
+        .map(({ l }) => [l.copy[0], '#aula-' + l.number])
     : tab === 'Salvas'
       ? lessons.filter((l) => pins.includes(l.number)).map((l) => [l.copy[0], '#aula-' + l.number])
       : tab === 'Aulas'
@@ -178,7 +230,7 @@ export function Find({
         }
       }}
     >
-      <summary>Capítulos</summary>
+      <summary>Explorar</summary>
       <div className="catalog">
         <input
           type="search"
@@ -202,6 +254,40 @@ export function Find({
             </button>
           ))}
         </section>
+        <button
+          className="random"
+          onClick={() => {
+            menu.current!.open = false;
+            location.hash = 'aula-' + (1 + Math.floor(Math.random() * lessons.length));
+          }}
+        >
+          Me surpreenda ↗
+        </button>
+        {show && !search && tab === 'Capítulos' && (
+          <section className="quick-nav">
+            <a href="#atalhos" onClick={() => (menu.current!.open = false)}>
+              Experiências
+            </a>
+            <a href="#diario" onClick={() => (menu.current!.open = false)}>
+              Meu diário
+            </a>
+            <a href="/mapa/">Mapa completo</a>
+            <a href="/escala/">Régua do Universo</a>
+            <a href="/universo/">História do Universo</a>
+            <a href="/explorador/">Explorador</a>
+            <a href="/laboratorios/">Laboratórios</a>
+            <a href="/painel/">Meu espaço</a>
+          </section>
+        )}
+        {show && search.trim() && (
+          <p role="status">
+            {list.length === 1
+              ? 'Uma aula'
+              : list.length
+                ? list.length + ' aulas'
+                : 'Tente uma destas perguntas'}
+          </p>
+        )}
         {show &&
           (list.length ? (
             list.map(([title, href]) => (
@@ -220,26 +306,35 @@ export function Find({
                     src={asset('/luz/' + art[Number(href.slice(10)) - 1][0] + '.webp')}
                   />
                 )}
-                {title}
+                {href === '#aula-26' && q.includes('lua')
+                  ? 'Por que a Lua e a estação espacial continuam em órbita?'
+                  : title}
               </a>
             ))
           ) : (
             <p>
-              {!search && tab === 'Salvas'
-                ? 'Use o marcador no rodapé da aula para guardar aqui.'
-                : 'Nenhuma aula encontrada.'}
+              {!search && tab === 'Salvas' ? 'Use o marcador no rodapé da aula para guardar aqui.' : null}
             </p>
           ))}
-        {show && !search && (
-          <button
-            className="random"
-            onClick={() => {
-              menu.current!.open = false;
-              location.hash = 'aula-' + (1 + Math.floor(Math.random() * lessons.length));
-            }}
-          >
-            Me surpreenda →
-          </button>
+        {show &&
+          !list.length &&
+          search.trim() &&
+          [26, 50, 117].map((n) => (
+            <a key={n} href={'#aula-' + n} onClick={() => (menu.current!.open = false)}>
+              {lessons[n - 1].copy[0]}
+            </a>
+          ))}
+        {show && !search && tab === 'Capítulos' && (
+          <section className="quick-nav">
+            <a href="/escala/">Escala</a>
+            <a href="/universo/">História</a>
+            <a href="/explorador/">Atlas</a>
+            <a href="/guia/">Guia de Saturno</a>
+            <a href="/programa/">Estudar</a>
+            <a href="/laboratorios/">Laboratórios</a>
+            <a href="/trilhas/">Trilhas</a>
+            <a href="/fontes/">Fontes</a>
+          </section>
         )}
       </div>
     </details>

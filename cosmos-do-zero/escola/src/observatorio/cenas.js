@@ -768,7 +768,7 @@ export function paint(cv, n, t) {
       line(x, 0, x, 540, white, 3);
       dot(x, 270, 24, white);
       label('↔', x, 268, ink, 29);
-      ring(286, 425, 35, 35, gold, 4);
+
       break;
     case 23:
       box(74, 384, 812, 110, '#a6b1bb', 10);
@@ -1535,7 +1535,7 @@ export function paint(cv, n, t) {
       }
       if (t > 0.975) t = 1;
       const total = clamp((t - 0.84) / 0.16);
-      alpha(total * 0.84, () => image('hero-eclipse', 480, 270, 1367, 911));
+      alpha(total * 0.84, () => image('hero-eclipse', 490, 301, 1272, 848));
       // Disco solar e borda lunar com raios aparentes quase iguais.
       c.save();
       c.beginPath();

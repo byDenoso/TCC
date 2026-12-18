@@ -1,3 +1,4 @@
+import {Resume} from '../src/observatorio/Ponte'
 import { Meta } from '../src/components/Frame';
 import { Journey } from '../src/components/Catalog';
 import { MetodoPesquisa } from '../src/components/pesquisa/MetodoPesquisa';
@@ -31,7 +32,7 @@ export default function Program({ stations, courses }: ReturnType<typeof getStat
       <Meta title="Escola" desc="Estude a física de cada estação do Museu. Escolha uma aula, aprofunde os cálculos e experimente os laboratórios." />
       <header className="wrap school-intro editorial-opening">
         <div>
-          <h1>Escola</h1>
+          <h1>Escola</h1><Resume/>
           <p className="deck">Como medimos a distância de uma estrela? O que uma órbita revela sobre a massa de uma galáxia? Explore essas perguntas com as aulas e os laboratórios.</p>
           <div className="editorial-actions">
             <a className="text-link" href="/mapa/">Viagem sem fórmulas</a>

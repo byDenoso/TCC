@@ -1,8 +1,18 @@
+import { Resume } from '../src/observatorio/Ponte';
+import { Logbook } from '../src/observatorio/Diario';
 import { useEffect, useMemo, useState } from 'react';
 import { Meta, Lead } from '../src/components/Frame';
 import { cards } from '../src/lib/content';
 import { levels, type Card } from '../src/lib/school';
-import { api, CLASSROOM, guestCount, importGuest, isPages, loadStudent, useStudent } from '../src/lib/student';
+import {
+  api,
+  CLASSROOM,
+  guestCount,
+  importGuest,
+  isPages,
+  loadStudent,
+  useStudent,
+} from '../src/lib/student';
 import { chapters } from '../src/lib/legacy';
 import { book, findStop, route } from '../src/journey/book';
 import { resumePlace, itinerary, completed } from '../src/journey/bridges';
@@ -181,14 +191,19 @@ export default function Panel({ all }: { all: Card[] }) {
         title="Meu espaço"
         text="Retome a última aula e acompanhe os conceitos que já praticou."
       >
-        <a className="btn light" href={resume?.href ?? (stats.latest ? '/mapa/' : itinerary[0].href)}>
-          {resume
-            ? 'Continuar · Aula ' + resume.number + ' de ' + itinerary.length
-            : stats.latest
-              ? 'Rever a jornada'
-              : 'Começar a aprender'}
-        </a>
+        <Resume>
+          <a className="btn light" href={resume?.href ?? (stats.latest ? '/mapa/' : itinerary[0].href)}>
+            {resume
+              ? 'Continuar estudos · Aula ' + resume.number + ' de ' + itinerary.length
+              : stats.latest
+                ? 'Rever a jornada'
+                : 'Começar a aprender'}
+          </a>
+        </Resume>
       </Lead>
+      <div className="wrap">
+        <Logbook panel />
+      </div>
       <div className="wrap block panel-grid">
         <div>
           <h2>Seu percurso</h2>
@@ -208,6 +223,11 @@ export default function Panel({ all }: { all: Card[] }) {
             </p>
           ) : (
             <p>Carregando seu progresso…</p>
+          )}
+          {resume && (
+            <a className="text-link" href={resume.href}>
+              Abrir atividade do acervo · Aula {resume.number} →
+            </a>
           )}
           <h3>Exercícios por nível</h3>
           <div className="progress-list">
@@ -249,7 +269,9 @@ export default function Panel({ all }: { all: Card[] }) {
             {sel === 'Revisão' && (
               <>
                 {!stats.reviews.length && (
-                  <p>Nenhuma revisão vencida. Uma resposta correta agenda o próximo encontro com o conceito.</p>
+                  <p>
+                    Nenhuma revisão vencida. Uma resposta correta agenda o próximo encontro com o conceito.
+                  </p>
                 )}
                 {stats.reviews.map((id) => (
                   <p key={id}>
@@ -332,7 +354,10 @@ export default function Panel({ all }: { all: Card[] }) {
                 {s.entries.some((e) => e.kind === 'lab' && e.correct) && (
                   <p>
                     ✦ Experimentos reproduzidos ·{' '}
-                    {new Set(s.entries.filter((e) => e.kind === 'lab' && e.correct).map((e) => e.lesson)).size}{' '}
+                    {
+                      new Set(s.entries.filter((e) => e.kind === 'lab' && e.correct).map((e) => e.lesson))
+                        .size
+                    }{' '}
                     de 15 bancadas
                   </p>
                 )}

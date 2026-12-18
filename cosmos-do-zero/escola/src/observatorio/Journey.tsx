@@ -7,7 +7,19 @@ import Experimento from './Experimento';
 import { asset } from './assets';
 import { useEffect, useRef, useState } from 'react';
 import { bookmark } from '../film/drive';
-type Lesson = { number: number; key: string; chapter: number; href: string; copy: string[]; act: string[] };
+import { keep, read, position } from './memoria';
+import { Logbook, Route } from './Diario';
+import { Detective } from './Descoberta';
+type Lesson = {
+  number: number;
+  key: string;
+  chapter: number;
+  href: string;
+  copy: string[];
+  act: string[];
+  invite: string;
+  question: string;
+};
 const old: Record<string, number> = {
   'terra-lua': 5,
   sol: 40,
@@ -159,6 +171,24 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       saved = lessons.find((s) => s.key === key)?.number || 0;
       setResume(saved);
     } catch {}
+    const restored = new Set<number>();
+    function restore(n: number) {
+      if (restored.has(n)) return;
+      restored.add(n);
+      const article = sections[n - 1];
+      if (!article) return;
+      const bar = article.querySelector<HTMLInputElement>('.ex-rail input');
+      const value = read<number | null>(position(n), null);
+      if (bar && value !== null && Number.isFinite(value)) {
+        const variant = read<string>('cosmos:vista:' + n, '');
+        const view = article.querySelector<HTMLElement>('.ex-window');
+        if (variant && view && (view.dataset.variant ?? 'no') !== variant)
+          article.querySelector<HTMLButtonElement>('.vary')?.click();
+        bar.value = String(value);
+        bar.dispatchEvent(new Event('input'));
+      }
+      if (n === 50 && value === 1) article.querySelector<HTMLButtonElement>('.mission')?.click();
+    }
     function jump() {
       const h = location.hash.slice(1);
       if (h === 'programa') {
@@ -167,9 +197,30 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       }
       const n = old[h] || (h === 'retomar-filme' ? saved || 1 : lessons.find((s) => s.key === h)?.number);
       const el = document.getElementById(n ? 'aula-' + n : h);
-      if (el) el.scrollIntoView({ behavior: 'instant' });
+      if (el) {
+        const row = el.closest<HTMLElement>('[data-lesson]');
+        if (row) restore(Number(row.dataset.lesson));
+        el.scrollIntoView({ behavior: 'instant' });
+        if (location.hash && el.matches('article,#tess,#diario,.ex-ch,#atalhos'))
+          el.focus({ preventScroll: true });
+      }
     }
     jump();
+    // Com o arquivo portátil a primeira fonte pode alterar a altura acumulada de dezenas de aulas.
+    let initial = location.hash;
+    const cancelFirst = () => {
+      initial = '';
+    };
+    const inputEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    if (initial) {
+      inputEvents.forEach((e) => window.addEventListener(e, cancelFirst, { once: true, passive: true }));
+      requestAnimationFrame(() =>
+        document.fonts.ready.then(() => {
+          if (initial && initial === location.hash) jump();
+          inputEvents.forEach((e) => window.removeEventListener(e, cancelFirst));
+        }),
+      );
+    }
     const frame = location.hash.match(/^#aula-(\d+)$/);
     const value = new URLSearchParams(location.search).get('cena');
     if (frame && value && /^([0-9]{1,2}|100)$/.test(value)) {
@@ -180,25 +231,35 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       }
     }
     addEventListener('hashchange', jump);
+    const follow = (n: number) => {
+      restore(n);
+      if (n === saved) return;
+      saved = n;
+      keep(bookmark, [lessons[n - 1].key, 0]);
+    };
     // A página pode ser fechada no mesmo quadro de um salto de rolagem.
     const saveCurrent = () => {
       const article = document
         .elementFromPoint(innerWidth / 2, innerHeight * 0.43)
         ?.closest<HTMLElement>('[data-lesson]');
       if (!article) return;
-      const n = Number(article.dataset.lesson);
-      if (n !== saved) {
-        saved = n;
-        try {
-          localStorage.setItem(bookmark, JSON.stringify([lessons[n - 1].key, 0]));
-        } catch {}
-      }
+      follow(Number(article.dataset.lesson));
     };
     addEventListener('pagehide', saveCurrent);
-    const near = new IntersectionObserver(saveCurrent, { rootMargin: '-40% 0px -55% 0px' });
-    sections.forEach((a) => near.observe(a));
+    let timer = 0;
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(saveCurrent, 100);
+    };
+    schedule();
+    addEventListener('scroll', schedule, { passive: true });
     const cleanupFlight = driveFlight(hero.current!);
+    let previous = -1;
     const progress = () => {
+      if (scrollY < innerHeight && previous !== saved) {
+        previous = saved;
+        setResume(saved);
+      }
       document
         .querySelector<HTMLElement>('.ex header')
         ?.style.setProperty(
@@ -210,8 +271,11 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
     addEventListener('scroll', progress, { passive: true });
     return () => {
       cleanup();
+      cancelFirst();
+      inputEvents.forEach((e) => window.removeEventListener(e, cancelFirst));
       removeEventListener('scroll', progress);
-      near.disconnect();
+      clearTimeout(timer);
+      removeEventListener('scroll', schedule);
       removeEventListener('pagehide', saveCurrent);
       removeEventListener('hashchange', jump);
       cleanupFlight();
@@ -224,11 +288,15 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
           <i className="orbit-symbol" aria-hidden="true" />
           NEXO <span>Cosmos do Zero</span>
         </a>
-        <nav>
+        <nav aria-label="Navegação principal">
           <Atmosphere />
           <Find chapters={chapters} lessons={lessons} />
-          <a className="ex-start" href="#aula-1">
-            Começar do zero
+          <a className="ex-start" href="#atalhos">
+            Viagem
+          </a>
+          <a className="space-link" aria-label="Meu espaço" href="/painel/">
+            <i aria-hidden="true">☆</i>
+            <span>Meu espaço</span>
           </a>
         </nav>
       </header>
@@ -240,17 +308,24 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
               <div className="hero-copy">
                 <span className="ex-eyebrow">Cosmos do Zero</span>
                 <h1>
-                  Tudo o que você é veio das estrelas. <em>Quer entender como?</em>
+                  O que a poeira <em>esconde?</em>
                 </h1>
-                {resume > 0 ? (
-                  <a className="ex-resume" href={'#aula-' + resume}>
-                    Continuar de onde parei →
+                <p>
+                  É o mesmo pedaço de céu. Troque a luz e procure uma estrela que quase desaparece. Arraste a
+                  lente para explorar.
+                </p>
+                <div className="depart">
+                  {resume > 0 ? (
+                    <a className="ex-resume" href={'#aula-' + resume}>
+                      Continuar →
+                    </a>
+                  ) : (
+                    <a href="#aula-22">Investigar Órion →</a>
+                  )}
+                  <a className="second" href="#aula-75">
+                    Apagar o Sol
                   </a>
-                ) : (
-                  <a href="#atalhos">
-                    Escolher uma experiência <b>↓</b>
-                  </a>
-                )}
+                </div>
               </div>
               <Ocular />
               <small>Órion · Webb / NIRCam</small>
@@ -260,54 +335,84 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
         </div>
         <Shortcuts />
         {chapters.map((chapter, i) => (
-          <section key={chapter} className="ex-ch" id={'capitulo-' + (i + 1)}>
+          <section key={chapter} className="ex-ch" tabIndex={-1} id={'capitulo-' + (i + 1)}>
             <Banner i={i} name={chapter} />
             {lessons
               .filter((l) => l.chapter === i + 1)
-              .map(({ number: n, copy: [title, lead, example, why, limit], act, key, href }) => (
-                <article key={key} id={'aula-' + n} data-lesson={n} data-key={key} className={layout(n)}>
-                  <div className="ex-copy">
-                    {notes[n] && <span className="kicker">{notes[n]}</span>}
-                    <h3>{title}</h3>
-                    <p>{lead}</p>
-                    {n === 117 && (
-                      <button
-                        className="mission"
-                        onClick={() => {
-                          const el = document.getElementById('tess');
-                          el?.focus({ preventScroll: true });
-                          el?.scrollIntoView({ block: 'start' });
-                        }}
-                      >
-                        Investigar dados reais da TESS ↓
-                      </button>
-                    )}
-                    <Guess n={n} />
-                  </div>
-                  <Experimento n={n} title={lead} act={act} />
-                  <div className="after">
-                    <Pocket now={n} title={title} />
-                    <details>
-                      <summary>Mais detalhes</summary>
-                      <div>
-                        <p>{example}</p>
-                        <p>{why}</p>
-                        <p>
-                          <strong>Até onde vale</strong> {limit}
-                        </p>
-                        <a href={href}>Explorar no acervo →</a>
+              .map(
+                ({
+                  number: n,
+                  copy: [title, lead, example, why, limit],
+                  act,
+                  key,
+                  href,
+                  invite,
+                  question,
+                }) => (
+                  <article
+                    tabIndex={-1}
+                    key={key}
+                    id={'aula-' + n}
+                    data-lesson={n}
+                    data-key={key}
+                    className={layout(n)}
+                  >
+                    <div className="ex-copy">
+                      <span className="kicker">{notes[n] || chapter}</span>
+                      <h3>{title}</h3>
+                      <p className="invitation">{invite}</p>
+                      <Guess n={n} />
+                    </div>
+                    <Experimento n={n} title={title} act={act} />
+                    <div className="after">
+                      <Pocket now={n} title={title} />
+                      <details>
+                        <summary>Mais detalhes</summary>
+                        <div>
+                          <p>
+                            <strong>{lead}</strong> {example}
+                            {n === 26 &&
+                              ' A Lua também cai em direção à Terra enquanto avança de lado. É assim que ela se mantém em órbita.'}
+                          </p>
+                          <p>{why}</p>
+                          <p>
+                            <strong>Até onde vale</strong> {limit}
+                          </p>
+                          <a href={href}>No acervo · {question} →</a>
+                        </div>
+                      </details>
+                    </div>
+                    {n === 22 && (
+                      <div className="shadow-route">
+                        <a href="#guia-main">
+                          <span>Rever meu ponto em Órion</span>
+                          <b>↑</b>
+                        </a>
+                        <a href="#aula-23">Seguir em ordem ↓</a>
                       </div>
-                    </details>
-                  </div>
-                </article>
-              ))}
+                    )}
+                    <Route n={n} />
+                    {n === 117 && <Detective />}
+                  </article>
+                ),
+              )}
           </section>
         ))}
+        <div
+          className="flight-cut"
+          aria-hidden="true"
+          onAnimationEnd={(e) => {
+            if (e.animationName === 'crossfade') e.currentTarget.classList.remove('crossing');
+          }}
+        >
+          <i />
+        </div>
+        <Logbook />
         <footer id="fim-da-viagem">
-          <h2>Até onde a luz nos trouxe?</h2>
+          <h2>O que você vê em Órion agora?</h2>
           <p>
-            Você começou olhando estrelas. Agora sabe procurar o planeta que passa na frente delas e a galáxia
-            que desvia sua luz. Volte a Órion. O que você vê desta vez?
+            Volte à primeira imagem. Escolha um ponto e mude a faixa de luz. A estrela sumiu ou foi a sua
+            maneira de olhar que mudou?
           </p>
           <a href="#guia-main">Voltar ao céu ↑</a> <a href="/guia/">Guia interativo →</a>{' '}
           <a href="/programa/">

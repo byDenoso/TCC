@@ -1,3 +1,5 @@
+import { Shortcuts } from '../observatorio/Trilha';
+import { useScene } from '../observatorio/memoria';
 import { useEffect, useRef, useState } from 'react';
 import { useStudent } from '../lib/student';
 import { summarize } from '../lib/records';
@@ -118,25 +120,27 @@ export function useTravel() {
       : undefined;
   return { student, stats, resume, recent, visualNext };
 }
-export function Invitation({ en,film=false }: { en: boolean;film?:boolean }) {
+export function Invitation({ en, film = false }: { en: boolean; film?: boolean }) {
   const { resume, visualNext } = useTravel();
   return (
     <div className="jr-invite">
-      <a className="jr-action" href={resume || route(book[0].id)}>
-        {film&&!resume?(en?'Interactive lessons (PT)':'Aulas interativas'):resume
-          ? en
-            ? 'Continue (PT)'
-            : 'Continuar de onde parei'
-          : en
-            ? 'Start the journey (PT)'
-            : 'Começar a viagem'}
-        <Icon n="arrow" />
-      </a>
+      {!film && (
+        <a className="jr-action" href={resume || route(book[0].id)}>
+          {resume
+            ? en
+              ? 'Continue (PT)'
+              : 'Continuar de onde parei'
+            : en
+              ? 'Start the journey (PT)'
+              : 'Começar a viagem'}
+          <Icon n="arrow" />
+        </a>
+      )}
       <a className="jr-free" href="/mapa/">
         <Icon n="compass" />
         {en ? 'Explore freely (PT)' : 'Explorar livremente'}
       </a>
-      {visualNext && (
+      {visualNext && !film && (
         <a className="jr-start" href={route(visualNext.id)}>
           {en ? 'Next station (PT)' : 'Só estações'} · {visualNext.name}
         </a>
@@ -179,7 +183,10 @@ export function Highlights({ en }: { en: boolean }) {
       <div className="jr-between">
         <h2>{en ? 'Featured experiences' : 'Experiências em destaque'}</h2>
         <div>
-          <button onClick={() => turn(-1)} aria-label={en ? 'Previous experiences' : 'Experiências anteriores'}>
+          <button
+            onClick={() => turn(-1)}
+            aria-label={en ? 'Previous experiences' : 'Experiências anteriores'}
+          >
             <Icon n="left" />
           </button>
           <button onClick={() => turn(1)} aria-label={en ? 'Next experiences' : 'Próximas experiências'}>
@@ -205,6 +212,7 @@ export function Highlights({ en }: { en: boolean }) {
   );
 }
 export function OrbitMap({ places }: { places: Destination[] }) {
+  const scene = useScene(itinerary);
   const { stats, resume, recent } = useTravel(),
     [page, setPage] = useState(1);
   useEffect(() => {
@@ -215,12 +223,13 @@ export function OrbitMap({ places }: { places: Destination[] }) {
         if (location.hash.startsWith('#capitulo-')) {
           requestAnimationFrame(() => document.getElementById('capitulo-' + i)?.scrollIntoView());
         }
-      } else if (recent) setPage(recent.ch);
+      } else if (scene) setPage(itinerary[scene - 1].chapter);
+      else if (recent) setPage(recent.ch);
     };
     follow();
     window.addEventListener('hashchange', follow);
     return () => window.removeEventListener('hashchange', follow);
-  }, [recent]);
+  }, [recent, scene]);
   const list = book.filter((s) => s.ch === page);
   return (
     <div className="jr-wrap jr-map">
@@ -232,11 +241,26 @@ export function OrbitMap({ places }: { places: Destination[] }) {
             {itinerary.length} aulas em 10 capítulos · 36 estações e 82 aprofundamentos
           </p>
         </div>
-        <a className="jr-action" href={resume && resume != '/mapa/' ? resume : route(book[0].id)}>
-          {resume && resume != '/mapa/' ? 'Continuar de onde parei' : 'Começar a viagem'}
+        <a
+          className="jr-action"
+          href={scene ? '/#aula-' + scene : resume && resume != '/mapa/' ? resume : '/#aula-1'}
+        >
+          {scene
+            ? 'Continuar a viagem · ' + scene
+            : resume && resume != '/mapa/'
+              ? 'Continuar estudando'
+              : 'Começar a viagem'}
           <Icon n="arrow" />
         </a>
       </div>
+      <Shortcuts map />
+      <nav className="chapter-rail" aria-label="Escolher capítulo">
+        {chapters.map((title, i) => (
+          <a key={title} href={'#' + (i + 1)} aria-current={page === i + 1 ? 'step' : undefined}>
+            {title}
+          </a>
+        ))}
+      </nav>
       <div className="jr-grid-map">
         <div className="jr-orbits">
           <svg viewBox="0 0 520 520" aria-hidden="true">
@@ -284,7 +308,11 @@ export function OrbitMap({ places }: { places: Destination[] }) {
           {list.map((s, i) => (
             <a key={s.id} href={route(s.id)}>
               <small>
-                {stats.discoveries.has('viagem-' + s.id) ? <span aria-label="Concluída">✓</span> : code(i + 1)}
+                {stats.discoveries.has('viagem-' + s.id) ? (
+                  <span aria-label="Concluída">✓</span>
+                ) : (
+                  code(i + 1)
+                )}
               </small>
               {s.name}
               <Icon n="arrow" />
@@ -308,8 +336,8 @@ export function OrbitMap({ places }: { places: Destination[] }) {
       </div>
       <h2 id="jornada">Jornada completa</h2>
       <p>
-        Comece por uma pergunta. Nas estações, registre a descoberta. Nos aprofundamentos, conclua a leitura ou
-        resolva o exercício. Os cálculos são opcionais.
+        Comece por uma pergunta. Nas estações, registre a descoberta. Nos aprofundamentos, conclua a leitura
+        ou resolva o exercício. Os cálculos são opcionais.
       </p>
       <div className="jr-list">
         {chapters.map((name, i) => (
@@ -350,7 +378,7 @@ export function OrbitMap({ places }: { places: Destination[] }) {
         ))}
       </div>
       <div className="jr-links">
-        <a href="/#terra-lua">Guia visual · PT / EN</a>
+        <a href="/guia/">Guia visual · PT / EN</a>
         <a href="/escala/">Régua do Universo</a>
         <a href="/trilhas/">Buscar uma aula</a>
         <a href="/programa/">Aprofundamento com cálculos</a>

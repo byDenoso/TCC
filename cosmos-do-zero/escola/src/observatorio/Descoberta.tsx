@@ -1,3 +1,4 @@
+import { recordStep } from './memoria';
 import { useState } from 'react';
 import tess from './tess.json';
 import { asset } from './assets';
@@ -19,8 +20,17 @@ export function Detective() {
           <button
             key={i}
             aria-pressed={choice === i}
-            aria-label={names[i] + ' momento, ' + (i === center ? 'luz mais fraca' : 'luz habitual')}
-            onClick={() => select(i)}
+            aria-label={
+              names[i] +
+              ' momento, ' +
+              'brilho relativo de ' +
+              (v * 100).toLocaleString('pt-BR', { maximumFractionDigits: 3 }) +
+              ' por cento'
+            }
+            onClick={() => {
+              select(i);
+              if (i === center) recordStep('tess');
+            }}
           >
             <i style={{ opacity: Math.max(0.08, Math.min(1, boost ? 0.93 + (v - 1) * 56 : v * 0.93)) }} />
           </button>
@@ -37,9 +47,12 @@ export function Detective() {
           : hit
             ? end
               ? 'A queda se repetiu nas três passagens. Aqui acompanhamos um planeta já conhecido, WASP-18 b. Uma estrela dupla também pode causar quedas periódicas.'
-              : 'Você encontrou o trânsito. O planeta passou na frente da estrela e bloqueou parte da luz.'
+              : 'Você localizou a queda de brilho. Uma passagem de planeta pode causar isso. Será que a queda se repete?'
             : 'Esse momento tem brilho habitual. Compare o halo de cada ponto com o dos vizinhos.'}
       </div>
+      <a className="camera-link" href="#aula-118">
+        {hit ? 'E se fosse a câmera? Testar agora →' : 'Ir ao teste da câmera →'}
+      </a>
       {hit && (
         <button
           className="again"
@@ -157,7 +170,7 @@ export async function postcard(n: number, title: string) {
     text('Terra   /   Sistema Solar   /   Via Láctea', 76, y + 86, 42);
     text('Grupo Local   /   Universo observável', 76, y + 149, 42);
   } else {
-    const lead = row.querySelector('.ex-copy p')!.textContent!;
+    const lead = row.querySelector('.after p strong')!.textContent!;
     ctx.font = '480 41px "Inter Variable",Arial';
     line = '';
     for (const word of lead.split(' ')) {

@@ -1,3 +1,5 @@
+import { opening } from '../../src/observatorio/aberturas';
+import { ReturnLink } from '../../src/observatorio/Ponte';
 import { useRef, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { thread, type Thread } from '../../src/journey/thread';
@@ -45,12 +47,13 @@ export function getStaticPaths() {
   return { paths: book.map((s) => ({ params: { id: s.id } })), fallback: false };
 }
 export function getStaticProps({ params }: { params: { id: string } }) {
-  return { props: { id: params.id, path: thread('viagem-' + params.id) } };
+  const path = thread('viagem-' + params.id);
+  return { props: { id: params.id, path, scene: opening(path.here.number) } };
 }
-export default function Journey({ id, path }: { id: Id; path: Thread }) {
-  return <Lesson key={id} path={path} s={book.find((s) => s.id === id)!} />;
+export default function Journey({ id, path, scene }: { id: Id; path: Thread; scene: string }) {
+  return <Lesson scene={scene} key={id} path={path} s={book.find((s) => s.id === id)!} />;
 }
-function Lesson({ s, path }: { s: Stop; path: Thread }) {
+function Lesson({ s, path, scene }: { s: Stop; path: Thread; scene: string }) {
   const i = book.indexOf(s),
     key = 'viagem-' + s.id;
   const { stats, student } = useTravel(),
@@ -63,7 +66,11 @@ function Lesson({ s, path }: { s: Stop; path: Thread }) {
     [note, write] = useState<string | null>(null),
     [busy, setBusy] = useState(false),
     [seen, reveal] = useState(false);
-  const storage = student.loaded ? (student.account ? 'conta-' + student.account.name : 'visitante-local') : '';
+  const storage = student.loaded
+    ? student.account
+      ? 'conta-' + student.account.name
+      : 'visitante-local'
+    : '';
   const goals = observations[s.id];
   const checked = steps.length === goals.length;
   const prediction = useRef<HTMLDetailsElement>(null);
@@ -161,6 +168,7 @@ function Lesson({ s, path }: { s: Stop; path: Thread }) {
             </span>
           </div>
         </nav>
+        <ReturnLink number={path.here.number} title={scene} />
         <h1>{s.q}</h1>
         <p className="jr-intro">{s.observe}</p>
         <details className="jr-predict" ref={prediction}>

@@ -1,4 +1,5 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { read, keep } from './memoria';
 import { asset } from './assets';
 type Question = [string, string, string, number, string, string];
 // Pergunta, duas hipóteses, alternativa correta, mecanismo e pista para a outra resposta.
@@ -124,12 +125,12 @@ export const predictions: Record<number, Question> = {
     'O Sol tem pouca massa para terminar por colapso do núcleo como uma estrela muito massiva.',
   ],
   50: [
-    'De onde vem a faixa de luz que parece flutuar sobre o disco?',
+    'De onde vem a faixa de cima?',
     'De trás do buraco negro',
-    'De dentro do horizonte',
+    'De dentro dele',
     0,
     'A gravidade desvia luz emitida pelo lado distante do disco.',
-    'De dentro do horizonte a luz não consegue sair. Incline a cena e siga o arco.',
+    'De dentro dele a luz não consegue sair. Incline a cena e siga o arco.',
   ],
   51: [
     'O relógio do satélite GPS, sem correção, adianta ou atrasa no total?',
@@ -220,8 +221,8 @@ export const predictions: Record<number, Question> = {
     'Imagine um grupo ligado pela gravidade. O movimento dos vizinhos pode contrariar a tendência média.',
   ],
   117: [
-    'Qual planeta tira mais luz da mesma estrela, com os dois discos inteiros sobre ela?',
-    'O de maior raio',
+    'Qual planeta bloqueia mais luz ao passar pelo centro?',
+    'O maior',
     'O mais pesado',
     0,
     'A área coberta cresce com o tamanho aparente do disco.',
@@ -239,10 +240,14 @@ export const predictions: Record<number, Question> = {
 export function Guess({ n }: { n: number }) {
   const [choice, pick] = useState(-1);
   const q = predictions[n];
+  const key = 'cosmos:palpite:' + n;
+  useEffect(() => {
+    if (q) pick(read(key, -1));
+  }, [key, q]);
   if (!q) return null;
   return (
     <div className="guess">
-      <span>Qual é seu palpite?</span>
+      <span>Seu palpite</span>
       <strong>{q[0]}</strong>
       <div>
         {[0, 1].map((i) => (
@@ -250,7 +255,11 @@ export function Guess({ n }: { n: number }) {
             key={i}
             type="button"
             aria-pressed={choice === i}
-            onClick={() => pick(choice === i ? -1 : i)}
+            onClick={() => {
+              const next = choice === i ? -1 : i;
+              pick(next);
+              keep(key, next);
+            }}
           >
             {q[i + 1]}
           </button>
@@ -330,7 +339,7 @@ export function Evidence({ n }: { n: number }) {
           ref.current?.showModal();
         }}
       >
-        Ver a observação real
+        Ver a observação real ↗
       </button>
       <dialog
         className="evidence"

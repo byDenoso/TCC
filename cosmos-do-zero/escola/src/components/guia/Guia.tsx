@@ -159,12 +159,11 @@ export default function Guia({ cuts }: { cuts: Cut[] }) {
             <div className="film-start">
               <a
                 className="film-primary"
-                href={resume ? '#retomar-filme' : '#capitulo-1'}
+                href={resume ? '/#aula-'+resume : '#capitulo-1'}
                 onClick={(e) => {
-                  if (engine.current) {
+                  if (engine.current && !resume) {
                     e.preventDefault();
-                    if (resume) engine.current.resume();
-                    else engine.current.seek(0, 0.42, true);
+                    engine.current.seek(0, 0.42, true);
                   }
                 }}
               >
