@@ -4,7 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0c1013">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // The story is self-contained (no React bundle, also usable offline).
+    // Share the school's preference and resolve it before the first paint.
+    (() => {
+      const root=document.documentElement, media=matchMedia("(prefers-color-scheme: dark)");
+      let picker, mode, saved;
+      function apply(value) {
+        mode=value==="light"||value==="dark"?value:"system";
+        root.dataset.themeMode=mode;
+        root.dataset.theme=mode==="system"?(media.matches?"dark":"light"):mode;
+        document.querySelector('meta[name="theme-color"]').content=root.dataset.theme==="dark"?"#0c1013":"#f6f9fc";
+        if(picker)picker.value=mode;
+      }
+      try { saved=localStorage.getItem("cosmos:theme"); } catch {}
+      apply(saved);
+      media.addEventListener("change",()=>apply(mode));
+      window.addEventListener("storage",event=>{
+        if(event.key==="cosmos:theme"||event.key===null)apply(event.newValue);
+      });
+      document.addEventListener("DOMContentLoaded",()=>{
+        picker=document.getElementById("reading-theme");
+        picker.value=mode;
+        picker.addEventListener("change",()=>{
+          apply(picker.value);
+          try{localStorage.setItem("cosmos:theme",mode);}catch{}
+        });
+        picker.parentElement.hidden=false;
+      });
+    })();
+  </script>
   <title>A história do Universo | Cosmos do Zero</title>
   <meta name="description" content="Uma viagem visual pela história do Universo, da matéria quente às primeiras estrelas, até o nosso Sistema Solar e a Terra.">
   <!-- As imagens incorporadas nesta página provêm do acervo do Cosmos do Zero. Os créditos e as fontes ficam em cada cena.
@@ -24,7 +54,7 @@
       --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     }
     *{box-sizing:border-box}
-    html{background:var(--paper);scroll-snap-type:y mandatory;scroll-behavior:smooth}
+    html{background:var(--paper);scroll-snap-type:y proximity;scroll-behavior:smooth}
     body{margin:0;color:var(--chalk);font:400 1rem/1.55 var(--sans)}
     a{color:inherit}
     button,summary{font:inherit;color:inherit}
@@ -137,12 +167,59 @@
     @media(forced-colors:active){
       .source-sheet,.source summary,.masthead,.navigation{border:1px solid CanvasText}
     }
+    .theme{position:relative;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+      min-width:44px;gap:.5rem;padding:.45rem .7rem;color:var(--muted);font:500 .85rem var(--sans);border-radius:2rem}
+    .theme select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem}
+    .theme [data-mode]{display:none}
+    [data-theme-mode="system"] .theme [data-mode="system"],[data-theme-mode="dark"] .theme [data-mode="dark"],
+    [data-theme-mode="light"] .theme [data-mode="light"]{display:block}
+    .theme:is(:hover,:focus-within){color:var(--blue);background:var(--rule)}
+    .theme:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+    :root[data-theme="light"]{color-scheme:light;--chalk:#13283e;--muted:#385672;--rule:#c7d6e5;--paper:#f6f9fc;--blue:#104d87}
+    [data-theme="light"] :is(.masthead,.navigation){background:#f6f9fcfc}
+    [data-theme="light"] .scene{background:var(--paper)}
+    [data-theme="light"] .stage{background:var(--scene-color,#0c1013);border-radius:.62rem;--muted:#d4e2ec}
+    [data-theme="light"] .source-sheet{background:white;border-color:#97b3cf;box-shadow:0 12px 32px #062c491f}
+    [data-theme="light"] .source summary{border-color:#809cb8}
+    [data-theme="light"] :focus-visible{outline-color:var(--blue)}
+    [data-theme="light"] .navigation button:disabled{color:#516379;opacity:1}
+    @media(max-width:560px){
+      .masthead{gap:.65rem}
+      .theme span{display:none}
+    }
+    @media(max-width:420px){.masthead .brand span{display:none}}
+    @media(prefers-reduced-motion:no-preference){
+      .theme svg{transition:transform .35s cubic-bezier(.22,.68,.25,1)}
+      .theme:is(:hover,:focus-within) svg{transform:rotate(-21deg)}
+      .navigation button:enabled svg{transition:translate .2s ease-out}
+      #next:is(:hover,:focus-visible) svg{translate:0 3px}
+      #previous:enabled:is(:hover,:focus-visible) svg{translate:0 -3px}
+    }
+    @media(forced-colors:active){
+      .theme :is(svg,span){display:none}
+      .theme{padding:0}
+      .theme select{position:static;opacity:1;max-width:6.1rem;height:44px}
+    }
   </style>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para a história</a>
   <header class="masthead">
-    <a class="brand" href="https://cosmos.denerpereira.com.br/">Cosmos <span>do Zero</span></a>
+    <a class="brand" aria-label="Cosmos do Zero" href="https://cosmos.denerpereira.com.br/">Cosmos <span>do Zero</span></a>
+    <label class="theme" title="Tema" hidden>
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g data-mode="system"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></g>
+        <g data-mode="light"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g>
+        <path data-mode="dark" d="M20.6 14.4A9 9 0 0 1 9.6 3.4a8.9 8.9 0 0 0 11 11Z"/>
+      </svg>
+      <span aria-hidden="true">Tema</span>
+      <select id="reading-theme" aria-label="Tema">
+        <option value="system">Sistema</option>
+        <option value="light">Claro</option>
+        <option value="dark">Escuro</option>
+      </select>
+    </label>
     <button class="motion-toggle" id="motion" type="button" hidden>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path id="motion-icon" d="M7 4v12M13 4v12"/></svg>
       <span id="motion-label">Pausar</span>
@@ -551,17 +628,17 @@
       }
 
       const states=sections.map(node=>({node,duration:Number(node.dataset.duration)*1000,elapsed:0,progress:1,done:false,started:false}));
-      let current=-1,frame=0,last=0,lastPaint=0,paused=false;
+      let current=-1,frame=0,last=0,lastPaint=0,paused=true;
       const ratios=new Map();
       function setMotionLabel(){
         if(motionQuery.matches){motionButton.hidden=true;return;}
         motionButton.hidden=false;
         const active=states[current];
         const finished=active?.done;
-        const label=finished?"Rever cena":paused?"Retomar":"Pausar";
+        const label=finished?(active.started?"Rever cena":"Animar"):paused?"Retomar":"Pausar";
         motionLabel.textContent=label;
-        motionButton.setAttribute("aria-label",finished?"Rever animação da cena":paused?"Retomar animações":"Pausar animações");
-        motionIcon.setAttribute("d",finished?"M16 7a6.5 6.5 0 1 0 0 6M16 2v5h-5":paused?"M7 4l9 6-9 6Z":"M7 4v12M13 4v12");
+        motionButton.setAttribute("aria-label",finished?(active.started?"Rever animação da cena":"Animar esta cena"):paused?"Retomar animações":"Pausar animações");
+        motionIcon.setAttribute("d",finished&&active.started?"M16 7a6.5 6.5 0 1 0 0 6M16 2v5h-5":paused?"M7 4l9 6-9 6Z":"M7 4v12M13 4v12");
       }
       function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;lastPaint=0;}
       function complete(state){

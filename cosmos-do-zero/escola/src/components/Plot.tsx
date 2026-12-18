@@ -10,6 +10,7 @@ function extent(values: number[]): [number, number] {
 }
 export const Plot = memo(function Plot({
   points,
+  trace,
   xLabel,
   yLabel,
   caption,
@@ -21,6 +22,7 @@ export const Plot = memo(function Plot({
   reader,
 }: {
   points: XY[];
+  trace?: XY[];
   xLabel: string;
   yLabel: string;
   caption?: string;
@@ -123,7 +125,7 @@ export const Plot = memo(function Plot({
         {discrete ? (
           valid.map(([x, y], i) => <circle key={i} cx={X(x)} cy={Y(y)} r="4.5" className="plot-sample" />)
         ) : (
-          <path d={curve(valid) ?? ''} pathLength={1} className="plotline" />
+          <path d={curve(trace ?? valid) ?? ''} pathLength={1} className="plotline" />
         )}
         {selection && referenceCurve}
         {fixed && <circle cx={X(fixed[0])} cy={Y(fixed[1])} r="8" className="reference-point" />}

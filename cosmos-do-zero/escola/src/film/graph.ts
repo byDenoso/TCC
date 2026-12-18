@@ -1,6 +1,7 @@
 // Render physical comparisons above an audit trail of the actual sampled values.
-// The gold tracer traverses the polyline. Between samples, the dot and readout use the same linear interpolation.
-import { bound, ease, type Cut } from './cut';
+// Draw one physical model for the trajectory, marker and numerical readout.
+import { readSeries, curveFor, lateralDistance } from './series';
+import { ease, type Cut } from './cut';
 import { compact } from '../lib/school';
 import { salt } from '../journey/physics';
 import { corCorpoNegro } from '../components/viagem/fisica';
@@ -9,6 +10,7 @@ type C = CanvasRenderingContext2D;
 type Photo = (file: string, x: number, y: number, w: number, h: number, opacity?: number) => void;
 const { cos, sin, sqrt, abs, PI } = Math,
   tau = 2 * PI;
+const reading = new Intl.NumberFormat('pt-BR', { maximumSignificantDigits: 6 });
 const ice = '#aad9ff',
   light = '#f3f8ff',
   gold = '#f6d59b',
@@ -90,18 +92,12 @@ function pen(c: C) {
   return { line, disk, orbit, halo, star, ball, txt, arrow, wave };
 }
 export function graph(c: C, clip: Cut, u: number, photo: Photo) {
-  const { points, from, to, labels, discrete } = clip.series!;
-  const index = from + (to - from) * u,
-    k = Math.round(index);
-  const n = clip.n,
-    j = Math.floor(index),
-    f = discrete ? k - j : index - j;
-  const value = (axis: number) => points[j][axis] + (points[Math.ceil(index)][axis] - points[j][axis]) * f;
-  const x = value(0),
-    y = value(1);
-  const [a] = points[from],
-    [d] = points[to];
-  const t = discrete ? bound((k - from) / (to - from)) : u;
+  const { points, from, to, discrete } = clip.series!;
+  const labels = clip.n === 31 ? ['Raio consultado (ua)', clip.series!.labels[1]] : clip.series!.labels;
+  const n = clip.n;
+  const { point: [x, y], progress: t } = readSeries(clip, u);
+  const [a] = points[from], [d] = points[to];
+  let legend = '';
   const arg = x,
     val = y;
   const { line, disk, orbit, halo, star, ball, txt, arrow, wave } = pen(c);
@@ -217,22 +213,54 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
     }
     txt('Linha de visão', 305, 73, ice);
     txt(compact(arg) + '°', 500, 189, gold);
-  } else if ([8, 10, 11, 20, 107, 108].includes(n)) {
-    const end = 426 + 316 * t;
-    if (n === 8 || n === 11) star(111, 120, 50);
-    else if (n >= 107) galaxy(111, 120, 86);
-    else planet(111, 120, 58);
-    line(179, 120, end - 55, 120, grey, 2);
-    for (let j = 0; j < 4; j++) star(196 + (end - 266) * ((t * 1.7 + j * 0.25) % 1), 120, 4);
-    if (n >= 107) galaxy(end, 120, 86);
-    else {
-      c.fillStyle = '#2f547d';
-      c.fillRect(end - 22, 56, 44, 128);
-      for (let i = 0; i <= 5; i++) line(end - 22, 56 + 25.6 * i, end + 22, 56 + 25.6 * i, ice, 1);
-      line(end, 56, end, 184, ice, 1);
-      ball(end, 120, 13, gold);
+  } else if (n === 8) {
+    const end = 110 + 310 * arg;
+    for (let i = -3; i <= 3; i++) line(110, 116, 790, 116 + i * 34, '#fcc77870');
+    star(110, 116, 41);
+    c.fillStyle = '#2f547d';
+    c.fillRect(end - 19, 56, 38, 120);
+    for (let i = 0; i <= 5; i++) line(end - 19, 56 + 24 * i, end + 19, 56 + 24 * i, ice, 1);
+    line(end, 56, end, 176, ice, 1);
+    line(110, 205, end, 205, gold, 2);
+    for (const px of [110, end]) line(px, 198, px, 212, gold, 2);
+    txt(reading.format(arg) + ' ua', 0.5 * (110 + end), 179, gold);
+  } else if (n === 10 || n === 11) {
+    // The pulse goes one way. Distance is proportional to time, not an oscillating offset.
+    const end = 136 + 290 * arg;
+    planet(136, 114, 51);
+    line(188, 114, 778, 114, grey, 2);
+    arrow(188, 114, end, 114);
+    for (const r of [19, 33, 47]) {
+      c.beginPath();
+      c.arc(end, 114, r, -0.82, 0.82);
+      c.strokeStyle = ice;
+      c.lineWidth = 2;
+      c.stroke();
     }
-    if (n === 8) for (let i = -3; i <= 3; i++) line(111, 120, 796, 120 + i * 38, '#fcc77860');
+    legend = 'Pulso de rádio · só ida';
+    txt(legend, 450, 42, ice);
+    if (n === 11) txt('Ida e volta: ' + reading.format(2 * val) + ' min', 450, 192, gold);
+  } else if (n === 20) {
+    // Collinear velocities (in units of c). The endpoint alone represents a photon.
+    const photon = arg === 1;
+    legend = photon ? 'Luz no vácuo: c nos dois referenciais' : 'Sonda · nave a 0,6 c';
+    txt(legend, 450, 30, photon ? gold : light, 28);
+    for (const [i, speed] of [arg, val].entries()) {
+      const base = 90 + 76 * i, col = i ? gold : ice;
+      txt(i ? 'Laboratório' : 'A bordo', 252, base, col, 25, 'right');
+      line(287, base, 737, base, grey, 2);
+      line(287, base - 10, 287, base + 10, grey, 2);
+      line(737, base - 10, 737, base + 10, light, 2);
+      if (speed > 0.04) arrow(287, base, 287 + 450 * speed, base, col);
+      else disk(287 + 450 * speed, base, 5, col);
+      txt('c', 767, base, light);
+    }
+    txt('0', 287, 204, grey, 22);
+  } else if (n === 107 || n === 108) {
+    const end = 426 + 316 * t;
+    galaxy(111, 120, 86);
+    line(179, 120, end - 55, 120, grey, 2);
+    galaxy(end, 120, 86);
   } else if ([13, 14, 48, 49].includes(n)) {
     const r = n === 49 ? 77 * val : n === 48 ? 64 * arg ** 0.55 : 77;
     const temp = n === 13 ? arg : n === 14 ? arg * 5772 : 5800;
@@ -281,8 +309,12 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
       line(770, 30, 770, 205, ice, 4);
       wave(x / 2, 76, 118, 0, gold);
     } else {
-      const freq = n === 59 ? (3 * arg) / 0.1 : n === 67 || n === 77 ? 6 / (1 + arg) : 3 * (1 + arg);
-      wave(freq, 55, 118, tau * t, n === 67 ? '#ffac97' : ice);
+      const freq = n === 59 ? (3 * arg) / 0.1 : n === 67 ? 6 / (1 + arg) : 6 * (1 + arg);
+      wave(freq, 55, 118, n === 77 ? 0 : tau * t, n === 67 ? '#ffac97' : ice);
+      if (n === 77) {
+        legend = 'Na época indicada · frequência típica';
+        txt(legend, 450, 30, ice);
+      }
     }
   } else if (n === 27 || n === 28) {
     line(103, 20, 791, 20);
@@ -317,33 +349,54 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
       const r = 10 / arg;
       orbit(450, 118, r, 1, ice, 2);
       star(450 + r * cos(t * tau), 118 + r * sin(t * tau), 6);
-    } else if (n === 31 || n === 32) {
-      if (n === 31) {
-        for (const [i, r] of [1, arg].entries()) {
-          const px = i ? 641 : 232,
-            rr = 87 * r,
-            phi = (tau * t) / r ** 1.5;
-          orbit(px, 118, rr, 0.48);
-          star(px, 118, 22);
-          ball(px + rr * cos(phi), 118 + rr * 0.48 * sin(phi), 11, i ? gold : ice);
-        }
-      } else {
-        const radius = 241,
-          ecc = arg,
-          q = sqrt(1 - ecc * ecc) * 0.4;
-        orbit(450, 118, radius, q);
-        star(450 + radius * ecc, 118, 27);
-        let a = t * tau;
-        for (let i = 0; i < 8; i++) a = t * tau + ecc * sin(a);
-        ball(450 + radius * cos(a), 118 + radius * q * sin(a), 13);
+    } else if (n === 31) {
+      // Same clock, two fixed semimajor axes. Never change the orbit during one revolution.
+      for (const [i, r] of [1, 2].entries()) {
+        const px = i ? 641 : 232, rr = 83 * r, phi = (tau * t) / r ** 1.5, col = i ? gold : ice;
+        orbit(px, 115, rr, 0.39);
+        c.beginPath();
+        c.ellipse(px, 115, rr, rr * 0.39, 0, 0, phi);
+        c.strokeStyle = col;
+        c.lineWidth = 3;
+        c.stroke();
+        star(px, 115, 17);
+        ball(px + rr * cos(phi), 115 + rr * 0.39 * sin(phi), 10, col);
+        txt(r + ' ua', px, 214, col);
       }
+      legend = 'Órbitas fixas · tempo decorrido (anos): ' + compact(t);
+      txt(legend, 450, 21, light, 24);
+    } else if (n === 32) {
+      const radius = 222, q = sqrt(1 - arg * arg) * 0.41;
+      orbit(450, 116, radius, q);
+      star(450 + radius * arg, 116, 23);
+      for (const sign of [-1, 1]) {
+        const px = 450 + sign * radius, col = sign > 0 ? gold : ice;
+        ball(px, 116, 10, col);
+        arrow(px, 116, px, 116 - sign * 46 / (1 - sign * arg), col);
+        txt(sign > 0 ? 'Periastro' : 'Apoastro', px + 82 * sign, 115, col);
+      }
+      legend = 'Setas: rapidez nos extremos da mesma órbita';
+    } else if (n === 34) {
+      // Show a pair at fixed separation; magnify the tidal difference, never the common free fall.
+      planet(161, 110, 62);
+      const near = 161 + 210 * arg, far = near + 143;
+      for (const [i, x] of [near, far].entries()) {
+        const color = i ? ice : gold;
+        ball(x, 109, 14, color);
+        arrow(x - 17, 109, x - 17 - (55 / arg ** 2 + (i ? 0 : 52 * val)), 109, color);
+        txt(i ? 'Longe' : 'Perto', x, 63, color);
+      }
+      line(near, 143, far, 143, grey, 2);
+      for (const px of [near, far]) line(px, 138, px, 148, grey, 2);
+      legend = 'Maré · separação e diferença ampliadas';
+      txt(legend, 450, 203, light);
     } else {
       const dist = 74 * arg;
       planet(250, 118, 74);
       line(250, 118, 250 + dist, 118, ice);
       ball(250 + dist, 118, 9, gold);
       if (n === 30) arrow(250 + dist, 85, 250 + dist + 126 / sqrt(arg), 85);
-      else arrow(250 + dist, 83, 250 + dist - 103 / arg ** (n === 34 ? 3 : 2), 83);
+      else arrow(250 + dist, 83, 250 + dist - 103 / arg ** 2, 83);
     }
   } else if ([44, 45, 46, 70, 71, 72, 73, 23, 24].includes(n)) {
     if (n === 70) {
@@ -376,7 +429,8 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
         ball(709 + 81 * cos(ang), 122 + 81 * sin(ang), 19, k % 2 ? gold : ice);
       }
       arrow(292, 122, 292 + (122 * arg) / a, 122);
-      txt('Energia', 413, 71, gold);
+      legend = 'Energia para separar';
+      txt(legend, 430, 67, gold, 26);
     } else if (n === 72) {
       for (let j = 0; j < 64; j++) {
         const px = 130 + (j % 16) * 42,
@@ -400,12 +454,20 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
         line(end, 118, end + 84, 118, gold, 6);
       }
     } else if (n === 23) {
+      // Each setting is a different photon, not the history of one electron.
       line(170, 171, 725, 171, grey, 10);
       for (let j = 0; j < 6; j++) {
-        ball(241 + 82 * j, 155, 12, ice);
+        if (j !== 2) ball(241 + 82 * j, 155, 12, ice);
       }
-      star(435 - 146 * (1 - ease(0, 0.5, t)), 31 + 123 * ease(0, 0.5, t), 8);
-      if (t > 0.5) ball(435 + 147 * (t - 0.5), 155 - 231 * (t - 0.5), 11);
+      star(248, 47, 9);
+      arrow(265, 60, 385, 143, gold);
+      txt('Fóton', 159, 47, gold, 24);
+      const speed = sqrt(val / (points[to][1] || 1));
+      ball(405, 155, 12, ice);
+      if (val > 0) arrow(405, 155, 405 + 144 * speed, 155 - 115 * speed, ice);
+      legend = val === 0 ? 'Limiar de 2 eV · velocidade nula' : 'Seta: velocidade máxima do elétron';
+      txt(legend, 450, 209, light, 24);
+      txt('Elétron', 666, 74, ice, 25);
     }
   } else if (n === 111) {
     for (let j = 0; j < 2; j++) {
@@ -441,10 +503,14 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
         orbit(450, 118, ((101 * arg) / d) * (1 - j * 0.13), 1, j ? grey : gold, j ? 1 : 3);
       star(450, 118, 6);
     } else {
-      const span = n === 75 ? (220 * 20) / x : n === 98 ? (211 * 10) / arg : 74 / val;
+      // Draw angles in a common projection. For a qualitative diagram label the exaggeration.
+      const angle = n === 75 ? (val * PI) / 180 : val;
+      const span = n === 95 ? 74 / val : 174 * Math.tan(angle / 2);
       const dist = n === 92 || n === 93 ? (396 / arg) * a : 399;
       const p = 207 + dist;
       if (n === 92 || n === 93) {
+        legend = 'Paralaxe ampliada · sem escala';
+        txt(legend, 595, 22, light, 23);
         orbit(207, 119, 86, 0.93);
         star(207, 119, 14);
         star(p, 119, 14, ice);
@@ -458,14 +524,26 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
         star(450, 207, 9);
         for (const f of [-1, 1]) line(450, 207, 450 + span * f, 33, ice);
         line(450 - span, 33, 450 + span, 33, gold, 4);
+        legend = n === 95 ? 'Ângulo ampliado · sem escala' : 'θ ≈ ' + reading.format(val) + (n === 75 ? '°' : ' rad');
+        txt(legend, n === 95 ? 450 : 645, n === 95 ? 15 : 99, gold, 25);
       }
     }
   } else if ([100, 101, 102, 103, 104, 105, 118, 21].includes(n)) {
-    if (n === 118 || n === 100) {
-      for (let i = 0; i < (n === 118 ? Math.floor(32 * arg) : x); i++) {
-        const z = i * 2.4,
-          r = 95 * sqrt(salt(i + 200));
-        star(450 + cos(z) * r * 2, 112 + sin(z) * r, n === 118 ? 2.3 : 9, i % 3 ? ice : gold);
+    if (n === 118) {
+      // A schematic of expected counts, not a simulated measurement or noise realization.
+      const source = Math.round(3 * arg), sky = Math.round(6 * arg);
+      for (let i = 0; i < sky; i++) disk(155 + salt(i + 365) * 590, 14 + salt(i + 400) * 143, 3, ice);
+      for (let i = 0; i < source; i++) {
+        const r = 50 * sqrt(salt(i + 32)), phi = i * 2.4;
+        disk(450 + r * cos(phi), 84 + r * sin(phi), 3, gold);
+      }
+      legend = 'Contagens médias arredondadas · fonte ' + source + ' · fundo ' + sky;
+      txt('Fonte ≈ ' + source + ' e⁻', 274, 200, gold);
+      txt('Fundo ≈ ' + sky + ' e⁻', 626, 200, ice);
+    } else if (n === 100) {
+      for (let i = 0; i < x; i++) {
+        const z = i * 2.4, r = 95 * sqrt(salt(i + 200));
+        star(450 + cos(z) * r * 2, 112 + sin(z) * r, 9, i % 3 ? ice : gold);
       }
     } else if (n === 21 || n === 101 || n === 102) {
       for (let i = 0; i < 2; i++) {
@@ -510,18 +588,21 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
       ball(450 + spread, y, 6, gold);
       ball(450 - spread, y, 6, gold);
     } else if (n === 39) {
+      const mag = 30;
+      legend = 'Diferença ampliada ' + mag + '×';
+      txt(legend, 272, 40, light, 24);
       for (const s of [-1, 1]) {
         line(161, 118, 161 + 550 * arg, 118 + s * 76 * arg, grey, 3);
         c.beginPath();
         for (let j = 0; j <= 90; j++) {
           const r = (arg * j) / 90;
-          c.lineTo(161 + 550 * r, 118 + s * 76 * Math.sinh(r));
+          c.lineTo(161 + 550 * r, 118 + s * 76 * lateralDistance(r, mag));
         }
         c.strokeStyle = gold;
         c.lineWidth = 3;
         c.stroke();
       }
-      line(161 + 550 * arg, 118 - 76 * Math.sinh(arg), 161 + 550 * arg, 118 + 76 * Math.sinh(arg), gold, 2);
+      line(161 + 550 * arg, 118 - 76 * lateralDistance(arg, mag), 161 + 550 * arg, 118 + 76 * lateralDistance(arg, mag), gold, 2);
     } else if (n === 36) {
       for (let j = -6; j <= 6; j++) {
         c.strokeStyle = j === 0 ? gold : grey;
@@ -533,11 +614,26 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
         c.stroke();
         line(450 + j * 44, 35, 450 + j * 44, 194, '#55708b77');
       }
+    } else if (n === 78) {
+      // The marked comoving cell has no physical walls: V ∝ a³, hν ∝ 1/a.
+      const side = 144 * arg, shift = 45 * arg;
+      const corner = (i: number) => [
+        260 + ((i & 1) - 0.5) * side + ((i >> 2) - 0.5) * shift,
+        115 + (((i >> 1) & 1) - 0.5) * side - ((i >> 2) - 0.5) * shift,
+      ] as const;
+      for (let i = 0; i < 8; i++) {
+        for (const bit of [1, 2, 4]) if (!(i & bit)) line(...corner(i), ...corner(i | bit), i === 4 ? grey : ice, 2);
+        disk(...corner(i), 4, gold);
+      }
+      legend = 'Em relação ao início: volume × ' + compact((arg / a) ** 3) + ', energia por fóton × ' + compact(a / arg);
+      txt('Desde o início da cena', 586, 47, light);
+      txt('Volume × ' + compact((arg / a) ** 3), 586, 112, ice, 29);
+      txt('Energia por fóton × ' + compact(a / arg), 586, 171, gold);
     } else {
       const expansion =
         n === 63
           ? val / 4
-          : n === 64 || n === 78 || n === 87 || n === 88 || n === 114
+          : n === 64 || n === 87 || n === 88 || n === 114
             ? arg
             : n === 66 || n === 86
               ? arg / d
@@ -600,17 +696,25 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
     high = Math.max(...values);
   const Y = (y: number) => 434 - (134 * (y - low)) / (high - low || 1);
   for (const j of [0, 1, 2]) line(90, 300 + 67 * j, 800, 300 + 67 * j, '#8497ae40', 1);
+  if (n === 84) {
+    c.setLineDash([8, 6]);
+    line(90, Y(1), 800, Y(1), gold, 1.6);
+    c.setLineDash([]);
+    txt('1', 66, Y(1), gold, 25);
+    txt('densidades iguais', 790, Y(1) - 21, gold, 24, 'right');
+  }
   if (low < 0 && high > 0) line(90, Y(0), 800, Y(0), grey, 1.5);
   const pos = (i: number) => [X(points[i][0]), Y(points[i][1])] as const;
   if (discrete) {
     for (let i = 0; i < points.length; i++) disk(...pos(i), 4, ice);
   } else {
     c.beginPath();
-    for (let i = 0; i < points.length; i++) c.lineTo(...pos(i));
+    for (const [cx, cy] of curveFor(clip)) c.lineTo(X(cx), Y(cy));
     c.strokeStyle = ice;
     c.lineWidth = 3;
     c.stroke();
   }
+  if (!discrete) for (let i = 0; i < points.length; i++) disk(...pos(i), 3.5, ice);
   const [fx, fy] = pos(from);
   orbit(fx, fy, 9, 1, light, 2);
   const px = X(x),
@@ -620,9 +724,9 @@ export function graph(c: C, clip: Cut, u: number, photo: Photo) {
   c.setLineDash([]);
   star(px, py, 8);
   txt(labels[1], 88, 257, ice, 26, 'left', 492);
-  txt(compact(y), 799, 257, gold, 30, 'right', 210);
+  txt(reading.format(y), 799, 257, gold, 30, 'right', 210);
   txt(labels[0], 88, 498, ice, 26, 'left', 498);
-  txt(compact(x), 799, 498, gold, 30, 'right', 210);
+  txt(reading.format(x), 799, 498, gold, 30, 'right', 210);
   c.restore();
-  return labels[0] + ' · ' + compact(x) + '   /   ' + labels[1] + ' · ' + compact(y);
+  return [legend, labels[0] + ': ' + reading.format(x), labels[1] + ': ' + reading.format(y)].filter(Boolean).join(' · ');
 }

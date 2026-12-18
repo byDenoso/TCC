@@ -17,8 +17,29 @@ export type Cut = {
   options: string[];
   answer: number;
   source?: readonly [string, string];
-  series?: { labels: [string, string]; points: Pair[]; from: number; to: number; discrete: boolean };
+  series?: { caption?: string; labels: [string, string]; points: Pair[]; from: number; to: number; discrete: boolean };
 };
+// Transfer only literal exceptions to the defaults shared by 128 scenes.
+// Preserve literal exceptions (including future new routes or bespoke legends).
+export const diagramKind = 'Modelo · cena fora de escala';
+type Defaults = 'kind' | 'href' | 'answer';
+type PageCut = Omit<Cut, Defaults> & Partial<Pick<Cut, Defaults>>;
+function defaultHref(data: PageCut) {
+  if (!data.n) return '';
+  return data.series ? '/aulas/' + data.id + '/' : '/viagem/' + data.group + '/';
+}
+export function toPageCut(cut: Cut): PageCut {
+  const { href, kind, answer, ...fields } = cut;
+  return {
+    ...fields,
+    ...(kind === diagramKind ? {} : { kind }),
+    ...(href === defaultHref(cut) ? {} : { href }),
+    ...(answer ? { answer } : {}),
+  };
+}
+export function fromPageCut(data: PageCut): Cut {
+  return { kind: diagramKind, href: defaultHref(data), answer: 0, ...data };
+}
 export const bound = (n: number) => Math.min(1, Math.max(0, n));
 export function ease(a: number, b: number, p: number) {
   const s = bound((p - a) / (b - a));

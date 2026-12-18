@@ -689,8 +689,12 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void, film =
           arrow(...at(r + 69), ...at(r + 12), ice);
           arrow(...at(r - 92), ...at(r - 92 + (57 * a) / 15), gold);
         }
-        label('Força da pressão', 127, 260, gold);
-        label('Gravidade', 774, 260);
+        label('Pressão', 126, 241, gold, 26);
+        label('para fora', 126, 275, gold);
+        arrow(161, 304, 91, 304, gold);
+        label('Gravidade', 774, 241, ice, 26);
+        label('para dentro', 774, 275, ice);
+        arrow(809, 304, 739, 304, ice);
         break;
       }
       case 'estrela': {
@@ -1138,7 +1142,13 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void, film =
         line(440, 456, 440, 68);
         line(440, 168, 832, 168, gold);
         label('Um bilhão', 696, 147, gold);
-        curve((f) => [440 + 392 * f, Y(f)], faint);
+        // Hold the duty cycle fixed; only the initial mass changes between the two guides.
+        const guide = (log: number, f: number) => 456 - 32 * Math.log10(P.seedMass(log, b / 100, f));
+        for (const log of [2, 5]) {
+          const col = log === 2 ? '#9eafca' : '#c1adfc';
+          curve((f) => [440 + 392 * f, guide(log, f)], col, 2);
+          label(log === 2 ? '100 sóis' : '100 mil sóis', 420, guide(log, 0) + 6, col, 21, 'right');
+        }
         curve((f) => [440 + 392 * f * t, Y(f * t)], ice, 3);
         dot(440 + 392 * t, Y(t), 7);
         label('Tempo de crescimento', 630, 504);

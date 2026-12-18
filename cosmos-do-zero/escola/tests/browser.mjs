@@ -52,7 +52,7 @@ async function setRange(el, value) {
 }
 const checks = [];
 try {
-  await page('/');
+  await page('/guia/');
   await p.locator('.cz-disclosure summary').click();
   await p.getByRole('link', { name: 'História do Universo', exact: true }).click();
   await p.waitForURL(base + '/universo/');
@@ -65,7 +65,7 @@ try {
   await p.locator('#next').click();
   await p.waitForFunction(() => document.activeElement?.id === 'atomos-title');
   checks.push('História do Universo: link, oito cenas, movimento reduzido, fontes e navegação');
-  await page('/');
+  await page('/guia/');
   const guide = p.locator('#cosmos-guia');
   assert.equal(await guide.locator('.gx-scene').count(), 11, 'Onze paradas no guia');
   await p.getByRole('link', { name: 'Começar pela Lua' }).click();
@@ -83,7 +83,7 @@ try {
   assert.equal(await guide.getAttribute('lang'), 'en');
   await p.getByRole('heading', { name: 'The Universe, without formulas' }).waitFor();
   await p.getByRole('button', { name: 'PT', exact: true }).click();
-  await p.goto(base + '/#proton', { waitUntil: 'domcontentloaded' });
+  await p.goto(base + '/guia/#proton', { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => location.hash === '#como-medimos');
   checks.push('Guia: onze paradas, planetas no vão, Terra na mancha solar, lâmpadas, idioma e links antigos');
   await page('/escala/');

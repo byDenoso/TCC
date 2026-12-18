@@ -162,7 +162,7 @@ export function camera(screen: HTMLElement, repaint: () => void) {
       if (a.world) renderer.prepare(a.world);
       if (!a.world || !renderer.ready()) request(a.image);
     }
-    if (x.series && [20, 29, 30, 34].includes(x.n)) request('/atlas/terra.webp');
+    if (x.series && [10, 11, 29, 30, 34].includes(x.n)) request('/atlas/terra.webp');
   }
   function paint(x: Cut, next: Cut | undefined, i: number, q: number, reduced: boolean, manual?: number) {
     const a = chapterPlate(x);

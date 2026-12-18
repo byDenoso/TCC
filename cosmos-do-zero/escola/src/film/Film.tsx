@@ -77,6 +77,7 @@ function Inspect({ c, handle }: { c: Cut; handle: MutableRefObject<Handle | null
               onInput={() => handle.current?.inspect()}
             />
           </label>
+          {s?.caption && <p>{s.caption}</p>}
           {s ? (
             <dl>
               {s.labels.map((l, i) => (

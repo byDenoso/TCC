@@ -19,13 +19,16 @@ import '../styles/learn.css';
 import '../styles/path.css';
 import '../styles/film.css';
 import '../styles/flight.css';
+import '../styles/daylight.css';
 import '../styles/aula.css';
 import { Frame } from '../src/components/Frame';
 export default function App({ Component, pageProps, router }: AppProps) {
-  if (router.pathname === '/' || router.pathname === '/escala') return <Component {...pageProps} />;
+  if (router.pathname === '/' || router.pathname === '/guia' || router.pathname === '/escala') return <Component {...pageProps} />;
   return (
     <Frame>
       <Component {...pageProps} />
     </Frame>
   );
 }
+import '../styles/observatorio.css'
+import '../styles/travessia.css';
