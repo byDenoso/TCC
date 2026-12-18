@@ -1,0 +1,202 @@
+{
+  "versao": 1,
+  "slug": "dois-eventos-um-relogio",
+  "titulo": "Qual relógio marca o tempo próprio?",
+  "voz": "Leda",
+  "palavras_por_segundo": 2.45,
+  "referencias": [
+    { "texto": "Einstein (1905), Sobre a eletrodinâmica dos corpos em movimento, §1–§4" },
+    { "texto": "Einstein (1917), Relatividade: a teoria especial e a geral, cap. IX" },
+    {
+      "texto": "OpenStax · Física universitária, vol. 3 — Dilatação temporal",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation"
+    }
+  ],
+  "cenas": [
+    {
+      "id": "conflito",
+      "capitulo": "Dois relógios",
+      "papel": "conflito",
+      "visual": { "tipo": "dois-relogios", "params": { "v": 0.8 } },
+      "falas": [
+        { "id": "c01", "texto": "Dois relógios perfeitos. Mesma marca, mesma hora.", "acao": "iguais" },
+        { "id": "c02", "texto": "Um deles vai *marcar menos tempo*. E nenhum dos dois está quebrado.", "acao": "um-atrasa" }
+      ]
+    },
+    {
+      "id": "identificacao",
+      "capitulo": "Dois relógios",
+      "papel": "identificacao",
+      "visual": { "tipo": "cartao", "params": { "icone": "satelite", "titulo": "GPS", "texto": "satélites a ~3,9 km/s" } },
+      "falas": [
+        { "id": "i01", "texto": "Você confia no relógio do celular. Ele acerta a hora conversando com satélites que correm a quase *quatro quilômetros por segundo*." },
+        { "id": "i02", "texto": "Os relógios lá em cima precisam de correção. E parte dela vem exatamente do que você vai ver agora." }
+      ]
+    },
+    {
+      "id": "analogia",
+      "capitulo": "A bolinha no ônibus",
+      "papel": "analogia",
+      "visual": { "tipo": "onibus-bola" },
+      "falas": [
+        { "id": "a01", "texto": "Comece pelo dia a dia. Você está num ônibus andando liso e joga uma bolinha pra cima.", "acao": "dentro" },
+        { "id": "a02", "texto": "Pra você, ela sobe e desce *reto*. Nada de mais." },
+        { "id": "a03", "texto": "Agora pense em quem está na calçada, vendo o ônibus passar. Que caminho a bolinha faz pra essa pessoa?", "acao": "fora" }
+      ],
+      "pausa": {
+        "pergunta": "Para quem está na calçada, o caminho da bolinha é…",
+        "opcoes": [
+          {
+            "texto": "Um zigue-zague mais comprido",
+            "correta": true,
+            "falas": [
+              { "id": "a04c", "texto": "Isso. A bolinha anda junto com o ônibus, então desenha um *zigue-zague*. Caminho mais longo.", "acao": "rastro" }
+            ]
+          },
+          {
+            "texto": "Uma linha reta, sobe e desce",
+            "correta": false,
+            "falas": [
+              { "id": "a04e", "texto": "Quase. Pra quem está parado, a bolinha também anda pra frente junto com o ônibus. Olha o rastro: um *zigue-zague*.", "acao": "rastro" }
+            ]
+          }
+        ]
+      },
+      "depois": [
+        { "id": "a05", "texto": "Com bolinha, tudo se ajeita: pra quem está fora, ela também anda mais rápido. O tempo de cada pulo bate igual pros dois." }
+      ]
+    },
+    {
+      "id": "gancho",
+      "capitulo": "Os dois raios",
+      "papel": "gancho",
+      "visual": { "tipo": "trem-relampagos" },
+      "falas": [
+        { "id": "g01", "texto": "Com luz, a história muda. E antes, um aviso: até *“ao mesmo tempo”* depende de quem olha.", "acao": "trem" },
+        { "id": "g02", "texto": "Dois raios caem nas pontas de um trem em movimento. Na plataforma, bem no meio, alguém vê os dois clarões juntos.", "acao": "luz-plataforma" },
+        { "id": "g03", "texto": "Quem está no meio do trem vai de encontro à luz da frente. Vê esse clarão primeiro.", "acao": "luz-trem" },
+        { "id": "g04", "texto": "Como a luz chega com a mesma velocidade dos dois lados, ele conclui: o raio da frente caiu *antes*. E os dois têm razão." }
+      ]
+    },
+    {
+      "id": "ponte",
+      "capitulo": "O relógio de luz",
+      "papel": "ponte",
+      "visual": { "tipo": "relogio-de-luz", "params": { "v": 0.6 } },
+      "falas": [
+        { "id": "p01", "texto": "Essa é a regra que Einstein levou a sério em 1905: a luz tem *a mesma velocidade* pra todo mundo, parado ou correndo.", "acao": "parado" },
+        { "id": "p02", "texto": "Então troque a bolinha por um pulso de luz. Ele bate num espelho e volta. Cada ida e volta é um tique." },
+        { "id": "p03", "texto": "Coloque esse relógio numa nave passando rápido. Visto de fora, o pulso faz o mesmo zigue-zague da bolinha.", "acao": "movendo" }
+      ],
+      "pausa": {
+        "pergunta": "O pulso anda mais e a luz não pode correr mais rápido. Visto de fora, cada tique da nave…",
+        "opcoes": [
+          {
+            "texto": "Demora mais",
+            "correta": true,
+            "falas": [
+              { "id": "p04c", "texto": "Exato. Caminho maior, mesma velocidade: o tique demora mais. Visto daqui, o relógio da nave anda *devagar*.", "acao": "rastro" }
+            ]
+          },
+          {
+            "texto": "Demora menos",
+            "correta": false,
+            "falas": [
+              { "id": "p04m", "texto": "É o contrário. Caminho maior na mesma velocidade leva mais tempo. Visto daqui, cada tique da nave *demora mais*.", "acao": "rastro" }
+            ]
+          },
+          {
+            "texto": "Demora o mesmo",
+            "correta": false,
+            "falas": [
+              { "id": "p04i", "texto": "Seria assim com a bolinha, que ganha velocidade. A luz não ganha. Caminho maior na mesma velocidade dá um tique *mais lento*.", "acao": "rastro" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "disputa",
+      "capitulo": "O relógio de luz",
+      "papel": "disputa",
+      "visual": { "tipo": "relogio-de-luz", "params": { "v": 0.6 } },
+      "falas": [
+        { "id": "d01", "texto": "E quem está dentro da nave? Pra ela, o pulso sobe e desce reto. O relógio dela anda normal.", "acao": "parado" },
+        { "id": "d02", "texto": "O zigue-zague forma um triângulo. A subida reta é o tempo de bordo. A diagonal é o tempo de fora.", "acao": "triangulo" },
+        { "id": "d03", "texto": "O relógio que está presente nos dois tiques mede o *tempo próprio*. É sempre o menor intervalo entre os dois eventos." }
+      ]
+    },
+    {
+      "id": "wow",
+      "capitulo": "Pondo número",
+      "papel": "wow",
+      "visual": { "tipo": "numero", "params": { "de": "6 s", "para": "10 s", "legenda": "a 80% da velocidade da luz" } },
+      "falas": [
+        { "id": "w01", "texto": "Vamos pôr número. A nave passa a *80% da velocidade da luz*. Lá dentro, o relógio marca 6 segundos entre dois flashes.", "acao": "pergunta" }
+      ],
+      "pausa": {
+        "pergunta": "Quanto tempo o laboratório mede entre os mesmos dois flashes?",
+        "exercicio": true,
+        "opcoes": [
+          {
+            "texto": "6 segundos",
+            "valor": "6",
+            "correta": false,
+            "falas": [
+              { "id": "w02a", "texto": "Seria assim se os relógios concordassem. Mas o de bordo mede o tempo próprio, o menor. Aqui fora dá *10 segundos*.", "acao": "revelar" }
+            ]
+          },
+          {
+            "texto": "10 segundos",
+            "valor": "10",
+            "correta": true,
+            "falas": [
+              { "id": "w02b", "texto": "Isso! *10 segundos.* Cada segundo de bordo vira um segundo e dois terços aqui fora.", "acao": "revelar" }
+            ]
+          },
+          {
+            "texto": "3,6 segundos",
+            "valor": "3.6",
+            "correta": false,
+            "falas": [
+              { "id": "w02c", "texto": "Essa é a armadilha clássica: usar o fator ao contrário. O tempo de fora é o *maior*: 10 segundos.", "acao": "revelar" }
+            ]
+          }
+        ]
+      },
+      "depois": [
+        { "id": "w03", "texto": "Esse fator se chama *gama*. A 80% da luz, ele vale cinco terços. Perto da luz, ele dispara." }
+      ]
+    },
+    {
+      "id": "resolucao",
+      "capitulo": "A resposta",
+      "papel": "resolucao",
+      "visual": { "tipo": "dois-relogios", "params": { "v": 0.8 } },
+      "falas": [
+        { "id": "r01", "texto": "Lembra dos dois relógios do começo? Entre os dois flashes, o que viajou junto com eles marcou menos. Não quebrou.", "acao": "lado-a-lado" },
+        { "id": "r02", "texto": "Então, a resposta da aula: marca o tempo próprio o relógio que *está presente nos dois eventos*." }
+      ]
+    },
+    {
+      "id": "aplicacao",
+      "capitulo": "E você?",
+      "papel": "aplicacao",
+      "visual": { "tipo": "cartao", "params": { "icone": "pulso", "titulo": "Seu tempo próprio", "texto": "o relógio que vai aonde você vai" } },
+      "falas": [
+        { "id": "x01", "texto": "E o seu relógio de pulso? Ele está presente em tudo o que acontece com você. Ele marca o *seu* tempo próprio." },
+        { "id": "x02", "texto": "No dia a dia, a diferença é minúscula. Nos satélites, ela soma milionésimos de segundo por dia. Sem correção, o mapa erraria por *quilômetros*." },
+        { "id": "x03", "texto": "Então, tecnicamente, chegar atrasado depende do referencial. Pode tentar explicar isso pro seu chefe." }
+      ]
+    },
+    {
+      "id": "fecho",
+      "capitulo": "E você?",
+      "papel": "fecho",
+      "visual": { "tipo": "fecho" },
+      "falas": [
+        { "id": "f01", "texto": "Hoje você viu que o *tempo* não passa igual pra todo mundo. A aula fica registrada no seu espaço. Até a próxima." }
+      ]
+    }
+  ]
+}
