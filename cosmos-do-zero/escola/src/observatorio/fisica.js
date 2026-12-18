@@ -84,6 +84,15 @@ export function spiral(ctx, t, profile) {
   ctx.strokeStyle = '#ffbb68ad';
   ctx.lineWidth = 2;
   ctx.stroke();
+  ctx.beginPath();
+  for (let i = 0; i <= 96; i++) {
+    const a = (t - i / 800) * Math.PI * 2;
+    const [x, y] = point(208 * Math.cos(a), 208 * Math.sin(a), 0);
+    ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = '#ffbd59';
+  ctx.lineWidth = 5;
+  ctx.stroke();
   ctx.restore();
   return point(208 * Math.cos(t * 2 * Math.PI), 208 * Math.sin(t * 2 * Math.PI), 0);
 }

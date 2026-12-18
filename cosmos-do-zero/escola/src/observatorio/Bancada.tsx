@@ -40,11 +40,13 @@ export function Switches({ n, act }: { n: number; act: string[] }) {
   );
 }
 export function Extras({ n }: { n: number }) {
-  if (![26, 30, 51, 53, 65, 117, 118].includes(n)) return null;
+  if (![20, 26, 30, 51, 53, 65, 75, 117, 118].includes(n)) return null;
   const labels: Record<number, string[]> = {
-    26: ['Lançar de novo'],
+    20: ['Vista da nave', 'Vista do solo'],
+    75: ['Ver de lado', 'Voltar ao eclipse'],
+    26: ['Fazer lançamento'],
     30: ['Lançar de novo'],
-    51: ['Ver o GPS sem correção', 'Reativar a correção'],
+    51: ['Comparar os relógios', 'Ver erro no mapa'],
     53: ['Olhar de perfil', 'Olhar de frente'],
     65: ['Mudar de galáxia'],
     117: ['Planeta maior', 'Planeta menor'],
@@ -72,7 +74,7 @@ export function bindExperiment(
   const extra = display.closest('figure')!.querySelector<HTMLButtonElement>('.vary');
   const outcome = display.closest('figure')!.querySelector<HTMLElement>('.outcome');
   let timer = 0,
-    second = false;
+    second = n === 51;
   const launch = n === 26 || n === 30;
   const tell = (text: string) => {
     if (outcome && outcome.textContent !== text) outcome.textContent = text;
@@ -83,13 +85,15 @@ export function bindExperiment(
   }
   function reset() {
     abort();
-    second = false;
+    second = n === 51;
     if (extra) extra.textContent = extra.dataset.first!;
     tell('');
-    delete display.dataset.variant;
+    display.dataset.variant = second ? 'yes' : 'no';
+    display.closest('figure')!.dispatchEvent(new Event('reset-camera'));
     delete display.dataset.fly;
     delete display.dataset.home;
   }
+  if (n === 51) reset();
   function fly() {
     abort();
     const start = performance.now();
@@ -140,12 +144,13 @@ export function bindExperiment(
     }
     second = !second;
     display.dataset.variant = second ? 'yes' : 'no';
-    if (extra) extra.textContent = second ? extra.dataset.second! : extra.dataset.first!;
+    if (extra)
+      extra.textContent = (n === 51 ? !second : second) ? extra.dataset.second! : extra.dataset.first!;
     if (n === 51)
       tell(
         second
           ? 'O relógio adiantado distorce a distância calculada. Desvio ampliado e ilustrativo.'
-          : 'Os sinais voltam a concordar sobre a posição.',
+          : 'Em altitude, a gravidade mais fraca adianta o relógio. Aqui isolamos esse efeito.',
       );
     if (n === 53)
       tell(
@@ -159,12 +164,14 @@ export function bindExperiment(
           ? 'Mais superfície coberta, menos luz recebida.'
           : 'O planeta cobre uma área menor da estrela.',
       );
-    if (n === 118)
+    if (n === 118) {
+      display.closest('figure')!.dispatchEvent(new Event(second ? 'move-camera' : 'reset-camera'));
       tell(
         second
-          ? 'A estrela acompanhou o céu. O ponto rosa ficou no mesmo pixel.'
+          ? 'Compare a nova posição com o círculo tracejado.'
           : 'Compare os dois pontos quando mover a câmera.',
       );
+    }
     set(n === 117 ? 50 : n === 118 ? 100 : n === 51 ? 90 : +bar.value);
   }
   function action(e: Event) {

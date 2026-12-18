@@ -366,6 +366,16 @@ export function Evidence({ n }: { n: number }) {
               aria-label={zoom ? 'Restaurar imagem' : 'Ampliar detalhe'}
               aria-pressed={zoom}
             >
+              {(n === 37 || n === 111) && !zoom && (
+                <svg className="arc-pointer" viewBox="0 0 900 500" aria-hidden="true">
+                  <path
+                    d="M270 352 L350 301 L330 300 M350 301 L341 322"
+                    stroke="#fff"
+                    strokeWidth="6"
+                    fill="none"
+                  />
+                </svg>
+              )}
               <img alt={row[1]} src={asset(row[0] + '.webp')} />
             </button>
           )}

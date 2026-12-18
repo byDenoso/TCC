@@ -2041,3 +2041,188 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
     contain-intrinsic-block-size: auto 700svh;
   }
 }
+
+/* Área de toque e trilha de descoberta */
+.ex .mission {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 12px;
+  background: #0033a0;
+  color: #fff;
+  border: 1px solid #749aff;
+  font-size: 16px;
+  font-weight: 630;
+  line-height: 1.35;
+  padding: 11px 16px;
+  margin: 10px 0;
+}
+.ex .mission:is(:hover, [aria-pressed='true']) {
+  background: #ffe0ad;
+  color: #08234a;
+}
+.ex .decision {
+  color: var(--ink);
+  font-size: 18px;
+  padding-block: 16px;
+}
+.ex .decision:empty,
+.ex .decision p:empty {
+  display: none;
+}
+.ex .decision button + button {
+  margin-left: 10px;
+}
+.ex #tess {
+  scroll-margin-top: 90px;
+}
+.ex .ex-window .ray,
+.ex .arc-pointer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.ex button:has(.arc-pointer) {
+  position: relative;
+}
+.ex .ex-tools :is(.play-lab, .adjust, .reset-lab),
+.ex .ex-tools.gear-steps .alternates button,
+.ex .ex-window .enlarge {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.ex .ex-tools .ex-rail input {
+  min-height: 44px;
+}
+.ex .ex-window:has(video) {
+  overflow: visible;
+  z-index: 2;
+}
+.ex .ex-window:has(video) .ex-control {
+  left: 12px;
+  right: auto;
+  top: calc(100% + 6px);
+  bottom: auto;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.ex .ex-window:has(video) + .ex-slot {
+  padding-top: 56px;
+  position: relative;
+}
+.ex .ex-window:has(video):not(.experimenting) + .ex-slot .play-lab {
+  position: absolute;
+  right: 12px;
+  top: -50px;
+  width: auto;
+  border-radius: 24px;
+  padding-inline: 16px;
+  background: #ffcf8e;
+  color: #081c38;
+  z-index: 3;
+}
+.ex .ex-window:has(video):not(.experimenting) + .ex-slot .play-lab i {
+  display: none;
+}
+.ex .ex-window:has(video):not(.experimenting) + .ex-slot .play-lab:after {
+  content: 'Experimentar';
+  font-weight: 600;
+  line-height: 1.2;
+  font-size: 15px;
+}
+.ex #aula-26 .ex-window:not(.experimenting) + .ex-slot .play-lab:after {
+  content: 'Lançar estação';
+}
+.ex #aula-26 .ex-window.experimenting .ex-control:before {
+  content: 'Ver órbita';
+}
+@media (max-width: 560px) {
+  .ex .ex-tools:has(.alternates):not(.fine) .ex-rail:not(:focus-within) {
+    width: 1px;
+  }
+  .ex .ex-tools:has(.alternates) {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .ex .ex-tools:not(.fine):has(.alternates) .alternates:has(.state) {
+    flex: 1 0 100%;
+    order: -1;
+    gap: 6px;
+  }
+  .ex .ex-tools .alternates button,
+  .ex .ex-tools .alternates:has(.state:nth-child(3)) .state {
+    font-size: 14px;
+    min-height: 44px;
+    white-space: normal;
+  }
+  .ex .ex-tools .alternates strong {
+    font-size: 14px;
+  }
+  .ex .ex-tools .alternates .direct span {
+    font-size: 25px;
+  }
+  .ex .ex-tools .ex-rail div {
+    font-size: 14px;
+  }
+  .ex .ex-tools .ex-rail label {
+    font-size: 15px;
+  }
+}
+
+.ex .ex-window:has(video) + .ex-slot .ex-tools {
+  position: relative;
+}
+.ex .ex-window .stellar-titles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  color: white;
+  background: linear-gradient(transparent 65%, #030916 74%);
+  padding-bottom: 3%;
+  font-size: clamp(14px, 3.8vw, 20px);
+  font-weight: 560;
+}
+.ex .ex-window .stellar-titles span {
+  flex: 1;
+  text-align: center;
+  line-height: 1.2;
+}
+.ex .ex-window.experimenting .stellar-titles {
+  display: none;
+}
+.ex .ex-window .stellar-titles b {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 60%;
+  padding-block: 1%;
+  text-align: center;
+  background: #060d1a;
+  font-size: inherit;
+  line-height: 1.15;
+}
+.ex article details[open] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ex #aula-47 .ex-window .enlarge,
+.ex #aula-110 .ex-window .enlarge {
+  right: auto;
+  left: 8px;
+}
+.ex #aula-47 .ex-window.experimenting .enlarge {
+  left: calc(50% - 22px);
+}

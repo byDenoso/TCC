@@ -68,6 +68,7 @@ jobs:
           export BASE_URL=http://127.0.0.1:4173
           npm run test:browser
           node tests/explorer.mjs
+          node tests/mobile-scenes.mjs 390 --posters
       - name: Conferir o domínio próprio
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/cosmos-do-zero'
         env:
@@ -100,6 +101,7 @@ jobs:
         run: |
           for i in {1..30}; do
             if curl -fsSL https://cosmos.denerpereira.com.br/ -o /tmp/cosmos-public.html &&
+               grep -Fq 'Investigar dados reais da TESS' /tmp/cosmos-public.html &&
                grep -Fq 'id="aula-3"' /tmp/cosmos-public.html &&
                grep -Fq 'id="aula-118"' /tmp/cosmos-public.html &&
                test "$(grep -oE 'id="aula-[0-9]+"' /tmp/cosmos-public.html | sort -u | wc -l)" -eq 118; then

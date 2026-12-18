@@ -270,6 +270,18 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
                     {notes[n] && <span className="kicker">{notes[n]}</span>}
                     <h3>{title}</h3>
                     <p>{lead}</p>
+                    {n === 117 && (
+                      <button
+                        className="mission"
+                        onClick={() => {
+                          const el = document.getElementById('tess');
+                          el?.focus({ preventScroll: true });
+                          el?.scrollIntoView({ block: 'start' });
+                        }}
+                      >
+                        Investigar dados reais da TESS ↓
+                      </button>
+                    )}
                     <Guess n={n} />
                   </div>
                   <Experimento n={n} title={lead} act={act} />
@@ -298,7 +310,9 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
             que desvia sua luz. Volte a Órion. O que você vê desta vez?
           </p>
           <a href="#guia-main">Voltar ao céu ↑</a> <a href="/guia/">Guia interativo →</a>{' '}
-          <a href="/programa/">Escola<span aria-hidden="true"> →</span></a>{' '}
+          <a href="/programa/">
+            Escola<span aria-hidden="true"> →</span>
+          </a>{' '}
           <a href="/fontes/">Fontes e créditos →</a>
           <small>
             Órion · NASA, ESA, CSA, M. McCaughrean e S. Pearson · Webb/NIRCam · CC BY-SA 3.0 IGO · recortes e

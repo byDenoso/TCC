@@ -10,7 +10,7 @@ export function Detective() {
   const end = round === 2;
   const names = ['Primeiro', 'Segundo', 'Terceiro', 'Quarto', 'Quinto'];
   return (
-    <section className="detective">
+    <section id="tess" tabIndex={-1} className="detective">
       <span className="kicker">Sua vez · dados da missão TESS</span>
       <h4>Quando a estrela perdeu luz?</h4>
       <p>É a mesma estrela em cinco momentos. Toque no mais fraco.</p>
@@ -84,7 +84,18 @@ export function Address() {
           <span>Grupo Local</span>
         </p>
       )}
-      <small>O nome fica só nesta tela. Use o ícone de imagem para baixar seu cartão.</small>
+      <button
+        className="mission"
+        onClick={(e) =>
+          e.currentTarget
+            .closest('article')
+            ?.querySelector<HTMLButtonElement>('.pocket button[aria-label="Baixar cartão vertical"]')
+            ?.click()
+        }
+      >
+        Criar meu cartão ↓
+      </button>
+      <small>A cidade entra na imagem. Nenhum dado é enviado.</small>
     </div>
   );
 }

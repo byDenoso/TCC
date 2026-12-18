@@ -6,10 +6,10 @@ Faça a Lua dar uma volta|Lua nova|Outra Lua nova|A Lua recebe luz de um lado. A
 Afaste-se da torre|Perto|Longe|A torre mantém a altura. Veja como o ângulo do olhar se fecha.
 Alinhe Terras sobre Júpiter|Uma Terra|Disco inteiro|Preencha o diâmetro de Júpiter com cópias da Terra.
 Afaste a placa da estrela|Perto|Longe|A mesma placa intercepta menos raios quando o feixe se abre.
-Acompanhe o clarão|Sai do Sol|Chega à Terra|Até a frente de luz passar pela Terra, ainda vemos o Sol de antes.
+Acompanhe o clarão|Sai do Sol|Chega à Terra|Imagine que o Sol se apagou. Até a última luz chegar, ele ainda aparece no céu da Terra.
 Siga o eco do laser|Envio|Retorno|O clarão precisa alcançar a Lua e voltar. Só a ida mede a separação.
 Conduza o sinal|Pergunta|Resposta|A sonda só pode responder depois que o comando chega.
-Aqueça o filamento|Morno|Incandescente|Olhe a cor da região central mudar à medida que ela esquenta.
+Aqueça o filamento|Morno|Incandescente|Compare a cor do filamento com a linha de referência abaixo dele.
 Aumente a temperatura|Avermelhada|Azulada|O azul ganha força quando a superfície fica mais quente.
 Amplie a superfície|Estrela pequena|Estrela grande|A cor é a mesma. Aumentar a área aumenta a luz total.
 Alinhe a assinatura do sódio|Fora da marca|Encaixe|Procure as duas linhas próximas. Quando elas coincidem, temos uma pista.
@@ -18,44 +18,44 @@ Afaste a tela das fendas|Perto|Longe|As faixas se separam. A distância entre as
 Escolha uma vibração|Grave|Aguda|Cada novo modo acrescenta um trecho que vibra entre pontos parados.
 Mova a sirene para a direita|Parada|Em movimento|As frentes de som ficam mais juntas no lado para onde a fonte avança.
 Acelere a nave|Em repouso|Quase à luz|A frente da luz mantém o alcance. Observe o quanto a nave se aproxima dela.
-Acelere o viajante|Devagar|Quase à luz|Compare os ponteiros quando os relógios se reencontram.
+Acompanhe o viajante|Partida|Reencontro|Compare os ponteiros quando os relógios se reencontram.
 Abra outra janela do Webb|Ondas curtas|Ondas longas|Deslize a divisória sobre a mesma estrela. A poeira aparece diferente em cada faixa.
 Troque a cor do feixe|Vermelho|Violeta|Procure a cor a partir da qual o metal começa a soltar elétrons.
 Desloque a carga positiva|Esquerda|Direita|Entre as placas ideais, o empurrão tem o mesmo sentido em cada ponto.
 Intensifique o campo|Desligado|Forte|A trajetória se fecha quando o campo magnético aumenta.
 Escolha o impulso lateral|Queda|Órbita|Arraste para lançar a estação. Mais impulso leva a uma órbita mais próxima de um círculo.
-Aumente a rapidez do carro|Mais lento|Mais rápido|Mantenha a estrada igual e compare a volta do ponteiro até a chegada.
-Alongue o fio da direita|Curto|Comprido|Compare os arcos percorridos no mesmo instante depois de soltar os pêndulos.
-Suba acima da Terra|Superfície|Espaço|A seta encurta. A distância que importa começa no centro da Terra.
+O que medir?|Duração|Percurso|Para saber quanto demorou, escolha o relógio. Para saber quanto andou, escolha a régua.
+Solte os dois juntos|Partida|Primeiro retorno|Compare os arcos percorridos no mesmo instante depois de soltar os pêndulos.
+Suba com a balança|Superfície|Altitude|A mesma pessoa numa plataforma sustentada pesa menos longe da Terra. Em queda livre a leitura seria zero.
 Ajuste a velocidade da sonda|Ligada à Terra|Escape|Um impulso maior transforma a trajetória de retorno em uma saída.
 Avance o tempo nos dois mundos|Partida|Uma volta externa|O planeta mais próximo ganha voltas enquanto o outro ainda segue seu caminho.
 Percorra a órbita do cometa|Longe do Sol|De volta|Perto do Sol, um mesmo passo de tempo leva o cometa muito mais longe.
 Mova a Lua|Nascer|Ocaso|Observe o par de saliências acompanhar a direção da Lua no modelo ideal.
 Aproxime as esferas maiores|Distantes|Próximas|A atração gira a haste suspensa. O desvio foi ampliado para aparecer.
-Estique o fio sobre o globo|Vista de frente|Vista inclinada|O mesmo caminho parece diferente quando mudamos a posição do globo.
+Compare as vistas|Globo|Mapa|Procure os dois destinos. A projeção muda a aparência do caminho.
 Guarde luz dentro da caixa|Pouca energia|Mais energia|Até a energia presa na caixa participa da gravidade. O efeito foi ampliado.
 Alinhe a fonte atrás da lente|Fora do centro|Alinhada|Observe as imagens se alongarem até quase formarem um anel.
 Viaje rumo ao polo|Equador|Polo|O trecho destacado entre os mesmos meridianos fica cada vez menor.
 Caminhe para o norte|Equador|Polo|Os viajantes seguem em frente e acabam no mesmo ponto.
 Abra o interior do Sol|Superfície|Núcleo|Atravesse as camadas até a região em que núcleos de hidrogênio se fundem.
 Ajuste o empurrão da direita|Fraco|Forte|Procure o ponto em que os dois empurrões têm o mesmo tamanho.
-Empurre o sofá|De leve|Com força|Veja o atrito acompanhar o empurrão até a caixa começar a deslizar.
+Empurre o sofá|De leve|Com força|Veja o atrito acompanhar o empurrão até o sofá começar a deslizar.
 Alongue o empurrão|Toque breve|Caminho longo|A mesma força atua por mais caminho e entrega mais energia ao carrinho.
 Aperte o êmbolo|Aberto|Comprimido|As mesmas moléculas passam a dividir um espaço menor.
 Comprima o ar rapidamente|Antes|Depois|O êmbolo transfere energia ao gás. A cor mais quente indica maior agitação.
 Junte os componentes|Separados|Ligados|Procure o clarão que leva parte da energia quando o núcleo se forma.
-Passe pela vida do Sol|Hoje|Anã branca|A superfície se expande, o gás se afasta e o núcleo quente aparece.
+Compare a vida das estrelas|Início|Destino|A superfície se expande, o gás se afasta e o núcleo quente aparece.
 Acompanhe o combustível|Início|Mais tarde|A reserva da estrela azul é maior e se esgota antes.
 Acrescente massa|Mais leve|Mais pesada|Nesta família de anãs brancas, a matéria fica cada vez mais comprimida.
 Incline o disco|Por cima|Por baixo|Siga a luz que vem de trás do buraco negro.
-Suba com o satélite|Solo|Órbita alta|Os relógios isolam a altitude. No mapa, veja um desvio ilustrativo com a correção desligada.
+Mude a altitude|Solo|Órbita alta|Compare sua posição com a calculada. O desvio sem correção é ilustrativo.
 Aproxime a trajetória|Estável|Instável|Uma perturbação pequena pode provocar a queda na região interna.
 Viaje com o Sol|Partida|Uma volta|O ponto dourado marca uma órbita idealizada no disco de estrelas.
 Desloque o anel|Núcleo|Borda|A faixa mantém a largura. Observe a área que ela ocupa.
 Compare a atração prevista|Só luz|Com halo|Veja a órbita externa que a massa inferida ajuda a sustentar.
 Aproxime as galáxias|Antes|Depois|O gás aquece no encontro. Muitas estrelas atravessam a região sem colidir.
 Avance pela colisão|Separados|Engatados|Repare na distância percorrida por batida depois do engate.
-Mergulhe na teia|Panorama|Filamentos|Aproxime-se de uma região clara e procure as áreas escuras entre os fios.
+Mergulhe na teia|Panorama|Filamentos|Cada ponto vem do catálogo DESI. Amplie a região central e compare a distribuição.
 Encha a vizinhança|Vazia|Povoada|O grupo dourado continua igual e perde destaque diante de um fundo mais cheio.
 Separe os tamanhos|Detalhe fino|Estrutura larga|Observe as aglomerações pequenas e depois a forma que elas desenham juntas.
 Aumente a janela de média|Local|Ampla|O desfoque apaga primeiro os pequenos grupos. Os maiores ainda se distinguem.
@@ -63,7 +63,7 @@ Vire o calendário|Janeiro|Dezembro|As estrelas vêm antes do Sol. Nossa histór
 Mude o ritmo do crescimento|Regular|Perde fôlego|Os pulsos do relógio são iguais. Compare os espaços ganhos entre eles.
 Altere o ritmo no passado|Viagem lenta|Viagem rápida|Atravesse o mesmo percurso. A duração muda mesmo chegando à mesma velocidade.
 Expanda o espaço|Vizinhas|Distantes|Toque em outra galáxia para mudar seu ponto de vista.
-Estique a malha|Compacta|Expandida|O ponto marcado permanece na mesma vizinhança enquanto a malha cresce.
+Estique a malha|Compacta|Expandida|As passas se afastam quando a massa cresce. Agora imagine galáxias no lugar delas.
 Expanda o caminho da luz|Ao sair|Ao chegar|Acompanhe as mesmas marcas enquanto elas migram para o lado vermelho.
 Siga o fóton pelo plasma|Emissão|Após encontros|Cada mudança de direção indica um encontro com um elétron livre.
 Rebobine o Universo|Mais diluído|Mais compacto|As ondas também encurtam. Cada fóton passa a carregar mais energia.
@@ -84,7 +84,7 @@ Troque a história da expansão|Freando|Acelerando|Leia as separações entre po
 Aumente o volume|Compacto|Expandido|A matéria se espalha. A densidade representada pelo azul permanece constante.
 Reúna matéria|Diferença sutil|Aglomerado|A atração torna as regiões inicialmente densas mais concentradas.
 Espalhe a matéria|Antes|Depois|Observe o entorno ficar vazio mais depressa que o centro.
-Inverta os movimentos|Aproximação|Dispersão|A nuvem parte do mesmo desenho e termina em estados diferentes.
+Acompanhe as nuvens|Início|Depois|As nuvens começam iguais. À esquerda a matéria se aproxima. À direita se afasta.
 Mude o crescimento do contraste|Lento|Rápido|A expansão do fundo é a mesma. O grupo central se destaca com outra rapidez.
 Abra o espelho|Estreito|Largo|Siga os raios que chegam ao foco. Uma abertura maior intercepta mais luz.
 Dobre a largura do espelho|Inicial|Dobro|Compare a área iluminada com o círculo original.
@@ -93,14 +93,14 @@ Viaje com a Terra|Um lado|Lado oposto|Veja as duas linhas de visão se encontrar
 Afaste a estrela|Próxima|Distante|O ângulo entre as linhas diminui. A base de observação ficou igual.
 Afaste o mesmo farol|Perto|Longe|O brilho que chega diminui mesmo com a lâmpada ligada na mesma potência.
 Expanda o espaço|Na origem|Na chegada|Os pulsos chegam mais espaçados e com menos energia cada um.
-Reúna mais pares|Poucos pares|Muitos pares|A separação preferida começa a aparecer no conjunto.
+Reúna mais pares|Poucos pares|Muitos pares|O anel indica uma separação mais frequente entre pares. Ele surge na estatística de muitas galáxias.
 Siga a onda de pressão|Partida|Fim do arrasto|Quando a luz deixa de arrastar a matéria, a régua fica gravada.
 Gire a régua cósmica|De lado|Em profundidade|Compare a abertura no céu com a separação ao longo da linha de visão.
 Repita a medição|Uma vez|Muitas vezes|A média se estabiliza. A marca inicial errada continua no mesmo lugar.
 Corrija a mira|Desalinhada|Centrada|O agrupamento dos dardos permanece apertado enquanto muda de posição.
 Ilumine o sensor|No escuro|Saturado|Perto do limite, mais iluminação já não aumenta o sinal registrado.
 Desconte o fundo|Leitura bruta|Fundo retirado|A luz da estrela se destaca quando removemos a contribuição comum.
-Mude a expectativa inicial|Estrela comum|Explosão rara|A foto permanece igual. Veja o peso de cada explicação mudar.
+Mude a frequência esperada|Raras|Comuns|O ponto é o mesmo. O que muda é a frequência de explosões que você supõe.
 Inclua ganhos possíveis|Ganho fixo|Ganho incerto|Uma leitura passa a admitir vários brilhos de origem.
 Desregule o zero|Sem desvio|Com desvio|Os dois ponteiros mudam juntos. A distância entre eles permanece igual.
 Alterne a pista observada|Luz primordial|Supernovas|De um lado, a luz do Universo jovem. Do outro, explosões usadas para medir distâncias.
@@ -109,9 +109,9 @@ Aproxime Andrômeda|Repouso relativo|Aproximação|A assinatura de luz se move p
 Encurte a régua|Maior e longe|Menor e perto|A régua encolhe e ocupa o mesmo ângulo.
 Atravesse a colisão|Antes|Depois|Em laranja, o gás desacelera. Em azul, a maior parte da massa segue adiante.
 Concentre a massa|Pouca deflexão|Muita deflexão|Procure arcos que acompanham a borda da região central.
-Mude a hipótese sobre o futuro|Freia|Acelera|Os cenários começam iguais e depois se separam.
+Compare os futuros|Hoje|Mais tarde|Os cenários começam iguais e depois se separam.
 Mude o tipo de conteúdo|Radiação|Energia do vácuo|Veja quanto da densidade inicial resta após a mesma expansão.
-Compare duas histórias|Um caminho|Outro caminho|As duas viagens terminam com a mesma velocidade, mas os ritmos intermediários diferem.
+Compare os caminhos|Primeiro|Segundo|Compare as largadas. Repare que os últimos passos têm o mesmo tamanho.
 Troque a semente inicial|Pequena|Grande|Deixe o mesmo tempo para crescer e compare o tamanho final.
 Avance o tempo de viagem|Primeiro clarão|Mais tarde|Só o que está dentro da região alcançada pôde receber aquele sinal.
 Leve o planeta pela estrela|Antes|Depois|Varie o raio do planeta e compare a luz recebida. O brilho da superfície é uniforme no cálculo.
