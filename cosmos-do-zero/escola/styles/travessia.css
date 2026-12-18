@@ -2145,9 +2145,6 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   content: 'Ver órbita';
 }
 @media (max-width: 560px) {
-  .ex .ex-tools:has(.alternates):not(.fine) .ex-rail:not(:focus-within) {
-    width: 1px;
-  }
   .ex .ex-tools:has(.alternates) {
     flex-wrap: wrap;
     justify-content: center;

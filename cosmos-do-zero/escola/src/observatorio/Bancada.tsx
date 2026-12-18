@@ -194,6 +194,12 @@ export function bindExperiment(
   if (extra) extra.onclick = variation;
   tools.addEventListener('experiment', action);
   const toggle = tools.querySelector<HTMLButtonElement>('.adjust');
+  // Mantenha o ajuste aberto ao mover o foco do controle para Restaurar.
+  if (toggle)
+    bar.onfocus = () => {
+      tools.classList.add('fine');
+      toggle.setAttribute('aria-expanded', 'true');
+    };
   if (toggle)
     toggle.onclick = () => {
       const shown = tools.classList.toggle('fine');
@@ -208,6 +214,7 @@ export function bindExperiment(
     launch,
     dispose() {
       abort();
+      bar.onfocus = null;
       tools.removeEventListener('experiment', action);
     },
   };

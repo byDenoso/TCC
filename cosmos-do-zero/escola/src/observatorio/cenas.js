@@ -941,6 +941,8 @@ export function paint(cv, n, t) {
         );
         flash(180, 241, 17, ice);
         flash(780, 241, 17, gold);
+        let progress = 2 * t - 1;
+        flash(180 + 600 * progress, 241 - 114 * sin(PI * progress), 12, white);
         label('Mapa esquemático', 480, 412);
         break;
       }
@@ -1867,7 +1869,16 @@ export function paint(cv, n, t) {
       ring(476, 230, 68, 68, white, 4);
       star(476, 230, 10);
       box(0, 402, 960, 138, '#010712de');
-      label(t < 0.5 ? 'Estrela mais provável' : 'Explosão mais provável', 480, 470, t < 0.5 ? ice : gold);
+      label(
+        abs(t - 0.5) < 0.1
+          ? 'Hipóteses parecidas'
+          : t < 0.5
+            ? 'Estrela mais provável'
+            : 'Explosão mais provável',
+        480,
+        470,
+        abs(t - 0.5) < 0.1 ? white : t < 0.5 ? ice : gold,
+      );
       break;
     case 104:
       [0, 1].forEach((i) => {
@@ -1990,7 +2001,7 @@ export function paint(cv, n, t) {
         line(start, y - 67, start, y + 15, white, 5);
         many(8, (j) => {
           let x = 807 - 75 * j - (i ? 0 : 4.5) * j * (j - 1);
-          alpha((i === Math.round(t) ? 1 : 0.57) * (1 - 0.09 * j), () => car(x, y, i ? gold : ice));
+          alpha((1 - 0.52 * abs(i - t)) * (1 - 0.09 * j), () => car(x, y, i ? gold : ice));
         });
         arrow(730, y - 83, 820, y - 83, white);
       });
@@ -2014,7 +2025,7 @@ export function paint(cv, n, t) {
         let y = 162 + 243 * i;
         many(4, (j) => {
           let r = (i ? 24 : 9) * (52 / (i ? 24 : 9)) ** (j / 3);
-          jet(140 + j * 217, y, r);
+          alpha(1 - 0.61 * abs(i - t), () => jet(140 + j * 217, y, r));
         });
         label(i ? 'Maior no início' : 'Cresce mais rápido', 270, y - 91, i === Math.round(t) ? gold : white);
       });
