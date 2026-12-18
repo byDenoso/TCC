@@ -19,7 +19,8 @@ void main(){
  if(r>1.0){
    if(body!=0){gl_FragColor=vec4(0.);return;}
    float h=r-1.;
-   gl_FragColor=vec4(.28,.66,1.,mu*(.48*exp(-h*225.)+.16*exp(-h*46.)));return;
+   float alpha=mu*(.48*exp(-h*225.)+.16*exp(-h*46.));
+   gl_FragColor=vec4(vec3(.28,.66,1.)*alpha,alpha);return;
  }
  vec2 p=vec2(fract(.5+(atan(n.x,z)+spin)/(2.*pi)),.5-asin(n.y)/pi);
  vec3 raw=texture2D(albedo,p).rgb;
@@ -93,11 +94,11 @@ export function worlds(canvas: HTMLCanvasElement, refresh: () => void) {
       alpha: true,
       antialias: false,
       depth: false,
-      premultipliedAlpha: false,
+      premultipliedAlpha: true,
       powerPreference: 'low-power',
     });
     const g = gl;
-    if (!g || g.getParameter(g.MAX_TEXTURE_SIZE) < 4096) {
+    if (!g || !g.getContextAttributes()?.alpha || g.getParameter(g.MAX_TEXTURE_SIZE) < 4096) {
       failed = true;
       return false;
     }
@@ -146,12 +147,27 @@ export function worlds(canvas: HTMLCanvasElement, refresh: () => void) {
       const t = textures.get(img.src);
       if (t) g.bindTexture(g.TEXTURE_2D, t);
       else {
-        const m = g.createTexture()!;
+        const m = g.createTexture();
+        // Fall back to the credited plate instead of showing a black, incomplete texture.
+        if (!m) {
+          failed = true;
+          return false;
+        }
+        const powerOfTwo = (n: number) => n > 0 && (n & (n - 1)) === 0;
+        const mipmaps = powerOfTwo(img.naturalWidth) && powerOfTwo(img.naturalHeight);
         g.bindTexture(g.TEXTURE_2D, m);
-        g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, img);
-        g.generateMipmap(g.TEXTURE_2D);
-        g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR);
-        g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+        try {
+          g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, img);
+          if (mipmaps) g.generateMipmap(g.TEXTURE_2D);
+          else g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+          g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, mipmaps ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR);
+          g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+          if (g.getError() !== g.NO_ERROR) throw new Error('textura');
+        } catch {
+          g.deleteTexture(m);
+          failed = !g.isContextLost();
+          return false;
+        }
         textures.set(img.src, m);
         if (textures.size > 2) {
           const k = textures.keys().next().value!;

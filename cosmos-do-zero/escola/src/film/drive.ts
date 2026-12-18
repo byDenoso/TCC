@@ -116,6 +116,9 @@ export function drive(
     if (pointer < start && pointer > start - height && !media.matches) {
       cam?.paint(cuts[0], cuts[1], 0, -(start - pointer) / height, false);
     }
+    // The sticky canvas can outlive its last section on a short epilogue.
+    if (screen.hasAttribute('data-ended') !== (pointer >= end))
+      screen.toggleAttribute('data-ended', pointer >= end);
     const inside = pointer >= start && pointer < end;
     if (inside !== active) {
       active = inside;

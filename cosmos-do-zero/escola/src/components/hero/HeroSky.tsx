@@ -114,13 +114,7 @@ export default function HeroSky({
           size();
           mode.current = 'live';
           setLive(true);
-          if (
-            !reduced.matches &&
-            navigator.hardwareConcurrency > 4 &&
-            !frame.current &&
-            target.current === initialAngle
-          )
-            setOrbit(true);
+          // Let the reader start the rotation. Changing the viewing angle never starts it.
         })
         .catch(() => {
           if (mounted.current) usePosters();
@@ -230,6 +224,8 @@ export default function HeroSky({
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
+  const flattening = Math.sin(degrees * Math.PI / 180);
+  const projected = Math.round(100 * flattening);
   const poster = `${assetRoot}/saturno-${posterDegrees}.webp`;
   return (
     <div ref={panel} className="cosmos-sky" data-view={degrees}>
@@ -279,6 +275,17 @@ export default function HeroSky({
       </div>
       {ready && (
         <div className="cosmos-sky__instrument">
+          <span className="cosmos-sky__gauge" aria-hidden="true">
+            {/* Isolated orthographic projection of one circular ring, not an extra orbit. */}
+            <svg width="70" height="44" viewBox="0 0 70 44" fill="none" stroke="currentColor">
+              <path d="M5 22H65" strokeDasharray="2 3" opacity=".7"/>
+              <ellipse cx="35" cy="22" rx="29" ry={29 * flattening} />
+              <path strokeWidth="2" d={`M35 22v${-29 * flattening}M35 22v${29 * flattening}`}/>
+            </svg>
+            <span>{en ? 'Projected ring' : 'Anel em projeção'}<strong>
+              {en ? 'Height' : 'Altura'} ≈ {projected}% {en ? 'of the width' : 'da largura'}
+            </strong></span>
+          </span>
           <div className="jr-sat">
             <strong>{en ? 'Saturn' : 'Saturno'}</strong>
             <span>{en ? 'Interactive model' : 'Modelo interativo'}</span>
@@ -311,7 +318,9 @@ export default function HeroSky({
             id={id}
             type="range"
             aria-valuetext={
-              en ? `${degrees} degrees from the ring plane` : `${degrees} graus em relação ao plano dos anéis`
+              en
+                ? `${degrees} degrees from the ring plane, projected height about ${projected}% of width`
+                : `${degrees} graus em relação ao plano dos anéis, altura projetada de cerca de ${projected}% da largura`
             }
             min="12"
             max="44"

@@ -3,7 +3,7 @@ import { directory, thread } from '../journey/thread.ts';
 import { firstLook } from '../lib/firstLook.ts';
 import { isDiscreteLessonGraph, type Lesson } from '../lib/school.ts';
 import type { LessonVisualSlug } from '../lib/lessonVisual';
-import type { Cut } from './cut';
+import { diagramKind, type Cut } from './cut.ts';
 const prologues = [
   'Aproxime-se da janela. Você sente o chão parado. O que veria alguém que pudesse observar sua casa do espaço?',
   'De longe, até um planeta gigante parece um ponto. Vamos aproximar dois mundos e usar a Terra como régua.',
@@ -59,10 +59,10 @@ export function filmScript(lessons: Lesson[]) {
       Object.assign(cut, {
         lead: g.imagine,
         outcome: g.why,
-        kind: 'Modelo didático',
+        kind: diagramKind,
         options: [g.answer, g.other],
       });
-      cut.series = { labels: [g.x, g.y], points, from, to, discrete: isDiscreteLessonGraph(d.key) };
+      cut.series = { caption: lesson.graph.caption, labels: [g.x, g.y], points, from, to, discrete: isDiscreteLessonGraph(d.key) };
     }
     if ((d.number * 17) % 11 < 5) {
       cut.answer = 1;

@@ -4,11 +4,13 @@ import { compact, isDiscreteLessonGraph, type Lesson } from '../lib/school';
 import { Friction } from './Friction';
 import { StarClocks } from '../journey/StarClocks';
 import { Plot } from './Plot';
+import { modelCurve } from '../film/series';
 
 // Comparing two existing samples never changes the curriculum or assessment.
 export function GuidedGraph({ lesson, guide: g }: { lesson: Lesson; guide: FirstLook }) {
   const { graph, slug } = lesson;
   const { points } = graph;
+  const discrete = isDiscreteLessonGraph(slug);
   const from = points.findIndex(([x]) => x === g.start);
   const to = points.findIndex(([x]) => x === g.end);
   const [point, read] = useState(from);
@@ -73,7 +75,8 @@ export function GuidedGraph({ lesson, guide: g }: { lesson: Lesson; guide: First
         points={points}
         xLabel={g.x}
         yLabel={g.y}
-        discrete={isDiscreteLessonGraph(slug)}
+        trace={modelCurve(slug, points, discrete)}
+        discrete={discrete}
         reader={{ point, from, read }}
       />
       {slug === 'quando-o-atrito-cede' && (

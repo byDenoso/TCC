@@ -182,7 +182,7 @@ try {
         document
           .querySelector('#aula-' + id + ' details input')
           ?.getAttribute('aria-valuetext')
-          ?.includes(id === 1 ? 'Gota' : '· 0'),
+          ?.includes(id === 1 ? 'Gota' : 'Tempo (s): 0 · Posição no chão (m): 0'),
       c.n,
     );
     const value = await slider.getAttribute('aria-valuetext');
@@ -192,6 +192,7 @@ try {
         document.querySelector('#aula-' + id + ' details input').getAttribute('aria-valuetext') !== v,
       [c.n, value],
     );
+    if (c.n === 2) assert.match(await slider.getAttribute('aria-valuetext'), /Tempo \(s\): 3 · Posição no chão \(m\): 6$/);
     assert.ok((await root.locator('a').getAttribute('href')).startsWith('https://'));
     await root.locator('summary').click();
   }
