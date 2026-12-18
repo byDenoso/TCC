@@ -298,6 +298,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
             que desvia sua luz. Volte a Órion. O que você vê desta vez?
           </p>
           <a href="#guia-main">Voltar ao céu ↑</a> <a href="/guia/">Guia interativo →</a>{' '}
+          <a href="/programa/">Escola<span aria-hidden="true"> →</span></a>{' '}
           <a href="/fontes/">Fontes e créditos →</a>
           <small>
             Órion · NASA, ESA, CSA, M. McCaughrean e S. Pearson · Webb/NIRCam · CC BY-SA 3.0 IGO · recortes e
