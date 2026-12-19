@@ -1,7 +1,7 @@
 import { Gestos, options, tone } from './Gestos';
 import { Still } from './Quadro';
 import { NextStep, specials, light } from './Imersao';
-import { keep, position, recordStep } from './memoria';
+import { keep, position, read, recordStep } from './memoria';
 import { predictions } from './Pistas';
 import { Address } from './Descoberta';
 import { mode } from './modos';
@@ -686,6 +686,10 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
     return () => window.removeEventListener('keydown', escape);
   }, [full]);
   const [ray, showRay] = useState(false);
+  // Restaure antes da primeira rolagem. Um clique tardio inverteria o toque do aluno.
+  useEffect(() => {
+    if (n === 50) showRay(read<number>(position(50), 0) === 1);
+  }, [n]);
   useEffect(() => {
     if (n === 50) ref.current?.dispatchEvent(new Event('trace'));
   }, [n, ray]);

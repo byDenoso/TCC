@@ -82,6 +82,7 @@ try {
     await panel.locator('canvas[data-drawn="100"]').waitFor({ state: 'attached', timeout: 5000 });
     if (n % 30 === 0) console.log(width, n, problems.slice(-3));
   }
+  assert.equal(await p.locator('#aula-50 .mission').getAttribute('aria-pressed'), 'true');
   if (posters) assert.equal(count, 112);
   console.log(width, 118, 'aulas', count, 'pôsteres', problems.slice(0, 10));
   assert.deepEqual(problems, []);

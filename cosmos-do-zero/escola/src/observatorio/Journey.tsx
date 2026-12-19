@@ -210,7 +210,6 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
         bar.value = String(value);
         bar.dispatchEvent(new Event('input'));
       }
-      if (n === 50 && value === 1) article.querySelector<HTMLButtonElement>('.mission')?.click();
     }
     function jump() {
       const h = location.hash.slice(1);
