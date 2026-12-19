@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { mysteries, mysteryKey } from './misterios';
-import { read } from './memoria';
+import { mysteries, mysteryKey, pauseKey, routeFor, storyRoute, type Checkpoint } from './misterios';
+import { read, keep } from './memoria';
 import { Still } from './Quadro';
 
 // Estrelas em perspectiva. A posição ao longo da profundidade independe da taxa de quadros.
@@ -86,7 +86,30 @@ export function Voo({ burst = false }: { burst?: boolean }) {
 }
 
 export function Mysteries() {
-  const [i, pick] = useState(0);
+  const [i, select] = useState(0);
+  const [resume, restore] = useState<Checkpoint | null>(null);
+  function pick(index: number) {
+    select(index);
+    keep('cosmos:poster', index);
+    history.replaceState(history.state, '', routeFor(index));
+  }
+  useEffect(() => {
+    const sync = () => {
+      const r = storyRoute(location.hash);
+      const index = r?.i ?? read('cosmos:poster', 0);
+      if (Number.isInteger(index) && mysteries[index]) select(index);
+      if (r && r.scene < 0) document.getElementById('misterios')?.scrollIntoView({ behavior: 'instant' });
+    };
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+  useEffect(() => {
+    const sync = () => restore(read<Checkpoint | null>(pauseKey(i), null));
+    sync();
+    window.addEventListener('cosmos:pista', sync);
+    return () => window.removeEventListener('cosmos:pista', sync);
+  }, [i]);
   const [done, seen] = useState<number[]>([]);
   const ref = useRef<HTMLElement>(null);
   const [near, show] = useState(false);
@@ -111,7 +134,11 @@ export function Mysteries() {
     };
   }, []);
   const item = mysteries[i];
-  const step = (direction: number) => pick((v) => (v + direction + mysteries.length) % mysteries.length);
+  const pending =
+    resume && !resume.solved && Number.isInteger(resume.scene) && item.steps[resume.scene] != null
+      ? resume.scene
+      : -1;
+  const step = (direction: number) => pick((i + direction + mysteries.length) % mysteries.length);
   return (
     <section className="mysteries" ref={ref} id="misterios" tabIndex={-1} aria-labelledby="mystery-title">
       <div
@@ -147,10 +174,25 @@ export function Mysteries() {
           <h2 id="mystery-title">{item.title}</h2>
           <p>{item.hook}</p>
         </div>
-        <button type="button" className="enter-story" data-screen={item.steps[0]} data-mystery={i}>
+        <button
+          type="button"
+          className="enter-story"
+          data-screen={item.steps[Math.max(0, pending)]}
+          data-continue={pending >= 0}
+          data-mystery={i}
+        >
           <i className="play-shape" aria-hidden />
-          {done.includes(i) ? 'Rever o mistério' : 'Investigar em três cenas'}
+          {pending >= 0
+            ? 'Continuar na cena ' + (pending + 1) + ' de 3'
+            : done.includes(i)
+              ? 'Rever o mistério'
+              : 'Investigar em três cenas'}
         </button>
+        {pending >= 0 && (
+          <button className="rewind-story" data-screen={item.steps[0]} data-mystery={i}>
+            Voltar ao começo
+          </button>
+        )}
         <div className="story-list" aria-label="Escolher mistério">
           {mysteries.map((m, j) => (
             <button

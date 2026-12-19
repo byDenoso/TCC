@@ -2,7 +2,7 @@ const fs = require('node:fs'),
   es = require('esbuild');
 const read = (p) => fs.readFileSync(p, 'utf8'),
   b64 = (p) => fs.readFileSync(p).toString('base64');
-const list = ['observatorio', 'luz', 'caranguejo', 'leda']
+const list = ['observatorio', 'luz', 'caranguejo', 'leda', 'pistas']
   .flatMap((d) => fs.readdirSync('public/' + d).map((x) => '/' + d + '/' + x))
   .concat([
     '/viagem/buraco-negro-1200.webp',
@@ -17,7 +17,37 @@ const list = ['observatorio', 'luz', 'caranguejo', 'leda']
     '/museu/fotografias/planck-cmb-mapa.webp',
     '/atlas/m31.webp',
   ]);
-const media = Object.fromEntries(list.map((p) => [p, b64('public' + p)]));
+// Os arquivos ficam fora do código compilado. Quando uma mídia entra em uso,
+// a URL local toma o lugar da cópia em base64.
+const media = list
+  .map(
+    (p, i) =>
+      '<script type="application/octet-stream" id="cosmos-file-' + i + '">' + b64('public' + p) + '</script>',
+  )
+  .join('');
+function setupMedia(paths) {
+  const files = new Map(paths.map((p, i) => [p, 'cosmos-file-' + i]));
+  const urls = new Map();
+  globalThis.cosmosMedia = function (path) {
+    if (urls.has(path)) return urls.get(path);
+    const block = document.getElementById(files.get(path));
+    if (!block) throw Error(path);
+    const bytes = Uint8Array.fromBase64
+      ? Uint8Array.fromBase64(block.textContent)
+      : Uint8Array.from(atob(block.textContent), (c) => c.charCodeAt(0));
+    const type = {
+      mp3: 'audio/mpeg',
+      jpg: 'image/jpeg',
+      mp4: 'video/mp4',
+      glb: 'model/gltf-binary',
+      webp: 'image/webp',
+    }[path.split('.').pop()];
+    const url = URL.createObjectURL(new Blob([bytes], { type }));
+    urls.set(path, url);
+    block.remove();
+    return url;
+  };
+}
 const app = JSON.parse(read('.next/server/pages/index.json')).pageProps;
 const css =
   '*,*::before,*::after{box-sizing:border-box}body{margin:0} @font-face{font-family:"Inter Variable";font-weight:100 900;src:url(data:font/woff2;base64,' +
@@ -44,6 +74,6 @@ es.build({
 }).then((r) =>
   fs.writeFileSync(
     process.argv[2] || 'Cosmos-Interativo.html',
-    `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmos do Zero · NEXO</title><style>${css}</style><div id="app"></div><script>history.scrollRestoration='manual';const media=${JSON.stringify(media)},urls={};globalThis.cosmosMedia=function(p){if(!media[p])throw Error(p);return urls[p] ||= URL.createObjectURL(new Blob([Uint8Array.from(atob(media[p]),c=>c.charCodeAt(0))],{type:p.endsWith('mp3')?'audio/mpeg':p.endsWith('jpg')?'image/jpeg':p.endsWith('mp4')?'video/mp4':p.endsWith('glb')?'model/gltf-binary':'image/webp'}))};window.course=${JSON.stringify(app)};document.addEventListener('click',function(e){const link=e.target.closest('a[href^="/"]');if(link){link.target='_blank';link.rel='noopener';link.href='https://cosmos.denerpereira.com.br'+link.getAttribute('href')}},true);${r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')}</script></html>`,
+    `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmos do Zero · NEXO</title><style>${css}</style><div id="app"></div>${media}<script>history.scrollRestoration='manual';(${setupMedia.toString()})(${JSON.stringify(list)});window.course=${JSON.stringify(app)};document.addEventListener('click',function(e){const link=e.target.closest('a[href^="/"]');if(link){link.target='_blank';link.rel='noopener';link.href='https://cosmos.denerpereira.com.br'+link.getAttribute('href')}},true);${r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')}</script></html>`,
   ),
 );

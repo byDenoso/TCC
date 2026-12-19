@@ -7,9 +7,13 @@ export function photo(name) {
   if (!maps.has(name)) {
     const img = new Image();
     img.src = asset((name.startsWith('/') ? name : '/luz/' + name) + '.webp');
+    if (maps.size >= 12) maps.delete(maps.keys().next().value);
     maps.set(name, img);
   }
-  return maps.get(name);
+  const image = maps.get(name);
+  maps.delete(name);
+  maps.set(name, image);
+  return image;
 }
 function texture(name) {
   if (surfaces.has(name)) return surfaces.get(name);
@@ -21,6 +25,8 @@ function texture(name) {
   const ctx = cv.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(img, 0, 0, 1440, 720);
   const pix = ctx.getImageData(0, 0, 1440, 720).data;
+  cv.width = 0;
+  if (surfaces.size >= 5) surfaces.delete(surfaces.keys().next().value);
   surfaces.set(name, pix);
   return pix;
 }
@@ -59,7 +65,9 @@ export function globe(c, name, x, y, r, turn, phase) {
     earth = name === 'terra',
     cloud = earth && texture('nuvens');
   if (!img || (earth && !cloud)) return false;
-  const size = r > 192 ? 540 : r > 92 ? 294 : r > 41 ? 160 : 88;
+  const compact = c.canvas.width < 700;
+  const size =
+    r > 192 ? (compact ? 344 : 540) : r > 92 ? (compact ? 210 : 294) : r > 41 ? (compact ? 112 : 160) : 88;
   const model = sphere(size);
   const key = name + ':' + Math.round(turn * 1440) + ':' + phase;
   if (model.key === key) {

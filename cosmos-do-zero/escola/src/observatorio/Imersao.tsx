@@ -175,20 +175,37 @@ export function Dock() {
   );
 }
 const routes: Record<number, [string, string]> = {
-  75: ['#aula-117', 'Atalho para encontrar um planeta'],
+  75: ['#aula-117', 'Atalho · encontrar um planeta na aula 117'],
   117: ['#tess', 'Ver dados do telescópio caçador de planetas (TESS)'],
   118: ['#diario', 'Abra seu diário de descobertas'],
+};
+const passage: Record<number, string> = {
+  6: 'Você mediu uma torre sem subir nela. Agora a régua é a Terra, e o alvo é Júpiter.',
+  11: 'Uma mensagem leva tempo para chegar. Ela também carrega pistas sobre quem a enviou.',
+  25: 'Um ímã mudou a direção do feixe. Quem dobra o caminho de uma estação espacial?',
+  39: 'A gravidade junta matéria. Como uma estrela aguenta o próprio peso?',
+  40: 'O Sol se sustenta porque a pressão e a gravidade se equilibram. Experimente duas forças aqui no chão.',
+  52: 'Perto de um buraco negro, testamos uma órbita. E se seguirmos o Sol pela galáxia inteira?',
+  61: 'Você viu a teia de galáxias pronta. Agora vamos voltar no tempo para ver quando cada peça apareceu.',
+  78: 'O gás revelou sua energia ao mover um peso. O que o movimento das estrelas revela sobre o que não vemos?',
+  88: 'Para distinguir duas histórias do Universo, precisamos medir luz que viajou por bilhões de anos.',
+  105: 'Você viu como dois erros podem se anular. O que fazer quando duas boas medidas ainda discordam?',
 };
 export function NextStep({ n, next }: { n: number; next?: string }) {
   const [href, text] = routes[n] || ['#aula-' + (n + 1), 'Próxima descoberta'];
   return (
     <>
+      {passage[n] && <p className="chapter-bridge">{passage[n]}</p>}
       {n === 75 && (
         <a className="in-order" href="#aula-76">
           Continuar para a aula 76 →
         </a>
       )}
-      <a href={href} className={'next-discovery' + (next && !routes[n] ? ' next-topic' : '')}>
+      <a
+        href={href}
+        onClick={n === 75 ? () => keep('cosmos:desvio', true) : undefined}
+        className={'next-discovery' + (next && !routes[n] ? ' next-topic' : '')}
+      >
         {next && !routes[n] ? (
           <span>
             <small>Próxima aula</small>

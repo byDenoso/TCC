@@ -116,6 +116,76 @@ export function score(n: number, fields: string[], q: string[]) {
 // Quem chega com uma pergunta pode começar pela resposta, mesmo quando a aula cobre só uma parte dela.
 const bridges: [RegExp, number, string][] = [
   [
+    /\b(et|ets|alienigenas?|extraterrestres?)\b|vida (?:em|fora)|planeta tem vida/,
+    117,
+    'Ainda procuramos sinais de vida. Encontrar um planeta é só o começo.',
+  ],
+  [
+    /planetas?.*(redond|esferic)/,
+    1,
+    'A gravidade puxa a matéria para o centro. Em mundos grandes, ela tende a arredondar a superfície.',
+  ],
+  [
+    /dois sois|duas estrelas.*planeta/,
+    117,
+    'Um planeta pode orbitar um par de estrelas. Veja como sua passagem muda a luz que recebemos.',
+  ],
+  [
+    /\bmare(s)?\b|\bmar\b.*(sobe|desce|cheio|recua)/,
+    33,
+    'A Lua puxa partes da Terra com forças diferentes. O Sol também participa das marés.',
+  ],
+  [
+    /(cair|caio|entrar).*buraco negro/,
+    50,
+    'Depois de atravessar o horizonte, nem a luz consegue voltar. Antes disso, veja o que ocorre ao redor.',
+  ],
+  [
+    /gps|rua errada|errou a rua/,
+    51,
+    'O celular usa o tempo de viagem do sinal para estimar distâncias. Um relógio errado desloca você no mapa.',
+  ],
+  [
+    /casa.*lua|distancia.*lua|longe.*lua/,
+    10,
+    'A luz leva pouco mais de um segundo até a Lua. A volta do sinal permite medir essa distância.',
+  ],
+  [
+    /a luz tem peso|a luz pesa/,
+    36,
+    'Uma caixa fechada com luz presa tem um pouco mais de massa que a mesma caixa vazia.',
+  ],
+  [
+    /universo.*(cresce|expande).*onde|onde.*universo.*(cresce|expande)/,
+    65,
+    'As distâncias entre galáxias distantes crescem. Para entender isso, mude seu ponto de observação.',
+  ],
+  [
+    /tamanho do universo|limite do universo/,
+    116,
+    'Há um limite para o que a luz já teve tempo de nos mostrar. O Universo pode ir além dele.',
+  ],
+  [
+    /ver o passado|olhar.*passado/,
+    116,
+    'Uma imagem mostra a fonte quando a luz saiu de lá. Até a nossa Lua aparece um pouco no passado.',
+  ],
+  [
+    /sol e uma estrela/,
+    40,
+    'Sim. O Sol é a estrela da nossa vizinhança. Veja o que mantém o seu núcleo aceso.',
+  ],
+  [
+    /criou a lua|lua.*(formou|nasceu)/,
+    5,
+    'Uma hipótese é que a Lua se formou de material lançado por um grande impacto na Terra jovem. Veja como ela recebe luz hoje.',
+  ],
+  [
+    /buraco negro mais perto/,
+    50,
+    'Quase todos são invisíveis de forma direta. Estudamos o movimento das estrelas próximas e o caminho da luz.',
+  ],
+  [
     /lua.*luz propria|luz propria.*lua|lua.*brilha/,
     5,
     'A Lua reflete luz do Sol. Gire a Lua e procure a parte iluminada que você consegue ver.',

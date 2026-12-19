@@ -1,4 +1,14 @@
-import { mysteries, mysteryKey } from './misterios';
+import { EvidenceScene, Echo, tasks } from './Prova';
+import {
+  mysteries,
+  mysteryKey,
+  routeFor,
+  storyRoute,
+  pauseKey,
+  recordKey,
+  type Findings,
+  type Checkpoint,
+} from './misterios';
 import { Voo, Signature } from './Voo';
 import { pauses, caption } from './direcao';
 import { positionAt, secondsAt } from './leda';
@@ -69,11 +79,32 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
   const story = mysteries[mystery];
   const index = story?.steps.indexOf(n) ?? -1;
   const lastStep = !!story && index === story.steps.length - 1;
-  const solved = !!story && lastStep && answer === story.correct;
-  const storyLine = story && (solved ? story.end : answer >= 0 ? story.hint : story.clues[index]);
+  const [quiet, restoreQuiet] = useState(false);
+  const [proof, setProof] = useState(-1);
+  const [first, setFirst] = useState('');
+  const trial = !!story && finished && lastStep && answer === story.correct;
+  const solved = trial && proof === tasks[mystery].target;
+  const phase = index < 2 ? index : solved ? 5 : trial ? 4 : answer >= 0 ? 3 : 2;
+  const [linkCopied, copy] = useState(false);
+  const task = tasks[mystery];
+  const storyLine = story && (solved ? story.end : trial ? task.ask : story.clues[index]);
   function answerStory(i: number) {
+    restoreQuiet(false);
+    if (!first) setFirst(story.options[i]);
     respond(i);
-    if (i !== story.correct) return;
+  }
+  function test(i: number) {
+    if (solved) return;
+    restoreQuiet(false);
+    setProof(i);
+    if (i !== task.target) return;
+    const findings = read<Findings>(recordKey, {});
+    if (!findings[mystery])
+      keep(recordKey, {
+        ...findings,
+        [mystery]: { first: first || story.options[answer], proof: task.note },
+      });
+    if (mystery === 2) keep('cosmos:tess-amostra', 1);
     const saved = read<number[]>(mysteryKey, []);
     if (!saved.includes(mystery)) keep(mysteryKey, [...saved, mystery]);
     dispatchEvent(new Event('cosmos:enigma'));
@@ -95,7 +126,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
   }
   const track = recordingId(n, mode);
   const originalCues: number[] | undefined = (tracks as Record<string, number[]>)[track];
-  const brief = concise.has(n);
+  const brief = concise.has(n) || (!!story && [111, 116, 67].includes(n));
   const cues = brief ? originalCues?.slice(0, 2) : originalCues;
   const voiced = voice && !!cues;
   type Lens = NonNullable<Awaited<ReturnType<typeof import('./Horizon').makeLens>>>;
@@ -158,15 +189,19 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     finish(false);
     holdHere(false);
   };
-  function play(k: number, restore = false) {
-    respond(-1);
+  function play(k: number, restore = false, savedStory?: Checkpoint) {
+    restoreQuiet(!!savedStory?.finished);
+    respond(savedStory?.answer ?? -1);
+    setFirst(savedStory?.first || '');
+    setProof(savedStory?.proof ?? -1);
+    copy(false);
     rate(chosenSpeed.current ?? (quickVoice.has(k) ? (k === 10 ? 0.8 : 0.9) : 1));
     const saved = restore
       ? read<[number, boolean, boolean]>('cosmos:corte:' + k, [0, k === 47, false])
       : ([0, k === 47, false] as const);
-    const start = saved[0] > 0 && saved[0] < 0.99 ? saved[0] : 0;
+    const start = savedStory?.pos ?? (saved[0] > 0 && saved[0] < 0.99 ? saved[0] : 0);
     const cue = pauses[k]?.[0];
-    const gate = cue != null && !!(saved[2] || (cue === 0 && !start));
+    const gate = savedStory?.ask ?? (cue != null && !!(saved[2] || (cue === 0 && !start)));
     asked.current = cue == null || start >= cue;
     change(saved[1]);
     question(gate);
@@ -174,7 +209,8 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     mark(0.5);
     setTime(start);
     go(k);
-    pause(gate || reduce());
+    finish(!!savedStory?.finished);
+    pause(gate || reduce() || !!savedStory);
     say('');
     if (k >= 0 && k < 120) mark(read('cosmos:palpite-transito', 0.5));
     if (k > 0 && k <= 118) {
@@ -182,7 +218,23 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       dispatchEvent(new CustomEvent('cosmos:filme', { detail: k }));
     }
   }
+  function storeStory() {
+    if (!story || index < 0) return;
+    keep(pauseKey(mystery), { scene: index, pos: pos.current, ask, finished, answer, first, proof, solved });
+    dispatchEvent(new Event('cosmos:pista'));
+  }
   function close(hash?: string) {
+    if (story) {
+      storeStory();
+      keep('cosmos:experiencia', hash === story.lab ? mystery : -1);
+      if (!hash || hash === 'misterios') {
+        history.replaceState(history.state, '', routeFor(mystery));
+        hash = undefined;
+        requestAnimationFrame(() =>
+          document.getElementById('misterios')?.scrollIntoView({ behavior: 'instant' }),
+        );
+      }
+    }
     if (!story && n >= 0) keep('cosmos:corte:' + n, [pos.current, mode, ask]);
     pending.current++;
     dialog.current?.close();
@@ -194,12 +246,42 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       });
   }
   useEffect(() => {
+    function enter(i: number, scene: number, restore: boolean) {
+      const saved = restore ? read<Checkpoint | null>(pauseKey(i), null) : null;
+      const resume = saved?.scene === scene ? saved : undefined;
+      keep('cosmos:poster', i);
+      chooseMystery(i);
+      city(read('cosmos:cidade', ''));
+      pin(undefined);
+      speak(read('cosmos:leda', true));
+      if (!dialog.current!.open) dialog.current!.showModal();
+      play(mysteries[i].steps[scene], false, resume);
+      if (restore) pause(true);
+    }
+    const navigate = () => {
+      const route = storyRoute(location.hash);
+      if (route && route.scene >= 0) enter(route.i, route.scene, true);
+      else if (dialog.current?.open) {
+        dialog.current.close();
+        go(-2);
+      }
+    };
+    navigate();
+    window.addEventListener('hashchange', navigate);
     const open = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest<HTMLElement>('[data-screen]');
       if (!target) return;
       const id = target.dataset.screen!;
       const route = target.dataset.mystery;
-      chooseMystery(route == null ? -1 : Number(route));
+      if (route != null) {
+        const i = Number(route),
+          scene = mysteries[i].steps.indexOf(+id);
+        document.querySelector<HTMLButtonElement>('.ex header .sound[aria-pressed="true"]')?.click();
+        history.pushState(history.state, '', routeFor(i, scene));
+        enter(i, scene, target.dataset.continue === 'true');
+        return;
+      }
+      chooseMystery(-1);
       if (!dialog.current!.open) {
         document.querySelector<HTMLButtonElement>('.ex header .sound[aria-pressed="true"]')?.click();
         city(read('cosmos:cidade', ''));
@@ -207,7 +289,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
         dialog.current!.showModal();
       }
       if (target.dataset.narrated != null) preference(target.dataset.narrated === 'true');
-      else speak(read('cosmos:leda', route != null));
+      else speak(read('cosmos:leda', route != null || id === '119'));
       play(id === 'origem' ? -1 : +id, route == null);
     };
     const hide = () => {
@@ -216,23 +298,30 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     document.addEventListener('click', open);
     document.addEventListener('visibilitychange', hide);
     return () => {
+      window.removeEventListener('hashchange', navigate);
       document.removeEventListener('click', open);
       document.removeEventListener('visibilitychange', hide);
     };
   }, []);
   useEffect(() => {
     if (n < 0) return;
-    const save = () => !story && keep('cosmos:corte:' + n, [pos.current, mode, ask]);
+    if (story) {
+      history.replaceState(history.state, '', routeFor(mystery, index));
+      storeStory();
+    }
+    const save = () => (story ? storeStory() : keep('cosmos:corte:' + n, [pos.current, mode, ask]));
+    const interval = story && !paused ? window.setInterval(storeStory, 1250) : 0;
     const page = () => {
       if (document.hidden) save();
     };
     window.addEventListener('pagehide', save);
     document.addEventListener('visibilitychange', page);
     return () => {
+      clearInterval(interval);
       window.removeEventListener('pagehide', save);
       document.removeEventListener('visibilitychange', page);
     };
-  }, [n, mode, ask, story]);
+  }, [n, mode, ask, story, answer, proof, finished, paused, paused ? progress : null]);
   useEffect(() => {
     hideTools(false);
     if (n < 0 || paused || ask || reduce()) return;
@@ -296,33 +385,45 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       ('connection' in navigator && (navigator.connection as { saveData?: boolean })?.saveData)
     )
       return;
-    const view = document.createElement('canvas');
-    if (!view.getContext('webgl2', { failIfMajorPerformanceCaveat: true, powerPreference: 'low-power' }))
-      return;
     const controller = new AbortController();
     const { signal } = controller;
-    void import('./Horizon')
-      .then(async ({ makeLens }) => {
-        if (signal.aborted) return;
-        const lens = await makeLens(view, signal);
-        if (!lens) return;
-        if (signal.aborted) {
-          lens.dispose();
-          return;
-        }
-        horizonRef.current = { lens, view, slow: 0 };
-      })
-      .catch(() => {
-        /* A cena pré-renderizada preserva o arco sem WebGL. */
-      });
+    // Entregue primeiro a imagem do disco. A inicialização da GPU não bloqueia a abertura.
+    let raf = 0;
+    const limit = performance.now() + 6000;
+    const prepare = () => {
+      if (signal.aborted || performance.now() > limit) return;
+      if (canvas.current?.dataset.frame !== '50') {
+        raf = requestAnimationFrame(prepare);
+        return;
+      }
+      const view = document.createElement('canvas');
+      if (!view.getContext('webgl2', { failIfMajorPerformanceCaveat: true, powerPreference: 'low-power' }))
+        return;
+      void import('./Horizon')
+        .then(async ({ makeLens }) => {
+          if (signal.aborted) return;
+          const lens = await makeLens(view, signal);
+          if (!lens) return;
+          if (signal.aborted) {
+            lens.dispose();
+            return;
+          }
+          horizonRef.current = { lens, view, slow: 0 };
+        })
+        .catch(() => {
+          /* O disco pré-renderizado continua animado. */
+        });
+    };
+    raf = requestAnimationFrame(prepare);
     return () => {
       controller.abort();
+      cancelAnimationFrame(raf);
       horizonRef.current?.lens.dispose();
       horizonRef.current = null;
     };
   }, [n]);
   useEffect(() => {
-    if (n < 0) return;
+    if (n < 0 || trial) return;
     let frame = 0,
       alive = true,
       last = 0,
@@ -333,15 +434,22 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     let previousCaption = '',
       lastUI = -Infinity;
     const point = coords || cityPoint(town);
-    // A tela mantém coordenadas de 960 × 540. Em celulares resolvemos os quadros caros
-    // numa superfície menor e voltamos à resolução original ao pausar.
-    const economical = !paused && innerWidth <= 520 && [2, 26, 50, 79].includes(n);
-    const buffer = economical ? document.createElement('canvas') : target;
-    if (economical) {
-      buffer.width = 672;
-      buffer.height = 378;
-      buffer.dataset.movie = 'yes';
-    }
+    // O projetor trabalha em coordenadas lógicas. Renderize na resolução de exibição
+    // sem fazer uma segunda cópia de cada quadro e recupere os detalhes em pausa.
+    const mobile = !paused && innerWidth <= 520 && n !== 119;
+    let budget = mobile ? Math.min(704, Math.ceil((innerWidth * 1.6) / 16) * 16) : 960;
+    let deadline = 0,
+      late = 0;
+    const buffer = target;
+    if (n === 111 && story) target.dataset.blind = 'yes';
+    else delete target.dataset.blind;
+    const resize = () => {
+      if (target.width !== budget) {
+        target.width = budget;
+        target.height = (budget * 9) / 16;
+      }
+    };
+    resize();
     const quiet = reduce();
     target.removeAttribute('data-frame');
     const load = async () => {
@@ -349,9 +457,19 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       if (!alive) return;
       const tick = (now: number) => {
         if (!alive) return;
-        if (last && now - last < 1000 / 31) {
+        if (last && now < deadline - 1.1) {
           frame = requestAnimationFrame(tick);
           return;
+        }
+        deadline = deadline && now - deadline < 32 ? deadline + 1000 / 30 : now + 1000 / 30;
+        if (mobile && last && budget > 464) {
+          late = now - last > 48 ? late + 1 : Math.max(0, late - 0.25);
+          if (late >= 3) {
+            budget = Math.max(464, budget - 80);
+            resize();
+            late = 0;
+            drawn = -1;
+          }
         }
         const delta = last ? Math.min(125, now - last) : 0;
         last = now;
@@ -379,7 +497,9 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
           if (n === 50 && hole && !hole.view.getContext('webgl2')?.isContextLost()) {
             const started = performance.now();
             hole.lens.draw(20 - 7 * q, 0.07 + 0.23 * Math.sin(q * Math.PI), q * 12);
-            target.getContext('2d')!.drawImage(hole.view, 0, 0, target.width, target.height);
+            const ctx = target.getContext('2d')!;
+            ctx.resetTransform();
+            ctx.drawImage(hole.view, 0, 0, target.width, target.height);
             // Preserve o ritmo da narração se a GPU não sustentar a simulação.
             hole.slow = performance.now() - started > 65 ? hole.slow + 1 : 0;
             if (hole.slow >= 3) {
@@ -394,8 +514,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
             say('A imagem não carregou. Você pode voltar à aula e tentar novamente.');
             pause(true);
             return;
-          } else if (economical)
-            target.getContext('2d')!.drawImage(buffer, 0, 0, target.width, target.height);
+          }
           drawn = q;
           if (target.dataset.frame !== String(n)) target.dataset.frame = String(n);
           if (titleRef.current && q < 0.13)
@@ -430,7 +549,21 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       alive = false;
       cancelAnimationFrame(frame);
     };
-  }, [n, paused, mode, speed, duration, coords, voiced, originalCues, ask, guess, paused ? progress : null]);
+  }, [
+    n,
+    paused,
+    mode,
+    speed,
+    duration,
+    coords,
+    voiced,
+    originalCues,
+    ask,
+    guess,
+    trial,
+    story,
+    paused ? progress : null,
+  ]);
   useEffect(() => {
     if (paused) seek(pos.current);
   }, [paused]);
@@ -505,6 +638,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
             'show' +
             (quietView ? ' watching' : '') +
             (story ? ' mystery-playing' : '') +
+            (trial ? ' in-trial' : '') +
             (finished && lesson ? ' closing-shot' : '')
           }
           onFocusCapture={() => hideTools(false)}
@@ -590,6 +724,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                     aria-label={subs[idx]}
                     role="img"
                   />
+                  {trial && <EvidenceScene id={mystery} choice={proof} choose={test} town={town} />}
                   {story && !finished && <Voo key={n} burst />}
                   {lesson && progress < 0.13 && !pauses[n]?.length && !paused && (
                     <div key={n} ref={titleRef} className="cinema-title">
@@ -608,19 +743,41 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                       <span>Cena {index + 1} de 3</span>
                     </div>
                   ))}
-                <small>
-                  {n === 68
-                    ? '← Do passado até hoje · Rebobinar →'
-                    : n === 117
-                      ? 'O telescópio TESS mede o brilho de estrelas.'
-                      : n === 79
-                        ? 'Movimento observado em azul · halo ilustrativo'
-                        : n === 22
-                          ? 'Caranguejo · VLA, Spitzer, Hubble, XMM-Newton e Chandra'
-                          : n === 0 || end
-                            ? 'Ilustração · distâncias fora de escala'
-                            : 'Modelo ilustrativo · deslize para controlar'}
-                </small>
+                {story && !finished ? (
+                  <button
+                    className="share-scene"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(
+                          location.protocol === 'file:'
+                            ? 'https://cosmos.denerpereira.com.br/' + location.hash
+                            : location.href,
+                        );
+                        copy(true);
+                      } catch {
+                        say('Compartilhe o endereço desta página para abrir a mesma cena.');
+                      }
+                    }}
+                  >
+                    {linkCopied ? 'Link copiado ✓' : 'Copiar link da cena'}
+                  </button>
+                ) : (
+                  <small>
+                    {trial
+                      ? 'Experiência guiada'
+                      : n === 68
+                        ? '← Do passado até hoje · Rebobinar →'
+                        : n === 117
+                          ? 'O telescópio TESS mede o brilho de estrelas.'
+                          : n === 79
+                            ? 'Movimento observado em azul · halo ilustrativo'
+                            : n === 22
+                              ? 'Caranguejo · VLA, Spitzer, Hubble, XMM-Newton e Chandra'
+                              : n === 0 || end
+                                ? 'Ilustração · distâncias fora de escala'
+                                : 'Modelo ilustrativo · deslize para controlar'}
+                  </small>
+                )}
               </div>
               <div className="subtitle">
                 <strong>
@@ -628,9 +785,11 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                     ? story
                       ? solved
                         ? 'Mistério resolvido'
-                        : lastStep
-                          ? 'Qual é seu palpite?'
-                          : 'A pista'
+                        : trial
+                          ? task.title
+                          : lastStep
+                            ? 'Qual é seu palpite?'
+                            : 'A pista'
                       : closing[0]
                     : ask
                       ? 'Sua vez'
@@ -643,7 +802,21 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                 <p key={finished ? 'closing' : ask ? 'cue' : line} role={finished ? 'status' : undefined}>
                   {finished && lesson ? (story ? storyLine : closing[1]) : ask ? pauses[n][1] : line}
                 </p>
-                {finished && story && lastStep && !solved && (
+                {story && finished && !solved && (trial ? proof >= 0 : answer >= 0) && (
+                  <div role="status" className="keep-hint">
+                    {trial ? task.hint : story.hint}
+                  </div>
+                )}
+                {trial && !solved && mystery !== 2 && (
+                  <div className="cue-actions choices proof-actions">
+                    {task.labels.map((label, i) => (
+                      <button key={i} aria-pressed={proof === i} onClick={() => test(i)}>
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {finished && story && lastStep && !trial && (
                   <div className="cue-actions choices">
                     {story.options.map((option, i) => (
                       <button key={option} aria-pressed={i === answer} onClick={() => answerStory(i)}>
@@ -671,6 +844,30 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                       </button>
                     ))}
                   </div>
+                )}
+                {finished && story && (
+                  <Echo
+                    key={mystery + '-' + phase}
+                    id={mystery}
+                    phase={phase}
+                    active={voice && !quiet}
+                    speed={speed}
+                  />
+                )}
+                {finished && !story && lesson && (
+                  <button
+                    className="challenge-link"
+                    onClick={() => {
+                      close('aula-' + n);
+                      window.setTimeout(
+                        () =>
+                          document.querySelector<HTMLButtonElement>('#aula-' + n + ' .two-shots')?.click(),
+                        90,
+                      );
+                    }}
+                  >
+                    Testar minha ideia →
+                  </button>
                 )}
                 {end && idx === 6 && <small>NEXO Research Institute</small>}
               </div>
@@ -701,6 +898,8 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                       question(false);
                       if (finished) {
                         respond(-1);
+                        setProof(-1);
+                        setFirst('');
                         setTime(0);
                         const first = pauses[n]?.[0] === 0;
                         asked.current = first;
@@ -789,6 +988,9 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                       <button className="primary" onClick={() => close(story.lab)}>
                         {story.label} →
                       </button>
+                    )}
+                    {finished && lastStep && !solved && (
+                      <button onClick={() => play(story.steps[0])}>Rever pistas</button>
                     )}
                     {!finished && !ask && <button onClick={() => close(backTo)}>Experimentar →</button>}
                     <button onClick={() => close('misterios')}>

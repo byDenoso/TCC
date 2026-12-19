@@ -349,8 +349,11 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     }
     if (!scale) {
       scale = Math.max(
-        720,
-        Math.min(1600, Math.ceil((room(target as HTMLElement) * Math.min(devicePixelRatio, 2)) / 16) * 16),
+        innerWidth <= 520 && !modal.open ? 544 : 720,
+        Math.min(
+          innerWidth <= 520 && !modal.open ? 736 : 1600,
+          Math.ceil((room(target as HTMLElement) * Math.min(devicePixelRatio, 2)) / 16) * 16,
+        ),
       );
       canvas.width = scale;
       canvas.height = (scale * 9) / 16;
@@ -783,7 +786,7 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
       <div className="lens">
         <div className="ex-window">
           <div className="still-mask">
-            <Still n={n} alt={'Ilustração artística · ' + title} />
+            <Still n={n} deferred alt={'Ilustração artística · ' + title} />
           </div>
           {!film && n !== 50 && (
             <button type="button" className="guide-start">
@@ -983,7 +986,7 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
         {cinema && (
           <button type="button" className="two-shots" data-pair={n} aria-haspopup="dialog">
             <i aria-hidden="true" />
-            Comparar cenas
+            Comparar e descobrir
           </button>
         )}
       </figcaption>

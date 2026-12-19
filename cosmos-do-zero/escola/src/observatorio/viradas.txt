@@ -15,7 +15,7 @@ A estrela escondida no ponto|Duas estrelas da mesma temperatura podem emitir qua
 As letras do Sol|As mesmas marcas que o sódio deixa aqui aparecem na luz que veio do Sol.
 O som que apaga o som|Naquele ponto, um som empurra o ar enquanto o outro o puxa. A vibração quase some.
 Uma sombra feita de luz|Nas faixas escuras, a luz dos dois caminhos se cancela.
-Os lugares imóveis|A corda inteira toca uma nota. Alguns pontos dela ficam parados.
+Uma corda entre os dedos|A corda inteira toca uma nota. Alguns pontos dela ficam parados.
 A curva da sirene|A sirene mantém a nota. O movimento muda o intervalo entre as ondas que chegam ao seu ouvido.
 A corrida impossível|Na nave e no solo, a luz no vácuo tem a mesma velocidade. O céu pode mudar de aparência.
 O tempo na bagagem|Na volta, os relógios se encontram. O viajante viveu menos tempo nesse percurso.
@@ -34,7 +34,7 @@ O outro lado da maré|A Lua puxa mais o lado próximo e menos o lado distante. E
 O peso de um desvio|Um fio torcido denuncia a atração gravitacional entre objetos que cabem na sala.
 A rota que parecia torta|A rota no globo parece fazer uma curva quando abrimos o mapa sobre a mesa.
 Uma caixa cheia de luz|A luz presa acrescenta energia à caixa. Até isso aumenta um pouco a massa do conjunto.
-Uma galáxia em vários lugares|A luz da mesma galáxia chega por caminhos diferentes. Bem alinhada, ela desenha um anel.
+O enigma dos arcos|A luz da mesma galáxia chega por caminhos diferentes. Bem alinhada, ela desenha um anel.
 Passos perto do polo|O mapa estica o caminho perto do polo. A mesma distância no papel pode valer menos no chão.
 Um encontro sem virar|Duas pessoas seguiram para o norte sem virar. O encontro delas revela a curva do chão.
 O fogo por dentro|No centro do Sol, núcleos leves se juntam. Parte da energia liberada acaba aquecendo sua pele.
@@ -47,7 +47,7 @@ Uma conta de luz|O núcleo unido tem menos massa que as peças separadas. A dife
 O que sobra do Sol|O Sol vai perder suas camadas externas. No centro restará uma pequena estrela quente, uma anã branca.
 A estrela que gasta demais|A estrela mais massiva começa com mais combustível e o consome tão depressa que termina primeiro.
 O tamanho de uma anã|Entre anãs brancas parecidas, a mais pesada pode caber num espaço menor.
-A luz do lado de trás|Parte do arco sobre a sombra veio de trás do buraco negro. A gravidade curvou o caminho da luz.
+A faixa sobre a sombra|Parte do arco sobre a sombra veio de trás do buraco negro. A gravidade curvou o caminho da luz.
 O endereço errado|O GPS mede tempo para calcular distância. Um pequeno erro no relógio pode trocar sua rua.
 A última volta segura|Perto demais do buraco negro, um desvio minúsculo já pode desfazer a órbita circular.
 Nossa viagem silenciosa|Enquanto você lê, o Sol leva todo o Sistema Solar ao redor da Via Láctea.
@@ -55,14 +55,14 @@ A praça e o bairro|O centro é mais cheio a cada quarteirão. Um bairro inteiro
 Uma balança para a galáxia|A rapidez das estrelas nas bordas pede mais atração do que a matéria luminosa explica sozinha.
 O choque que quase ninguém sente|As estrelas em geral passam longe umas das outras. O gás das duas galáxias se choca.
 Depois da batida|Aqui, um carrinho em movimento leva outro de mesma massa que estava parado. Juntos seguem com metade da rapidez.
-Uma ilha no vazio|Até nos grandes vazios pode haver uma galáxia. O que falta ali é vizinhança.
+A última vizinha|Até nos grandes vazios pode haver uma galáxia. O que falta ali é vizinhança.
 Uma pessoa a mais|Um recém-chegado muda muito uma sala quase vazia e quase nada um estádio cheio.
 O grave e o agudo do céu|A mesma teia guarda fios estreitos e grandes concentrações. Você escolhe o tamanho que quer destacar.
 O detalhe que se perdeu|Ao desfocar o mapa, os grupos pequenos desaparecem primeiro. A estrutura maior resiste.
 Na virada do ano|Se toda a história do Universo coubesse num ano, a nossa espécie só chegaria nos minutos finais.
 O espaço perde o fôlego|O espaço continua crescendo. A cada batida igual, o trecho novo fica menor quando a expansão desacelera.
 A idade de uma viagem|Dois carros podem chegar juntos com a mesma velocidade e ter saído em horas diferentes. O passado importa.
-Todos no centro|Troque de galáxia e as distantes voltam a se afastar de você. A expansão dispensa um centro especial.
+A vista de outra galáxia|Troque de galáxia e as distantes voltam a se afastar de você. A expansão dispensa um centro especial.
 O endereço na massa do pão|Duas marcas podem conservar seu lugar na malha enquanto a distância entre elas aumenta.
 A cor da viagem|O espaço cresceu no caminho. O mesmo desenho de linhas chegou deslocado para o vermelho.
 Antes da primeira vista|A luz já existia. Os elétrons livres a desviavam tantas vezes que era difícil enxergar longe.
@@ -76,9 +76,9 @@ Um encaixe no céu|A Lua é menor e muito mais próxima. Da Terra, em alguns ecl
 O brilho que ainda chega|A expansão esticou a luz antiga. Hoje ela chega aos nossos instrumentos como micro-ondas.
 Uma fotografia do calor|Aquelas manchas são diferenças minúsculas de temperatura. As cores foram ampliadas para você enxergá-las.
 O preço de abrir espaço|Ao empurrar o êmbolo para fora, o gás transfere parte da sua energia.
-Uma estrela rápida demais|Nas bordas da galáxia, as estrelas se movem mais depressa que a previsão feita só com a matéria visível.
+Uma corrida na periferia|Nas bordas da galáxia, as estrelas se movem mais depressa que a previsão feita só com a matéria visível.
 Uma esfera por dentro|Neste modelo esférico, a atração das camadas externas se equilibra. A massa interior é que conta.
-Um clarão mais fraco|As explosões distantes chegaram mais fracas que a previsão de uma expansão em desaceleração.
+Faróis na escuridão|As explosões distantes chegaram mais fracas que a previsão de uma expansão em desaceleração.
 Quem comandava o céu|Radiação, matéria e energia escura ganharam destaque em épocas diferentes no modelo usado aqui.
 Acelerar ou só se afastar|As marcas podem se afastar ganhando cada vez menos espaço. O segredo está no tamanho de cada passo.
 A mudança de liderança|A matéria se espalha. Neste modelo, cada porção de espaço mantém a mesma densidade de energia do vácuo.
@@ -115,4 +115,4 @@ Uma chegada e dois passados|Dois universos chegam ao mesmo ritmo hoje. A luz que
 Um gigante antes da hora|Uma semente maior, uma largada mais cedo ou crescimento mais rápido podem dar vantagem ao buraco negro.
 Até onde chegou a notícia|Há um limite para a distância que a luz teve tempo de cruzar. Pode existir muito mais Universo além dele.
 A sombra de outro mundo|O brilho caiu quando algo passou diante da estrela. Um planeta é uma explicação possível.
-O ponto que seguiu o céu|Um sinal acompanhou as estrelas ao mover a câmera. Vale observá-lo outra vez para descobrir o que é.
+O céu ou a câmera|Um sinal acompanhou as estrelas ao mover a câmera. Vale observá-lo outra vez para descobrir o que é.

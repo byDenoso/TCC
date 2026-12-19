@@ -77,7 +77,7 @@ export function project(cv, n, t, mode, coords) {
   ) {
     const variant = (n === 51 && t < 0.5) || mode || (n === 118 && t > 0.44) ? 'yes' : 'no';
     if (cv.dataset.variant !== variant) cv.dataset.variant = variant;
-    if (n === 37 && t > 0.96) t = 1;
+    if (n === 37 && t > 0.96 && t < 1) t = 0.999;
     if (n === 117) t = t < 0.333 ? 0.41 * t : 0.13653 + (0.86347 * (t - 0.333)) / 0.667;
     if (n === 51 && t < 0.5) return paint(cv, n, t * 2);
     return paint(cv, n, t);
@@ -171,10 +171,14 @@ export function project(cv, n, t, mode, coords) {
     c.fillStyle = color;
     c.beginPath();
     c.arc(x, y, r, 0, tau);
-    if(n===79 && color==='#ffce86'){
-      c.moveTo(x+21,y);
-      c.arc(x,y,21,0,tau);
-      c.lineWidth=2;c.strokeStyle=color;c.stroke();c.beginPath();c.arc(x,y,r,0,tau)
+    if (n === 79 && color === '#ffce86') {
+      c.moveTo(x + 21, y);
+      c.arc(x, y, 21, 0, tau);
+      c.lineWidth = 2;
+      c.strokeStyle = color;
+      c.stroke();
+      c.beginPath();
+      c.arc(x, y, r, 0, tau);
     }
     if (glow) {
       c.shadowBlur = glow;
@@ -245,7 +249,7 @@ export function project(cv, n, t, mode, coords) {
         }
         if (id === 'lua') planet('lua', 753, 300, r * 0.273);
       } else picture(id, z, 1, 480, id === 'horizonte' ? 161 : 270);
-      if (id === 'horizonte' && n === 0) {
+      if (id === 'horizonte') {
         const town = photo('estacao');
         if (town.naturalWidth) {
           c.save();
@@ -359,8 +363,8 @@ export function project(cv, n, t, mode, coords) {
     for (const [a, b, r] of stars) {
       const mu = Math.cos(a);
       // Aberração relativística para uma fonte na direção a.
-      const theta = Math.acos(clamp(((mu + beta) / (1 + beta * mu)) * 0.5 + 0.5) * 2 - 1);
-      const shift = (1 + beta * mu) / Math.sqrt(1 - beta * beta);
+      const theta = n === 20 ? Math.acos(clamp(((mu + beta) / (1 + beta * mu)) * 0.5 + 0.5) * 2 - 1) : 0;
+      const shift = n === 20 ? (1 + beta * mu) / Math.sqrt(1 - beta * beta) : 1;
       const radius = n === 20 ? theta * 206 : Math.hypot(205 * a, 119 + 440 * t * t);
       if (n === 50 && radius < 134 * (1 + 0.53 * t * t)) continue;
       const x = 480 + radius * Math.cos(b),
@@ -419,7 +423,7 @@ export function project(cv, n, t, mode, coords) {
     const orbit = (speed, color) => {
       const a = t * 5.45 * speed;
       c.beginPath();
-      if(color==='#ffce86') c.setLineDash([10,9]);
+      if (color === '#ffce86') c.setLineDash([10, 9]);
       c.ellipse(480, 270, 311, 178, 0, 0, a);
       c.strokeStyle = color;
       c.lineWidth = 3;

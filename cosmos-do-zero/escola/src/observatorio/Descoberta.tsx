@@ -14,6 +14,7 @@ export function Detective() {
     window.addEventListener('cosmos:palpite', sync);
     return () => window.removeEventListener('cosmos:palpite', sync);
   }, []);
+  const [prediction, predict] = useState(-1);
   const hit = choice === center;
   const end = round === 2;
   const names = ['Primeiro', 'Segundo', 'Terceiro', 'Quarto', 'Quinto'];
@@ -21,7 +22,11 @@ export function Detective() {
     <section id="tess" tabIndex={-1} className="detective">
       <span className="kicker">TESS · telescópio que procura planetas</span>
       <h4>Quando a estrela perdeu luz?</h4>
-      <p>É a mesma estrela em cinco momentos. Toque no mais fraco.</p>
+      <p>
+        {round === 0
+          ? 'É a mesma estrela em cinco momentos. Toque no mais fraco.'
+          : 'Outra passagem da mesma estrela. Qual momento ficou mais escuro?'}
+      </p>
       <div className="lightbox">
         {light.map((v, i) => (
           <button
@@ -43,6 +48,18 @@ export function Detective() {
           </button>
         ))}
       </div>
+      {hit && prediction >= 0 && (
+        <p className="model-check">
+          {prediction === center
+            ? 'Seu palpite coincidiu com o ponto mais fraco.'
+            : 'Você marcou o ' +
+              names[prediction].toLowerCase() +
+              ' ponto. A queda ficou no ' +
+              names[center].toLowerCase() +
+              '.'}{' '}
+          Cada trecho começa em um instante diferente.
+        </p>
+      )}
       {choice >= 0 && (
         <svg
           viewBox="0 0 300 70"
@@ -90,10 +107,29 @@ export function Detective() {
       <a className="camera-link" href="#aula-118">
         {hit ? 'E se fosse a câmera? Testar agora →' : 'Ir ao teste da câmera →'}
       </a>
+      {hit && !end && (
+        <fieldset className="forecast">
+          <legend>Onde você aposta que estará a queda no próximo recorte?</legend>
+          {names.map((name, i) => (
+            <button
+              key={name}
+              aria-label={'Apostar no ' + name.toLowerCase()}
+              onClick={() => {
+                predict(i);
+                select(-1);
+                go(round + 1);
+              }}
+            >
+              {i + 1}
+            </button>
+          ))}
+        </fieldset>
+      )}
       {hit && (
         <button
           className="again"
           onClick={() => {
+            predict(-1);
             select(-1);
             go((round + 1) % 3);
           }}

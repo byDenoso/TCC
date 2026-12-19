@@ -1,3 +1,4 @@
+import { mysteries, routeFor } from './misterios';
 import { Still } from './Quadro';
 import { keep, read } from './memoria';
 import { bridge, terms, score } from './busca';
@@ -236,6 +237,27 @@ export function Find({
     if (idx >= 0) list.splice(idx, 1);
     list.unshift([lessons[n - 1].copy[0], href]);
   }
+  const match =
+    search.trim() && !exact
+      ? mysteries.findIndex((m) => m.title.toLowerCase() === search.trim().toLowerCase())
+      : -1;
+  const route =
+    match >= 0
+      ? match
+      : !exact && lead && [51, 50, 117, 9, 15].includes(lead[1])
+        ? /gps|rua errada/i.test(search)
+          ? 1
+          : /cair.*buraco/i.test(search)
+            ? 0
+            : /planeta escondido|trânsito de planeta/i.test(search)
+              ? 2
+              : /sol.*apag/i.test(search)
+                ? 3
+                : /composi.+sol/i.test(search)
+                  ? 4
+                  : -1
+        : -1;
+  if (route >= 0) list.unshift(['Mistério · ' + mysteries[route].title, routeFor(route)]);
   if (q.includes('saturno')) list.unshift(['Saturno e seus anéis · Guia interativo', '/guia/']);
   if (
     !lead &&
@@ -345,7 +367,9 @@ export function Find({
                   set('');
                 }}
               >
-                {lead && href === '#aula-' + lead[1] && <span className="mini-answer">{lead[2]}</span>}
+                {lead && href === (route >= 0 ? routeFor(route) : '#aula-' + lead[1]) && (
+                  <span className="mini-answer">{lead[2]}</span>
+                )}
                 {href.startsWith('#capitulo') && (
                   <span className="chapter-thumb">
                     <Still n={art[Number(href.slice(10)) - 1]} alt="" />

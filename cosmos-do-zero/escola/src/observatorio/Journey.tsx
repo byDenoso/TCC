@@ -1,3 +1,4 @@
+import { ReturnToStory } from './Prova';
 import { Mysteries } from './Voo';
 import { Dock, Launch, SkyMap } from './Imersao';
 import Cinema from './Cinema';
@@ -104,6 +105,12 @@ function players() {
       nearest = Infinity;
     for (const v of videos) {
       const r = v.getBoundingClientRect();
+      if (v.src && (r.bottom < -innerHeight || r.top > innerHeight * 2)) {
+        stop(v);
+        v.style.opacity = '0';
+        v.removeAttribute('src');
+        v.load();
+      }
       const fraction = (Math.min(innerHeight, r.bottom) - Math.max(65, r.top)) / r.height;
       const distance = Math.abs(r.top + r.height / 2 - innerHeight / 2);
       if (r.height && fraction >= 0.35 && distance < nearest) {
@@ -171,22 +178,27 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
   useEffect(() => {
     document.documentElement.dataset.ready = 'true';
     const cleanup = players();
-    const preload = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const image = entry.target.matches('img')
-            ? (entry.target as HTMLImageElement)
-            : entry.target.querySelector<HTMLImageElement>('img')!;
-          image.src = image.dataset.defer!;
-          preload.unobserve(entry.target);
-        }
-      },
-      { rootMargin: '-4px 0px' },
-    );
+    const watchImages = (margin: string) =>
+      new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const image = entry.target.matches('img')
+              ? (entry.target as HTMLImageElement)
+              : entry.target.querySelector<HTMLImageElement>('img')!;
+            if (entry.isIntersecting) {
+              if (!image.hasAttribute('src')) image.src = image.dataset.defer!;
+            } else if (image.hasAttribute('src')) image.removeAttribute('src');
+          }
+        },
+        { rootMargin: margin },
+      );
+    const preload = watchImages('520px 0px'),
+      opening = watchImages('-4px 0px');
     document
       .querySelectorAll('[data-defer]')
-      .forEach((el) => preload.observe(el.closest('.chapter-scene') || el));
+      .forEach((el) =>
+        (el.closest('[data-lesson]') ? preload : opening).observe(el.closest('.chapter-scene') || el),
+      );
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-lesson]'));
     let saved = 0;
     try {
@@ -227,6 +239,12 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       const n = old[h] || (h === 'retomar-filme' ? saved || 1 : lessons.find((s) => s.key === h)?.number);
       const el = document.getElementById(n ? 'aula-' + n : h);
       if (el) {
+        if (h === 'aula-117' && (window.history.state?.fromEclipse || read('cosmos:desvio', false)))
+          document.getElementById('aula-117')?.classList.add('took-shortcut');
+        if (h === 'aula-76') {
+          keep('cosmos:desvio', false);
+          document.getElementById('aula-117')?.classList.remove('took-shortcut');
+        }
         const row = el.closest<HTMLElement>('[data-lesson]');
         if (row) restore(Number(row.dataset.lesson));
         el.scrollIntoView({ behavior: 'instant' });
@@ -268,6 +286,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
     };
     // A página pode ser fechada no mesmo quadro de um salto de rolagem.
     const saveCurrent = () => {
+      if (document.querySelector('dialog[open]')) return;
       const article = document
         .elementFromPoint(innerWidth / 2, innerHeight * 0.43)
         ?.closest<HTMLElement>('[data-lesson]');
@@ -325,6 +344,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
     return () => {
       cleanup();
       preload.disconnect();
+      opening.disconnect();
       removeEventListener('cosmos:filme', watched);
       cancelFirst();
       inputEvents.forEach((e) => window.removeEventListener(e, cancelFirst));
@@ -446,8 +466,15 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
                           <a href="#aula-23">Seguir em ordem ↓</a>
                         </div>
                       )}
-                      <Route n={n} />
-                      {n === 117 && <Detective />}
+                      {n !== 75 && <Route n={n} />}
+                      {n === 117 && (
+                        <>
+                          <a className="resume-order" href="#aula-76">
+                            Retomar a sequência na aula 76 →
+                          </a>
+                          <Detective />
+                        </>
+                      )}
                     </article>
                   ),
                 )}
@@ -500,6 +527,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
         </Suspense>
       )}
       <Dock />
+      <ReturnToStory />
       <Cinema lessons={lessons} chapters={chapters} />
     </>
   );

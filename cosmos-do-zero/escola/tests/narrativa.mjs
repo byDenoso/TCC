@@ -116,6 +116,7 @@ try {
   await frame(111);
   await start(111);
   await $('.choices button').last().tap();
+  await $('.proof-actions button').nth(1).tap();
   await $('.signature').waitFor();
   await page.waitForTimeout(950);
   await snap('achado');

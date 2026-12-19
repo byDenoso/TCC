@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { bookmark as marker } from '../film/drive';
 export const position = (n: number) => 'cosmos:gesto:' + n;
+export const attemptKey = 'cosmos:experimentos:1';
+export type Attempts = Record<number, { name: string; first: string; observation: string }>;
 export const diary = 'cosmos:investigacao:1';
 export function read<T>(key: string, fallback: T): T {
   try {
