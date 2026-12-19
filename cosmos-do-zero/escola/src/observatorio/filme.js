@@ -1,6 +1,7 @@
+import { prop, lightStage, volume } from './estudio';
 import { paint } from './cenas';
 import { asset } from './assets';
-import { globe } from './optica';
+import { globe, photo } from './optica';
 
 const tau = 2 * Math.PI;
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -56,6 +57,12 @@ function stellarDisk() {
 }
 // Coordenadas lógicas da projeção, independentes da densidade de pixels do telefone.
 export function project(cv, n, t, mode, coords) {
+  if (n === 2) {
+    // A locução explica primeiro o vagão e depois a plataforma.
+    const onboard = t < 0.75;
+    cv.dataset.drop = String(clamp(onboard ? (t - 0.38) / 0.34 : (t - 0.75) / 0.223));
+    return paint(cv, n, onboard ? 1 : 0);
+  }
   const mobile = innerWidth < 760;
   if (
     n === 37 ||
@@ -72,7 +79,8 @@ export function project(cv, n, t, mode, coords) {
   c.globalAlpha = 1;
   c.fillStyle = '#020713';
   c.fillRect(0, 0, 960, 540);
-  let ready = true;
+  let ready = lightStage(c, n);
+  volume(c, n, t);
   function picture(file, zoom = 1, opacity = 1, x = 480, y = 270) {
     if (file === 'milky-way' || file === 'galaxies') {
       c.save();
@@ -265,22 +273,35 @@ export function project(cv, n, t, mode, coords) {
     c.save();
     c.translate(x, y);
     c.rotate(a + Math.PI / 2);
-    c.fillStyle = '#5295ef';
-    c.fillRect(-36, -9, 72, 18);
-    c.fillStyle = 'white';
-    c.fillRect(-9, -15, 18, 30);
+    if (!prop(c, 'sonda', 0, 0, 116)) ready = false;
     c.restore();
     label(off ? 'Em linha reta' : 'Em órbita', 758, 388);
   } else if (n === 20 || n === 50) {
     const beta = 0.984 * t;
-    if (n === 50) picture('queda', 1 + 2.9 * t * t, 1);
+    if (n === 20) {
+      const cockpit = photo('planos');
+      if (!cockpit.naturalWidth) ready = false;
+      else
+        c.drawImage(
+          cockpit,
+          cockpit.width / 2 + 4,
+          cockpit.height * 0.56,
+          cockpit.width / 2 - 8,
+          cockpit.height * 0.36,
+          0,
+          0,
+          960,
+          540,
+        );
+    }
+    if (n === 50) picture('queda', 1 + 0.53 * t * t, 1);
     for (const [a, b, r] of stars) {
       const mu = Math.cos(a);
       // Aberração relativística para uma fonte na direção a.
       const theta = Math.acos(clamp(((mu + beta) / (1 + beta * mu)) * 0.5 + 0.5) * 2 - 1);
       const shift = (1 + beta * mu) / Math.sqrt(1 - beta * beta);
       const radius = n === 20 ? theta * 206 : Math.hypot(205 * a, 119 + 440 * t * t);
-      if (n === 50 && radius < 134 * (1 + 2.9 * t * t)) continue;
+      if (n === 50 && radius < 134 * (1 + 0.53 * t * t)) continue;
       const x = 480 + radius * Math.cos(b),
         y = 270 + radius * Math.sin(b);
       if (x < 0 || y < 0 || x > 960 || y > 540) continue;
@@ -303,7 +324,9 @@ export function project(cv, n, t, mode, coords) {
     else {
       const q = (t - 0.7) / 0.3;
       for (const [a, b, r] of stars) {
-        const d = (28 + 36 * a) * q * (mode ? 1.1 : 2.6);
+        const z = Math.cos(a),
+          rad = Math.sqrt(1 - z * z);
+        const d = ((99 + 27 * Math.sin(43 * b)) * q * rad * (mode ? 1.1 : 2.6)) / (1 - 0.33 * z * q);
         disk(480 + d * Math.cos(b), 270 + d * Math.sin(b), r * 1.45, mode ? '#edaa6ecc' : '#b0dfffcc');
       }
       disk(480, 270, (mode ? 16 : 9) + (1 - q) ** 5 * 140, '#fff9df', 40);

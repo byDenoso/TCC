@@ -152,6 +152,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     engaged = false,
     renderer: typeof import('./cenas') | undefined;
   let scale = 0;
+  let fall = 1;
   let pending = 0;
   const reveal = () => display.classList.add('reveal');
   host.closest('article')?.querySelector('.guess')?.addEventListener('click', reveal);
@@ -227,11 +228,17 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     canvas.dataset.variant = display.dataset.variant || '';
     canvas.dataset.home = display.dataset.home || '0';
     canvas.dataset.fly = display.dataset.fly || '1';
+    if (n === 2) canvas.dataset.drop = String(fall);
     const valid = renderer.paint(canvas, n, +bar.value / 100);
     if (valid) {
+      gen = 0;
       canvas.style.opacity = '1';
       canvas.dataset.drawn = bar.value;
     } else if (gen++ < 270) frame = requestAnimationFrame(render);
+    else {
+      stop();
+      display.classList.remove('reveal');
+    }
   }
   function draw() {
     if (!frame) frame = requestAnimationFrame(render);
@@ -277,9 +284,38 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     if (!playFrame) remember();
     engage();
   }
+  // Trocar de câmera reproduz a mesma queda. Arrastar o controle muda só o referencial.
+  function dropKey(restart?: Event) {
+    stop();
+    engage();
+    fall = media.matches ? 1 : restart || fall === 1 ? 0 : fall;
+    const from = fall;
+    draw();
+    if (media.matches) return;
+    let start = 0;
+    const step = (now: number) => {
+      if (canvas?.dataset.drawn !== bar.value) {
+        playFrame = requestAnimationFrame(step);
+        return;
+      }
+      if (!start) start = now;
+      fall = Math.min(1, from + (now - start) / 2350);
+      draw();
+      if (fall < 1) playFrame = requestAnimationFrame(step);
+      else stop();
+    };
+    b.setAttribute('aria-label', 'Pausar a cena');
+    b.classList.add('running');
+    playFrame = requestAnimationFrame(step);
+  }
+  if (n === 2) tools.addEventListener('experiment', dropKey);
   function animate() {
     if (playFrame) {
       stop();
+      return;
+    }
+    if (n === 2) {
+      dropKey();
       return;
     }
     const v = Number(bar.value);
@@ -297,6 +333,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   }
   function restore() {
     stop();
+    fall = 1;
     linked.reset();
     set(origin);
     if (video) {
@@ -455,6 +492,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     flush();
     host.closest('article')?.querySelector('.guess')?.removeEventListener('click', reveal);
     window.removeEventListener('pagehide', flush);
+    tools.removeEventListener('experiment', dropKey);
     linked.dispose();
     cancelAnimationFrame(frame);
     io.disconnect();

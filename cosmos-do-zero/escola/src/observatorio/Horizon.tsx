@@ -11,26 +11,12 @@ export default function Horizon({ fail }: { fail: () => void }) {
       dispose = () => {};
     const abort = new AbortController();
     async function start() {
-      const response = await fetch(asset('/viagem/buraco-negro-m.glb'), { signal: abort.signal });
-      if (!response.ok) throw Error('GLB');
-      const gltf = await new GLTFLoader().parseAsync(await response.arrayBuffer(), '');
-      const map = (name: string) =>
-        ((gltf.scene.getObjectByName(name) as T.Mesh).material as T.MeshStandardMaterial).emissiveMap!;
-      const disc = map('disco'),
-        sky = map('ceu');
+      const lens = await makeLens(canvas, abort.signal);
+      if (!lens) return;
       if (!alive) {
-        disc.dispose();
-        sky.dispose();
+        lens.dispose();
         return;
       }
-      const renderer = new T.WebGLRenderer({ canvas, antialias: false });
-      renderer.setSize(640, 360, false);
-      const camera = new T.PerspectiveCamera(43, 16 / 9, 0.01, 100);
-      camera.position.z = 18;
-      const mesh = criarBuracoNegro(disc, sky),
-        group = new T.Group(),
-        scene = new T.Scene();
-      scene.add(mesh);
       const [slider, distance] = canvas.closest('figure')!.querySelectorAll('input');
       let active = -1,
         initial = 0,
@@ -55,10 +41,7 @@ export default function Horizon({ fail }: { fail: () => void }) {
       }
       function draw() {
         raf = 0;
-        camera.position.z = +distance.value;
-        group.rotation.x = (Number(slider.value) * Math.PI) / 180;
-        atualizarBuracoNegro(mesh, camera, group, 0, 0);
-        renderer.render(scene, camera);
+        lens?.draw(+distance.value, (Number(slider.value) * Math.PI) / 180, 0);
       }
       distance.oninput = slider.oninput = schedule;
       draw();
@@ -66,11 +49,7 @@ export default function Horizon({ fail }: { fail: () => void }) {
       dispose = () => {
         cancelAnimationFrame(raf);
         distance.oninput = slider.oninput = null;
-        mesh.material.dispose();
-        mesh.geometry.dispose();
-        disc.dispose();
-        sky.dispose();
-        renderer.dispose();
+        lens.dispose();
       };
     }
     start().catch(() => {
@@ -83,4 +62,45 @@ export default function Horizon({ fail }: { fail: () => void }) {
     };
   }, [fail]);
   return <canvas ref={ref} aria-label="Disco de acreção visto na inclinação escolhida" />;
+}
+
+// O filme e o experimento compartilham os raios e as texturas do mesmo modelo.
+export async function makeLens(canvas: HTMLCanvasElement, signal: AbortSignal) {
+  const response = await fetch(asset('/viagem/buraco-negro-m.glb'), { signal: signal });
+  if (!response.ok) throw Error('GLB');
+  const gltf = await new GLTFLoader().parseAsync(await response.arrayBuffer(), '');
+  const map = (name: string) =>
+    ((gltf.scene.getObjectByName(name) as T.Mesh).material as T.MeshStandardMaterial).emissiveMap!;
+  const disc = map('disco'),
+    sky = map('ceu');
+  if (signal.aborted) {
+    disc.dispose();
+    sky.dispose();
+    return;
+  }
+  const renderer = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'low-power' });
+  renderer.setSize(640, 360, false);
+  const camera = new T.PerspectiveCamera(43, 16 / 9, 0.01, 100);
+  camera.position.z = 18;
+  const mesh = criarBuracoNegro(disc, sky),
+    group = new T.Group(),
+    scene = new T.Scene();
+  scene.add(mesh);
+
+  return {
+    draw(z: number, angle: number, time: number) {
+      camera.position.z = z;
+      group.rotation.x = angle;
+      mesh.material.uniforms.tempo.value = time;
+      atualizarBuracoNegro(mesh, camera, group, 0, 0);
+      renderer.render(scene, camera);
+    },
+    dispose() {
+      mesh.material.dispose();
+      mesh.geometry.dispose();
+      disc.dispose();
+      sky.dispose();
+      renderer.dispose();
+    },
+  };
 }

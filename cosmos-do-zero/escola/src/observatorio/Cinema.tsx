@@ -1,3 +1,7 @@
+import { positionAt, secondsAt } from './leda';
+import { asset } from './assets';
+import tracks from './gravacoes.json';
+import { script, recordingId } from './falas';
 import { Still } from './Quadro';
 import { useEffect, useRef, useState } from 'react';
 import { Atmosphere } from './Travessia';
@@ -6,67 +10,6 @@ import type { Lesson } from './Journey';
 import { keep, read } from './memoria';
 import { bookmark } from '../film/drive';
 
-const lines: Record<number, string[]> = {
-  9: [
-    'Imagine que o Sol parou de emitir luz.',
-    'A última luz já está a caminho.',
-    'Aqui ainda é dia.',
-    'Só depois de pouco mais de oito minutos o céu escureceria.',
-  ],
-  20: [
-    'Acelere em direção às estrelas.',
-    'O céu parece se juntar à sua frente.',
-    'As cores também mudam. Aqui exageramos o efeito para você ver.',
-  ],
-  22: [
-    'Veja o que sobrou de uma estrela que explodiu. Em rádio, aparece uma grande nuvem.',
-    'Infravermelho. A poeira aquecida ganha destaque.',
-    'Luz visível. Repare nos fios de gás.',
-    'Ultravioleta. A região central chama a atenção.',
-    'Raios X. O centro revela partículas muito energéticas.',
-  ],
-  26: [
-    'A estação avança e cai ao mesmo tempo.',
-    'Imagine desligar a gravidade.',
-    'Sem a força que curva a trajetória, ela segue em linha reta.',
-  ],
-  37: [
-    'Essa galáxia parece se repetir.',
-    'Uma grande massa no caminho desvia a luz.',
-    'Ajuste o alinhamento para ver os arcos se juntarem.',
-  ],
-  47: [
-    'Escolha a massa com que a estrela nasce.',
-    'Uma estrela massiva gasta o combustível muito depressa.',
-    'Quando o núcleo colapsa, as camadas externas podem explodir.',
-  ],
-  50: [
-    'Olhe para o arco acima da sombra.',
-    'Parte dessa luz saiu de trás do buraco negro.',
-    'A gravidade curvou o caminho da luz. Esta aproximação é uma ilustração.',
-  ],
-  68: [
-    'Rebobine a história. As galáxias formam uma teia.',
-    'As grandes galáxias se desfazem.',
-    'Agora somem as primeiras estrelas.',
-    'Antes de o céu ficar transparente, a luz esbarrava em elétrons livres.',
-  ],
-  79: [
-    'Comece com duas estrelas imaginárias no mesmo ponto.',
-    'Em azul, o movimento observado. Em ouro, a previsão usando apenas a matéria visível.',
-    'Nas bordas, a velocidade observada costuma ser maior. Essa diferença é uma pista da matéria escura.',
-  ],
-  117: [
-    'Um planeta vai cruzar a estrela.',
-    'Percebeu a queda de brilho?',
-    'Agora procure o sinal nos dados de um telescópio de verdade.',
-  ],
-  118: [
-    'Dois pontos apareceram no sensor.',
-    'Movemos a câmera. O rosa ficou parado na tela.',
-    'O dourado acompanhou o céu. É um candidato a fonte real.',
-  ],
-};
 const places: Record<string, [number, number]> = {
   'barra mansa': [-22.54, -44.17],
   'rio de janeiro': [-22.9, -43.17],
@@ -92,43 +35,6 @@ function cityPoint(name: string) {
       .toLowerCase()
   ];
 }
-function script(n: number, lesson: Lesson, town: string, variant: boolean) {
-  const departure = [
-    town || 'Você está aqui.',
-    'Terra. Toda a nossa história cabe neste mundo.',
-    'Lua. Nossa vizinha mais próxima.',
-    'Sistema Solar. Daqui, a Terra já quase sumiu.',
-    'Via Láctea. O Sol é uma entre bilhões de estrelas.',
-    'Grupo Local. A nossa família de galáxias.',
-    'Teia cósmica. Tudo o que você já conheceu está naquele ponto.',
-  ];
-  if (n === 0) return departure;
-  if (n === 119)
-    return departure
-      .reverse()
-      .slice(0, 6)
-      .map((s) => s.split('.')[0])
-      .concat(['Você continua no mesmo lugar. Mas agora sabe onde está.']);
-  if (variant && n === 26)
-    return [
-      'A gravidade continua ligada.',
-      'A cada instante, a estação cai em direção à Terra.',
-      'Ela avança tão depressa que dá a volta sem atingir o chão.',
-    ];
-  if (variant && n === 47)
-    return [
-      'Agora escolha uma estrela como o Sol.',
-      'Ela vai inchar e perder suas camadas externas.',
-      'O núcleo que sobra é uma anã branca.',
-    ];
-  if (variant && n === 79)
-    return [
-      'Acompanhe uma estrela na periferia.',
-      'Esta é a velocidade observada.',
-      'Compare com a previsão que considera apenas a matéria visível.',
-    ];
-  return lines[n] || [lesson.copy[0], lesson.copy[1], lesson.copy[3]];
-}
 const toggles: Record<number, string[]> = {
   26: ['Manter a gravidade', 'Desligar a gravidade'],
   47: ['Usar a massa do Sol', 'Usar estrela massiva'],
@@ -153,7 +59,20 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
   const [finished, finish] = useState(false);
   const pos = useRef(0),
     pending = useRef(0),
-    speaking = useRef(false);
+    narration = useRef<HTMLAudioElement>(null);
+  const track = recordingId(n, mode);
+  const cues: number[] | undefined = (tracks as Record<string, number[]>)[track];
+  const voiced = voice && !!cues;
+  type Lens = NonNullable<Awaited<ReturnType<typeof import('./Horizon').makeLens>>>;
+  const horizonRef = useRef<{ view: HTMLCanvasElement; lens: Lens; slow: number } | null>(null);
+  const cachedVoice = useRef('');
+  useEffect(
+    () => () => {
+      if (cachedVoice.current) URL.revokeObjectURL(cachedVoice.current);
+      cachedVoice.current = '';
+    },
+    [track],
+  );
   const lesson = lessons[n - 1],
     intro = n === 0,
     end = n === 119;
@@ -212,43 +131,87 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     };
   }, []);
   useEffect(() => {
-    if (!voice || paused || finished || n < 0 || !window.speechSynthesis) return;
-    const engine = window.speechSynthesis,
-      voices = engine.getVoices().filter((v) => v.lang.startsWith('pt'));
-    const line = new SpeechSynthesisUtterance(subs[idx]);
-    line.lang = 'pt-BR';
-    line.voice =
-      voices.find((v) => /leda/i.test(v.name)) ||
-      voices.find((v) => /pt[-_]BR/i.test(v.lang)) ||
-      voices[0] ||
-      null;
-    line.rate = speed;
+    const player = narration.current;
+    if (!player || !voiced || !cues || paused || finished) return;
     let active = true;
     const fail = () => {
-      if (active) {
-        speak(false);
-        say('Voz indisponível neste aparelho. As legendas continuam ativas.');
+      if (!active) return;
+      speak(false);
+      say('Não foi possível tocar a narração. Você pode seguir com as legendas.');
+    };
+    const src = cachedVoice.current || asset('/leda/' + track + '.mp3');
+    const offset = secondsAt(cues, pos.current);
+    const controller = new AbortController();
+    // Alguns servidores respondem sempre com o arquivo inteiro. Nesse caso
+    // o navegador pode limitar a busca ao segundo zero. Uma cópia local
+    // devolve o avanço e o retrocesso e é liberada ao trocar de aula.
+    const play = async () => {
+      if (player.getAttribute('src') !== src) player.src = src;
+      if (
+        offset > 0.08 &&
+        !src.startsWith('blob:') &&
+        player.readyState >= 1 &&
+        (!player.seekable.length || player.seekable.end(0) === 0)
+      ) {
+        const res = await fetch(src, { signal: controller.signal });
+        if (!res.ok) throw Error('Áudio indisponível');
+        const blob = await res.blob();
+        if (!active) return;
+        cachedVoice.current = URL.createObjectURL(blob);
+        player.src = cachedVoice.current;
       }
+      player.currentTime = offset;
+      player.playbackRate = speed;
+      await player.play();
     };
-    line.onend = () => {
-      if (active) speaking.current = false;
-    };
-    line.onerror = fail;
-    speaking.current = true;
-    const timeout = setTimeout(
-      () => {
-        if (speaking.current) fail();
-      },
-      Math.max((duration / subs.length) * 2, 9500),
-    );
-    engine.speak(line);
+    const timer = window.setTimeout(() => {
+      if (player.readyState < 2) fail();
+    }, 12000);
+    player.addEventListener('error', fail);
+    play().catch(fail);
     return () => {
       active = false;
-      clearTimeout(timeout);
-      speaking.current = false;
-      engine.cancel();
+      controller.abort();
+      clearTimeout(timer);
+      player.removeEventListener('error', fail);
+      player.pause();
     };
-  }, [n, idx, voice, paused, mode, speed, finished]);
+  }, [voiced, paused, finished, track, cues, mode]);
+  useEffect(() => {
+    if (narration.current) narration.current.playbackRate = speed;
+  }, [speed]);
+  useEffect(() => {
+    if (
+      n !== 50 ||
+      reduce() ||
+      ('connection' in navigator && (navigator.connection as { saveData?: boolean })?.saveData)
+    )
+      return;
+    const view = document.createElement('canvas');
+    if (!view.getContext('webgl2', { failIfMajorPerformanceCaveat: true, powerPreference: 'low-power' }))
+      return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    void import('./Horizon')
+      .then(async ({ makeLens }) => {
+        if (signal.aborted) return;
+        const lens = await makeLens(view, signal);
+        if (!lens) return;
+        if (signal.aborted) {
+          lens.dispose();
+          return;
+        }
+        horizonRef.current = { lens, view, slow: 0 };
+      })
+      .catch(() => {
+        /* A cena pré-renderizada preserva o arco sem WebGL. */
+      });
+    return () => {
+      controller.abort();
+      horizonRef.current?.lens.dispose();
+      horizonRef.current = null;
+    };
+  }, [n]);
   useEffect(() => {
     if (n < 0) return;
     let frame = 0,
@@ -272,13 +235,30 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
         const delta = last ? Math.min(125, now - last) : 0;
         last = now;
         const prev = pos.current;
-        const boundary = (Math.floor(prev * subs.length) + 1) / subs.length;
+        const player = narration.current;
         const t = paused
           ? prev
-          : Math.min(speaking.current ? boundary - 0.00001 : 1, prev + (delta * speed) / duration);
+          : voiced && player && cues
+            ? player.ended
+              ? 1
+              : player.readyState < 2
+                ? prev
+                : positionAt(cues, player.currentTime)
+            : Math.min(1, prev + (delta * speed) / duration);
         const q = quiet ? Math.floor(t * 100) / 100 : t;
         if (q !== drawn) {
-          if (!project(target, n, q, mode, point)) {
+          const hole = horizonRef.current;
+          if (n === 50 && hole && !hole.view.getContext('webgl2')?.isContextLost()) {
+            const started = performance.now();
+            hole.lens.draw(20 - 7 * q, 0.07 + 0.23 * Math.sin(q * Math.PI), q * 12);
+            target.getContext('2d')!.drawImage(hole.view, 0, 0, target.width, target.height);
+            // Preserve o ritmo da narração se a GPU não sustentar a simulação.
+            hole.slow = performance.now() - started > 65 ? hole.slow + 1 : 0;
+            if (hole.slow >= 3) {
+              hole.lens.dispose();
+              horizonRef.current = null;
+            }
+          } else if (!project(target, n, q, mode, point)) {
             if (++attempts < 160) {
               frame = requestAnimationFrame(tick);
               return;
@@ -309,7 +289,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       alive = false;
       cancelAnimationFrame(frame);
     };
-  }, [n, paused, mode, speed, duration, coords, paused ? progress : null]);
+  }, [n, paused, mode, speed, duration, coords, voiced, cues, paused ? progress : null]);
   function gps() {
     if (!navigator.geolocation) {
       say('Localização indisponível. Você pode digitar sua cidade.');
@@ -359,6 +339,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     >
       {n !== -2 && (
         <div className="show">
+          <audio ref={narration} preload="none" />
           <div className="show-top">
             <button aria-label="Fechar cinema" onClick={() => close()}>
               ×
@@ -474,21 +455,19 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                   </button>
                   <button onClick={() => rate(speed === 1 ? 1.5 : speed === 1.5 ? 0.75 : 1)}>{speed}×</button>
                   <button
-                    aria-pressed={voice}
+                    aria-pressed={voiced}
+                    aria-label={voiced ? 'Desligar narração da Leda' : 'Ouvir narração da Leda'}
+                    disabled={!cues}
                     onClick={() => {
-                      if (!window.speechSynthesis) {
-                        say('Voz indisponível neste aparelho.');
-                        return;
-                      }
                       say('');
                       speak(!voice);
-                      if (paused) {
+                      if (paused && !voice) {
                         if (finished) setTime(0);
                         pause(false);
                       }
                     }}
                   >
-                    Voz {voice ? '✓' : '○'}
+                    {cues ? (voiced ? 'Leda ✓' : 'Leda ○') : 'CC'}
                   </button>
                 </div>
                 {toggles[n] && (

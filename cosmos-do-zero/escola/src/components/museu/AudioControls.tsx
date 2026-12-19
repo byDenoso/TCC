@@ -1,3 +1,5 @@
+import tracks from '../../observatorio/gravacoes.json';
+import {asset} from '../../observatorio/assets';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { stops, type Chapter } from './catalog';
 import styles from './AudioControls.module.css';
@@ -69,8 +71,8 @@ const copy = {
   ambience: ['Som ambiente', 'Ambient sound'],
   pitch: ['O som fica mais grave nas escalas maiores.', 'The sound gets deeper at larger scales.'],
   narration: ['Narração', 'Narration'],
-  voice: ['Voz do dispositivo em português', 'Device voice in English'],
-  noVoice: ['Sem voz local em português neste aparelho. Leia o trecho abaixo.', 'There is no local English voice on this device. Read the passage below.'],
+  voice: ['Ouvir Leda em português', 'Listen to Leda in English'],
+  noVoice: ['A narração não carregou. Leia o trecho abaixo.', 'Narration unavailable. Read the passage below.'],
   noSound: ['O áudio está indisponível neste navegador.', 'Audio is unavailable in this browser.'],
   volume: ['Volume do ambiente', 'Ambient volume'],
   opening: ['A viagem começa na escala de uma pessoa. Role para explorar o Universo.', 'The journey begins at human scale. Scroll to explore the Universe.'],
@@ -85,7 +87,7 @@ function passage(station: Chapter | undefined, lang: Lang) {
 
 export default function AudioControls({ log, lang, station }: AudioProps) {
   const ambient = useRef<ReturnType<typeof createAmbience> | null>(null);
-  const utterance = useRef<SpeechSynthesisUtterance | null>(null);
+  const player = useRef<HTMLAudioElement|null>(null);
   const lastCue = useRef('');
   const [sound, setSound] = useState(false);
   const [narration, setNarration] = useState(false);
@@ -94,46 +96,22 @@ export default function AudioControls({ log, lang, station }: AudioProps) {
   const [volume, setVolume] = useState(32);
   const volumeId = useId();
   const text = passage(station, lang);
-  const cue = `${lang}/${station?.id ?? 'opening'}/${text}`;
-
-  const cancelVoice = useCallback(() => {
-    if (!utterance.current) return;
-    utterance.current = null;
-    window.speechSynthesis?.cancel();
-  }, []);
-
-  const read = useCallback(() => {
-    cancelVoice();
-    lastCue.current = cue;
-    const speech = window.speechSynthesis;
-    const locale = lang ? 'en-US' : 'pt-BR';
-    const primary = lang ? 'en' : 'pt';
-    const localVoices = speech?.getVoices().filter(voice => voice.localService) ?? [];
-    const voice = localVoices.find(v => v.lang.replaceAll('_', '-').toLowerCase() === locale.toLowerCase()) ??
-      localVoices.find(v => v.lang.split(/[-_]/)[0].toLowerCase() === primary);
-    if (!voice || !('SpeechSynthesisUtterance' in window)) {
-      setTextOnly(true);
-      return;
-    }
-    try {
-      const item = new SpeechSynthesisUtterance(text);
-      item.voice = voice;
-      item.lang = voice.lang;
-      item.rate = 0.94;
-      item.onend = () => { if (utterance.current === item) utterance.current = null; };
-      item.onerror = () => {
-        if (utterance.current !== item) return;
-        utterance.current = null;
-        setTextOnly(true);
-      };
-      utterance.current = item;
-      setTextOnly(false);
-      speech.speak(item);
-    } catch {
-      utterance.current = null;
-      setTextOnly(true);
-    }
-  }, [cancelVoice, cue, lang, text]);
+  const cue='museu-'+lang+'-'+(station?.id??'opening');
+  const cancelVoice=useCallback(()=>{
+    const audio=player.current;
+    if(!audio)return;
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+  },[]);
+  const read=useCallback(()=>{
+    lastCue.current=cue;
+    if(!Object.hasOwn(tracks,cue)){setTextOnly(true);return}
+    const audio=player.current??=new Audio();
+    setTextOnly(false);
+    audio.src=asset('/leda/'+cue+'.mp3');
+    audio.play().catch(()=>{if(lastCue.current===cue)setTextOnly(true)});
+  },[cue]);
 
   useEffect(() => { ambient.current?.tune(log); }, [log]);
   useEffect(() => { ambient.current?.level(volume); }, [volume]);
@@ -168,18 +146,13 @@ export default function AudioControls({ log, lang, station }: AudioProps) {
       // Pass through intermediate stations silently while scrolling quickly.
       timer = window.setTimeout(read, 550);
     };
-    const voicesReady = () => {
-      if (textOnly) { lastCue.current = ''; schedule(); }
-    };
     schedule();
     document.addEventListener('visibilitychange', schedule);
-    window.speechSynthesis?.addEventListener('voiceschanged', voicesReady);
     return () => {
       window.clearTimeout(timer);
-      document.removeEventListener('visibilitychange', schedule);
-      window.speechSynthesis?.removeEventListener('voiceschanged', voicesReady);
+      document.removeEventListener('visibilitychange',schedule);
     };
-  }, [cancelVoice, cue, narration, read, textOnly]);
+  },[cancelVoice,cue,narration,read]);
 
   async function toggleSound() {
     if (ambient.current) {
@@ -216,7 +189,7 @@ export default function AudioControls({ log, lang, station }: AudioProps) {
     </button>
     <button type="button" aria-pressed={narration} onClick={toggleNarration} title={copy.voice[lang]}>
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg>
-      {copy.narration[lang]}
+      {copy.narration[lang]} · Leda
     </button>
     {sound && <label className={styles.volume} htmlFor={volumeId}>
       {copy.volume[lang]}

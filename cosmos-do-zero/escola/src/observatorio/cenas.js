@@ -1,3 +1,4 @@
+import { lightStage, volume, prop, shadow, train, surface } from './estudio';
 import { launch, covered, spiral } from './fisica';
 import { locations } from './Bancada';
 import { photo, globe, einstein } from './optica';
@@ -41,13 +42,34 @@ const backdrop = () => {
   once.set('sky', cv);
   return cv;
 };
+function speck(col) {
+  if (once.has(col)) return once.get(col);
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 48;
+  const g = cv.getContext('2d'),
+    glow = g.createRadialGradient(22, 21, 0, 24, 24, 24);
+  glow.addColorStop(0, '#fff');
+  glow.addColorStop(0.18, col);
+  glow.addColorStop(0.3, col + 'bd');
+  glow.addColorStop(0.5, col + '32');
+  glow.addColorStop(1, col + '00');
+  g.fillStyle = glow;
+  g.fillRect(0, 0, 48, 48);
+  once.set(col, cv);
+  return cv;
+}
 export function paint(cv, n, t) {
   const second = cv.dataset.variant === 'yes';
+  const movie = cv.dataset.movie === 'yes';
   const c = cv.getContext('2d', { alpha: false });
   c.setTransform(cv.width / 960, 0, 0, cv.height / 540, 0, 0);
   c.drawImage(backdrop(), 0, 0, 960, 540);
-  let ready = true,
+  let ready = lightStage(c, n),
     seed = 6553 + n;
+  volume(c, n, t);
+  const obj = (name, x, y, w, h) => {
+    if (!prop(c, name, x, y, w, h)) ready = false;
+  };
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const many = (m, fn) => {
     for (let i = 0; i < m; i++) fn(i);
@@ -110,7 +132,25 @@ export function paint(cv, n, t) {
       c.fill();
     } else c.fillRect(x, y, w, h);
   };
+  const metal = (x, y, w, h, bronze = false) => {
+    const g = c.createLinearGradient(x, y, x + (h > w ? w : 0), y + (h > w ? 0 : h));
+    const palette = bronze
+      ? ['#552406', '#e59a3a', '#ffe0a2', '#ae5f22', '#864123', '#fbc879', '#643016']
+      : ['#0c172a', '#708091', '#f2f5f4', '#7f99a8', '#26303c', '#bfcee3', '#1d2b44'];
+    palette.forEach((v, i) => g.addColorStop(i / 6, v));
+    box(x, y, w, h, g, Math.min(6, w / 4, h / 4));
+  };
   const dot = (x, y, r, col = white) => {
+    if (
+      r >= 3 &&
+      r <= 8 &&
+      [44, 45, 59, 68, 69, 74, 84, 86, 87, 88, 97, 113].includes(n) &&
+      (col === gold || col === ice || col === white)
+    ) {
+      const tex = speck(col);
+      c.drawImage(tex, x - r * 2.7, y - r * 2.7, r * 5.4, r * 5.4);
+      return;
+    }
     c.fillStyle = col;
     c.beginPath();
     c.arc(x, y, r, 0, T);
@@ -143,6 +183,11 @@ export function paint(cv, n, t) {
     });
   };
   const ball = (x, y, r, col = ice) => {
+    if (r >= 12 && [23, 25, 28, 34, 40, 46, 70, 71, 73].includes(n)) {
+      if (n !== 28 && n !== 34) halo(x, y, 2 * r, col, 0.31);
+      obj(col === gold ? 'cobre' : col === ice ? 'vidro' : 'aco', x, y, r * 2, r * 2);
+      return;
+    }
     let g = c.createRadialGradient(x - r * 0.35, y - r * 0.45, 0, x, y, r);
     g.addColorStop(0, white);
     g.addColorStop(0.36, col);
@@ -216,17 +261,7 @@ export function paint(cv, n, t) {
       4,
     );
   const track = (x, y, a = 0, r = 36) => {
-    ring(x, y, r, r, white, 3);
-    many(12, (i) =>
-      line(
-        x + 0.8 * r * sin((T * i) / 12),
-        y - 0.8 * r * cos((T * i) / 12),
-        x + 0.89 * r * sin((T * i) / 12),
-        y - 0.89 * r * cos((T * i) / 12),
-        dim,
-        2,
-      ),
-    );
+    obj('relogio', x, y, 2.19 * r, 2.19 * r);
     line(x, y, x + 0.68 * r * sin(a), y - 0.68 * r * cos(a), gold, 6);
     dot(x, y, 5);
   };
@@ -234,29 +269,7 @@ export function paint(cv, n, t) {
     dot(x, y, r, ink);
     track(x, y, a, r);
   };
-  const sat = (x, y, k = 0.85) =>
-    group(x, y, -0.33, () => {
-      c.scale(k, k);
-      box(-109, -5, 218, 10, dim);
-      [-116, 34].forEach((u) => {
-        box(u, -28, 82, 56, ice);
-        many(10, (i) => box(u + 2 + (i % 5) * 16, -26 + Math.floor(i / 5) * 27, 14, 24, '#164395'));
-      });
-      box(-26, -36, 52, 66, '#c8893c', 6);
-      box(-24, -29, 41, 34, white, 4);
-      path(
-        [
-          [-33, 48],
-          [0, 18],
-          [33, 48],
-        ],
-        white,
-        2,
-        dim,
-      );
-      line(0, 43, 0, 61, white);
-      dot(0, 61, 5, gold);
-    });
+  const sat = (x, y, k = 0.85) => group(x, y, -0.33, () => obj('sonda', 0, 0, 237 * k));
   const disk = (x, y, r, ang = 0) =>
     group(x, y, ang, () => {
       image('espiral', 0, 0, 2 * r, 2 * r, 'screen');
@@ -269,67 +282,38 @@ export function paint(cv, n, t) {
     box(84, y - 49, 792, 98, g, 8);
     [184, 268, 406, 423, 592, 647, 744].forEach((x) => box(x + shift - 4, y - 49, 8, 98, ink));
   };
-  const car = (x, y, col = gold) =>
-    group(x, y, 0, () => {
-      path(
-        [
-          [-49, 0],
-          [-46, -25],
-          [-21, -31],
-          [-10, -45],
-          [18, -45],
-          [31, -29],
-          [49, -23],
-          [51, 0],
-        ],
-        col,
-        2,
-        col,
-      );
-      box(-10, -41, 27, 12, ink);
-      [-31, 31].forEach((k) => {
-        dot(k, 0, 13, ink);
-        dot(k, 0, 8, dim);
-      });
-      halo(53, -15, 28, gold);
-    });
-  const road = (y) => {
-    line(45, y, 918, y, dim, 3);
-    many(21, (i) => line(61 + i * 42, y + 20, 81 + i * 42, y + 20, '#6980a4', 2));
+  const car = (x, y, col = gold) => {
+    const w = n === 3 ? 110 : n === 4 ? 178 : n === 57 ? 108 : n === 43 ? 120 : 114;
+    const h = 0.343 * w;
+    shadow(c, x, y + 11, w * 0.61, 10);
+    obj(col === gold ? 'laranja' : 'azul', x, y + 12 - h / 2, w, h);
+    halo(x + w * 0.46, y + 10 - h * 0.45, 18, '#ffe7ae', 0.69);
   };
-  const skyline = (shift = 0) => {
-    const g = c.createLinearGradient(0, 0, 0, 417);
-    g.addColorStop(0, '#07143000');
-    g.addColorStop(0.69, '#44558c');
-    g.addColorStop(1, '#ff995b');
-    box(0, 0, 960, 430, g);
-    halo(224, 398, 245, '#ff9464');
-    dot(224, 398, 43, '#ffe4ac');
-    for (let d = 0; d < 3; d++) {
-      many(42, (i) => {
-        let h = 22 + rand() * 99 + (2 - d) * 23,
-          w = 24 + rand() * 24,
-          x = ((i * 36 + shift * (1 + d) + 3400) % 1480) - 130;
-        box(x, 428 - h, w, h + 42, ['#363955', '#1a223d', '#080f24'][d]);
-        if (d > 0)
-          many(24, (j) => {
-            if (rand() > 0.47) box(x + 4 + (j % 4) * 6, 435 - h + Math.floor(j / 4) * 10, 2, 3, '#ffcd82');
-          });
-      });
-    }
-    box(0, 443, 960, 99, '#081023');
-    line(0, 443, 960, 443, dim, 2);
+  const road = (y) => {
+    if ([41, 42, 43].includes(n)) return;
+    const g = c.createLinearGradient(0, y - 31, 0, y + 65);
+    g.addColorStop(0, '#070f1d00');
+    g.addColorStop(0.35, '#060c1ccb');
+    g.addColorStop(1, '#0a121e00');
+    box(0, y - 31, 960, 96, g);
+    line(0, y, 960, y, '#d3dded80', 1.5);
+    many(16, (i) => line(12 + i * 60, y + 22, 42 + i * 60, y + 22, '#ffd7a09a', 3));
   };
   const gas = (x, y, w, h, m, col = ice) => {
     box(x - w / 2, y - h / 2, w, h, '#31487077', 9);
     field(x, y, w * 0.46, h * 0.47, m, col, 4);
   };
   const jet = (x, y, r) => {
-    halo(x, y, r * 2.5, gold, 0.15);
-    ring(x, y, r * 1.95, r * 0.31, gold, r * 0.15);
-    dot(x, y, r, '#000');
-    ring(x, y, r, r, '#ff9142', r * 0.079);
-    ring(x, y, r * 1.95, r * 0.31, white, r * 0.05, 0, PI);
+    const im = photo('queda');
+    if (!im.naturalWidth) {
+      ready = false;
+      return;
+    }
+    const k = r / 134;
+    c.save();
+    c.globalCompositeOperation = 'screen';
+    c.drawImage(im, x - 480 * k, y - 270 * k, 960 * k, 540 * k);
+    c.restore();
   };
   const ghost = (fn) => {
     c.save();
@@ -341,25 +325,20 @@ export function paint(cv, n, t) {
     box(x - 42, y - 24, 84, 48, '#092039', 24);
     many(3, (i) => line(x - 14 + i * 14, y - 10, x - 14 + i * 14, y + 10, white, 5));
   };
-  const person = (x, y, col) => {
-    dot(x, y - 103, 17, col);
-    line(x, y - 75, x, y - 38, col, 24);
-    for (const d of [-1, 1]) {
-      line(x, y - 69, x + d * 25, y - 41, col, 10);
-      line(x, y - 44, x + d * 13, y, col, 13);
-    }
+  const person = (x, y, col, height = 142) => {
+    shadow(c, x, y, 42, 7);
+    group(x, y, 0, () => {
+      if (x > 480) c.scale(-1, 1);
+      obj('pessoa', 0, -height / 2, 0.27 * height, height);
+    });
   };
   const hand = (px, py, dir) =>
     group(px, py, 0, () => {
       c.scale(dir, 1);
-      box(-180, -21, 132, 48, '#2066bc', 13);
-      box(-85, -34, 71, 72, '#ea9965', 23);
-      many(4, (i) => box(-44, -33 + i * 18, 44 - i * 3, 15, '#ffbf82', 8));
-      line(-60, -25, -33, -47, '#ffbf82', 17);
+      obj('mao', -103, 0, 210);
     });
   const dial = (x, y, turn) => {
-    dot(x, y, 56, '#12263b');
-    ring(x, y, 56, 56, white, 4);
+    obj('relogio', x, y, 133, 133);
     line(x, y, x + 40 * sin(turn), y - 40 * cos(turn), gold, 7);
     dot(x, y, 6);
   };
@@ -381,25 +360,7 @@ export function paint(cv, n, t) {
       }
       break;
     case 2:
-      skyline(-500 * t);
-      x = 90 + 440 * (1 - t);
-      box(x, 224, 333, 165, '#d8e8f5', 16);
-      box(x + 3, 348, 327, 17, '#134bc9');
-      many(4, (i) => box(x + 17 + i * 80, 241, 60, 77, '#172643', 9));
-      line(0, 409, 960, 409, ink, 10);
-      many(4, (i) => dot(x + 50 + 78 * i, 394, 14, ink));
-      many(9, (i) => dot(x + 166 - 101 * (1 - t) * (1 - i / 8), 251 + (i / 8) ** 2 * 116, 5, gold));
-      flash(x + 166, 367, 9);
-      label('Chave', x + 161, 181);
-      line(x + 161, 204, x + 161, 238, white);
-      ghost(() =>
-        path(
-          Array.from({ length: 17 }, (_, i) => [x + 166 - 101 * t * (1 - i / 16), 251 + (i / 16) ** 2 * 116]),
-          ice,
-          4,
-        ),
-      );
-      ring(x + 166 - 101 * (1 - t), 251, 13, 13, white, 4);
+      ready = train(c, t, Number(cv.dataset.drop ?? 1), label);
       break;
     case 3:
     case 4:
@@ -441,28 +402,8 @@ export function paint(cv, n, t) {
       arrow(235, 106, 76, 106);
       break;
     case 6:
-      skyline();
       x = t >= 0.33 && t <= 0.36 ? 456 : 644 - t * 545;
-      path(
-        [
-          [735, 439],
-          [765, 179],
-          [776, 117],
-          [793, 117],
-          [804, 179],
-          [842, 439],
-        ],
-        white,
-        2,
-        '#18233a',
-      );
-      many(14, (i) => {
-        let w = 14 + i * 2.25;
-        line(784 - w, 143 + i * 21, 784 + w, 143 + i * 21, '#e4c7a0', 2);
-      });
-      box(750, 107, 68, 25, '#f4ac64', 4);
-      box(743, 99, 82, 9, white);
-      line(784, 99, 784, 44, white, 4);
+      obj('torre', 784, 241, 133, 401);
       flash(784, 44, 6, red);
       if (abs(t - 0.345) < 0.016) {
         box(x, 44, 784 - x, 328, '#ffd18649');
@@ -493,10 +434,7 @@ export function paint(cv, n, t) {
       line(x, 372, 784, 372, white);
       line(x, 372, 784, 44, gold, 5);
       ring(x, 372, 85, 85, gold, 4, -Math.atan2(328, 784 - x), 0);
-      dot(x, 372, 10, ink);
-      box(x - 9, 382, 18, 38, ink, 7);
-      line(x - 4, 407, x - 11, 440, ink, 7);
-      line(x + 4, 407, x + 12, 440, ink, 7);
+      person(x, 440, white, 77);
       label('Seu olhar', x, 486);
       if (x === 456) {
         flash(x, 372, 16);
@@ -518,7 +456,7 @@ export function paint(cv, n, t) {
         line(147, 270 + d * 91, x, 270 + d * (x - 56), '#f0ba6766', 2);
         if (abs(d * (x - 56)) < 75) flash(x - 7, 270 + d * (x - 56), 4);
       });
-      box(x, 188, 21, 164, ice, 6);
+      metal(x, 188, 27, 164);
       halo(x, 270, 135, gold, 0.8 - 0.61 * t);
       grip(x, 368);
       break;
@@ -527,9 +465,11 @@ export function paint(cv, n, t) {
     case 11:
       a = n === 9 ? t : 1 - abs(2 * t - 1);
       if (n === 9) alpha(0.14, () => planet('sol', -78, 268, 245));
-      else planet('terra', -55, 270, 218);
-      if (n === 11) sat(818, 267, 0.86);
-      else planet(n === 9 ? 'terra' : 'lua', 831, 270, n === 9 ? 92 : 56);
+      else planet('terra', -55, 270, 218, -0.15 + t * 0.074);
+      if (n === 11) {
+        group(818, 267, 0.18 * sin(t * T), () => sat(0, 0, 0.96));
+        halo(813, 269, 112, ice, 0.095);
+      } else planet(n === 9 ? 'terra' : 'lua', 831, 270, n === 9 ? 92 : 56);
       y = n !== 9 && t > 0.5 ? 291 : 249;
       u = 166 + (n === 10 ? 609 : 565) * a;
       line(167, y, n === 10 ? 775 : 731, y, '#acdfff55');
@@ -545,24 +485,20 @@ export function paint(cv, n, t) {
         label('Da Terra', 796, 510);
       } else if (t > 0.5) ghost(() => line(167, 249, n === 10 ? 775 : 731, 249, gold, 5));
       break;
-    case 12:
-      x = 'hsl(' + t * 45 + ' 100% ' + (23 + 74 * t) + '%)';
-      c.shadowColor = x;
-      c.shadowBlur = 7 + 38 * t;
-      path(
-        Array.from({ length: 581 }, (_, i) => [
-          145 + i * 1.15 + 12 * cos(i * 0.21),
-          270 + 80 * sin(i * 0.21),
-        ]),
-        x,
-        7,
-      );
-      c.shadowBlur = 0;
-      ring(480, 270, 428, 181, '#aadaffad', 6);
-      box(440, 447, 80, 57, dim, 10);
-      many(3, (i) => line(436, 455 + i * 15, 524, 455 + i * 15, white, 4));
-      line(256, 403, 704, 403, '#aa3313', 9);
+    case 12: {
+      // Ressalto de luz sobre as voltas de um fio helicoidal.
+      const heat = t ** 1.8;
+      halo(482, 245, 430, '#ff8932', heat * 0.65);
+      const coil = (a) => [292 + 376 * a + 6 * sin(T * 19 * a), 245 + 46 * sin(T * 19 * a), cos(T * 19 * a)];
+      for (let i = 0; i < 456; i++) {
+        const [x, y, z] = coil(i / 456),
+          [u, v] = coil((i + 1) / 456);
+        const col = 'hsl(' + (10 + t * 35) + ' 96% ' + (19 + 10 * z + heat * 68) + '%)';
+        line(x, y, u, v, col, 3.4 + z * 1.2);
+        if (i % 12 === 0) halo(x, y, 19 + heat * 50, '#ffb344', 0.64 * heat);
+      }
       break;
+    }
     case 13:
     case 14:
     case 48:
@@ -625,22 +561,11 @@ export function paint(cv, n, t) {
       wave(110, 154, 740, 68, 8, ice);
       wave(110, 154, 740, 68, 8, gold, t * PI);
       wave(110, 369, 740, 94 * cos((t * PI) / 2), 8, white, (t * PI) / 2);
-      [ice, gold].forEach((col, i) =>
-        path(
-          [
-            [42, 100 + i * 99],
-            [87, 73 + i * 99],
-            [87, 153 + i * 99],
-            [42, 128 + i * 99],
-            [42, 100 + i * 99],
-          ],
-          col,
-          5,
-          col,
-        ),
-      );
-      ring(885, 369, 39, 54, white, 8, -4.2, 1.5);
-      ring(886, 369, 16, 26, ice, 5, -3, 1.2);
+      [ice, gold].forEach((col, i) => {
+        obj('som', 62, 110 + i * 100, 88);
+        halo(62, 110 + i * 100, 60, col, 0.32);
+      });
+      obj('microfone', 887, 368, 77);
       if (t > 0.95) label('Silêncio', 480, 451, gold);
       break;
     case 17:
@@ -667,16 +592,20 @@ export function paint(cv, n, t) {
       );
       many(k + 1, (i) => flash(96 + (768 * i) / k, 270, 7));
       [96, 864].forEach((x) => {
-        box(x - 14, 213, 28, 114, dim, 7);
+        metal(x - 14, 213, 28, 114);
         flash(x, 270, 10);
       });
       break;
     case 19:
+      x = 473 + 221 * t;
+      shadow(c, x, 376, 154, 23);
+      obj('ambulancia', x - 5, 319, 228);
+      halo(x, 270, 72, '#ff3b18', 0.75);
       many(7, (i) => ring(473 + 221 * t - 37 * i * t, 270, 24 + i * 58, 24 + i * 58, i % 2 ? ice : dim, 2));
       flash(473 + 221 * t, 270, 15);
       if (t > 0.05) arrow(473 + 221 * t, 193, 473 + 296 * t, 193);
       [78, 882].forEach((x) => {
-        person(x, 373, white);
+        person(x, 373, white, 124);
         many(7, (i) => {
           if (abs(abs(x - (473 + 221 * t - 37 * i * t)) - 24 - i * 58) < 17) ring(x, 270, 38, 38, gold, 6);
         });
@@ -699,34 +628,9 @@ export function paint(cv, n, t) {
     case 21:
     case 51:
       if (n === 51 && second) {
-        // Um relógio adiantado perturba a distância inferida. Não é um mapa de erro em metros.
-        box(0, 0, 960, 540, '#08172a');
-        group(480, 270, -0.22, () => {
-          many(10, (i) =>
-            many(8, (j) =>
-              box(i * 118 - 575, j * 98 - 374, 109, 90, (i + j) % 7 ? '#172e48' : '#193e44', 10),
-            ),
-          );
-          path(
-            [
-              [-540, 60],
-              [-178, 60],
-              [-24, -60],
-              [506, -60],
-            ],
-            '#5d7b9a',
-            9,
-          );
-          path(
-            [
-              [-190, 453],
-              [-190, -96],
-              [8, -296],
-            ],
-            '#5d7b9a',
-            9,
-          );
-        });
+        // Duas posições ilustrativas para o mesmo ponto no mapa.
+        if (!surface(c, 0, 0, -210, 960, 960)) ready = false;
+        box(0, 0, 960, 540, '#03112665');
         const px = 310 + t * 376,
           py = 360 - t * 179;
         line(310, 360, px, py, gold, 3);
@@ -771,8 +675,7 @@ export function paint(cv, n, t) {
 
       break;
     case 23:
-      box(74, 384, 812, 110, '#a6b1bb', 10);
-      box(74, 401, 812, 97, '#344563');
+      metal(74, 384, 812, 97);
       wave(101, 174, 240, 27, 6 + t * 13, 'hsl(' + (355 - t * 95) + ' 93% 68%)');
       line(357, 187, 478, 380, '#ffc06e', 3);
       flash(478, 380, 12);
@@ -785,8 +688,10 @@ export function paint(cv, n, t) {
       }
       break;
     case 24:
-      box(110, 61, 16, 417, gold);
-      box(835, 61, 16, 417, ice);
+      metal(101, 61, 32, 417, true);
+      metal(826, 61, 32, 417);
+      halo(121, 270, 220, gold, 0.22);
+      halo(819, 270, 220, ice, 0.18);
       many(6, (i) => arrow(174, 103 + i * 66, 783, 103 + i * 66, '#90b1cc'));
       x = 184 + 589 * t;
       flash(x, 267, 25);
@@ -816,14 +721,15 @@ export function paint(cv, n, t) {
       const end = Math.min(trajectory.length - 1, Math.round(600 * Number(cv.dataset.fly ?? 1)));
       const clipEnd = trajectory.findIndex(([u, v]) => u > 895 || u < 65 || v < 49 || v > 490);
       const pos = clipEnd < 0 ? end : Math.min(end, clipEnd);
-      planet('terra', 441, 270, 130);
+      planet('terra', 441, 270, 130, -0.15 + Number(cv.dataset.fly ?? 1) * 0.06);
       c.setLineDash([4, 9]);
       path(trajectory, '#9bd0ff9c', 2);
       c.setLineDash([]);
       path(trajectory.slice(0, end + 1), gold, 3);
       flash(441, 61, 8, ice);
-      if (n === 26) arrow(441, 61, 516 + 155 * t, 61, white);
-      else {
+      if (n === 26) {
+        if (!movie) arrow(441, 61, 516 + 155 * t, 61, white);
+      } else {
         let j = clipEnd < 0 ? Math.floor(trajectory.length / 2) : clipEnd;
         let [X, Y] = trajectory[j];
         ring(X, Y, 23, 23, gold, 4);
@@ -831,12 +737,11 @@ export function paint(cv, n, t) {
       }
       [x, y] = trajectory[pos];
       if (clipEnd >= 0 && end >= clipEnd) arrow(x - 60, y, x, y, gold);
-      else sat(x, y, 0.41);
+      else group(x, y, Math.atan2(y - 270, x - 441) + PI / 2, () => sat(0, 0, movie ? 0.59 : 0.47));
       if (end === trajectory.length - 1 && end < 600) flash(x, y, 13, gold);
       break;
     }
     case 27:
-      skyline();
       road(481);
       car(782, 465);
       if (t < 0.5) {
@@ -854,7 +759,8 @@ export function paint(cv, n, t) {
         x = 245 + j * 460;
         h = j ? 340 : 228;
         a = 0.51 * cos(T * t * sqrt(228 / h));
-        line(x - 90, 88, x + 90, 88, white, 6);
+        metal(x - 112, 66, 224, 22);
+        obj('aco', x, 88, 32);
         ring(x, 88, h, h, dim, 2, PI / 2 - 0.51, PI / 2 + 0.51);
         line(x, 88, x + h * sin(a), 88 + h * cos(a), white);
         if (abs(a - 0.51) < 0.03 && t > 0.5) flash(x, 88, 22);
@@ -865,7 +771,7 @@ export function paint(cv, n, t) {
       planet('terra', 480, 1005, 610);
       x = 480;
       y = 398 - t * 200;
-      box(x - 88, y, 176, 23, white, 8);
+      metal(x - 88, y, 176, 23);
       person(x, y - 6, ice);
       dial(733, 261, 1.3 - 2.1 * t);
       grip(x + 119, y);
@@ -886,9 +792,32 @@ export function paint(cv, n, t) {
       x = 480 + 340 * cos(a);
       y = 270 + 204 * sin(a);
       ring(480, 270, 340, 204, dim);
-      planet('sol', 752, 270, 33);
+      planet('sol', 752, 270, 42, 0.28 * t);
+      halo(752, 270, 145, gold, 0.32);
       group(x, y, Math.atan2(y - 270, x - 752), () => {
-        many(40, () => alpha(0.07, () => line(0, 0, 100 + rand() * 167, rand() * 49 - 24, ice, 4)));
+        const length = 105 + 170 / (1 + Math.hypot(x - 752, y - 270) / 216);
+        const tail = c.createLinearGradient(0, 0, length, 0);
+        tail.addColorStop(0, '#e5f6ffb0');
+        tail.addColorStop(0.17, '#75ceff52');
+        tail.addColorStop(1, '#70ddff00');
+        path(
+          [
+            [0, -4],
+            [length, -29],
+            [length, 29],
+            [0, 4],
+          ],
+          ice,
+          0,
+          tail,
+        );
+        many(215, () => {
+          const depth = rand(),
+            d = rand() ** 2 * length;
+          const drift = (rand() - 0.5) * d * 0.26;
+          dot(d, drift, 0.65 + depth * 1.4, '#bde5ff84');
+        });
+        halo(0, 0, 30, ice);
         star(0, 0, 9);
       });
       many(18, (i) => {
@@ -900,7 +829,15 @@ export function paint(cv, n, t) {
       break;
     case 33:
       group(394, 270, -0.55 + 1.1 * t, () => {
-        ring(0, 0, 241, 141, '#38aaff', 20);
+        c.save();
+        c.scale(1.55, 0.98);
+        const g = c.createRadialGradient(0, 0, 68, 0, 0, 156);
+        g.addColorStop(0, '#6fdaff20');
+        g.addColorStop(0.73, '#105cdf86');
+        g.addColorStop(0.96, '#149ff8b7');
+        g.addColorStop(1, '#aff7ff');
+        dot(0, 0, 156, g);
+        c.restore();
         planet('terra', 0, 0, 145);
         planet('lua', 419, 0, 46);
         arrow(-202, 0, -296, 0);
@@ -931,7 +868,8 @@ export function paint(cv, n, t) {
     case 38:
     case 39:
       if (n === 35 && t > 0.5) {
-        box(72, 64, 816, 412, '#113257', 8);
+        image('mapa-terra', 480, 270, 816, 412);
+        box(72, 64, 816, 412, '#04122388', 8);
         many(9, (i) => line(94 + i * 96, 64, 94 + i * 96, 476, dim));
         many(5, (i) => line(72, 78 + i * 96, 888, 78 + i * 96, dim));
         path(
@@ -1004,8 +942,8 @@ export function paint(cv, n, t) {
       }
       break;
     case 36:
-      box(108, 82, 744, 376, '#142a44', 14);
-      box(126, 100, 708, 340, '#091422', 10);
+      metal(108, 82, 744, 376);
+      box(126, 100, 708, 340, '#041124e5', 10);
       [98, 442].forEach((y) => {
         line(120, y, 840, y, white, 9);
         many(41, (i) =>
@@ -1078,17 +1016,9 @@ export function paint(cv, n, t) {
       road(352);
       if (n === 42) {
         x -= 76;
-        box(x - 142, 156, 284, 145, '#204772', 32);
-        [-1, 1].forEach((d) => {
-          box(x + d * 63 - 59, 163, 118, 85, '#477bb2', 21);
-          box(x + d * 62 - 60, 252, 120, 49, '#629ace', 16);
-          box(x + d * 140 - 24, 215, 48, 103, '#315b90', 21);
-          box(x + 110 * d - 11, 315, 22, 27, gold, 4);
-          halo(x + 110 * d, 341, 62, gold, t);
-        });
-        box(x - 149, 300, 298, 22, '#244270', 8);
-        hand(x - 165, 244, 1);
-        grip(x, 278);
+        shadow(c, x, 352, 268, 38);
+        obj('sofa', x, 253, 430);
+        hand(x - 205, 259, 1);
         if (t > 0.01) {
           arrow(x - 180 - 177 * t, 140, x - 180, 140);
           arrow(x + 170 + 180 * min(t, t > 0.57 ? 0.39 : 0.57), 338, x + 170, 338, ice);
@@ -1099,8 +1029,8 @@ export function paint(cv, n, t) {
       line(480, 347, 480, 394, gold, 6);
       hand(x - 94, 238, 1);
       hand(x + 94, 238, -1);
-      box(x - 93, 198, 186, 145, '#925331', 8);
-      many(14, (i) => box(x - 88 + i * 13, 204, 11, 132, i % 2 ? '#cd8753' : '#e59856'));
+      shadow(c, x, 345, 141, 24);
+      obj('caixa', x, 262, 198);
       if (n === 41) {
         arrow(x - 333, 145, x - 110, 145);
         if (t > 0.01) arrow(x + 110 + (t >= 0.73 && t <= 0.75 ? 223 : 300 * t), 145, x + 110, 145, ice);
@@ -1111,9 +1041,7 @@ export function paint(cv, n, t) {
     case 78:
       if (n === 45) {
         y = 174 + 170 * t;
-        ring(748, 348, 137, 137, dim, 26);
-        many(16, (i) => line(748, 348, 748 + 127 * cos((T * i) / 16), 348 + 127 * sin((T * i) / 16), dim, 3));
-        dot(748, 348, 17, white);
+        obj('roda', 748, 348, 286);
         path(
           [
             [375, 429],
@@ -1125,15 +1053,15 @@ export function paint(cv, n, t) {
           ice,
           11,
         );
-        box(211, 444, 226, 27, dim, 7);
-        box(247, 157, 151, 291, '#436593', 16);
+        shadow(c, 325, 462, 157, 19);
+        metal(211, 444, 226, 27);
+        metal(247, 157, 151, 291);
         box(260, y, 125, 443 - y, '#091424');
-        line(323, y, 323, y - 129, white, 20);
-        line(218, y - 129, 428, y - 129, dim, 30);
-        grip(323, y - 129);
+        obj('pistao', 323, y - 86, 139, 180);
+        metal(218, y - 164, 211, 28);
         halo(326, 374, 175, red, 0.89 * t);
         field(324, (y + 440) / 2, 59, (425 - y) / 2, 81, t > 0.5 ? gold : ice, 4);
-        hand(244, 367, 1);
+        hand(253, 367, 1);
         break;
       }
       a = n === 78 ? 1 - t : t;
@@ -1157,18 +1085,21 @@ export function paint(cv, n, t) {
         ice,
         5,
       );
-      box(268, y - 15, 424, 21, white, 5);
-      box(458, 0, 44, y - 15, dim);
-      if (n === 78) box(410, y - 125, 140, 109, gold, 6);
+      metal(255, 112, 19, 352);
+      metal(686, 112, 19, 352);
+      metal(255, 450, 450, 19);
+      metal(268, y - 17, 424, 26);
+      metal(455, 0, 50, y - 15);
+      if (n === 78) obj('peso', 480, y - 87, 106);
       if (n === 44) {
         box(438, 459, 84, 31, dim, 9);
         box(469, 480, 22, 43, ice);
         line(208, 112, 750, 112, ice, 13);
-        grip(480, y - 51);
+        obj('pistao', 480, y - 96, 115, 162);
         many(2 + Math.round(6 * t), (i) => flash(i % 2 ? 270 : 690, y + rand() * h, 7));
       } else {
         arrow(762, 326, 762, 135, white);
-        dial(480, y - 74, -0.69);
+        dial(480, y - 70, -0.69);
       }
       break;
     case 46:
@@ -1185,22 +1116,50 @@ export function paint(cv, n, t) {
       break;
     case 47:
       [0, 1].forEach((i) => {
-        let x = 249 + 462 * i;
-        label(i ? 'Massiva' : 'Sol', x, 71, i ? ice : gold);
-        if (t < 0.7) {
-          const r = (i ? 83 : 58) + 88 * t;
-          image(i && t < 0.35 ? 'azul' : 'gigante', x, 259, r * 2, r * 2, 'screen');
+        const x = 249 + 462 * i,
+          colour = i ? ice : gold;
+        const collapse = clamp(t / 0.24),
+          after = clamp((t - 0.615) / 0.385),
+          massive = !!i;
+        if (!movie) label(i ? 'Massiva' : 'Como o Sol', x, 62, colour);
+        // Casca de gás em três dimensões, com raios de ejeção distintos.
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        const radius = after ? 28 + (massive ? 178 : 125) * Math.sqrt(after) : 184 - 160 * collapse;
+        const opacity = after ? 0.86 - 0.56 * after : 1 - collapse;
+        if (opacity > 0)
+          many(1550, (j) => {
+            const z = rand() * 2 - 1,
+              angle = rand() * T,
+              depth = 800 / (800 + z * radius);
+            const arc = Math.sqrt(1 - z * z);
+            const k = radius * arc * depth * (0.48 + rand() * 0.52) * (0.88 + 0.12 * sin(6 * angle));
+            const dx = x + k * cos(angle),
+              dy = 266 + (massive ? 0.87 : 0.67) * k * sin(angle);
+            c.globalAlpha = opacity * (0.35 + rand() * 0.59);
+            const size = (0.83 + rand() ** 4 * 3.6) * depth;
+            c.drawImage(
+              speck(j % 7 ? colour : white),
+              dx - size * 2.7,
+              dy - size * 2.7,
+              size * 5.4,
+              size * 5.4,
+            );
+          });
+        c.restore();
+        halo(x, 266, 210, colour, 0.19 + 0.18 * collapse);
+        if (!after) {
+          const r = 12 + (i ? 78 : 51) * collapse + 59 * clamp((t - 0.35) / 0.26);
+          halo(x, 266, r * 1.4, i && t < 0.42 ? ice : gold, 0.54);
+          image(i && t < 0.42 ? 'azul' : t > 0.43 ? 'gigante' : 'sol', x, 266, r * 2, r * 2, 'screen');
         } else {
-          let r = (t - 0.7) * 399 + 47;
-          halo(x, 264, 184, i ? ice : gold);
-          ring(x, 264, r, r, i ? ice : gold, 8);
-          field(x, 264, r, r, 233, i ? ice : gold, 3);
-          if (i) star(x, 264, 52 - 100 * (t - 0.7), white);
-          else flash(x, 264, 16, ice);
+          const surge = (1 - after) ** 10;
+          halo(x, 266, 130 + surge * 167, white, 0.47 + surge * 0.5);
+          if (i) star(x, 266, 13 + surge * 109, white);
+          else flash(x, 266, 15 + surge * 46, ice);
         }
-        label(i ? 'Pode explodir' : 'Deixa uma anã branca', x, 467);
+        if (!movie) label(i ? 'Pode explodir' : 'Deixa uma anã branca', x, 467);
       });
-      line(480, 115, 480, 415, dim);
       break;
     case 49:
       image('azul', 480, 270, 426 - t * 240, 426 - t * 240, 'screen');
@@ -1208,7 +1167,7 @@ export function paint(cv, n, t) {
       ghost(() => ring(480, 270, 210, 210, white, 4));
       break;
     case 52:
-      alpha(0.8, () => image('hero-eclipse'));
+      halo(480, 270, 400, '#ff9933', 0.19);
       r = 311 - 168 * t;
       path(
         Array.from({ length: 221 }, (_, i) => {
@@ -1378,7 +1337,6 @@ export function paint(cv, n, t) {
       clock(480, 128, 66, 5 * t);
       break;
     case 64:
-      skyline();
       road(473);
       car(818, 452);
       track(480, 163, 5.3 - 3.8 * t, 101);
@@ -1411,8 +1369,11 @@ export function paint(cv, n, t) {
     case 66: {
       const s = 1 + t * 0.91;
       alpha(1 - 2 * t, () => {
-        dot(480, 270, 137 * s, '#d69d64');
-        field(480, 270, 126 * s, 126 * s, 420, '#ffe3a9', 2);
+        const r = 137 * s;
+        c.beginPath();
+        c.arc(480, 270, r, 0, T);
+        c.clip();
+        if (!surface(c, 1, 480 - r, 270 - r, 2 * r, 2 * r)) ready = false;
       });
       many(5, (i) => {
         line(480 + (i - 2) * 65 * s, 270 - 130 * s, 480 + (i - 2) * 65 * s, 270 + 130 * s, '#94ccff66');
@@ -1424,8 +1385,10 @@ export function paint(cv, n, t) {
         x = 480 + cos(a) * r;
         y = 270 + sin(a) * r;
         if (i === 3) grip(x, y + 54);
-        if (t < 0.49) ball(x, y, 11, '#562f28');
-        else disk(x, y, 16);
+        if (t < 0.49) {
+          shadow(c, x, y + 4, 17, 11);
+          ball(x, y, 10, '#71381b');
+        } else disk(x, y, 16);
         if (i === 3) ring(x, y, 25, 25, gold, 3);
       });
       break;
@@ -1478,8 +1441,7 @@ export function paint(cv, n, t) {
         });
       }
       if (n === 95) {
-        box(826, 182, 89, 176, dim, 19);
-        box(797, 212, 39, 116, ice, 9);
+        obj('camera', 875, 270, 168);
         many(5, (i) => star(767 - i * (87 + 70 * t), 270, 22 - 14 * t, gold));
         label('Energia por pulso', 480, 91);
         line(767, 374, 680 - 70 * t, 374, ice, 6);
@@ -1584,6 +1546,7 @@ export function paint(cv, n, t) {
       label('Só luz', 676, 55);
       break;
     case 80:
+      alpha(0.6, () => disk(480, 270, 278));
       r = 44 + 183 * t;
       many(1909, () => {
         let a = rand() * T,
@@ -1634,7 +1597,7 @@ export function paint(cv, n, t) {
       [0, 1].forEach((i) => {
         let x = 257 + 446 * i,
           m = i ? 76 : Math.round(213 / (1 + 5 * t));
-        box(x - 151, 110, 302, 302, i ? '#123668' : '#302237', 22);
+        if (!surface(c, 2, x - 172, 86, 344, 350)) ready = false;
         if (i === 0 ? m >= 76 : Math.round(213 / (1 + 5 * t)) <= 76)
           ring(x, 262, 214, 214, i ? ice : gold, 5);
         seed = 3267;
@@ -1658,7 +1621,7 @@ export function paint(cv, n, t) {
     case 86:
       [0, 1].forEach((i) => {
         x = 251 + 458 * i;
-        box(x - 175, 62, 350, 350, '#0c233e', 12);
+        if (!surface(c, 2, x - 214, 29, 428, 419)) ready = false;
         clip(x - 174, 63, 348, 348, () =>
           many(180, () => {
             let k = 345 * (1 + t * (i ? 2.8 : 0.39));
@@ -1684,7 +1647,7 @@ export function paint(cv, n, t) {
         x = 245 + i * 470;
         seed = 339;
         let size = i ? 198 : 140;
-        box(x - size, 243 - size, size * 2, size * 2, '#123253', 9);
+        if (!surface(c, 2, x - 1.16 * size, 243 - 1.16 * size, size * 2.32, size * 2.32)) ready = false;
         many(373, (j) => {
           let k = size * (j % 3 ? 1 : 0.77 - i * 0.63 * t);
           dot(x + (rand() * 2 - 1) * k, 243 + (rand() * 2 - 1) * k, j % 3 ? 3 : 5, j % 3 ? ice : gold);
@@ -1728,27 +1691,24 @@ export function paint(cv, n, t) {
       break;
     case 90:
       r = 111 * (1 + t);
-      dot(480, 270, r, '#2858ac');
+      obj('espelho', 480, 270, 2 * r, 2 * r);
       field(480, 270, r, r, 72 * (1 + t) ** 2, white, 3);
       ring(480, 270, 111, 111, gold, 3);
       ring(480, 270, r, r, white, 2);
       many(4, (i) => {
         x = 146;
         y = 103 + 109 * i;
-        dot(x, y, 46, i < (1 + t) ** 2 ? '#2858ac' : ink);
+        if (i < (1 + t) ** 2) obj('espelho', x, y, 92);
+        else dot(x, y, 46, ink);
         ring(x, y, 46, 46, gold, 4);
       });
       break;
     case 91:
-      skyline(10 * t);
-      alpha(0.68, () => box(0, 0, 960, 540, ink));
-      box(399, 107, 156, 337, '#345578');
-      many(28, (i) => box(411 + (i % 4) * 36, 128 + Math.floor(i / 4) * 39, 17, 20, gold));
-      [67, 878].forEach((x) => box(x, 0, 16, 540, dim));
-      [42, 472].forEach((y) => box(65, y, 829, 16, dim));
+      obj('torre', 480, 270, 136, 451);
+      [67, 878].forEach((x) => metal(x, 0, 16, 540));
+      [42, 472].forEach((y) => metal(65, y, 829, 16));
       x = 352 + 243 * t;
-      box(x - 54, 132, 108, 470, '#ba7351', 55);
-      box(x - 40, 172, 80, 93, '#e7b097', 38);
+      obj('dedo', x, 349, 154, 445);
       break;
     case 92:
     case 93:
@@ -1775,17 +1735,15 @@ export function paint(cv, n, t) {
       if (n === 93) ghost(() => ring(601, 78, 21, 21, dim, 4));
       break;
     case 94:
-      skyline(-460 * t);
-      box(0, 0, 960, 540, '#040812bf');
-      x = 337 + 231 * t;
-      y = 115 + 191 * t;
-      line(x, y, x, 437, '#9ba6b5', 13 - 9 * t);
-      flash(x, y, 38 / (1 + t * 5));
-      halo(x, y, 321 / (1 + t * 5), gold, 0.71);
-      line(192, 115, 192, 437, dim, 12);
-      halo(192, 115, 149, gold);
-      flash(192, 115, 38);
-      grip(x, 438);
+      x = 498 + 238 * t;
+      k = 1 / (1 + 4 * t);
+      y = 426 - 318 * k;
+      obj('farol', 196, 252, 344, 386);
+      obj('farol', x, 445 - 193 * k, 344 * k, 386 * k);
+      flash(x, y, 25 * k);
+      halo(x, y, 198 * k, gold, 0.75);
+      flash(196, 108, 25);
+      halo(196, 108, 198, gold, 0.75);
       break;
     case 96:
     case 97:
@@ -1826,7 +1784,7 @@ export function paint(cv, n, t) {
       ring(480 + x, 201 + y, 54, 54, gold, 4);
       break;
     case 99:
-      box(94, 211, 782, 95, '#ebb367', 10);
+      metal(94, 211, 782, 95, true);
       many(30, (i) => line(161 + 24 * i, 212, 161 + 24 * i, i % 5 ? 236 : 268, ink, 4));
       line(94, 146, 758, 146, ice, 9);
       line(94, 126, 94, 328, white, 5);
@@ -1836,7 +1794,7 @@ export function paint(cv, n, t) {
       ghost(() => line(758, 127, 758, 352, white, 5));
       break;
     case 100:
-      many(5, (i) => dot(480, 270, 207 - i * 37, i % 2 ? '#234e84' : '#dce9f4'));
+      obj('alvo', 480, 270, 428, 428);
       line(480, 47, 480, 493, ice);
       line(260, 270, 700, 270, ice);
       ghost(() => ring(592, 181, 44, 44, red, 5));
@@ -1844,6 +1802,8 @@ export function paint(cv, n, t) {
       break;
     case 101:
     case 102:
+      obj('sensor', 480, 279, 1160, 660);
+      box(81, 92, 798, 379, '#03182ce8', 8);
       if (n === 101) halo(480, 61, 314, gold, t);
       many(43 * 20, (i) => {
         x = i % 43;
@@ -1886,7 +1846,7 @@ export function paint(cv, n, t) {
         star(137, y, 32 / (1 + i * t), gold);
         dial(441, y, -0.45 + i * 1.4 * t);
         arrow(559, y, 709, y);
-        box(739, y - 55, 106, 110, dim, 12);
+        obj('sensor', 792, y, 164, 142);
         dot(792, y, 29, white);
       });
       ['Brilho', 'Ganho', 'Leitura'].forEach((s, i) => label(s, [137, 441, 792][i], 270));
@@ -1894,10 +1854,10 @@ export function paint(cv, n, t) {
     case 105:
       [0, 1].forEach((i) => {
         x = 244 + i * 472;
-        box(x - 150, 138, 300, 236, '#264464', 30);
-        box(x - 178, 119, 356, 21, white, 8);
-        if (i) box(x - 94, 81, 188, 37, gold, 7);
-        group(x, 247, 0, () => {
+        shadow(c, x, 397, 244, 20);
+        obj('balanca', x, 238, 330, 343);
+        if (i) obj('livro', x, 40, 210, 64);
+        group(x, 255, 0, () => {
           c.scale(1.78, 1.78);
           dial(0, 0, -1.2 + t * 1.44 + i * 0.73);
           ring(0, 0, 48, 48, ice, 3, -PI / 2 - 1.2 + t * 1.44, -PI / 2 - 0.47 + t * 1.44);
@@ -1993,7 +1953,6 @@ export function paint(cv, n, t) {
       });
       break;
     case 114:
-      skyline();
       [0, 1].forEach((i) => {
         let y = 248 + 191 * i;
         road(y + 16);
