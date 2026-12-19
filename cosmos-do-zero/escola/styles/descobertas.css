@@ -1,0 +1,922 @@
+/* Luz de entrada e cortes de capítulo */
+.ex .launch {
+  overflow: hidden;
+}
+.ex .launch .voo,
+.theater .cinema-screen canvas.voo.burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  z-index: 3;
+  opacity: 0.75;
+}
+.ex .launch .voo {
+  z-index: -1;
+  left: 40%;
+  width: 60%;
+  height: 62%;
+  mask-image: linear-gradient(#0006, #000, transparent);
+}
+.ex .launch .launch-links {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.ex .launch .launch-links a {
+  font-size: 15px;
+  color: white;
+  display: inline-flex;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #a9d4ff87;
+  min-height: 44px;
+  width: auto;
+  gap: 4px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+.ex .launch .launch-links a:first-child {
+  color: #ffe1b2;
+}
+.ex .ex-ch .chapter-scene .opening-line {
+  color: #edf4ff;
+  font:
+    470 clamp(17px, 1.6vw, 23px)/1.42 'Inter Variable',
+    sans-serif;
+  max-width: 33em;
+  margin: 14px 0;
+  text-wrap: balance;
+  text-shadow: 0 1px 12px #000;
+}
+.ex .chapter-scene .chapter-frame:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #02091ee0, transparent 88%);
+}
+.ex .ex-ch article .ex-copy .kicker {
+  letter-spacing: 0.11em;
+  text-wrap: balance;
+  line-height: 1.4;
+}
+.ex article .ex-view .ex-window .guide-start {
+  backdrop-filter: blur(6px);
+}
+.ex article .ex-view .ex-window .guide-start:before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  box-shadow: 0 0 0 1px #ffd99e;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+.ex .ex-view .ex-window .still-mask {
+  isolation: isolate;
+}
+.ex .ex-view .ex-window .still-mask:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 56%, #020d2380);
+  pointer-events: none;
+}
+.ex .ex-ch article .lens {
+  box-shadow: 0 12px 32px -21px #092f647d;
+}
+.ex .ex-ch article.midnight .lens {
+  box-shadow: 0 10px 36px -21px #2854928a;
+}
+.ex .ex-ch article .ex-view figcaption .decision:not(:empty) {
+  order: -4;
+  padding: 4px 0 6px;
+  margin: 0;
+  color: inherit;
+  width: 100%;
+}
+.ex #aula-118 .decision:not(:empty) strong {
+  margin: 0 0 5px;
+}
+.ex #aula-118 .decision button:first-child:before {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.ex #aula-118 .ex-view:has(.decision:not(:empty)) figcaption .readout {
+  display: none;
+}
+.ex #aula-118 .ex-view:not(.success) .next-discovery {
+  font-size: 14px;
+}
+/* Cartaz interativo. Só o quadro escolhido e as cinco miniaturas entram no carregamento. */
+.ex .mysteries {
+  min-height: clamp(620px, 90svh, 1050px);
+  background: #030a18;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  color: white;
+  overflow: hidden;
+  scroll-margin-top: var(--top);
+  padding: 68px var(--g);
+  outline-offset: -5px;
+}
+.ex .mystery-image {
+  position: absolute;
+  inset: 0 0 0 26%;
+  container-type: size;
+  overflow: hidden;
+  z-index: -1;
+  touch-action: pan-y;
+}
+.ex .mysteries .film-still {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(206cqw, 314cqh);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  translate: calc(-1 * var(--cx)) calc(-1 * var(--cy));
+  margin: 0;
+  object-fit: fill;
+}
+.ex .mystery-image:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #030a18 0%, #030a18db 17%, transparent 70%),
+    linear-gradient(0deg, #030a18, transparent 38%, transparent 74%, #030a1850);
+}
+.ex .mystery-copy {
+  max-width: 515px;
+}
+.ex .mystery-copy button {
+  cursor: pointer;
+  font: inherit;
+  border: 0;
+  color: inherit;
+  background: none;
+}
+.ex .mystery-copy .mystery-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #ffda9e;
+}
+.ex .mystery-controls span {
+  font:
+    600 12px/1.2 'IBM Plex Mono',
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ex .mystery-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font:
+    400 30px/1 Arial,
+    sans-serif;
+  color: #fff;
+  border: 1px solid #a0c7ff69;
+  border-radius: 100%;
+  background: #0a1d366b;
+}
+.ex .mystery-copy h2 {
+  font:
+    660 clamp(44px, 5.4vw, 81px)/1.01 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.06em;
+  margin: 22px 0 16px;
+  color: white;
+  text-wrap: balance;
+  max-width: 11em;
+}
+.ex .mystery-copy p {
+  font:
+    430 clamp(18px, 1.45vw, 24px)/1.44 'Inter Variable',
+    sans-serif;
+  color: #ddeaff;
+  margin: 0;
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+.ex .mystery-copy .enter-story {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 53px;
+  padding: 11px 21px;
+  background: linear-gradient(114deg, #fff5d7, #ffcb8a);
+  color: #071630;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 660;
+  margin: 26px 0;
+  box-shadow: 0 5px 34px #d77c1726;
+}
+.ex .mystery-copy .enter-story:hover {
+  background: #fff2d3;
+}
+.ex .story-list {
+  display: flex;
+  gap: 10px;
+  width: min(100%, 410px);
+}
+.ex .story-list button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  aspect-ratio: 1.27;
+  overflow: hidden;
+  container-type: size;
+  border-radius: 9px;
+  opacity: 0.65;
+  box-shadow: 0 0 0 1px #d3e4ff6b;
+  isolation: isolate;
+  padding: 0;
+}
+.ex .story-list button:is(:hover, [aria-pressed='true']) {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px #071225,
+    0 0 0 4px #ffce85;
+}
+.ex .story-list button.solved:after {
+  content: '✓';
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  background: #123632;
+  color: white;
+  border-radius: 100%;
+  width: 21px;
+  height: 21px;
+  line-height: 21px;
+  text-align: center;
+}
+.ex .mystery-copy a.to-course {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #c2ddff;
+  margin-top: 11px;
+  font-weight: 570;
+  font-size: 15px;
+}
+.ex .mystery-copy :focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+/* A cor do cinema acompanha a família de fenômenos. */
+.theater .show {
+  --mist: #123361;
+  --ray: #ffd39a;
+  background: radial-gradient(ellipse 80% 57% at 50% 37%, var(--mist), transparent 97%);
+}
+.theater .show:is([data-chapter='3'], [data-chapter='9']) {
+  --mist: #123c4f;
+  --ray: #93f4ef;
+}
+.theater .show:is([data-chapter='5'], [data-chapter='2']) {
+  --mist: #54291e;
+  --ray: #ffcd87;
+}
+.theater .show:is([data-chapter='6'], [data-chapter='8']) {
+  --mist: #2b275c;
+  --ray: #d2c3ff;
+}
+.theater .show:is([data-chapter='7'], [data-chapter='10']) {
+  --mist: #142d52;
+  --ray: #a9daff;
+}
+.theater .show .subtitle strong {
+  color: var(--ray);
+}
+.theater .show .projection:before {
+  background: none;
+}
+.theater .thread {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin: 7px 0 0;
+}
+.theater .thread i {
+  width: 29px;
+  height: 3px;
+  background: #ffffff40;
+  border-radius: 9px;
+}
+.theater .thread .lit {
+  background: var(--ray);
+  box-shadow: 0 0 9px #ffdb9066;
+}
+.theater .thread span {
+  font:
+    500 12px/1.4 'IBM Plex Mono',
+    monospace;
+  color: #eaf2ff;
+  margin-left: 7px;
+}
+.theater .show .subtitle p {
+  max-width: 42ch;
+  text-wrap: balance;
+}
+.theater .show.closing-shot .subtitle p {
+  font-size: clamp(19px, 2.3vw, 26px);
+  line-height: 1.27;
+}
+.theater .show .cue-actions.choices {
+  display: flex;
+  flex-wrap: wrap;
+  margin-block: 4px;
+  gap: 8px;
+  justify-content: center;
+}
+.theater .show .choices button {
+  line-height: 1.19;
+  padding: 9px 15px;
+  font-size: 16px;
+  max-width: 100%;
+  min-height: 47px;
+}
+.theater .show.mystery-playing.closing-shot:has(.choices) .transport > input,
+.theater .show.mystery-playing.closing-shot:has(.choices) .transport > button {
+  display: none;
+}
+.theater .watching .transport {
+  opacity: 0.64;
+}
+@media (max-width: 800px) {
+  .ex .launch .voo {
+    left: 0;
+    width: 100%;
+    height: 55%;
+  }
+  .ex .launch .launch-links {
+    gap: 5px;
+  }
+  .ex .launch .launch-links a {
+    font-size: clamp(13px, 3.7vw, 15px);
+  }
+  .ex .mysteries {
+    display: block;
+    min-height: 0;
+    padding: 0 0 52px;
+  }
+  .ex .mystery-image {
+    height: clamp(231px, 39svh, 430px);
+    position: relative;
+    inset: auto;
+    z-index: 0;
+  }
+  .ex .mystery-image:after {
+    background: linear-gradient(0deg, #030a18, transparent 45%);
+  }
+  .ex .mystery-copy {
+    position: relative;
+    pointer-events: none;
+    margin: -56px auto 0;
+    padding: 0 6%;
+  }
+  .ex .mystery-copy > * {
+    pointer-events: auto;
+  }
+  .ex .mystery-copy .mystery-controls {
+    justify-content: space-between;
+  }
+  .ex .mystery-copy h2 {
+    font-size: clamp(36px, 9vw, 52px);
+    margin: 16px 0 10px;
+  }
+  .ex .mystery-copy p {
+    font-size: 17px;
+    min-height: 4.25em;
+  }
+  .ex .mystery-copy .enter-story {
+    width: 100%;
+    margin: 19px 0 24px;
+  }
+  .ex .story-list {
+    width: 100%;
+  }
+  .ex .mystery-copy a.to-course {
+    display: flex;
+    justify-content: center;
+  }
+  .ex .ex-ch .chapter-scene .opening-line {
+    font-size: 16px;
+    margin: 9px auto 11px;
+  }
+  .ex .ex-ch article .ex-copy .kicker {
+    font-size: 11px;
+  }
+  .ex article .meaning summary {
+    font-size: 15px;
+  }
+  .theater .show .subtitle strong {
+    letter-spacing: 0.07em;
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 380px) {
+  .ex .launch .launch-links {
+    gap: 0;
+  }
+  .ex .launch .launch-links a {
+    padding: 0 4px;
+  }
+  .ex .launch .listen {
+    min-height: 44px;
+  }
+  .ex .story-list {
+    gap: 8px;
+  }
+}
+@media (max-width: 800px) and (max-height: 760px) {
+  .theater .show.closing-shot .subtitle p {
+    font-size: 17px;
+  }
+  .theater .show.mystery-playing .projection .cinema-screen {
+    aspect-ratio: 16/9;
+  }
+  .theater .show.mystery-playing .projection .cinema-screen :is(canvas, .cinema-title) {
+    width: 100%;
+    margin: 0;
+  }
+  .theater .show.mystery-playing .projection small {
+    font-size: 11px;
+    margin: 0;
+  }
+  .theater .show .subtitle p {
+    margin: 6px 0;
+  }
+  .theater .show .choices button {
+    font-size: 14px;
+    padding: 7px 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ex .mystery-image {
+    animation: develop 0.5s ease-out both;
+  }
+  .ex .launch .departure {
+    animation: arrival 0.7s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  }
+  .ex .ex-view:has(.ex-window.reveal) figcaption .readout,
+  .theater .closing-shot .subtitle {
+    animation: arrival 0.4s ease-out both;
+  }
+  .theater .projection:has(.thread) .cinema-title {
+    animation: develop 0.38s both;
+  }
+  .ex article .ex-window.reveal .optics {
+    animation: develop 0.45s ease-out;
+  }
+  .ex .ex-ch article.in-focus .ex-window:not(.reveal) .guide-start:before {
+    animation: invite 1.4s ease-out 0.3s 2;
+  }
+  .ex .chapter-scene.in-focus h2,
+  .ex .chapter-scene.in-focus .opening-line {
+    animation: arrival 0.54s ease-out both;
+  }
+  .ex .chapter-scene.in-focus .opening-line {
+    animation-delay: 0.11s;
+  }
+  .ex article.in-focus .ex-copy .kicker:before {
+    animation: beamIn 0.55s ease-out both;
+    transform-origin: left center;
+  }
+  .theater .show .thread .lit {
+    animation: beamIn 0.65s ease-out both;
+    transform-origin: left center;
+  }
+}
+@keyframes develop {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes arrival {
+  from {
+    transform: translateY(10px);
+    opacity: 0.25;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes invite {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: scale(1.12, 1.34);
+    opacity: 0;
+  }
+}
+@keyframes beamIn {
+  from {
+    transform: scaleX(0.08);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.ex .ex-ch article .ex-view figcaption button.two-shots {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  min-width: 44px;
+  color: #084ba7;
+  background: none;
+  border: 0;
+  font:
+    630 15px/1.25 'Inter Variable',
+    sans-serif;
+  padding: 0 6px 0 0;
+  margin: 2px 0 0;
+}
+.ex .ex-ch article.midnight .ex-view figcaption button.two-shots {
+  color: #ffda9e;
+}
+.two-shots i {
+  width: 21px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent 40%,
+    currentColor 40%,
+    currentColor 48%,
+    transparent 48%,
+    transparent 62%,
+    currentColor 62%
+  );
+  opacity: 0.85;
+}
+.pair-load {
+  position: fixed;
+  inset: 40% auto auto 50%;
+  transform: translateX(-50%);
+  z-index: 1500;
+  padding: 14px;
+  background: #071830;
+  color: white;
+  border-radius: 16px;
+}
+.comparison {
+  background: #061325;
+  color: white;
+  border-radius: 24px;
+  padding: 0;
+  border: 1px solid #ffffff38;
+  width: min(96vw, 850px);
+  max-width: 96vw;
+  max-height: 95dvh;
+  margin: auto;
+  font:
+    510 16px/1.4 'Inter Variable',
+    sans-serif;
+  overscroll-behavior: contain;
+}
+.comparison::backdrop {
+  background: #020612e0;
+}
+.duo-card {
+  padding: 16px clamp(14px, 3vw, 33px) 25px;
+  background: radial-gradient(ellipse at 30% 40%, #193f65, transparent 74%);
+}
+.pair-top,
+.pair-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+}
+.pair-top span {
+  color: #ffdb9e;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font:
+    600 12px/1.4 'IBM Plex Mono',
+    monospace;
+}
+.duo-card button {
+  border: 1px solid #6487ab80;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 15px;
+  background: #112944;
+  color: white;
+  font:
+    580 15px/1.22 'Inter Variable',
+    sans-serif;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+.pair-top button {
+  font-size: 22px;
+  border-radius: 100%;
+}
+.duo-card h2 {
+  letter-spacing: -0.045em;
+  font-size: clamp(26px, 4.9vw, 40px);
+  text-wrap: balance;
+  line-height: 1.08;
+  margin: 15px 0 21px;
+  color: white;
+}
+.duo-card p {
+  margin: 20px 0 0;
+  max-width: 55ch;
+  font-size: clamp(18px, 2vw, 22px);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.duo-card small {
+  display: block;
+  text-align: center;
+  color: #c3d8ee;
+  margin: 11px 0;
+  font-size: 14px;
+}
+.wipe {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  background: #041022;
+  overflow: hidden;
+  isolation: isolate;
+}
+.wipe canvas,
+.wipe input,
+.wipe span {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.wipe input {
+  appearance: none;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.wipe input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+.wipe span {
+  display: grid;
+  place-items: center;
+  background: #071222;
+}
+.wipe i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 12px #000;
+}
+.wipe i:after {
+  content: '↔';
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 1px 18px #0005;
+  background: white;
+  color: #092751;
+  border-radius: 100%;
+  font-size: 19px;
+}
+.wipe:has(:focus-visible),
+.duo-card button:focus-visible {
+  outline: 3px solid #ffd897;
+  outline-offset: 4px;
+}
+.pair-buttons {
+  margin-top: 15px;
+}
+.pair-buttons button:not(:nth-child(2)) {
+  flex: 1;
+  align-self: stretch;
+}
+.pair-buttons button[aria-pressed='true'] {
+  background: #ffda9e;
+  color: #041b34;
+}
+@media (max-width: 560px) {
+  .wipe {
+    margin-inline: -14px;
+    border-radius: 0;
+  }
+  .pair-buttons button {
+    font-size: 14px;
+    padding: 5px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .duo-card {
+    display: grid;
+    grid-template-columns: 52% auto;
+    gap: 10px 16px;
+  }
+  .wipe {
+    grid-area: 1/1/4/2;
+  }
+  .pair-buttons {
+    grid-area: 4/1/5/2;
+  }
+  .duo-card h2,
+  .duo-card p {
+    margin: 0;
+  }
+  .duo-card p {
+    font-size: 16px;
+  }
+  .duo-card small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .comparison[open] {
+    animation: arrival 0.25s ease-out;
+  }
+}
+.comparison .duo-card h2 {
+  font-family: 'Inter Variable', sans-serif;
+  font-weight: 650;
+}
+.theater .show .cue-actions.choices button {
+  font-weight: 570;
+}
+.theater .show .cue-actions.choices button[aria-pressed='true'] {
+  color: #ffe9c9;
+  background: #4b2a29;
+  box-shadow: inset 0 0 0 1px #eda992;
+}
+.wipe i:after {
+  top: 82%;
+}
+.ex .catalog a:has(.mini-answer) {
+  display: block;
+  font-weight: 650;
+}
+.ex .catalog .mini-answer {
+  display: block;
+  font:
+    480 16px/1.47 'Inter Variable',
+    sans-serif;
+  margin: 0 0 8px;
+  padding: 0 0 0 11px;
+  border-left: 3px solid #db9d41;
+  color: inherit;
+}
+.theater .signature {
+  display: flex;
+  justify-content: center;
+  color: var(--ray);
+  margin: 3px auto;
+  pointer-events: none;
+}
+.theater .signature svg {
+  width: 144px;
+  height: 36px;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.theater .signature path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.theater .show.mystery-playing.closing-shot:has(.choices) .transport > div:not(.destinations) {
+  display: none;
+}
+.theater .show .transport .next-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.theater .show .transport .next-shot span {
+  display: block;
+  color: var(--ray);
+  font-size: 12px;
+}
+.theater .show .transport .read-again {
+  margin: 0 auto;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--ray);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.theater .show .transport .next-shot i {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  transform-origin: left;
+  background: var(--ray);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theater .signature path {
+    stroke-dasharray: 1;
+    animation: trace-symbol 1.15s ease-out both;
+  }
+  .theater .show .transport .next-shot i {
+    animation: beamIn linear both;
+  }
+}
+@keyframes trace-symbol {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theater .show .transport .next-shot i {
+    display: none;
+  }
+}
+@media (max-height: 740px) {
+  .theater .show.closing-shot .projection small {
+    display: none;
+  }
+  .theater .show.closing-shot .projection .cinema-screen {
+    aspect-ratio: 16/9;
+  }
+  .theater .show.closing-shot .projection .cinema-screen :is(canvas, .cinema-title) {
+    width: 100%;
+    margin: 0;
+  }
+  .theater .signature svg {
+    height: 24px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .theater .show.closing-shot .subtitle p {
+    font-size: 16px;
+  }
+  .theater .show.closing-shot .transport > input {
+    display: none;
+  }
+  .ex .mysteries {
+    min-height: 460px;
+    padding-block: 24px;
+  }
+  .ex .mystery-copy h2 {
+    font-size: 38px;
+    margin: 10px 0 6px;
+  }
+  .ex .mystery-copy p {
+    font-size: 16px;
+    max-width: 33ch;
+  }
+  .ex .mystery-copy .enter-story {
+    margin: 15px 0;
+  }
+  .ex .mystery-copy a.to-course {
+    margin-top: 3px;
+  }
+}

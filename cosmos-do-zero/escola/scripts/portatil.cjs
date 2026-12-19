@@ -20,14 +20,16 @@ const list = ['observatorio', 'luz', 'caranguejo', 'leda']
 const media = Object.fromEntries(list.map((p) => [p, b64('public' + p)]));
 const app = JSON.parse(read('.next/server/pages/index.json')).pageProps;
 const css =
-  'body{margin:0} @font-face{font-family:"Inter Variable";font-weight:100 900;src:url(data:font/woff2;base64,' +
+  '*,*::before,*::after{box-sizing:border-box}body{margin:0} @font-face{font-family:"Inter Variable";font-weight:100 900;src:url(data:font/woff2;base64,' +
   b64('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') +
   ')}' +
   read('styles/observatorio.css') +
   read('styles/travessia.css') +
   read('styles/viagem-viva.css') +
-  read('styles/orbita.css');
+  read('styles/orbita.css') +
+  read('styles/descobertas.css');
 es.build({
+  tsconfigRaw: { compilerOptions: { jsx: 'react-jsx' } },
   stdin: {
     contents: `import {createRoot} from "react-dom/client";import Journey from "./src/observatorio/Journey";createRoot(document.getElementById('app')).render(<Journey {...window.course}/>);`,
     loader: 'tsx',

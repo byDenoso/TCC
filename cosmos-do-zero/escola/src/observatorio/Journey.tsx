@@ -1,13 +1,14 @@
+import { Mysteries } from './Voo';
 import { Dock, Launch, SkyMap } from './Imersao';
 import Cinema from './Cinema';
 import { Atmosphere } from './Travessia';
 import { Pocket, Shortcuts } from './Trilha';
 import { Guess } from './Pistas';
-import { layout, notes } from './modos';
+import { layout } from './modos';
 import { Banner, Find, Ocular } from './Ceu';
 import Experimento from './Experimento';
 import { asset } from './assets';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { bookmark } from '../film/drive';
 import { keep, read, position } from './memoria';
 import { Logbook, Route } from './Diario';
@@ -21,7 +22,9 @@ export type Lesson = {
   act: string[];
   invite: string;
   question: string;
+  turn: string[];
 };
+const Par = lazy(() => import('./Par'));
 const old: Record<string, number> = {
   'terra-lua': 5,
   sol: 40,
@@ -161,6 +164,8 @@ function players() {
   };
 }
 export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chapters: string[] }) {
+  const [compare, setPair] = useState(0);
+  const trigger = useRef<HTMLButtonElement | null>(null);
   const [resume, setResume] = useState(0),
     hero = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -225,7 +230,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
         const row = el.closest<HTMLElement>('[data-lesson]');
         if (row) restore(Number(row.dataset.lesson));
         el.scrollIntoView({ behavior: 'instant' });
-        if (location.hash && el.matches('article,#tess,#diario,.ex-ch,#atalhos,#meu-ceu,#orion'))
+        if (location.hash && el.matches('article,#tess,#diario,.ex-ch,#atalhos,#meu-ceu,#orion,#misterios'))
           el.focus({ preventScroll: true });
       }
     }
@@ -283,6 +288,25 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       { rootMargin: '-55px 0px 0px' },
     );
     intro.observe(hero.current!);
+    const shot = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('in-focus');
+          shot.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -18% 0px' },
+    );
+    document.querySelectorAll('.chapter-scene,[data-lesson]').forEach((el) => shot.observe(el));
+    const openPair = (event: MouseEvent) => {
+      const b = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-pair]');
+      if (b) {
+        trigger.current = b;
+        setPair(Number(b.dataset.pair));
+      }
+    };
+    document.addEventListener('click', openPair);
     let previous = -1;
     const progress = () => {
       if (scrollY < innerHeight && previous !== saved) {
@@ -310,6 +334,8 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       removeEventListener('pagehide', saveCurrent);
       removeEventListener('hashchange', jump);
       intro.disconnect();
+      shot.disconnect();
+      document.removeEventListener('click', openPair);
     };
   }, [lessons]);
   return (
@@ -360,6 +386,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
               </section>
             </div>
           </div>
+          <Mysteries />
           <Shortcuts />
           {chapters.map((chapter, i) => (
             <section key={chapter} className="ex-ch" tabIndex={-1} id={'capitulo-' + (i + 1)}>
@@ -375,6 +402,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
                     href,
                     invite,
                     question,
+                    turn,
                   }) => (
                     <article
                       tabIndex={-1}
@@ -385,7 +413,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
                       className={layout(n)}
                     >
                       <div className="ex-copy">
-                        <span className="kicker">{notes[n] || chapter}</span>
+                        <span className="kicker">{turn[0]}</span>
                         <h3>{title}</h3>
                         <p className="invitation">{invite}</p>
                         <Guess n={n} />
@@ -454,6 +482,23 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
           </footer>
         </main>
       </div>
+      {compare > 0 && (
+        <Suspense
+          fallback={
+            <div role="status" className="pair-load">
+              Abrindo a comparação…
+            </div>
+          }
+        >
+          <Par
+            lesson={lessons[compare - 1]}
+            onClose={() => {
+              setPair(0);
+              trigger.current?.focus({ preventScroll: true });
+            }}
+          />
+        </Suspense>
+      )}
       <Dock />
       <Cinema lessons={lessons} chapters={chapters} />
     </>

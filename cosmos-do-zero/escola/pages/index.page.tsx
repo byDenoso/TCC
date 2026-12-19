@@ -8,7 +8,13 @@ export function getStaticProps() {
   const rows = readFileSync('src/observatorio/roteiro.txt', 'utf8').trim().split('\n');
   const actions = readFileSync('src/observatorio/gestos.txt', 'utf8').trim().split('\n');
   const invites = readFileSync('src/observatorio/convites.txt', 'utf8').trim().split('\n');
+  const turns = readFileSync('src/observatorio/viradas.txt', 'utf8')
+    .trim()
+    .split('\n')
+    .map((row) => row.split('|'));
   if (
+    turns.length !== directory.length ||
+    turns.some((row) => row.length !== 2 || !row[0] || !row[1]) ||
     rows.length !== directory.length ||
     invites.length !== directory.length ||
     actions.length !== directory.length
@@ -23,6 +29,7 @@ export function getStaticProps() {
         href,
         number,
         invite: invites[i],
+        turn: turns[i],
         question,
         act: actions[i].split('|'),
         copy: rows[i].split('|'),

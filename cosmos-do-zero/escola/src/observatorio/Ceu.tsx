@@ -1,6 +1,6 @@
 import { Still } from './Quadro';
 import { keep, read } from './memoria';
-import { terms, score } from './busca';
+import { bridge, terms, score } from './busca';
 import { saved } from './Trilha';
 import { useEffect, useState, useRef } from 'react';
 import { asset } from './assets';
@@ -26,6 +26,22 @@ export function Banner({ i, name }: { i: number; name: string }) {
       <div>
         <span className="kicker">{intro[i]}</span>
         <h2>{name}</h2>
+        <p className="opening-line">
+          {
+            [
+              'Encontre seu país. Depois, embarque num trem com uma chave na mão.',
+              'Até onde dá para medir com uma régua feita de luz?',
+              'Uma estrela manda uma mensagem. Ela está escondida nas cores.',
+              'Jogue algo para a frente. Com impulso suficiente, a queda pode durar anos.',
+              'Para descobrir de onde vieram os seus átomos, entre numa estrela.',
+              'O Sol leva a gente numa viagem que dura milhões de anos.',
+              'Volte até a época em que a luz mal conseguia atravessar o espaço.',
+              'Quanta matéria falta na conta de uma galáxia?',
+              'Estique o braço e feche um olho. Seu dedo vai ajudar a medir o céu.',
+              'Um pontinho some na luz de uma estrela. É outro mundo ou um truque da câmera?',
+            ][i]
+          }
+        </p>
         <a className="feature-link" href={'#aula-' + [1, 9, 22, 37, 50, 56, 75, 79, 91, 117][i]}>
           {
             [
@@ -211,14 +227,21 @@ export function Find({
       : tab === 'Aulas'
         ? lessons.map((l) => [l.copy[0], '#aula-' + l.number])
         : chapters.map((c, i) => [c, '#capitulo-' + (i + 1)]);
-  if (q.includes('ceu') && q.includes('azul')) {
-    list.splice(0, list.length, [
-      'Por que o céu é azul? O ar espalha mais a luz azul do Sol do que a vermelha. Veja como as cores da luz se separam na aula 15.',
-      '#aula-15',
-    ]);
+  const exact = search.trim() && lessons.find((l) => l.copy[0].toLowerCase() === search.trim().toLowerCase());
+  const lead = exact ? undefined : bridge(search);
+  if (lead || exact) {
+    const n = exact ? exact.number : lead![1];
+    const href = '#aula-' + n;
+    const idx = list.findIndex(([, link]) => link === href);
+    if (idx >= 0) list.splice(idx, 1);
+    list.unshift([lessons[n - 1].copy[0], href]);
   }
   if (q.includes('saturno')) list.unshift(['Saturno e seus anéis · Guia interativo', '/guia/']);
-  if (q.some((t) => ['vida', 'extraterrestre', 'alienigena'].includes(t)) && list[0]?.[1] === '#aula-117')
+  if (
+    !lead &&
+    q.some((t) => ['vida', 'extraterrestre', 'alienigena'].includes(t)) &&
+    list[0]?.[1] === '#aula-117'
+  )
     list[0][0] = 'Vida fora da Terra? Comece procurando planetas. O trânsito por si só não detecta vida.';
   useEffect(() => {
     const close = (e: Event) => {
@@ -280,6 +303,14 @@ export function Find({
         </button>
         {show && !search && tab === 'Capítulos' && (
           <section className="quick-nav">
+            <a
+              href="#misterios"
+              onClick={() => {
+                menu.current!.open = false;
+              }}
+            >
+              Mistérios
+            </a>
             <a href="#atalhos" onClick={() => (menu.current!.open = false)}>
               Experiências
             </a>
@@ -314,12 +345,13 @@ export function Find({
                   set('');
                 }}
               >
+                {lead && href === '#aula-' + lead[1] && <span className="mini-answer">{lead[2]}</span>}
                 {href.startsWith('#capitulo') && (
                   <span className="chapter-thumb">
                     <Still n={art[Number(href.slice(10)) - 1]} alt="" />
                   </span>
                 )}
-                {href === '#aula-26' && q.includes('lua')
+                {!exact && href === '#aula-26' && q.includes('lua')
                   ? 'Por que a Lua e a estação espacial continuam em órbita?'
                   : title}
               </a>

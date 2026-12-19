@@ -76,7 +76,7 @@ export const pauses: Record<number, [number, string, string, string?]> = {
   95: [0.499, 'Cada pulso chega com menos energia. E o intervalo entre eles?', 'Comparar as chegadas'],
   103: [
     0,
-    'Nas noites anteriores, Ana viu muitos alarmes falsos. Bia viu várias estrelas novas. Agora recebem a mesma foto.',
+    'Ana quase nunca vê explosões. Bia trabalha onde são comuns. As duas recebem a mesma foto.',
     'Comparar as hipóteses',
   ],
   104: [

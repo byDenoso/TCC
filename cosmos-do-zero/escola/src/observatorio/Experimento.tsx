@@ -89,7 +89,15 @@ function Verdict() {
   const [answer, pick] = useState(-1);
   useEffect(() => {
     const fig = host.current!.closest('figure')!;
-    const show = () => pick(0),
+    const show = () => {
+        pick(0);
+        requestAnimationFrame(() => {
+          const box = fig.querySelector('.ex-window')?.getBoundingClientRect();
+          const buttons = host.current?.querySelector('div')?.getBoundingClientRect();
+          if (box && buttons && (buttons.bottom > innerHeight - 76 || box.top < 60))
+            window.scrollBy({ top: box.top - 72, behavior: 'instant' });
+        });
+      },
       hide = () => pick(-1);
     fig.addEventListener('move-camera', show);
     fig.addEventListener('reset-camera', hide);
@@ -172,9 +180,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     else if (value === 0) msg = low;
     else if (value === 100) msg = high;
     else if (n === 1) {
-      msg = value < goal.from
-        ? 'Gire a Terra para a esquerda até o Brasil chegar ao centro.'
-        : 'Gire um pouco para a direita para centralizar o Brasil.';
+      msg =
+        value < goal.from
+          ? 'Gire a Terra para a esquerda até o Brasil chegar ao centro.'
+          : 'Gire um pouco para a direita para centralizar o Brasil.';
     } else if (n === 3 || n === 6 || n === 41) msg = value < goal.from ? low : high;
     if (success && prior === false && engaged && ![75, 117, 118].includes(n)) light(n);
     prior = success;
@@ -949,6 +958,7 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
         )}
       </div>
       <figcaption id={'dica-' + n}>
+        {n === 118 && <Verdict />}
         {tip}
         {ray && (
           <span role="status" className="readout">
@@ -959,7 +969,6 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
         )}
         <Gestos n={n} />
         <Extras n={n} />
-        {n === 118 && <Verdict />}
         {n === 50 && (
           <button className="mission" aria-pressed={ray} onClick={trace}>
             {ray ? 'Ocultar trajeto ilustrativo' : guia[50][0]}
@@ -971,6 +980,12 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
         {n !== 50 && <small className="source-model">{origins[n] || 'Simulação didática'}</small>}
         <Evidence n={n} />
         {n === 1 && <Address />}
+        {cinema && (
+          <button type="button" className="two-shots" data-pair={n} aria-haspopup="dialog">
+            <i aria-hidden="true" />
+            Comparar cenas
+          </button>
+        )}
       </figcaption>
       {cinema && (
         <div className="cinema-actions">

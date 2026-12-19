@@ -67,7 +67,7 @@ export function paint(cv, n, t) {
   const movie = cv.dataset.movie === 'yes';
   const c = cv.getContext('2d', { alpha: false });
   c.setTransform(cv.width / 960, 0, 0, cv.height / 540, 0, 0);
-  c.drawImage(backdrop(), 0, 0, 960, 540);
+  if(n!==2)c.drawImage(backdrop(), 0, 0, 960, 540);
   let ready = lightStage(c, n),
     seed = 6553 + n;
   volume(c, n, t);
@@ -228,6 +228,7 @@ export function paint(cv, n, t) {
     c.restore();
   };
   const label = (s, x, y, col = white, size = 27) => {
+    if (cv.dataset.split === 'yes') return;
     c.save();
     c.textAlign = 'center';
     c.textBaseline = 'middle';
@@ -351,6 +352,7 @@ export function paint(cv, n, t) {
   c.lineJoin = 'round';
   c.save();
   function band(text, y = 493, col = white) {
+    if (cv.dataset.split === 'yes') return;
     c.save();
     c.font = '550 39px "Inter Variable",Arial';
     const w = min(944, c.measureText(text).width + 48);
@@ -394,7 +396,14 @@ export function paint(cv, n, t) {
       }
       break;
     case 2:
-      ready = train(c, t, Number(cv.dataset.drop ?? 1), label);
+      if (cv.dataset.split === 'yes') {
+        // Cada metade enquadra uma trajetória completa no mesmo instante da queda.
+        c.save();
+        c.translate(t === 0 ? -330 : 46, -65);
+        c.scale(1.24, 1.24);
+        ready = train(c, t, 0.9, label);
+        c.restore();
+      } else ready = train(c, t, Number(cv.dataset.drop ?? 1), label);
       break;
     case 3:
     case 4:
@@ -801,6 +810,7 @@ export function paint(cv, n, t) {
       x = t * 960;
       image('/atlas/orion-short');
       clip(0, 0, x, 540, () => image('/atlas/orion-long'));
+      if (cv.dataset.split === 'yes') break;
       line(x, 0, x, 540, white, 3);
       dot(x, 270, 24, white);
       label('↔', x, 268, ink, 29);
@@ -2152,9 +2162,17 @@ export function paint(cv, n, t) {
       break;
     case 103:
       image('webb-deep-field');
-      ring(476, 230, 68, 68, white, 4);
+      // A imagem não muda. O contorno mostra qual interpretação ficou mais provável.
+      ring(476, 230, 68, 68, abs(t - 0.5) < 0.1 ? white : t < 0.5 ? ice : gold, 5);
       star(476, 230, 10);
       box(0, 402, 960, 138, '#010712de');
+      if (cv.dataset.split === 'yes') {
+        c.fillStyle = t < 0.5 ? ice : gold;
+        c.font = '600 39px "Inter Variable",Arial';
+        c.textAlign = 'center';
+        c.fillText(t < 0.5 ? 'Estrela' : 'Explosão', t < 0.5 ? 208 : 752, 476);
+        break;
+      }
       label(
         abs(t - 0.5) < 0.1
           ? 'Hipóteses parecidas'
@@ -2424,7 +2442,11 @@ export function paint(cv, n, t) {
       });
       ring(x, y, 73, 73, gold, 5);
       dot(282, 285, 10, '#ff97b8');
-      ring(282, 285, 62, 62, '#ff97b8', 5);
+      group(282,285,PI/4,()=>{
+        c.lineWidth=5;
+        c.strokeStyle='#ff97b8';
+        c.strokeRect(-45,-45,90,90);
+      });
       if (second) ghost(() => ring(514, 223, 73, 73, white, 4));
       [
         [140, 107],

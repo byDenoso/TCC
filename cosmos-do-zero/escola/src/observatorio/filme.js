@@ -171,6 +171,11 @@ export function project(cv, n, t, mode, coords) {
     c.fillStyle = color;
     c.beginPath();
     c.arc(x, y, r, 0, tau);
+    if(n===79 && color==='#ffce86'){
+      c.moveTo(x+21,y);
+      c.arc(x,y,21,0,tau);
+      c.lineWidth=2;c.strokeStyle=color;c.stroke();c.beginPath();c.arc(x,y,r,0,tau)
+    }
     if (glow) {
       c.shadowBlur = glow;
       c.shadowColor = color;
@@ -414,10 +419,12 @@ export function project(cv, n, t, mode, coords) {
     const orbit = (speed, color) => {
       const a = t * 5.45 * speed;
       c.beginPath();
+      if(color==='#ffce86') c.setLineDash([10,9]);
       c.ellipse(480, 270, 311, 178, 0, 0, a);
       c.strokeStyle = color;
       c.lineWidth = 3;
       c.stroke();
+      c.setLineDash([]);
       disk(480 + 311 * Math.cos(a), 270 + 178 * Math.sin(a), 12, color, 16);
     };
     orbit(1, '#9eeaff');

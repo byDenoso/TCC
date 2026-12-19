@@ -1,3 +1,4 @@
+import { Voo } from './Voo';
 import { useEffect, useRef, useState } from 'react';
 import { asset } from './assets';
 import { read, keep } from './memoria';
@@ -39,12 +40,13 @@ export function Launch({ resume }: { resume: number }) {
           alt="Ilustração do Sol nascendo sobre a Terra vista do espaço."
         />
       </picture>
+      <Voo />
       <div className="departure">
         <span>Cosmos do Zero</span>
         <h1>
           Onde você está <em>agora?</em>
         </h1>
-        <p>Da sua rua aos confins do Universo. Uma viagem que você controla com o dedo.</p>
+        <p>Saia da sua rua e descubra como ver a luz que vem de trás de um buraco negro.</p>
       </div>
       <div className="launch-actions">
         {resume > 0 && (
@@ -66,7 +68,10 @@ export function Launch({ resume }: { resume: number }) {
           />{' '}
           Narração da Leda
         </label>
-        {!resume && <a href="#aula-1">Experimentar desde o início ↓</a>}
+        <div className="launch-links">
+          <a href="#misterios">Escolher um mistério</a>
+          <a href="#aula-1">Primeira aula ↓</a>
+        </div>
       </div>
       <small>Terra · ilustração</small>
     </section>
