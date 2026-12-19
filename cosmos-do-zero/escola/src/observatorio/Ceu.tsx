@@ -211,6 +211,12 @@ export function Find({
       : tab === 'Aulas'
         ? lessons.map((l) => [l.copy[0], '#aula-' + l.number])
         : chapters.map((c, i) => [c, '#capitulo-' + (i + 1)]);
+  if (q.includes('ceu') && q.includes('azul')) {
+    list.splice(0, list.length, [
+      'Por que o céu é azul? O ar espalha mais a luz azul do Sol do que a vermelha. Veja como as cores da luz se separam na aula 15.',
+      '#aula-15',
+    ]);
+  }
   if (q.includes('saturno')) list.unshift(['Saturno e seus anéis · Guia interativo', '/guia/']);
   if (q.some((t) => ['vida', 'extraterrestre', 'alienigena'].includes(t)) && list[0]?.[1] === '#aula-117')
     list[0][0] = 'Vida fora da Terra? Comece procurando planetas. O trânsito por si só não detecta vida.';

@@ -7,12 +7,19 @@ export function Detective() {
   const [choice, select] = useState(-1);
   const [boost, amp] = useState(true);
   const { light, center } = tess.runs[round];
+  const [guess, setGuess] = useState(-1);
+  useEffect(() => {
+    const sync = () => setGuess(read('cosmos:palpite-transito', -1));
+    sync();
+    window.addEventListener('cosmos:palpite', sync);
+    return () => window.removeEventListener('cosmos:palpite', sync);
+  }, []);
   const hit = choice === center;
   const end = round === 2;
   const names = ['Primeiro', 'Segundo', 'Terceiro', 'Quarto', 'Quinto'];
   return (
     <section id="tess" tabIndex={-1} className="detective">
-      <span className="kicker">Sua vez · dados da missão TESS</span>
+      <span className="kicker">TESS · telescópio que procura planetas</span>
       <h4>Quando a estrela perdeu luz?</h4>
       <p>É a mesma estrela em cinco momentos. Toque no mais fraco.</p>
       <div className="lightbox">
@@ -36,6 +43,36 @@ export function Detective() {
           </button>
         ))}
       </div>
+      {choice >= 0 && (
+        <svg
+          viewBox="0 0 300 70"
+          role="img"
+          aria-label="Curva de brilho da mesma estrela. A queda é realçada em dourado."
+          className="trace-tess"
+        >
+          <polyline
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            points={light
+              .map((v, i) =>
+                [
+                  30 + i * 60,
+                  10 + (48 * (Math.max(...light) - v)) / (Math.max(...light) - Math.min(...light)),
+                ].join(','),
+              )
+              .join(' ')}
+          />
+          <circle cx={30 + center * 60} cy="58" r="6" fill="#ffae50" />
+        </svg>
+      )}
+      {guess >= 0 && round === 0 && (
+        <p>
+          No modelo, você marcou{' '}
+          {guess < 0.4 ? 'antes do centro' : guess > 0.6 ? 'depois do centro' : 'a passagem central'}. Nos
+          dados, procure a queda em outra sequência.
+        </p>
+      )}
       <button className="contrast" aria-pressed={boost} onClick={() => amp(!boost)}>
         {boost ? 'Contraste ampliado · ver brilho proporcional' : 'Brilho proporcional · ampliar contraste'}
       </button>

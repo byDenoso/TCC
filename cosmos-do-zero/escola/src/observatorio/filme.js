@@ -8,6 +8,7 @@ const clamp = (v) => Math.min(1, Math.max(0, v));
 const smooth = (v) => clamp(v) ** 2 * (3 - 2 * clamp(v));
 const pics = new Map();
 const textures = new Map();
+let orbitBackdrop;
 function sphere(body, lon = 0) {
   const key = body + lon;
   if (!textures.has(key)) {
@@ -64,6 +65,9 @@ export function project(cv, n, t, mode, coords) {
     cv.dataset.drop = String(onboard ? (t - 0.5) / 0.235 : clamp((t - 0.75) / 0.223));
     return paint(cv, n, onboard ? 1 : 0);
   }
+  if (n === 20 && t < 0.5) return paint(cv, n, clamp((t - 0.247) / 0.21));
+  if (n === 21 && t < 0.67) return paint(cv, n, clamp(t * 3.1));
+  if (n === 21) return paint(cv, n, 1);
   const mobile = innerWidth < 760;
   if (
     n === 37 ||
@@ -71,17 +75,30 @@ export function project(cv, n, t, mode, coords) {
     n === 118 ||
     (n > 0 && n < 119 && ![9, 20, 22, 26, 47, 50, 68, 79].includes(n))
   ) {
-    cv.dataset.variant = mode || (n === 118 && t > 0.44) ? 'yes' : 'no';
-    cv.dataset.fly = '1';
+    const variant = (n === 51 && t < 0.5) || mode || (n === 118 && t > 0.44) ? 'yes' : 'no';
+    if (cv.dataset.variant !== variant) cv.dataset.variant = variant;
+    if (n === 37 && t > 0.96) t = 1;
+    if (n === 117) t = t < 0.333 ? 0.41 * t : 0.13653 + (0.86347 * (t - 0.333)) / 0.667;
+    if (n === 51 && t < 0.5) return paint(cv, n, t * 2);
     return paint(cv, n, t);
   }
   const c = cv.getContext('2d', { alpha: false });
   c.setTransform(cv.width / 960, 0, 0, cv.height / 540, 0, 0);
   c.globalAlpha = 1;
-  c.fillStyle = '#020713';
-  c.fillRect(0, 0, 960, 540);
-  let ready = lightStage(c, n);
-  volume(c, n, t);
+  const cachedOrbit =
+    n === 79 &&
+    orbitBackdrop?.width === cv.width &&
+    orbitBackdrop.height === cv.height &&
+    orbitBackdrop.mode === Boolean(mode);
+  let ready = true;
+  if (cachedOrbit) {
+    c.drawImage(orbitBackdrop, 0, 0, 960, 540);
+  } else {
+    c.fillStyle = '#020713';
+    c.fillRect(0, 0, 960, 540);
+    ready = lightStage(c, n);
+    volume(c, n, t);
+  }
   function picture(file, zoom = 1, opacity = 1, x = 480, y = 270) {
     if (file === 'milky-way' || file === 'galaxies') {
       c.save();
@@ -179,25 +196,31 @@ export function project(cv, n, t, mode, coords) {
     c.shadowBlur = 0;
   };
   function field() {
-    stars.forEach(([a, b, r]) => {
-      c.fillStyle = '#adcfff9c';
-      c.fillRect(a * 306, b * 86, r, r);
-    });
+    if (!textures.has('sky')) {
+      const bg = document.createElement('canvas');
+      bg.width = 960;
+      bg.height = 540;
+      const ctx = bg.getContext('2d');
+      ctx.fillStyle = '#adcfff9c';
+      for (const [a, b, r] of stars) ctx.fillRect(a * 306, b * 86, r, r);
+      textures.set('sky', bg);
+    }
+    c.drawImage(textures.get('sky'), 0, 0);
   }
   function cross(sequence, index, draw) {
     const i = Math.min(sequence.length - 1, Math.floor(index)),
       x = index - i;
-    const alpha = smooth((x - 0.49) / 0.51);
+    const alpha = smooth((x - 0.28) / 0.72);
     draw(sequence[i], x, 1);
     if (alpha && i + 1 < sequence.length) draw(sequence[i + 1], x - 1, alpha);
   }
-  field();
+  if (!cachedOrbit) field();
   if (n === 0 || n === 119) {
     const u = (n === 119 ? 1 - t : t) * 7;
     cross(scales, u, (id, x, alpha) => {
       c.save();
       c.globalAlpha = alpha;
-      const z = 1.05 * Math.exp(-0.23 * x);
+      const z = 1.02 * Math.exp(-0.46 * x);
       if (id === 'terra' || id === 'lua') {
         c.fillStyle = '#020713';
         c.fillRect(0, 0, 960, 540);
@@ -217,6 +240,15 @@ export function project(cv, n, t, mode, coords) {
         }
         if (id === 'lua') planet('lua', 753, 300, r * 0.273);
       } else picture(id, z, 1, 480, id === 'horizonte' ? 161 : 270);
+      if (id === 'horizonte' && n === 0) {
+        const town = photo('estacao');
+        if (town.naturalWidth) {
+          c.save();
+          c.globalAlpha *= 1 - smooth((x - 0.04) / 0.73);
+          c.drawImage(town, -180 + 180 * x, -80 + 80 * x, 1320 - 360 * x, 742 - 202 * x);
+          c.restore();
+        } else ready = false;
+      }
       if (id === 'rede') {
         disk(480, 270, 6, '#fff', 18);
         c.beginPath();
@@ -227,6 +259,28 @@ export function project(cv, n, t, mode, coords) {
       }
       c.restore();
     });
+    if (n === 119 && t > 0.83) {
+      const list = (cv.dataset.found || '').split(',').filter(Boolean).map(Number);
+      const f = smooth((t - 0.83) / 0.16);
+      c.save();
+      c.globalAlpha = f;
+      c.fillStyle = '#02081499';
+      c.fillRect(0, 0, 960, 540);
+      c.beginPath();
+      c.strokeStyle = '#b9dfff88';
+      c.lineWidth = 2;
+      const dots = list.map((i) => [93 + ((i * 137) % 767), 75 + ((i * i * 79) % 292)]);
+      for (const [x, y] of dots) c.lineTo(x, y);
+      c.stroke();
+      for (const [i, [x, y]] of dots.entries()) if (i <= dots.length * f) disk(x, y, 5, '#ffdd94', 16);
+      label(
+        list.length ? 'Sua constelação de descobertas' : 'Sua próxima descoberta começa aqui',
+        480,
+        462,
+        '#ffebba',
+      );
+      c.restore();
+    }
   } else if (n === 9) {
     // O pulso já emitido continua viajando depois que a fonte apaga.
     const q = clamp((t - 0.16) / 0.72);
@@ -278,6 +332,7 @@ export function project(cv, n, t, mode, coords) {
     c.restore();
     label(off ? 'Em linha reta' : 'Em órbita', 758, 388);
   } else if (n === 20 || n === 50) {
+    if (n === 20) t = clamp((t - 0.5) * 2);
     const beta = 0.984 * t;
     if (n === 20) {
       const cockpit = photo('planos');
@@ -316,7 +371,10 @@ export function project(cv, n, t, mode, coords) {
     if (n === 20) label(t > 0.62 ? 'Na direção da viagem' : 'Olhe para a frente', 480, 495);
   } else if (n === 22) {
     const band = Math.min(4, Math.floor(t * 5));
-    picture('/caranguejo/' + bands[band] + '.jpg', 1);
+    const zoom = 1 + 0.05 * (t * 5 - band);
+    picture('/caranguejo/' + bands[band] + '.jpg', zoom);
+    if (band < 4 && t * 5 - band > 0.8)
+      picture('/caranguejo/' + bands[band + 1] + '.jpg', 1, smooth((t * 5 - band - 0.8) * 5));
 
     label(['Rádio', 'Infravermelho', 'Visível', 'Ultravioleta', 'Raios X'][band], 480, 507);
   } else if (n === 47) {
@@ -340,8 +398,20 @@ export function project(cv, n, t, mode, coords) {
   } else if (n === 68) {
     cross(time, t * 3.98, (id, x, a) => picture(id, 1.03 + 0.18 * x, a));
   } else if (n === 79) {
-    picture('milky-way', 1.25, 0.65);
-    const orbit = (speed, color, name, baseline) => {
+    // Só as duas trajetórias variam. Guardar uma única cópia, já no tamanho da tela.
+    if (!cachedOrbit) {
+      picture('milky-way', 1.25, 0.65);
+      label('Movimento observado', 480, 57, '#9eeaff');
+      if (!mode) label('Só a matéria visível', 480, 506, '#ffce86');
+      if (ready) {
+        orbitBackdrop ||= document.createElement('canvas');
+        orbitBackdrop.width = cv.width;
+        orbitBackdrop.height = cv.height;
+        orbitBackdrop.mode = Boolean(mode);
+        orbitBackdrop.getContext('2d', { alpha: false }).drawImage(cv, 0, 0);
+      }
+    }
+    const orbit = (speed, color) => {
       const a = t * 5.45 * speed;
       c.beginPath();
       c.ellipse(480, 270, 311, 178, 0, 0, a);
@@ -349,10 +419,9 @@ export function project(cv, n, t, mode, coords) {
       c.lineWidth = 3;
       c.stroke();
       disk(480 + 311 * Math.cos(a), 270 + 178 * Math.sin(a), 12, color, 16);
-      label(name, 480, baseline, color);
     };
-    orbit(1, '#9eeaff', 'Observada', 57);
-    if (!mode) orbit(0.54, '#ffce86', 'Só a matéria visível', 506);
+    orbit(1, '#9eeaff');
+    if (!mode) orbit(0.54, '#ffce86');
   }
   return ready;
 }

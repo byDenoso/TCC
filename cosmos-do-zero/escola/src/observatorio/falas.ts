@@ -12,6 +12,7 @@ const lines: Record<number, string[]> = {
     'Só depois de pouco mais de oito minutos o céu escureceria.',
   ],
   20: [
+    'Acenda uma lanterna no espaço.',
     'Acelere em direção às estrelas.',
     'O céu parece se juntar à sua frente.',
     'As cores também mudam. Aqui exageramos o efeito para você ver.',
@@ -100,6 +101,22 @@ export function script(n: number, lesson: { copy: string[] }, town: string, vari
       'Esta é a velocidade observada.',
       'Compare com a previsão que considera apenas a matéria visível.',
     ];
+  if (n === 8) return ['Acenda uma lanterna no espaço.', lesson.copy[0], lesson.copy[1], lesson.copy[3]];
+  if (n === 69)
+    return [
+      lesson.copy[0],
+      lesson.copy[1],
+      'Além de se concentrarem num espaço menor,',
+      'os fótons ganham energia quando encurtamos suas ondas.',
+    ];
+  if (n === 95)
+    return [
+      lesson.copy[0],
+      'A luz chega com menos energia',
+      'e com mais intervalo entre os fótons.',
+      lesson.copy[3],
+    ];
+  if (n === 83 || n === 104) return [lesson.copy[0], lesson.copy[1], lesson.copy[3].split('.')[0] + '.'];
   return lines[n] || [lesson.copy[0], lesson.copy[1], lesson.copy[3]];
 }
 

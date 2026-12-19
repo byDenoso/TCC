@@ -33,7 +33,8 @@ function sphere(size) {
   cv.height = size;
   const ctx = cv.getContext('2d');
   const pixels = ctx.createImageData(size, size);
-  const points = [];
+  const points = new Float32Array(size * size * 7);
+  let used = 0;
   for (let j = 0; j < size; j++)
     for (let i = 0; i < size; i++) {
       const x = (2 * i + 1) / size - 1,
@@ -41,17 +42,15 @@ function sphere(size) {
         q = 1 - x * x - y * y;
       if (q < 0) continue;
       const z = Math.sqrt(q);
-      points.push(
-        (j * size + i) * 4,
-        Math.round(720 + (Math.atan2(x, z) * 1440) / tau),
-        Math.floor(360 + (Math.asin(y) * 1440) / tau) * 1440,
-        x,
-        y,
-        z,
-        (1 - z) ** 3,
-      );
+      points[used++] = (j * size + i) * 4;
+      points[used++] = Math.round(720 + (Math.atan2(x, z) * 1440) / tau);
+      points[used++] = Math.floor(360 + (Math.asin(y) * 1440) / tau) * 1440;
+      points[used++] = x;
+      points[used++] = y;
+      points[used++] = z;
+      points[used++] = (1 - z) ** 3;
     }
-  const m = { cv, ctx, pixels, p: Float32Array.from(points) };
+  const m = { cv, ctx, pixels, p: points.subarray(0, used), key: '' };
   projection.set(size, m);
   return m;
 }
@@ -61,9 +60,18 @@ export function globe(c, name, x, y, r, turn, phase) {
     cloud = earth && texture('nuvens');
   if (!img || (earth && !cloud)) return false;
   const size = r > 192 ? 540 : r > 92 ? 294 : r > 41 ? 160 : 88;
-  const { cv, ctx, pixels, p } = sphere(size),
+  const model = sphere(size);
+  const key = name + ':' + Math.round(turn * 1440) + ':' + phase;
+  if (model.key === key) {
+    c.drawImage(model.cv, x - r, y - r, 2 * r, 2 * r);
+    return true;
+  }
+  model.key = key;
+  const { cv, ctx, pixels, p } = model,
     d = pixels.data;
-  const sx = Math.sin(phase),
+  const hx = Math.sin(phase * 0.5),
+    hz = Math.cos(phase * 0.5),
+    sx = Math.sin(phase),
     sz = Math.cos(phase),
     dx = Math.round(turn * 1440) + 14400;
   for (let i = 0; i < p.length; i += 7) {
@@ -79,9 +87,7 @@ export function globe(c, name, x, y, r, turn, phase) {
     const haze = earth ? (edge * 1.17 + 0.03) * Math.max(0, Math.min(1, mu * 2.8 + 0.65)) : 0;
     const mist = cloud ? cloud[off] / 255 : 0;
     const shine =
-      earth && img[off + 2] > img[off + 1]
-        ? Math.pow(Math.max(0, nx * Math.sin(phase * 0.5) + nz * Math.cos(phase * 0.5)), 75) * 90
-        : 0;
+      earth && img[off + 2] > img[off + 1] ? Math.pow(Math.max(0, nx * hx + nz * hz), 75) * 90 : 0;
     d[pos] = ((1 - mist) * img[off] + mist * 247 + shine) * light + haze * 49;
     d[pos + 1] = ((1 - mist) * img[off + 1] + mist * 249 + shine) * light + haze * 145;
     d[pos + 2] = ((1 - mist) * img[off + 2] + mist * 255 + shine) * light + haze * 250 + (earth ? 6 : 0);
@@ -106,26 +112,35 @@ export function einstein(c, t) {
     const bitmap = ctx.getImageData(0, 0, 512, 512).data;
     a.width = 800;
     a.height = 450;
-    focal = { a, bitmap, ctx, frame: ctx.createImageData(800, 450) };
+    // O movimento desloca apenas a fonte. Reutilize a geometria dos raios
+    // que podem atingi-la em algum ponto do gesto.
+    const hits = [];
+    for (let j = 0; j < 450; j++)
+      for (let i = 0; i < 800; i++) {
+        const x = i - 400,
+          y = j - 225,
+          q = 1 - 133 ** 2 / (x * x + y * y + 0.000001);
+        const u = x * q * 6 + 256,
+          v = Math.floor(y * q * 6 + 256);
+        if (u >= 0 && u < 512 + 774 && v >= 0 && v < 512) hits.push((j * 800 + i) * 4, u, v * 512);
+      }
+    focal = { a, bitmap, ctx, frame: ctx.createImageData(800, 450), hits: new Float64Array(hits) };
   }
   const { ctx, a, bitmap, frame } = focal,
     d = frame.data;
   d.fill(0);
-  for (let j = 0; j < 450; j++)
-    for (let i = 0; i < 800; i++) {
-      const x = i - 400,
-        y = j - 225,
-        q = 1 - (133 * 133) / (x * x + y * y + 0.000001);
-      const u = Math.floor((x * q - 129 * (1 - t)) * 6 + 256),
-        v = Math.floor(y * q * 6 + 256);
-      if (u < 0 || v < 0 || u >= 512 || v >= 512) continue;
-      const from = (v * 512 + u) * 4,
-        to = (j * 800 + i) * 4;
-      d[to] = bitmap[from] * 0.94;
-      d[to + 1] = bitmap[from + 1] * 1.44;
-      d[to + 2] = bitmap[from + 2] * 2.38;
-      d[to + 3] = bitmap[from + 3];
-    }
+  const { hits } = focal;
+  const shift = 774 * (1 - t);
+  for (let i = 0; i < hits.length; i += 3) {
+    const u = Math.floor(hits[i + 1] - shift);
+    if (u < 0 || u >= 512) continue;
+    const from = (hits[i + 2] + u) * 4,
+      to = hits[i];
+    d[to] = bitmap[from] * 0.94;
+    d[to + 1] = bitmap[from + 1] * 1.44;
+    d[to + 2] = bitmap[from + 2] * 2.38;
+    d[to + 3] = bitmap[from + 3];
+  }
   ctx.putImageData(frame, 0, 0);
   c.save();
   c.globalCompositeOperation = 'screen';

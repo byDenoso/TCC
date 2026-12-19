@@ -93,6 +93,12 @@ try {
     ['e se o sol sumir', 9],
     ['onde fica a Terra', 1],
     ['tempo', 21],
+    ['como tudo começou', 62],
+    ['o tempo passa diferente', 21],
+    ['onde estou', 1],
+    ['o universo tem fim', 112],
+    ['viajar no tempo', 21],
+    ['por que o céu é azul', 15],
   ];
   for (const [q, n] of questions) {
     await $('.catalog input').fill(q);

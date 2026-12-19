@@ -5,7 +5,7 @@ Mude a velocidade inicial|Mais baixa|Dobro|Dobre a velocidade e acompanhe até o
 Faça a Lua dar uma volta|Lua nova|Outra Lua nova|A Lua recebe luz de um lado. A parte que vemos depende de onde ela está na órbita.
 Afaste-se da torre|Perto|Longe|A torre mantém a altura. Veja como o ângulo do olhar se fecha.
 Alinhe Terras sobre Júpiter|Uma Terra|Disco inteiro|Preencha o diâmetro de Júpiter com cópias da Terra.
-Afaste a placa da estrela|Perto|Longe|A mesma placa intercepta menos raios quando o feixe se abre.
+Afaste a lanterna|Perto|Longe|Compare a mesma quantidade de luz espalhada sobre uma área maior.
 Acompanhe o clarão|Sai do Sol|Chega à Terra|Imagine que o Sol se apagou. Até a última luz chegar, ele ainda aparece no céu da Terra.
 Siga o eco do laser|Envio|Retorno|O clarão precisa alcançar a Lua e voltar. Só a ida mede a separação.
 Conduza o sinal|Pergunta|Resposta|A sonda só pode responder depois que o comando chega.
@@ -23,7 +23,7 @@ Abra outra janela do Webb|Ondas curtas|Ondas longas|Deslize a divisória sobre a
 Troque a cor do feixe|Vermelho|Violeta|Procure a cor a partir da qual o metal começa a soltar elétrons.
 Desloque a carga positiva|Esquerda|Direita|Entre as placas ideais, o empurrão tem o mesmo sentido em cada ponto.
 Intensifique o campo|Desligado|Forte|A trajetória se fecha quando o campo magnético aumenta.
-Escolha o impulso lateral|Queda|Órbita|Arraste para lançar a estação. Mais impulso leva a uma órbita mais próxima de um círculo.
+Escolha o impulso lateral|Fraco|Forte|Arraste para lançar a estação. Um impulso ainda maior pode fazê-la escapar.
 O que medir?|Duração|Percurso|Para saber quanto demorou, escolha o relógio. Para saber quanto andou, escolha a régua.
 Solte os dois juntos|Partida|Primeiro retorno|Compare os arcos percorridos no mesmo instante depois de soltar os pêndulos.
 Suba com a balança|Superfície|Altitude|A mesma pessoa numa plataforma sustentada pesa menos longe da Terra. Em queda livre a leitura seria zero.
@@ -40,7 +40,7 @@ Caminhe para o norte|Equador|Polo|Os viajantes seguem em frente e acabam no mesm
 Abra o interior do Sol|Superfície|Núcleo|Atravesse as camadas até a região em que núcleos de hidrogênio se fundem.
 Ajuste o empurrão da direita|Fraco|Forte|Procure o ponto em que os dois empurrões têm o mesmo tamanho.
 Empurre o sofá|De leve|Com força|Veja o atrito acompanhar o empurrão até o sofá começar a deslizar.
-Alongue o empurrão|Toque breve|Caminho longo|A mesma força atua por mais caminho e entrega mais energia ao carrinho.
+Alongue o empurrão|Toque breve|Pressão longa|Quanto mais tempo a mesma força atua, mais o carrinho ganha velocidade.
 Aperte o êmbolo|Aberto|Comprimido|As mesmas moléculas passam a dividir um espaço menor.
 Comprima o ar rapidamente|Antes|Depois|O êmbolo transfere energia ao gás. A cor mais quente indica maior agitação.
 Junte os componentes|Separados|Ligados|Procure o clarão que leva parte da energia quando o núcleo se forma.
@@ -65,7 +65,7 @@ Altere o ritmo no passado|Viagem lenta|Viagem rápida|Atravesse o mesmo percurso
 Expanda o espaço|Vizinhas|Distantes|Toque em outra galáxia para mudar seu ponto de vista.
 Estique a malha|Compacta|Expandida|As passas se afastam quando a massa cresce. Agora imagine galáxias no lugar delas.
 Expanda o caminho da luz|Ao sair|Ao chegar|Acompanhe as mesmas marcas enquanto elas migram para o lado vermelho.
-Siga o fóton pelo plasma|Emissão|Após encontros|Cada mudança de direção indica um encontro com um elétron livre.
+Siga o feixe pelo gás quente|Emissão|Após encontros|No cinema, volte no tempo para descobrir por que a luz era desviada.
 Rebobine o Universo|Mais diluído|Mais compacto|As ondas também encurtam. Cada fóton passa a carregar mais energia.
 Monte o nêutron|Quarks|Conjunto|Cada carga azul compensa metade da carga laranja.
 Reparta a energia disponível|Mais ao elétron|Mais ao antineutrino|Quando uma partícula leva mais energia, sobra menos para a outra.
@@ -110,9 +110,9 @@ Encurte a régua|Maior e longe|Menor e perto|A régua encolhe e ocupa o mesmo â
 Atravesse a colisão|Antes|Depois|Em laranja, o gás desacelera. Em azul, a maior parte da massa segue adiante.
 Concentre a massa|Pouca deflexão|Muita deflexão|Procure arcos que acompanham a borda da região central.
 Compare os futuros|Hoje|Mais tarde|Os cenários começam iguais e depois se separam.
-Mude o tipo de conteúdo|Radiação|Energia do vácuo|Veja quanto da densidade inicial resta após a mesma expansão.
-Compare os caminhos|Primeiro|Segundo|Compare as largadas. Repare que os últimos passos têm o mesmo tamanho.
-Troque a semente inicial|Pequena|Grande|Deixe o mesmo tempo para crescer e compare o tamanho final.
+Escolha o conteúdo|Matéria|Vácuo|Compare a mesma expansão com matéria, luz e energia do vácuo.
+Volte pelas duas histórias|Passado|Hoje|Compare as largadas. Repare que os últimos passos têm o mesmo tamanho.
+Mude a história da semente|Largada antecipada|Crescimento rápido|O limite marca a época da observação. O tamanho inicial também pode mudar o resultado.
 Avance o tempo de viagem|Primeiro clarão|Mais tarde|Só o que está dentro da região alcançada pôde receber aquele sinal.
 Leve o planeta pela estrela|Antes|Depois|Varie o raio do planeta e compare a luz recebida. O brilho da superfície é uniforme no cálculo.
 Aumente a exposição|Breve|Longa|Procure um ponto persistente entre as flutuações do fundo.

@@ -193,6 +193,22 @@ export function train(c, view, phase, label) {
   c.lineWidth = 2;
   c.stroke();
   c.restore();
+  if (p > 0.91) {
+    c.save();
+    c.globalAlpha = (p - 0.91) / 0.09;
+    c.beginPath();
+    const other = view > 0.5 ? 0 : 1;
+    const offset = x - dropAt(other, p).x;
+    for (let k = 0; k <= 40; k++) {
+      const q = dropAt(other, (p * k) / 40);
+      c.lineTo(q.x + offset, q.y);
+    }
+    c.setLineDash([9, 7]);
+    c.strokeStyle = '#85e7ff';
+    c.lineWidth = 5;
+    c.stroke();
+    c.restore();
+  }
   shadow(c, x, 357, 23 + 26 * (1 - p), 5 + 3 * (1 - p));
   const i = Math.round(p * 39),
     s = key.width / 8;

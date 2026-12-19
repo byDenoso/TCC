@@ -75,7 +75,7 @@ try {
   await page.waitForTimeout(120);
   assert.equal(await page.locator('.theater audio').count(), 0);
   await turn(2);
-  await voice.tap();
+  assert.equal(await voice.getAttribute('aria-pressed'), 'true');
   await waitPlay();
   await page.waitForFunction(() =>
     document.querySelector('.subtitle p')?.textContent.startsWith('Solte a chave.'),

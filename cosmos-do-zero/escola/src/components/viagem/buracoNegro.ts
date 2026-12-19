@@ -28,6 +28,7 @@ uniform vec3 camPos;
 uniform sampler2D disco;
 uniform sampler2D ceu;
 uniform float tempo;
+uniform bool seguirFaixa;
 uniform float brilho;
 uniform vec3 fundo;
 uniform float escalaRs;
@@ -68,6 +69,13 @@ void main() {
         float ut = 1.0 / sqrt(1.0 - 1.5 / rc);
         float g = 1.0 / (ut * (1.0 - om * Ly));
         vec3 c = tx.rgb * pow(g, 3.0) * vec3(pow(g, -0.5), 1.0, pow(g, 0.7)) * brilho;
+        // Identifique a mesma região emissora no lado oposto do disco, em
+        // coordenadas do disco. A projeção e a ocultação seguem os raios.
+        if (seguirFaixa) {
+          float faixa = (1.0 - smoothstep(0.24, 0.5, abs(rc - 6.0))) *
+                        smoothstep(0.8, 0.96, -p.z / rc);
+          c = mix(c * 0.44, vec3(0.04, 2.2, 2.9), faixa);
+        }
         cor += (1.0 - a) * tx.a * c;
         a += (1.0 - a) * tx.a;
         if (a > 0.98) break;
@@ -102,6 +110,7 @@ export function criarBuracoNegro(disco: THREE.Texture, ceu: THREE.Texture, escal
       disco: { value: disco },
       ceu: { value: ceu },
       tempo: { value: 0 },
+      seguirFaixa: { value: false },
       brilho: { value: 1.7 },
       fundo: { value: new THREE.Vector3(12 / 255, 21 / 255, 23 / 255) }, // #0c1517 em sRGB
       escalaRs: { value: 1 }, // unidades da cena por raio do horizonte

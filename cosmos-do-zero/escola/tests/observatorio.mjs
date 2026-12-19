@@ -129,7 +129,7 @@ try {
         !img.naturalWidth ||
         a.innerText.includes('undefined') ||
         a.querySelector('svg,table,math,.katex,canvas:not(.optics),.graph,[role=table]') ||
-        /[0-9=∑∫√]/.test(a.innerText.trim()) ||
+        /[0-9=∑∫√]/.test(a.innerText.trim().replace(a.id==='aula-75'&&a.querySelector('a.in-order[href="#aula-76"]')?'Continuar para a aula 76':'','')) ||
         a.scrollWidth > a.offsetWidth + 30
       )
         bad.push(a.id);

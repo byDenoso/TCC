@@ -20,7 +20,7 @@ const milestones = [
   [
     'camera',
     'Câmera',
-    'Você separou um defeito do sensor de uma possível fonte de luz.',
+    'Você escolheu o ponto dourado como candidato. Ele acompanhou o céu e merece nova observação.',
     'Testar a câmera',
     'aula-118',
   ],

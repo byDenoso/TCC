@@ -41,12 +41,17 @@ export default function Horizon({ fail }: { fail: () => void }) {
       }
       function draw() {
         raf = 0;
-        lens?.draw(+distance.value, (Number(slider.value) * Math.PI) / 180, 0);
+        const trace =
+          canvas.closest('figure')?.querySelector('.mission')?.getAttribute('aria-pressed') === 'true';
+        lens?.draw(+distance.value, (Number(slider.value) * Math.PI) / 180, 0, trace);
       }
+      const figure = canvas.closest('figure')!;
+      figure.addEventListener('trace', schedule);
       distance.oninput = slider.oninput = schedule;
       draw();
       canvas.style.opacity = '1';
       dispose = () => {
+        figure.removeEventListener('trace', schedule);
         cancelAnimationFrame(raf);
         distance.oninput = slider.oninput = null;
         lens.dispose();
@@ -88,7 +93,8 @@ export async function makeLens(canvas: HTMLCanvasElement, signal: AbortSignal) {
   scene.add(mesh);
 
   return {
-    draw(z: number, angle: number, time: number) {
+    draw(z: number, angle: number, time: number, trace = false) {
+      mesh.material.uniforms.seguirFaixa.value = trace;
       camera.position.z = z;
       group.rotation.x = angle;
       mesh.material.uniforms.tempo.value = time;

@@ -1,3 +1,4 @@
+import { pauses, caption } from './direcao';
 import { positionAt, secondsAt } from './leda';
 import { asset } from './assets';
 import tracks from './gravacoes.json';
@@ -57,9 +58,21 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     [progress, seek] = useState(0),
     [speed, rate] = useState(1);
   const [finished, finish] = useState(false);
+  const timeline = useRef<HTMLInputElement>(null),
+    titleRef = useRef<HTMLDivElement>(null);
   const pos = useRef(0),
     pending = useRef(0),
     narration = useRef<HTMLAudioElement>(null);
+  const [ask, question] = useState(false),
+    [guess, mark] = useState(0.5),
+    [quietView, hideTools] = useState(false);
+  const asked = useRef(false),
+    finger = useRef<number | null>(null);
+  function preference(value: boolean) {
+    speak(value);
+    keep('cosmos:leda', value);
+    dispatchEvent(new Event('cosmos:voz'));
+  }
   const track = recordingId(n, mode);
   const cues: number[] | undefined = (tracks as Record<string, number[]>)[track];
   const voiced = voice && !!cues;
@@ -76,7 +89,8 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
   const lesson = lessons[n - 1],
     intro = n === 0,
     end = n === 119;
-  const subs = n >= 0 ? script(n, lesson, town, mode) : [''];
+  const subs = n >= 0 ? script(n, lesson, '', mode) : [''];
+  const line = caption(subs, progress);
   const idx = Math.min(subs.length - 1, Math.floor(progress * subs.length));
   const duration =
     subs.length * Math.max(intro || end ? 3300 : 4100, Math.max(...subs.map((t) => t.length)) * 55);
@@ -85,22 +99,33 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     seek(t);
     finish(false);
   };
-  function play(k: number) {
-    change(false);
-    setTime(0);
+  function play(k: number, restore = false) {
+    const saved = restore
+      ? read<[number, boolean, boolean]>('cosmos:corte:' + k, [0, k === 47, false])
+      : ([0, k === 47, false] as const);
+    const start = saved[0] > 0 && saved[0] < 0.99 ? saved[0] : 0;
+    const cue = pauses[k]?.[0];
+    const gate = cue != null && !!(saved[2] || (cue === 0 && !start));
+    asked.current = cue == null || start >= cue;
+    change(saved[1]);
+    question(gate);
+    hideTools(false);
+    mark(0.5);
+    setTime(start);
     go(k);
-    pause(reduce());
+    pause(gate || reduce());
     say('');
+    if (k >= 0 && k < 120) mark(read('cosmos:palpite-transito', 0.5));
     if (k > 0 && k <= 118) {
       keep(bookmark, [lessons[k - 1].key, 0]);
       dispatchEvent(new CustomEvent('cosmos:filme', { detail: k }));
     }
   }
   function close(hash?: string) {
+    if (n >= 0) keep('cosmos:corte:' + n, [pos.current, mode, ask]);
     pending.current++;
     dialog.current?.close();
     go(-2);
-    speak(false);
     if (hash)
       requestAnimationFrame(() => {
         if (location.hash === '#' + hash) document.getElementById(hash)?.scrollIntoView();
@@ -118,7 +143,9 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
         pin(undefined);
         dialog.current!.showModal();
       }
-      play(id === 'origem' ? -1 : +id);
+      if (target.dataset.narrated != null) preference(target.dataset.narrated === 'true');
+      else speak(read('cosmos:leda', false));
+      play(id === 'origem' ? -1 : +id, true);
     };
     const hide = () => {
       if (document.hidden) pause(true);
@@ -130,6 +157,25 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       document.removeEventListener('visibilitychange', hide);
     };
   }, []);
+  useEffect(() => {
+    if (n < 0) return;
+    const save = () => keep('cosmos:corte:' + n, [pos.current, mode, ask]);
+    const page = () => {
+      if (document.hidden) save();
+    };
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', page);
+    return () => {
+      window.removeEventListener('pagehide', save);
+      document.removeEventListener('visibilitychange', page);
+    };
+  }, [n, mode, ask]);
+  useEffect(() => {
+    hideTools(false);
+    if (n < 0 || paused || ask || reduce()) return;
+    const timer = setTimeout(() => hideTools(true), 3400);
+    return () => clearTimeout(timer);
+  }, [n, paused, ask, voice, speed]);
   useEffect(() => {
     const player = narration.current;
     if (!player || !voiced || !cues || paused || finished) return;
@@ -220,6 +266,9 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       attempts = 0,
       drawn = -1;
     const target = canvas.current!;
+    if (n === 119) target.dataset.found = read<number[]>('cosmos:estrelas:1', []).join(',');
+    let previousCaption = '',
+      lastUI = -Infinity;
     const point = coords || cityPoint(town);
     const quiet = reduce();
     target.removeAttribute('data-frame');
@@ -245,6 +294,13 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                 ? prev
                 : positionAt(cues, player.currentTime)
             : Math.min(1, prev + (delta * speed) / duration);
+        if (!paused && !asked.current && pauses[n] && t >= pauses[n][0]) {
+          asked.current = true;
+          setTime(pauses[n][0]);
+          pause(true);
+          question(true);
+          return;
+        }
         const q = quiet ? Math.floor(t * 100) / 100 : t;
         if (q !== drawn) {
           const hole = horizonRef.current;
@@ -268,11 +324,25 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
             return;
           }
           drawn = q;
-          target.dataset.frame = String(n);
+          if (target.dataset.frame !== String(n)) target.dataset.frame = String(n);
+          if (titleRef.current && q < 0.13)
+            titleRef.current.style.opacity = String(Math.min(1, (0.13 - q) * 20));
         }
         pos.current = t;
-        if (t !== prev || t === 1) seek(t);
+        // A projeção acompanha o áudio. React só precisa atualizar o texto nos cortes.
+        if (!paused) {
+          if (timeline.current && (now - lastUI >= 80 || t === 1)) {
+            timeline.current.value = String(Math.round(t * 1000));
+            lastUI = now;
+          }
+          const next = caption(subs, t);
+          if (previousCaption !== next || t === 1 || (prev < 0.13 && t >= 0.13)) {
+            previousCaption = next;
+            seek(t);
+          }
+        }
         if (t >= 1 && !paused) {
+          keep('cosmos:corte:' + n, [0, n === 47]);
           if (lesson) light(n);
           if (intro || end || cuts.includes(n) || n === 118) {
             finish(true);
@@ -289,7 +359,10 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       alive = false;
       cancelAnimationFrame(frame);
     };
-  }, [n, paused, mode, speed, duration, coords, voiced, cues, paused ? progress : null]);
+  }, [n, paused, mode, speed, duration, coords, voiced, cues, ask, guess, paused ? progress : null]);
+  useEffect(() => {
+    if (paused) seek(pos.current);
+  }, [paused]);
   function gps() {
     if (!navigator.geolocation) {
       say('Localização indisponível. Você pode digitar sua cidade.');
@@ -314,15 +387,32 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     pending.current++;
     keep('cosmos:cidade', town.trim());
     dispatchEvent(new Event('cosmos:cidade'));
-    play(0);
+    play(0, true);
   }
+  useEffect(() => {
+    if (timeline.current)
+      timeline.current.value = String(Math.round(1000 * (ask && n === 117 ? guess : pos.current)));
+  }, [n, paused, ask, guess, paused ? progress : null]);
   function scrub(x: number) {
+    if (ask && n === 117) {
+      mark(x);
+      if (timeline.current) timeline.current.value = String(Math.round(x * 1000));
+      return;
+    }
+    question(false);
+    asked.current = true;
     pause(true);
     setTime(Math.min(0.9999, Math.max(0, x)));
   }
   function drag(e: React.PointerEvent<HTMLCanvasElement>) {
     if (!e.buttons && e.type !== 'pointerdown') return;
-    e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.type === 'pointerdown') {
+      finger.current = e.clientX;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      return;
+    }
+    if (finger.current != null && Math.abs(e.clientX - finger.current) < 5) return;
+    finger.current = null;
     const box = e.currentTarget.getBoundingClientRect();
     scrub((e.clientX - box.left) / box.width);
   }
@@ -338,7 +428,11 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       }}
     >
       {n !== -2 && (
-        <div className="show">
+        <div
+          className={'show' + (quietView ? ' watching' : '')}
+          onFocusCapture={() => hideTools(false)}
+          onPointerDownCapture={() => hideTools(false)}
+        >
           <audio ref={narration} preload="none" />
           <div className="show-top">
             <button aria-label="Fechar cinema" onClick={() => close()}>
@@ -388,7 +482,11 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
             </form>
           ) : (
             <>
-              <div className="projection">
+              <div
+                className="projection"
+                data-scene={n}
+                data-focus={[1, 7, 12, 22, 47, 50, 52, 58, 68, 80, 111].includes(n) ? 'center' : 'wide'}
+              >
                 <div className="cinema-screen">
                   <canvas
                     ref={canvas}
@@ -396,42 +494,80 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                     height={540}
                     onPointerDown={drag}
                     onPointerMove={drag}
+                    onPointerUp={() => {
+                      if (finger.current != null) hideTools(false);
+                      finger.current = null;
+                    }}
+                    data-movie="yes"
+                    data-prediction={n === 117 && asked.current ? guess : undefined}
+                    data-opening={ask ? 'yes' : 'no'}
                     aria-label={subs[idx]}
                     role="img"
                   />
-                  {lesson && progress < 0.13 && !paused && (
-                    <div
-                      key={n}
-                      className="cinema-title"
-                      style={{ opacity: Math.min(1, (0.13 - progress) * 20) }}
-                    >
+                  {lesson && progress < 0.13 && !pauses[n]?.length && !paused && (
+                    <div key={n} ref={titleRef} className="cinema-title">
                       <Still n={n} alt="" />
                     </div>
                   )}
                 </div>
                 <small>
-                  {n === 22
-                    ? 'Caranguejo · VLA, Spitzer, Hubble, XMM-Newton e Chandra'
-                    : n === 0 || end
-                      ? 'Ilustração · distâncias fora de escala'
-                      : 'Modelo ilustrativo · deslize para controlar'}
+                  {n === 68
+                    ? '← Do passado até hoje · Rebobinar →'
+                    : n === 117
+                      ? 'O telescópio TESS mede o brilho de estrelas.'
+                      : n === 79
+                        ? 'Movimento observado em azul · halo ilustrativo'
+                        : n === 22
+                          ? 'Caranguejo · VLA, Spitzer, Hubble, XMM-Newton e Chandra'
+                          : n === 0 || end
+                            ? 'Ilustração · distâncias fora de escala'
+                            : 'Modelo ilustrativo · deslize para controlar'}
                 </small>
               </div>
               <div className="subtitle">
                 <strong>
-                  {intro ? 'Sua viagem' : end ? town || 'Terra' : specials[n] || 'Cosmos do Zero'}
+                  {ask
+                    ? 'Sua vez'
+                    : intro
+                      ? town || 'Sua viagem'
+                      : end
+                        ? town || 'Terra'
+                        : specials[n] || 'Cosmos do Zero'}
                 </strong>
-                <p>{subs[idx]}</p>
+                <p key={ask ? 'cue' : line}>{ask ? pauses[n][1] : line}</p>
+                {ask && (
+                  <div className="cue-actions">
+                    {pauses[n].slice(2).map((label, i) => (
+                      <button
+                        key={label}
+                        onClick={() => {
+                          if (n === 47) change(i === 0);
+                          if (n === 117) {
+                            keep('cosmos:palpite-transito', guess);
+                            dispatchEvent(new Event('cosmos:palpite'));
+                          }
+                          question(false);
+                          pause(false);
+                        }}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {end && idx === 6 && <small>NEXO Research Institute</small>}
               </div>
               <div className="transport">
                 {message && <small role="status">{message}</small>}
                 <input
-                  aria-label="Avançar e recuar na cena"
+                  ref={timeline}
+                  aria-label={
+                    ask && n === 117 ? 'Marque o instante da queda de brilho' : 'Avançar e recuar na cena'
+                  }
                   type="range"
                   min="0"
                   max="1000"
-                  value={Math.round(progress * 1000)}
+                  defaultValue={0}
                   onChange={(e) => scrub(+e.target.value / 1000)}
                 />
                 <div>
@@ -441,7 +577,11 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                   <button
                     aria-label={paused ? 'Reproduzir filme' : 'Pausar filme'}
                     onClick={() => {
-                      if (finished) setTime(0);
+                      question(false);
+                      if (finished) {
+                        setTime(0);
+                        asked.current = false;
+                      }
                       pause(!paused);
                     }}
                   >
@@ -460,8 +600,8 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                     disabled={!cues}
                     onClick={() => {
                       say('');
-                      speak(!voice);
-                      if (paused && !voice) {
+                      preference(!voice);
+                      if (paused && !voice && !ask) {
                         if (finished) setTime(0);
                         pause(false);
                       }
@@ -470,10 +610,11 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                     {cues ? (voiced ? 'Leda ✓' : 'Leda ○') : 'CC'}
                   </button>
                 </div>
-                {toggles[n] && (
+                {toggles[n] && !ask && (
                   <button
                     onClick={() => {
                       setTime(0);
+                      question(false);
                       change(!mode);
                       pause(reduce());
                     }}
@@ -488,7 +629,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                       : end
                         ? 'Meu céu'
                         : n === 117
-                          ? 'Investigar com a TESS'
+                          ? 'Dados do telescópio TESS'
                           : n === 118
                             ? 'Testar a câmera'
                             : 'Experimentar'}{' '}

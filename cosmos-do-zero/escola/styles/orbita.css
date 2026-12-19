@@ -99,14 +99,14 @@
   padding: 0 12px;
   color: white;
 }
-.ex .launch-actions :first-child {
+.ex .launch-actions > :first-child {
   background: #fff4dc;
   color: #0a152d;
   padding: 0 26px;
   min-height: 57px;
   box-shadow: 0 6px 40px #ffb85738;
 }
-.ex .launch-actions :first-child:hover {
+.ex .launch-actions > :first-child:hover {
   background: #ffd899;
 }
 .ex .launch-actions span {
@@ -866,4 +866,264 @@ body:has(dialog.theater[open]) {
 }
 .ex .address input {
   font-size: 16px;
+}
+.ex .listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.ex .listen input {
+  width: 20px;
+  height: 20px;
+  accent-color: #ffce8e;
+}
+.theater .sound:after {
+  content: 'Trilha';
+  font-size: 12px;
+  margin-left: 3px;
+}
+.theater .cue-actions,
+.ex .takes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.ex .takes {
+  color: var(--ink);
+  margin: 5px auto 12px;
+}
+.ex .takes button {
+  min-width: 44px;
+  min-height: 46px;
+  border-radius: 23px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  background: transparent;
+  color: inherit;
+  font:
+    600 14px/1.2 'Inter Variable',
+    sans-serif;
+  padding: 8px 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.ex .takes button[aria-pressed='true'],
+.theater .cue-actions button {
+  background: #ffdda8;
+  color: #0a1c33;
+}
+.ex .takes span {
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+}
+.ex .takes span:empty {
+  display: none;
+}
+.ex .trace-tess {
+  display: block;
+  margin: 10px auto;
+  width: min(100%, 420px);
+}
+.ex article .ex-view .cinema-actions .in-order {
+  flex: 1 0 100%;
+  justify-content: center;
+  background: #ffdda8;
+  color: #09224b;
+  border-radius: 24px;
+}
+.ex #aula-75 .cinema-actions .next-discovery {
+  margin: auto;
+}
+.ex .ray {
+  transform: translateY(calc(var(--tilt, 0) * -9%));
+}
+.ray .photon {
+  offset-path: path('M470 258 Q295 84 506 110 T822 348');
+  offset-distance: 38%;
+  filter: drop-shadow(0 0 10px gold);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theater .transport {
+    transition: opacity 0.38s ease;
+  }
+  .theater .watching .transport {
+    opacity: 0.23;
+  }
+  .ray .photon {
+    animation: photon-track 2.8s linear infinite;
+  }
+}
+@keyframes photon-track {
+  from {
+    offset-distance: 0;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .theater .show {
+    gap: 5px;
+  }
+  .theater .subtitle {
+    min-height: 124px;
+  }
+  .theater .cue-actions button {
+    font-size: 14px;
+  }
+  .theater .show-top .sound {
+    padding: 4px 8px;
+  }
+  .theater .transport .destinations button {
+    padding: 6px;
+  }
+  .ex .launch-actions {
+    gap: 0;
+  }
+}
+@media (max-height: 755px) {
+  .theater .subtitle p {
+    font-size: 17px;
+    margin: 5px auto;
+  }
+  .theater .subtitle {
+    min-height: 110px;
+  }
+  .theater .transport {
+    gap: 3px;
+  }
+}
+.ex .ex-window .still-mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ex #aula-75 .cinema-actions a.in-order {
+  color: #081d39;
+  background: #ffdda8;
+}
+.ex article .ex-view .takes {
+  margin: 12px auto 2px;
+}
+.ex .takes button {
+  -webkit-tap-highlight-color: transparent;
+}
+.ex .takes button:focus-visible,
+.ex .launch input:focus-visible {
+  outline: 3px solid #4795eb;
+  outline-offset: 3px;
+}
+.ex #aula-67 .ex-window {
+  background: linear-gradient(90deg, #533992, #2b77a1, #508975, #afa454, #a44c2b);
+}
+.ex #aula-67 .ex-window:not(:has([data-drawn])):before {
+  content: 'Preparando as cores da luz…';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: #fff;
+  background: #0008;
+}
+@media (max-width: 600px) and (orientation: portrait) and (min-height: 720px) {
+  .theater .projection {
+    position: relative;
+    isolation: isolate;
+    margin: auto -12px;
+  }
+  .theater .projection:before {
+    content: '';
+    position: absolute;
+    inset: -16% 0 -9%;
+    z-index: -1;
+    background: radial-gradient(ellipse, #183d68 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .theater .projection[data-focus='center'] .cinema-screen {
+    aspect-ratio: 1.37;
+  }
+  .theater .projection[data-focus='center'] .cinema-screen canvas,
+  .theater .projection[data-focus='center'] .cinema-title {
+    width: 130%;
+    max-width: none;
+    margin-left: -15%;
+  }
+  .theater .projection[data-scene='50'] .cinema-screen,
+  .theater .projection[data-scene='68'] .cinema-screen {
+    aspect-ratio: 1.15;
+  }
+  .theater .projection:is([data-scene='50'], [data-scene='68']) .cinema-screen :is(canvas, .cinema-title) {
+    width: 155%;
+    margin-left: -27.5%;
+  }
+  .theater .projection small {
+    margin: 8px 10px 0;
+  }
+  .theater .subtitle {
+    min-height: 130px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ex .takes button,
+  .ex .cinema-actions a,
+  .theater button {
+    transition:
+      transform 0.21s cubic-bezier(0.22, 0.82, 0.34, 1),
+      background-color 0.18s ease,
+      color 0.18s ease;
+  }
+  .ex .takes button:active,
+  .ex .cinema-actions a:active,
+  .theater button:active {
+    transform: scale(0.954);
+  }
+  .theater .subtitle p,
+  .theater .cue-actions,
+  .ex .takes span:not(:empty) {
+    animation: rise-into-focus 0.28s cubic-bezier(0.18, 0.68, 0.25, 1) both;
+  }
+  .ex .ex-window.reveal canvas.optics {
+    animation: focus-shot 0.48s cubic-bezier(0.2, 0.72, 0.26, 1) both;
+  }
+  .theater .projection .cinema-screen {
+    animation: focus-shot 0.42s ease-out both;
+  }
+  .theater .transport:focus-within:has(:focus-visible) {
+    opacity: 1;
+  }
+  @supports (animation-timeline: view()) {
+    .ex .still-mask img {
+      animation: approach linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 95%;
+    }
+  }
+}
+@keyframes rise-into-focus {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes focus-shot {
+  from {
+    transform: scale(1.027);
+  }
+  to {
+    transform: none;
+  }
 }

@@ -9,7 +9,7 @@ export function Switches({ n, act }: { n: number; act: string[] }) {
       .dispatchEvent(new CustomEvent('experiment', { detail: { key, value } }));
   }
   const labels = actions[n] || act.slice(1, 3);
-  if (kind === 'rail' || kind === 'time') return null;
+  if (kind === 'rail' || kind === 'time' || kind === 'launch') return null;
   return (
     <div className="alternates" ref={handle}>
       {kind === 'steps' ? (
@@ -107,7 +107,8 @@ export function bindExperiment(
     };
     tick(start);
     const speed = +bar.value / 100;
-    if (n === 26)
+    if (n === 26 && display.dataset.take === '2') tell('Escape. A trajetória já não se fecha.');
+    else if (n === 26)
       tell(
         speed >= 0.99
           ? 'Órbita quase circular. A estação continua caindo.'

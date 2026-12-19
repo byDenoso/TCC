@@ -54,7 +54,10 @@ try {
     });
     if (issue.length) problems.push([n, issue]);
     if (n === 50) {
-      await a.locator('.mission').tap();
+      const ray = a.locator('.mission');
+      await ray.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await ray.tap();
+      await a.locator('.ray').waitFor({ state: 'visible', timeout: 3000 });
       assert.equal(await a.locator('.ray').count(), 1);
       continue;
     }

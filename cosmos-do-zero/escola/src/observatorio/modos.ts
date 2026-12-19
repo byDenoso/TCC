@@ -32,19 +32,19 @@ export function layout(n: number) {
   );
 }
 export function mode(n: number) {
+  if ([26,30].includes(n)) return 'launch';
+  if ([40, 77, 90, 93, 102, 106, 112, 113, 114, 115].includes(n)) return 'time';
   return n === 50
     ? 'horizon'
-    : [26, 30].includes(n)
-      ? 'launch'
-      : compare.includes(n)
-        ? 'pair'
-        : sequence.includes(n)
-          ? 'time'
-          : touch.includes(n)
-            ? 'touch'
-            : [7, 18, 59, 96, 99].includes(n)
-              ? 'steps'
-              : 'rail';
+    : compare.includes(n)
+      ? 'pair'
+      : sequence.includes(n)
+        ? 'time'
+        : touch.includes(n)
+          ? 'touch'
+          : [7, 18, 59, 96, 99].includes(n)
+            ? 'steps'
+            : 'rail';
 }
 export const prompts: Record<number, string> = {
   1: 'Gire o globo',

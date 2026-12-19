@@ -1,3 +1,4 @@
+import { Gestos, options, tone } from './Gestos';
 import { Still } from './Quadro';
 import { NextStep, specials, light } from './Imersao';
 import { keep, position, recordStep } from './memoria';
@@ -28,7 +29,18 @@ const starts: Record<number, number> = {
   3: 76,
   5: 32,
   6: 52,
-  7: 66,
+  7: 0,
+  8: 0,
+  12: 48,
+  23: 0,
+  48: 0,
+  58: 0,
+  71: 0,
+  85: 0,
+  99: 0,
+  105: 0,
+  108: 0,
+  111: 58,
   14: 73,
   16: 62,
   18: 46,
@@ -36,19 +48,19 @@ const starts: Record<number, number> = {
   26: 96,
   30: 52,
   37: 55,
-  48: 43,
+
   54: 62,
   56: 46,
   62: 18,
   67: 66,
   75: 73,
-  77: 88,
+  77: 0,
   79: 75,
   89: 68,
   90: 76,
   96: 66,
   100: 18,
-  108: 36,
+
   110: 74,
   117: 19,
   118: 18,
@@ -90,7 +102,7 @@ function Verdict() {
     <div ref={host} className="decision">
       {answer >= 0 && (
         <>
-          <strong>Qual ponto acompanha o céu?</strong>
+          <strong>Qual sinal merece nova observação?</strong>
           <span className="camera-description">
             Ao mover a câmera, o ponto rosa ficou no mesmo lugar da tela. O dourado se deslocou junto com as
             estrelas.
@@ -117,7 +129,7 @@ function Verdict() {
             {answer === 1
               ? 'O rosa ficou no mesmo pixel. Isso sugere um defeito do sensor. Tente o outro.'
               : answer === 2
-                ? 'Isso! O dourado mudou de pixel junto com o céu. É um candidato a fonte real.'
+                ? 'Isso! O dourado mudou de pixel junto com o céu. É um candidato a fonte real. Registrei sua escolha no diário.'
                 : ''}
           </p>
         </>
@@ -152,7 +164,92 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     engaged = false,
     renderer: typeof import('./cenas') | undefined;
   let scale = 0;
-  let fall = 1;
+  let fall = 1,
+    holdStart = 0;
+  let sound: ReturnType<typeof tone> | undefined;
+  const aux: Record<string, string> = {
+    take: '-1',
+    pinX: '',
+    pinY: '',
+    expect: '',
+    previous: '',
+    sketch: '',
+  };
+  let cameraStart = 0;
+  let lastSound = -1;
+  function sweep(to: number, ms = 1650, start = +bar.value) {
+    stop();
+    const begin = performance.now();
+    const step = (now: number) => {
+      const f = media.matches ? 1 : Math.min(1, Math.max(0, (now - begin) / ms));
+      const p = [3, 9, 11, 19, 28, 43, 87, 96].includes(n) ? f : f * f * (3 - 2 * f);
+      const value = start + (to - start) * p;
+      if (f === 0 || f === 1 || Math.round(value) !== +bar.value) set(value);
+      if (f < 1) playFrame = requestAnimationFrame(step);
+      else stop();
+    };
+    b.classList.add('running');
+    b.setAttribute('aria-label', 'Pausar a cena');
+    step(begin);
+  }
+  function take(e: Event) {
+    const { i, hold } = (e as CustomEvent).detail;
+    stop();
+    if (hold) {
+      holdStart = performance.now();
+      sweep(100, 1700, 0);
+      return;
+    }
+    if (n === 43 && i === 0) {
+      set(holdStart ? (performance.now() - holdStart) / 17 : 55);
+      holdStart = 0;
+      return;
+    }
+    const [, v] = options[n][i];
+    aux.take = String(i);
+    display.dataset.take = aux.take;
+    if ([4, 55, 85, 111].includes(n) && i === 0) {
+      aux.pinX = '';
+      aux.pinY = '';
+    }
+    if ([16, 18, 19, 96].includes(n)) {
+      sound?.stop();
+      sound = tone(n, +bar.value / 100);
+    }
+    if (n === 51 && display.dataset.variant !== 'yes')
+      host.querySelector<HTMLButtonElement>('.vary')?.click();
+    if (n === 81 || n === 109) aux.expect = bar.value;
+    if (n === 109 && i === 1) {
+      set(+bar.value < 50 ? 95 : 5);
+      return;
+    }
+    if (n === 99 && i === 0) {
+      set(Math.min(+bar.value + 7, 100));
+      return;
+    }
+    if (n === 26 || n === 30) {
+      aux.sketch = '';
+      set(v!);
+      linked.fly();
+      return;
+    }
+
+    if (
+      [
+        3, 4, 7, 8, 9, 11, 19, 28, 39, 40, 41, 42, 51, 52, 55, 58, 62, 68, 74, 77, 85, 87, 89, 90, 96, 97,
+        108, 112, 114, 116,
+      ].includes(n) &&
+      v != null
+    )
+      sweep(v, n === 19 ? 2400 : 1850, [3, 19, 28, 39, 87, 89, 90, 96, 97, 116].includes(n) ? 0 : +bar.value);
+    else set(v ?? +bar.value);
+  }
+  const release = () => {
+    holdStart = 0;
+    stop();
+  };
+  host.addEventListener('take', take);
+  host.addEventListener('release', release);
   let pending = 0;
   const reveal = () => display.classList.add('reveal');
   host.closest('article')?.querySelector('.guess')?.addEventListener('click', reveal);
@@ -225,16 +322,32 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       canvas.width = scale;
       canvas.height = (scale * 9) / 16;
     }
-    canvas.dataset.variant = display.dataset.variant || '';
-    canvas.dataset.home = display.dataset.home || '0';
-    canvas.dataset.fly = display.dataset.fly || '1';
+    for (const key in aux) if (canvas.dataset[key] !== aux[key]) canvas.dataset[key] = aux[key];
+    if (n === 16 && sound && +bar.value !== lastSound) {
+      lastSound = +bar.value;
+      sound.volume(lastSound / 100);
+    }
+    if ((display.dataset.variant || '') !== canvas.dataset.variant)
+      canvas.dataset.variant = display.dataset.variant || '';
+    if (n === 65) {
+      const home = display.dataset.home || '0';
+      if (home !== canvas.dataset.home) {
+        aux.previous = canvas.dataset.previous = canvas.dataset.home || '';
+        canvas.dataset.home = home;
+        cameraStart = performance.now();
+      }
+      const f = media.matches || !aux.previous ? 1 : Math.min(1, (performance.now() - cameraStart) / 480);
+      canvas.dataset.pan = String(f * f * (3 - 2 * f));
+      if (f < 1) draw();
+    }
+    if (linked.launch) canvas.dataset.fly = display.dataset.fly || '1';
     if (n === 2) canvas.dataset.drop = String(fall);
     const valid = renderer.paint(canvas, n, +bar.value / 100);
     if (valid) {
       gen = 0;
-      canvas.style.opacity = '1';
+      if (!canvas.style.opacity) canvas.style.opacity = '1';
       canvas.dataset.drawn = bar.value;
-    } else if (gen++ < 270) frame = requestAnimationFrame(render);
+    } else if (gen++ < 270) draw();
     else {
       stop();
       display.classList.remove('reveal');
@@ -314,6 +427,12 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       stop();
       return;
     }
+    if (n === 26) {
+      host.dispatchEvent(new Event('clear-take'));
+      aux.take = '-1';
+      aux.sketch = '';
+      display.dataset.take = aux.take;
+    }
     if (n === 2) {
       dropKey();
       return;
@@ -323,7 +442,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     const time = performance.now();
     const animateStep = (now: number) => {
       const p = Math.min(100, start + (now - time) / ([5, 31, 32, 53, 62, 117].includes(n) ? 90 : 54));
-      set(p);
+      if (Math.round(p) !== +bar.value) set(p);
       if (p < 100) playFrame = requestAnimationFrame(animateStep);
       else stop();
     };
@@ -334,6 +453,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   function restore() {
     stop();
     fall = 1;
+    sound?.stop();
+    delete display.dataset.take;
+    host.dispatchEvent(new Event('clear-take'));
+    for (const k in aux) aux[k] = k === 'take' ? '-1' : '';
     linked.reset();
     set(origin);
     if (video) {
@@ -351,6 +474,12 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   }
   const change = () => {
     stop();
+    if (n === 26) {
+      host.dispatchEvent(new Event('clear-take'));
+      aux.take = '-1';
+      aux.sketch = '';
+      display.dataset.take = aux.take;
+    }
     set(+bar.value);
   };
   bar.oninput = change;
@@ -371,6 +500,11 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       shifted = false;
     el.onpointerdown = (e) => {
       if (e.button !== 0 || (e.target as Element).closest('button')) return;
+      if (n === 26) {
+        host.dispatchEvent(new Event('clear-take'));
+        aux.take = display.dataset.take = '-1';
+        aux.sketch = '';
+      }
       id = e.pointerId;
       x = e.clientX;
       y = e.clientY;
@@ -388,7 +522,13 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       const u = dx / room(el),
         px = ((e.clientX - el.getBoundingClientRect().left) * 960) / room(el);
       // Leve o corpo até a posição do ponteiro, sem deslocar a rolagem vertical.
-      if (n === 22 || n === 106) set(px / 9.6);
+      if (n === 26) {
+        const strength = Math.abs(u) * 190;
+        aux.take = strength > 135 ? '2' : '-1';
+        display.dataset.take = aux.take;
+        aux.sketch = String(Math.round(441 + Math.min(332, strength * 2.3)));
+        set(strength);
+      } else if (n === 22 || n === 106) set(px / 9.6);
       else if (n === 75) set((px - 74) / 4.06);
       else if (n === 117) set((px - 127) / 7.06);
       else if (
@@ -409,12 +549,23 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
         if (n === 65) {
           engage();
           linked.changeHome(px, (540 * (e.clientY - rect.top)) / rect.height);
-        } else if (n === 75) set((px - 74) / 4.06);
+        } else if ([4, 55, 85, 111].includes(n)) {
+          aux.pinX = String(px);
+          aux.pinY = String((540 * (e.clientY - rect.top)) / rect.height);
+          aux.take = '0';
+          set(n === 111 ? 58 : 0);
+        } else if (n === 18) {
+          sound?.stop();
+          sound = tone(n, +bar.value / 100);
+          engage();
+        } else if (n === 82) set(Math.floor(px / 320) * 50);
+        else if (n === 75) set((px - 74) / 4.06);
         else if (n === 117) set((px - 127) / 7.06);
         else if (n === 6) set((644 - px) / 5.45);
         else if (n === 37) set(100 - Math.abs(px - 480) / 3.1);
         else set(px / 9.6);
       }
+      if (id === e.pointerId && n === 7) sweep(100);
       if (id === e.pointerId && linked.launch) linked.fly();
       id = -1;
     };
@@ -458,7 +609,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     { rootMargin: '380px 0px' },
   );
   const visibility = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting && !modal.open) stop();
+    if (!e.isIntersecting && !modal.open) {
+      stop();
+      sound?.stop();
+    }
   });
   status();
   io.observe(display);
@@ -480,7 +634,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   video?.addEventListener('timeupdate', syncFilm);
   video?.addEventListener('play', setFilm);
   const hidden = () => {
-    if (document.hidden) stop();
+    if (document.hidden) {
+      stop();
+      sound?.stop();
+    }
   };
   document.addEventListener('visibilitychange', hidden);
   media.addEventListener('change', stop);
@@ -493,6 +650,9 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     host.closest('article')?.querySelector('.guess')?.removeEventListener('click', reveal);
     window.removeEventListener('pagehide', flush);
     tools.removeEventListener('experiment', dropKey);
+    sound?.stop();
+    host.removeEventListener('take', take);
+    host.removeEventListener('release', release);
     linked.dispose();
     cancelAnimationFrame(frame);
     io.disconnect();
@@ -526,6 +686,9 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
     return () => window.removeEventListener('keydown', escape);
   }, [full]);
   const [ray, showRay] = useState(false);
+  useEffect(() => {
+    if (n === 50) ref.current?.dispatchEvent(new Event('trace'));
+  }, [n, ray]);
   const trace = () => {
     showRay(!ray);
     keep(position(50), ray ? 0 : 1);
@@ -544,7 +707,9 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
     <figure className={full ? 'ex-view horizon-full' : 'ex-view'} ref={ref}>
       <div className="lens">
         <div className="ex-window">
-          <Still n={n} alt={'Ilustração artística · ' + title} />
+          <div className="still-mask">
+            <Still n={n} alt={'Ilustração artística · ' + title} />
+          </div>
           {film && (
             <>
               <video
@@ -595,7 +760,7 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
                 fill="none"
                 strokeDasharray="13 9"
               />
-              <circle cx="470" cy="258" r="11" fill="white" />
+              <circle className="photon" r="11" fill="white" />
               <path d="M795 332 L822 348 L825 315" fill="none" stroke="white" strokeWidth="7" />
             </svg>
           )}
@@ -675,7 +840,7 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
                   <span>{act[2]}</span>
                 </div>
               </div>
-              {kind !== 'rail' && kind !== 'time' && (
+              {kind !== 'rail' && kind !== 'time' && kind !== 'launch' && (
                 <button
                   className="adjust"
                   aria-expanded="false"
@@ -693,6 +858,7 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
           </div>
         )}
       </div>
+      <Gestos n={n} />
       {cinema && (
         <div className="cinema-actions">
           <button data-screen={n} aria-label={'Cinema · ' + (specials[n] || title)}>
@@ -717,16 +883,18 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
       )}
       <Extras n={n} />
       {n === 118 && <Verdict />}
-      {n === 50 && !open && (
+      {n === 50 && (
         <button className="mission" aria-pressed={ray} onClick={trace}>
           {ray ? 'Ocultar trajeto ilustrativo' : 'De onde vem essa luz?'}
         </button>
       )}
       <figcaption id={'dica-' + n}>
         {tip}
-        {ray && !open && (
+        {ray && (
           <span role="status">
-            A faixa vem do lado de trás do disco. A gravidade desvia a luz no caminho até você.
+            {open
+              ? 'Incline a câmera. O azul marca a mesma região atrás do disco em cada vista.'
+              : 'A faixa vem do lado de trás do disco. A gravidade desvia a luz no caminho até você.'}
           </span>
         )}
         <small>Arte ilustrativa · {origins[n] || 'Ilustração interativa'}</small>

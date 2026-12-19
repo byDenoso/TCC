@@ -9,7 +9,7 @@ export const specials: Record<number, string> = {
   22: 'Enxergue o invisível',
   26: 'Desligue a gravidade',
   37: 'Dobre o espaço',
-  47: 'Destrua uma estrela',
+  47: 'Escolha o destino da estrela',
   50: 'Caia num buraco negro',
   68: 'Volte ao começo',
   79: 'Desligue a matéria escura',
@@ -22,6 +22,13 @@ export function light(n: number) {
 }
 
 export function Launch({ resume }: { resume: number }) {
+  const [narrated, setVoice] = useState(true);
+  useEffect(() => {
+    const sync = () => setVoice(read('cosmos:leda', true));
+    sync();
+    window.addEventListener('cosmos:voz', sync);
+    return () => window.removeEventListener('cosmos:voz', sync);
+  }, []);
   return (
     <section className="launch">
       <picture>
@@ -45,9 +52,20 @@ export function Launch({ resume }: { resume: number }) {
             Continuar de onde parei →
           </a>
         )}
-        <button data-screen="origem">
-          {resume > 0 ? 'Rever a partida' : 'Começar a viagem'} <span aria-hidden="true">→</span>
+        <button data-screen="origem" data-narrated={narrated}>
+          {narrated ? 'Começar com a Leda' : 'Começar sem voz'} <span aria-hidden="true">→</span>
         </button>
+        <label className="listen">
+          <input
+            type="checkbox"
+            checked={narrated}
+            onChange={(e) => {
+              setVoice(e.target.checked);
+              keep('cosmos:leda', e.target.checked);
+            }}
+          />{' '}
+          Narração da Leda
+        </label>
         {!resume && <a href="#aula-1">Ir direto à primeira aula ↓</a>}
       </div>
       <small>Terra · ilustração</small>
@@ -81,7 +99,10 @@ export function Dock() {
       if (!item) return;
       const el = e.target as Element,
         n = Number(item.dataset.lesson);
-      if (!el.closest('.ex-window,.ex-tools,.vary,.mission,.ex-rail,.state,.play-lab,.lightbox')) return;
+      if (
+        !el.closest('.ex-window,.ex-tools,.takes button,.vary,.mission,.ex-rail,.state,.play-lab,.lightbox')
+      )
+        return;
       if (el.closest('.enlarge,.reset-lab')) return;
       if (e.type === 'pointerup' && !el.closest('.ex-window')) return;
       if (e.type === 'input' && !el.matches('input[type=range]')) return;
@@ -149,16 +170,23 @@ export function Dock() {
   );
 }
 const routes: Record<number, [string, string]> = {
-  75: ['#aula-117', 'Ache um planeta na sombra'],
-  117: ['#tess', 'Investigue os dados da TESS'],
+  75: ['#aula-117', 'Atalho para encontrar um planeta'],
+  117: ['#tess', 'Ver dados do telescópio caçador de planetas (TESS)'],
   118: ['#diario', 'Abra seu diário de descobertas'],
 };
 export function NextStep({ n }: { n: number }) {
   const [href, text] = routes[n] || ['#aula-' + (n + 1), 'Próxima descoberta'];
   return (
-    <a href={href} className="next-discovery">
-      <span>{text}</span> →
-    </a>
+    <>
+      {n === 75 && (
+        <a className="in-order" href="#aula-76">
+          Continuar para a aula 76 →
+        </a>
+      )}
+      <a href={href} className="next-discovery">
+        <span>{text}</span> →
+      </a>
+    </>
   );
 }
 
