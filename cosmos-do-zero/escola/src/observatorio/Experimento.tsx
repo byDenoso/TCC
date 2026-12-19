@@ -1,8 +1,9 @@
+import { instantes } from './instantes';
 import { guia } from './guia';
 import { Gestos, options, tone } from './Gestos';
 import { Still } from './Quadro';
 import { NextStep, specials, light } from './Imersao';
-import { keep, position, recordStep } from './memoria';
+import { read, keep, position, recordStep } from './memoria';
 import { Address } from './Descoberta';
 import { mode } from './modos';
 import { Switches, Extras, bindExperiment } from './Bancada';
@@ -161,6 +162,12 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   const states = tools.querySelectorAll<HTMLButtonElement>('.state');
   const linked = bindExperiment(n, display, tools, bar, stop, draw, set);
 
+  let town = read<string>('cosmos:cidade', '');
+  const locate = () => {
+    town = read<string>('cosmos:cidade', '');
+    draw();
+  };
+  if ([1, 9, 51, 116].includes(n)) window.addEventListener('cosmos:cidade', locate);
   const goal = targets[n];
   const tips = host.querySelectorAll<HTMLElement>('.readout');
   const guide = display.querySelector<HTMLButtonElement>('.guide-start');
@@ -221,11 +228,15 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     const begin = performance.now();
     const step = (now: number) => {
       const f = media.matches ? 1 : Math.min(1, Math.max(0, (now - begin) / ms));
-      const p = [3, 9, 11, 19, 28, 43, 87, 96].includes(n) ? f : f * f * (3 - 2 * f);
+      const p = [3, 9, 10, 11, 19, 28, 31, 32, 43, 57, 87, 96].includes(n) ? f : f * f * (3 - 2 * f);
       const value = start + (to - start) * p;
       if (f === 0 || f === 1 || Math.round(value) !== +bar.value) set(value);
       if (f < 1) playFrame = requestAnimationFrame(step);
-      else stop();
+      else {
+        playFrame = 0;
+        remember();
+        stop();
+      }
     };
     b.classList.add('running');
     b.setAttribute('aria-label', 'Pausar a cena');
@@ -307,7 +318,12 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     clearTimeout(pending);
     pending = window.setTimeout(storeValue, 180);
   };
+  const focus = host.querySelector<HTMLButtonElement>('.watch-point');
+  let watching = false;
+  let saved = origin;
+  let savedVariant = false;
   function stop() {
+    if (playFrame && [10, 28, 95].includes(n)) sound?.stop();
     if (playFrame && alive) remember();
     linked.abort();
     cancelAnimationFrame(playFrame);
@@ -324,7 +340,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
         button.setAttribute('aria-pressed', String(active));
     }
 
-    describe(+bar.value);
+    if (watching) {
+      const line = instantes[n][1];
+      for (const tip of tips) if (tip.textContent !== line) tip.textContent = line;
+    } else describe(+bar.value);
     for (const button of ends) {
       const selected = String(+bar.value === Number(button.dataset.end));
       if (button.getAttribute('aria-pressed') !== selected) button.setAttribute('aria-pressed', selected);
@@ -377,6 +396,11 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       if (f < 1) draw();
     }
     if (linked.launch) canvas.dataset.fly = display.dataset.fly || '1';
+    if (n === 117 && !canvas.dataset.prediction) {
+      const predicted = read<number>('cosmos:palpite-transito', -1);
+      if (predicted >= 0 && predicted <= 1) canvas.dataset.prediction = String(predicted);
+    }
+    if (n === 1 || n === 9 || n === 51 || n === 116) canvas.dataset.town = town;
     if (n === 2) canvas.dataset.drop = String(fall);
     const valid = renderer.paint(canvas, n, +bar.value / 100);
     if (valid) {
@@ -418,6 +442,8 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   function set(v: number) {
     if (linked.launch) {
       linked.abort();
+      const result = host.querySelector('.outcome');
+      if (result?.textContent) result.textContent = '';
       delete display.dataset.fly;
     }
     bar.value = String(Math.round(Math.max(0, Math.min(100, v))));
@@ -469,6 +495,12 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       aux.sketch = '';
       display.dataset.take = aux.take;
     }
+    if ((n === 10 || n === 28 || n === 95) && !media.matches && typeof AudioContext !== 'undefined') {
+      sound?.stop();
+      sound = tone(n, 1);
+      sweep(100, 3000, 0);
+      return;
+    }
     if (n === 2) {
       dropKey();
       return;
@@ -481,7 +513,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     const start = v > 92 ? 0 : v;
     const time = performance.now();
     const animateStep = (now: number) => {
-      const p = Math.min(100, start + (now - time) / ([5, 31, 32, 53, 62, 117].includes(n) ? 90 : 54));
+      const duration = [5, 31, 32, 53, 62, 117].includes(n) ? 90 : 54;
+      const progress = Math.min(1, (now - time) / ((100 - start) * duration));
+      const p =
+        n === 62 ? start + (100 - start) * (1 - (1 - progress) ** 2) : start + (100 - start) * progress;
       if (Math.round(p) !== +bar.value) set(p);
       if (p < 100) playFrame = requestAnimationFrame(animateStep);
       else stop();
@@ -522,6 +557,53 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     }
     set(+bar.value);
   };
+  const cancelWatch = () => {
+    watching = false;
+    if (focus) focus.textContent = 'Ver pista';
+    host.classList.remove('watching');
+    lastReading = '';
+  };
+  const leave = (e: Event) => {
+    if (watching && !(e.target as Element).closest('.watch-point')) {
+      stop();
+      cancelWatch();
+      status();
+    }
+  };
+  for (const name of ['pointerdown', 'keydown', 'input', 'click']) host.addEventListener(name, leave, true);
+  if (focus)
+    focus.onclick = () => {
+      stop();
+      if (watching) {
+        cancelWatch();
+        if (n === 118 && !savedVariant && display.dataset.variant === 'yes')
+          host.querySelector<HTMLButtonElement>('.vary')?.click();
+        sweep(saved, 650);
+        return;
+      }
+      savedVariant = display.dataset.variant === 'yes';
+      saved = +bar.value;
+      watching = true;
+      focus.textContent = 'Voltar';
+      host.classList.add('watching');
+      const to = instantes[n][0];
+      if (n === 26) {
+        host.dispatchEvent(new Event('clear-take'));
+        aux.take = display.dataset.take = '-1';
+        aux.sketch = '';
+      }
+      if (n === 2) {
+        set(100);
+        fall = 1;
+      } else if (n === 118) {
+        if (display.dataset.variant !== 'yes') host.querySelector<HTMLButtonElement>('.vary')?.click();
+        watching = true;
+        host.classList.add('watching');
+        focus.textContent = 'Voltar';
+        set(to);
+      } else sweep(to, 1550, Math.abs(saved - to) < 12 ? (to > 50 ? 0 : 100) : saved);
+      status();
+    };
   bar.oninput = change;
   b.onclick = () => {
     if (video && !engaged) {
@@ -536,7 +618,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   function startExperiment() {
     stop();
     if (!engaged) {
-      if (n === 2) dropKey();
+      if (n === 118) {
+        set(85);
+        if (display.dataset.variant !== 'yes') host.querySelector<HTMLButtonElement>('.vary')?.click();
+      } else if (n === 2) dropKey();
       else if (n === 26 || n === 30) {
         set(+bar.value);
         linked.fly();
@@ -590,7 +675,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
         display.dataset.take = aux.take;
         aux.sketch = String(Math.round(441 + Math.min(332, strength * 2.3)));
         set(strength);
-      } else if (n === 22 || n === 106) set(px / 9.6);
+      } else if (n === 15) set(((px - 209) * 100) / 207);
+      else if (n === 67) set(v + u * 900);
+      else if (n === 102) set(((px - 95) * 100) / 770);
+      else if (n === 22 || n === 106) set(px / 9.6);
       else if (n === 75) set((px - 74) / 4.06);
       else if (n === 117) set((px - 127) / 7.06);
       else if (
@@ -616,6 +704,18 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
         if (n === 65) {
           engage();
           linked.changeHome(px, (540 * (e.clientY - rect.top)) / rect.height);
+        } else if (n === 61 || n === 77) {
+          aux.pinX = String(px);
+          aux.pinY = String((540 * (e.clientY - rect.top)) / rect.height);
+          draw();
+        } else if (n === 13) {
+          sweep(+bar.value > 50 ? 0 : 100, 750);
+        } else if (n === 31) {
+          aux.expect =
+            Math.hypot(px - 480, (540 * (e.clientY - rect.top)) / rect.height - 270) < 157
+              ? 'inner'
+              : 'outer';
+          sweep(100, 6600, 0);
         } else if ([4, 55, 85, 111].includes(n)) {
           aux.pinX = String(px);
           aux.pinY = String((540 * (e.clientY - rect.top)) / rect.height);
@@ -709,7 +809,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   document.addEventListener('visibilitychange', hidden);
   media.addEventListener('change', stop);
   return () => {
+    for (const name of ['pointerdown', 'keydown', 'input', 'click'])
+      host.removeEventListener(name, leave, true);
     video?.removeEventListener('timeupdate', syncFilm);
+    window.removeEventListener('cosmos:cidade', locate);
     alive = false;
     window.clearTimeout(preload);
     stop();
@@ -743,7 +846,28 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
     setOpen(false);
   }, []);
   useEffect(() => {
-    if (n !== 50) return stage(n, ref.current!, range.current!, modal.current!);
+    if (n === 50) return;
+    const host = ref.current!;
+    let dispose: (() => void) | undefined;
+    const mount = () => {
+      if (dispose) return;
+      observer.disconnect();
+      dispose = stage(n, host, range.current!, modal.current!);
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) mount();
+      },
+      { rootMargin: '600px 0px' },
+    );
+    observer.observe(host);
+    const events = ['pointerdown', 'click', 'focusin', 'input', 'change', 'experiment', 'keydown'];
+    for (const name of events) host.addEventListener(name, mount, true);
+    return () => {
+      for (const name of events) host.removeEventListener(name, mount, true);
+      observer.disconnect();
+      dispose?.();
+    };
   }, [n]);
   useEffect(() => {
     function escape(e: KeyboardEvent) {
@@ -752,6 +876,58 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
     if (full) window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
   }, [full]);
+  useEffect(() => {
+    if (n !== 117) return;
+    const host = ref.current!;
+    let frame = 0;
+    let live = true;
+    const play = async () => {
+      const { paint } = await import('./cenas');
+      if (!live || location.hash !== '#aula-117') return;
+      const display = host.querySelector<HTMLElement>('.ex-window')!;
+      const canvas = document.createElement('canvas');
+      canvas.className = 'transit-cut';
+      canvas.dataset.transition = 'transit';
+      canvas.width = 640;
+      canvas.height = 360;
+      const start = performance.now();
+      const done = () => {
+        cancelAnimationFrame(frame);
+        canvas.remove();
+        host.removeEventListener('pointerdown', done);
+        window.removeEventListener('hashchange', done);
+      };
+      host.addEventListener('pointerdown', done);
+      window.addEventListener('hashchange', done);
+      display.appendChild(canvas);
+      const tick = (now: number) => {
+        const t = Math.max(0, (now - start) / 2100);
+        if (!live || t > 1) {
+          done();
+          return;
+        }
+        if (paint(canvas, 117, 0.5)) {
+          const c = canvas.getContext('2d')!;
+          const q = Math.min(1, t * 1.6);
+          c.fillStyle = '#02040a';
+          c.beginPath();
+          c.arc(480, 229, 39 + 139 * (1 - q * q * (3 - 2 * q)), 0, Math.PI * 2);
+          c.fill();
+          canvas.style.opacity = String(Math.min(1, t * 9, (1 - t) * 6));
+        }
+        frame = requestAnimationFrame(tick);
+      };
+      tick(start);
+    };
+    const begin = () => {
+      requestAnimationFrame(play);
+    };
+    window.addEventListener('cosmos:passagem', begin);
+    return () => {
+      live = false;
+      window.removeEventListener('cosmos:passagem', begin);
+    };
+  }, [n]);
   const [ray, showRay] = useState(false);
   // Mostrar é idempotente, mesmo se o aluno já tiver tocado durante a rolagem.
   useEffect(() => {
@@ -764,7 +940,22 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
   useEffect(() => {
     if (n === 50) ref.current?.dispatchEvent(new Event('trace'));
   }, [n, ray]);
+  const dragRay = useRef<number | null>(null);
+  const scrubRay = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const start = dragRay.current;
+    if (start === null) return;
+    const el = e.currentTarget;
+    const dx = e.clientX - start;
+    if (Math.abs(dx) < 5 && !el.hasAttribute('data-drag')) return;
+    el.dataset.drag = 'yes';
+    if (!ray) showRay(true);
+    const rect = el.getBoundingClientRect();
+    const pos = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    el.parentElement!.style.setProperty('--travel', 100 * pos + '%');
+    el.parentElement!.classList.add('tracing');
+  };
   const trace = () => {
+    ref.current?.querySelector('.ex-window')?.classList.remove('tracing');
     showRay(!ray);
     keep(position(50), ray ? 0 : 1);
   };
@@ -832,7 +1023,23 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
               className="follow-ray"
               aria-label="Seguir a faixa de luz"
               aria-pressed={ray}
-              onClick={trace}
+              onPointerDown={(e) => {
+                dragRay.current = e.clientX;
+                delete e.currentTarget.dataset.drag;
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }}
+              onPointerMove={scrubRay}
+              onPointerUp={(e) => {
+                dragRay.current = null;
+                if (e.currentTarget.dataset.drag) keep(position(50), 1);
+              }}
+              onPointerCancel={() => {
+                dragRay.current = null;
+              }}
+              onClick={(e) => {
+                if (!e.detail || !e.currentTarget.dataset.drag) trace();
+                delete e.currentTarget.dataset.drag;
+              }}
             >
               <i />
             </button>
@@ -962,12 +1169,17 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
       </div>
       <figcaption id={'dica-' + n}>
         {n === 118 && <Verdict />}
+        {n !== 50 && (
+          <button type="button" className="watch-point" aria-label={'Pista da aula ' + n}>
+            Ver pista
+          </button>
+        )}
         {tip}
         {ray && (
           <span role="status" className="readout">
             {open
               ? 'Incline a câmera. O azul marca a mesma região atrás do disco em cada vista.'
-              : guia[50][2]}
+              : instantes[50][1]}
           </span>
         )}
         <Gestos n={n} />

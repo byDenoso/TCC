@@ -433,11 +433,12 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     if (n === 119) target.dataset.found = read<number[]>('cosmos:estrelas:1', []).join(',');
     let previousCaption = '',
       lastUI = -Infinity;
+    target.dataset.town=town;
     const point = coords || cityPoint(town);
     // O projetor trabalha em coordenadas lógicas. Renderize na resolução de exibição
     // sem fazer uma segunda cópia de cada quadro e recupere os detalhes em pausa.
     const mobile = !paused && innerWidth <= 520 && n !== 119;
-    let budget = mobile ? Math.min(704, Math.ceil((innerWidth * 1.6) / 16) * 16) : 960;
+    let budget = mobile ? Math.min(656, Math.ceil((innerWidth * 1.45) / 16) * 16) : 960;
     let deadline = 0,
       late = 0;
     const buffer = target;
@@ -464,7 +465,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
         deadline = deadline && now - deadline < 32 ? deadline + 1000 / 30 : now + 1000 / 30;
         if (mobile && last && budget > 464) {
           late = now - last > 48 ? late + 1 : Math.max(0, late - 0.25);
-          if (late >= 3) {
+          if (late >= 2) {
             budget = Math.max(464, budget - 80);
             resize();
             late = 0;

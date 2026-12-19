@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import { asset } from './assets';
 import { mysteries, pauseKey, routeFor, type Checkpoint } from './misterios';
@@ -41,7 +42,7 @@ export const tasks = [
   },
   {
     title: 'O código da estrela',
-    ask: 'Ajuste a faixa inferior até que todas as marcas escuras coincidam.',
+    ask: 'Arraste a faixa para a esquerda ou direita até as marcas coincidirem.',
     hint: 'Busque as duas linhas bem próximas, como na luz do sódio.',
     labels: ['Encurtar', 'Manter', 'Esticar'],
     target: 0,
@@ -123,6 +124,8 @@ export function EvidenceScene({
 }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const ok = choice === tasks[id].target;
+  const startX = useRef<number | null>(null);
+  const [drag, move] = useState<number | null>(null);
   useEffect(() => {
     if (id === 2 || id === 3) return;
     const el = cv.current!;
@@ -164,7 +167,7 @@ export function EvidenceScene({
         } else if (id === 1) {
           ready = paint(el, 51, ok ? 0.72 * (1 - smooth) : choice === 2 ? 1 : 0.72);
         } else if (id === 4) {
-          ready = paint(el, 67, ok ? 0.68 * (1 - smooth) : choice === 2 ? 1 : 0.68);
+          ready = paint(el, 67, drag ?? (ok ? 0.68 * (1 - smooth) : choice === 2 ? 1 : 0.68));
         }
         if ((!ready && performance.now() - start < 8000) || (ok && t < 1))
           frame = requestAnimationFrame(draw);
@@ -175,7 +178,7 @@ export function EvidenceScene({
       live = false;
       cancelAnimationFrame(frame);
     };
-  }, [id, choice, ok]);
+  }, [id, choice, ok, drag]);
   return (
     <div className={'evidence-scene scene-' + id + (ok ? ' aligned' : '')}>
       {id === 2 ? (
@@ -211,12 +214,42 @@ export function EvidenceScene({
       ) : (
         <canvas
           ref={cv}
+          style={{ touchAction: 'pan-y' }}
+          onPointerDown={(e) => {
+            if (ok) return;
+            startX.current = e.clientX;
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            if (id === 4 && startX.current != null)
+              move(
+                Math.min(
+                  1,
+                  Math.max(0, 0.68 + (3 * (e.clientX - startX.current)) / e.currentTarget.clientWidth),
+                ),
+              );
+          }}
+          onPointerCancel={() => {
+            startX.current = null;
+            move(null);
+          }}
+          onPointerUp={(e) => {
+            if (ok || startX.current === null) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const dx = (e.clientX - startX.current) / rect.width;
+            move(null);
+            startX.current = null;
+            if (id === 0)
+              choose(Math.max(0, Math.min(2, Math.floor((3 * (e.clientX - rect.left)) / rect.width))));
+            else if (Math.abs(dx) > 0.06) choose(dx < -0.16 ? 0 : dx > 0.06 ? 2 : 1);
+          }}
           width="960"
           height="540"
           role="img"
           aria-label={ok ? tasks[id].note : tasks[id].ask}
         />
       )}
+      {id === 1 && town && <strong className="town-flag">{town} · mapa ilustrativo</strong>}
       {id === 0 && ok && (
         <div className="arc-return">
           <img
@@ -256,10 +289,12 @@ export function ReturnToStory() {
     };
   }, []);
   const saved = id >= 0 ? read<Checkpoint | null>(pauseKey(id), null) : null;
-  if (!saved) return null;
-  return (
+  const target = id >= 0 ? document.getElementById(mysteries[id].lab) : null;
+  if (!saved || !target) return null;
+  return createPortal(
     <a className="back-to-clue" href={routeFor(id, saved.scene)}>
       ← Voltar à pista
-    </a>
+    </a>,
+    target,
   );
 }

@@ -24,7 +24,7 @@ export function Detective() {
       <h4>Quando a estrela perdeu luz?</h4>
       <p>
         {round === 0
-          ? 'É a mesma estrela em cinco momentos. Toque no mais fraco.'
+          ? 'Outro trecho da estrela WASP-18. Em qual dos cinco instantes a luz diminuiu?'
           : 'Outra passagem da mesma estrela. Qual momento ficou mais escuro?'}
       </p>
       <div className="lightbox">

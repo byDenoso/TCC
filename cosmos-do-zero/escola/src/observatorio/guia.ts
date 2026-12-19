@@ -484,7 +484,7 @@ export const guia: Record<number, [string, string, string]> = {
   97: [
     'Soltar a onda',
     'A pressão empurra a onda pelo gás quente do Universo jovem.',
-    'O arrasto terminou. A distância percorrida deixou uma escala preferida na matéria.',
+    'A onda parou de avançar. A distância que ela percorreu ficou marcada na distribuição da matéria.',
   ],
   98: [
     'Girar a régua',
@@ -587,7 +587,7 @@ export const guia: Record<number, [string, string, string]> = {
     'O planeta já passou. Traga-o de volta até cobrir o centro.',
   ],
   118: [
-    'Abrir a câmera',
+    'Mover a câmera',
     'Com pouca luz, o ponto se confunde com o ruído. Aumente a exposição.',
     'Desloque a câmera e compare os pontos com as estrelas.',
   ],

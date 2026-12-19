@@ -283,7 +283,11 @@ export function project(cv, n, t, mode, coords) {
       c.stroke();
       for (const [i, [x, y]] of dots.entries()) if (i <= dots.length * f) disk(x, y, 5, '#ffdd94', 16);
       label(
-        list.length ? 'Sua constelação de descobertas' : 'Sua próxima descoberta começa aqui',
+        cv.dataset.town
+          ? 'De volta a ' + cv.dataset.town.slice(0, 24)
+          : list.length
+            ? 'Sua constelação de descobertas'
+            : 'Sua próxima descoberta começa aqui',
         480,
         462,
         '#ffebba',

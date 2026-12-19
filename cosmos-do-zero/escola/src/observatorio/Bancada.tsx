@@ -44,8 +44,8 @@ export function Extras({ n }: { n: number }) {
   const labels: Record<number, string[]> = {
     20: ['Vista da nave', 'Vista do solo'],
     75: ['Ver de lado', 'Voltar ao eclipse'],
-    26: ['Fazer lançamento'],
-    30: ['Lançar de novo'],
+    26: ['Lançar com este impulso'],
+    30: ['Lançar com esta velocidade'],
     51: ['Comparar os relógios', 'Ver erro no mapa'],
     53: ['Olhar de perfil', 'Olhar de frente'],
     65: ['Mudar de galáxia'],

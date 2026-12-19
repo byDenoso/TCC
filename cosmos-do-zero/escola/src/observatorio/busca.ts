@@ -116,6 +116,16 @@ export function score(n: number, fields: string[], q: string[]) {
 // Quem chega com uma pergunta pode começar pela resposta, mesmo quando a aula cobre só uma parte dela.
 const bridges: [RegExp, number, string][] = [
   [
+    /\bcor\b.*\bsol\b|\bsol\b.*(branc|amarel|\bcor\b)/,
+    13,
+    'Fora da atmosfera, a luz do Sol parece branca. Perto do horizonte, o ar espalha mais o azul e o Sol pode parecer alaranjado. Compare as cores das estrelas.',
+  ],
+  [
+    /(form|nasc|surg|origem).*buracos? negros?/,
+    47,
+    'Uma estrela muito massiva pode deixar um buraco negro quando seu núcleo desaba. No cinema, escolha a estrela mais massiva.',
+  ],
+  [
     /\b(et|ets|alienigenas?|extraterrestres?)\b|vida (?:em|fora)|planeta tem vida/,
     117,
     'Ainda procuramos sinais de vida. Encontrar um planeta é só o começo.',

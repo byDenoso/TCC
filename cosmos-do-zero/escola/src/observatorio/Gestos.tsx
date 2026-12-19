@@ -212,6 +212,27 @@ export function tone(n: number, t: number) {
   const s = ctx.createOscillator(),
     g = ctx.createGain(),
     at = ctx.currentTime;
+  if (n === 10 || n === 28 || n === 95) {
+    const pulses = n === 10 ? [0, 1.5, 3] : n === 28 ? [0, 2.46, 3] : [0, 0.35, 0.7, 1.05, 1.5, 2.15, 2.8];
+    s.connect(g).connect(ctx.destination);
+    g.gain.value = 0;
+    pulses.forEach((delay, i) => {
+      const t = at + delay;
+      s.frequency.setValueAtTime(n === 95 ? 528 : [400, 620, 480][i], t);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.043, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
+    });
+    s.start();
+    s.stop(at + 3.25);
+    return {
+      volume(_x: number) {},
+      stop() {
+        g.gain.cancelScheduledValues(ctx.currentTime);
+        g.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
+      },
+    };
+  }
   const duration = n === 19 ? 2.4 : n === 16 ? 4 : 1.15;
   s.frequency.value = n === 19 ? 690 : n === 96 ? 130 : n === 16 ? 320 : 164.81 * (1 + Math.round(t * 5));
   if (n === 19) {

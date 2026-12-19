@@ -4,11 +4,11 @@ import { execFileSync } from 'node:child_process';
 const ts = JSON.parse(readFileSync('src/observatorio/gravacoes.json'));
 const lines = JSON.parse(execFileSync(process.execPath, ['scripts/locucoes.mjs']));
 const takes = [
-  ['museu-0-buraco-negro', '50.0', '111.1', '37.1', '111.0', '50.1'],
-  ['21.0', '51.0', 'museu-0-cidade', '27.0', '51.1', '51.2'],
-  ['117.0', '118.0', '118.2', '75.1', '117.2', '117.1'],
-  ['museu-0-luz', 'museu-0-proxima-centauri', '9.0', '9.1', '9.2', '9.3'],
-  ['15.0', '67.0', '15.1', '12.2', '15.2', '67.1'],
+  ['37.0', '50.0', '37.2', '50.0', '111.0', '37.1'],
+  ['21.0', '51.0', '27.0', '10.1', '51.0', '51.2'],
+  ['117.0', '118.0', '117.1', '117.0', '117.2', '117.1'],
+  ['10.0', '116.0', '9.0', '9.1', '9.2', '9.3'],
+  ['15.0', '67.0', '15.0', '15.1', '67.1', '15.2'],
 ];
 mkdirSync('public/pistas', { recursive: true });
 const captions = takes.map((row, i) =>

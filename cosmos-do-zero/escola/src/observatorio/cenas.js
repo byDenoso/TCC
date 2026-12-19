@@ -513,6 +513,7 @@ export function paint(cv, n, t) {
       clip(256, 226, 448, 88, () =>
         many(1 + Math.round(t * 10), (i) => planet('terra', 277 + i * 42, 270, 21)),
       );
+      if (t < 0.95) ghost(() => ring(277 + 42 * (1 + Math.round(t * 10)), 270, 21, 21, white, 3));
       line(704, 207, 704, 333, gold, 4);
       band(
         1 + Math.round(t * 10) + (t < 0.05 ? ' Terra' : ' Terras') + (t === 1 ? ' · aproximadamente' : ''),
@@ -578,8 +579,19 @@ export function paint(cv, n, t) {
         label(t <= 0.5 ? 'Ida · até 1,28 s' : 'Volta · total ≈ 2,56 s', 566, 410, t <= 0.5 ? gold : ice);
       }
       ring(u, y, 29, 29, white, 1);
-      label(n === 9 ? 'Luz a caminho' : t <= 0.5 ? 'Ida' : 'Volta', 480, 162);
+      label(
+        n === 9 ? (t < 1 ? 'Luz a caminho' : 'Chegou o último raio') : t <= 0.5 ? 'Ida' : 'Volta',
+        480,
+        162,
+      );
       if (n === 9) {
+        if (t < 1) {
+          line(230, 460, 670, 460, dim, 3);
+          line(399, 456, 617, 456, '#050812', 12);
+          line(399, 456, 617, 456, '#374b6e', 5);
+          person(399, 457, white, 103);
+          line(230, 344, 399, 457, '#ffe49985', 3);
+        }
         ghost(() => line(731, 249, 795, 362, ice, 3));
         dot(795, 424, 62, '#091726');
         ring(795, 424, 62, 62, ice, 3);
@@ -617,7 +629,7 @@ export function paint(cv, n, t) {
         image('gigante', 695, 248, 169, 169, 'screen');
         [0, 1].forEach((i) => {
           let x = 129 + i * 487;
-          label(i ? 'Consome devagar' : 'Consome rápido', x + 110, 67, i ? gold : ice);
+          label(i ? 'Consome devagar' : 'Consome rápido', x + 110, 71, i ? gold : ice);
           box(x - 29, 465, 293, 16, dim, 7);
           box(x - 29, 465, max(0.1, i ? 137 - 46 * t : 293 - 416 * t), 16, i ? gold : ice, 7);
           dot(x + 110, 371, 78, ink);
@@ -671,8 +683,11 @@ export function paint(cv, n, t) {
           band('Você encontrou sódio na luz do Sol', 471, gold);
         } else label('Sódio', 480, 463, gold);
       }
-      if (n === 67) line(367, 208, 367 + (606 / 1100) * 144 * t, 329, white, 5);
-      else {
+      if (n === 67) {
+        for (const p of [406, 423])
+          line(p - 39, 208, p - 39 + ((p + 200) * 144 * t) / 1100, 329, t < 0.03 ? gold : white, 4);
+        if (t < 0.03) flash(375, 268, 12, gold);
+      } else {
         line(432, 156, 643, 270, white, 3);
         dot(732, 271, 98, ink);
         ring(732, 271, 98, 98, white, 5);
@@ -795,7 +810,8 @@ export function paint(cv, n, t) {
         dot(310, 360, 14, ice);
         ring(310, 360, 25, 25, white, 3);
         label('Você', 310, 425);
-        label(t < 0.02 ? 'Posição corrigida' : 'Posição calculada', px, py - 82, gold);
+        if (t > 0.1) ghost(() => ring(310, 360, 45, 45, ice, 3));
+        label(t < 0.02 ? 'Posição corrigida' : 'Posição calculada', min(px, 579), py - 82, gold);
         break;
       }
       if (n === 51) {
@@ -807,6 +823,7 @@ export function paint(cv, n, t) {
       }
       a = n === 21 ? 0.6 : 1 + t * 0.2;
       if (n === 21) {
+        if (t < 0.08 || t > 0.92) ghost(() => line(480, 167, 480, 413, gold, 4));
         const gap = 104 + 149 * sin(PI * t);
         clock(480 - gap, 299, 89, 4.8 * t);
         clock(480 + gap, 299, 89, 4.8 * t * a);
@@ -900,6 +917,7 @@ export function paint(cv, n, t) {
       c.setLineDash([]);
       path(trajectory.slice(0, end + 1), gold, 3);
       flash(441, 61, 8, ice);
+      if (n === 26 && take !== 2) ghost(() => line(441, 61, 868, 61, white, 4));
       if (n === 30 && end < 12) flash(421, 61, 21, gold);
       if (n === 26) {
         if (take === 2) label('Escape', 750, 431);
@@ -960,6 +978,7 @@ export function paint(cv, n, t) {
       [106, 209].forEach((r, i) => {
         a = t * T * (209 / r) ** 1.5;
         ring(480, 270, r, r, dim);
+        if (cv.dataset.expect === (i ? 'outer' : 'inner')) ring(480, 270, r, r, gold, 3);
         if (cos(a) > 0.98) flash(480 + r, 270, 32, gold);
         const laps = Math.floor(a / T + 1e-6);
         label(i ? 'Terra' : 'Interno', 826, 134 + 194 * i, i ? ice : gold);
@@ -969,6 +988,12 @@ export function paint(cv, n, t) {
 
       break;
     case 32:
+      many(32, (i) => {
+        const mean = PI + (i * T) / 32;
+        let eccentric = mean;
+        for (let j = 0; j < 32; j++) eccentric = mean + 0.8 * sin(eccentric);
+        dot(480 + 340 * cos(eccentric), 270 + 204 * sin(eccentric), 4, i / 32 <= t ? gold : dim);
+      });
       a = PI + t * T;
       many(20, () => (a = PI + t * T + 0.8 * sin(a)));
       x = 480 + 340 * cos(a);
@@ -1042,6 +1067,8 @@ export function paint(cv, n, t) {
       group(394, 270, t * T, () => {
         box(130, -16, 30, 32, white);
         dot(158, 0, 9, gold);
+        box(-160, -16, 30, 32, white);
+        dot(-158, 0, 9, ice);
         if (abs(cos(t * T + 0.55 - 1.1 * t)) > 0.94) flash(154, 0, 20);
       });
       break;
@@ -1061,6 +1088,7 @@ export function paint(cv, n, t) {
       dot(756, 132, 92, ink);
       ring(756, 132, 92, 92, dim, 4);
       line(684, 132, 828, 132, dim, 4);
+      ghost(() => group(756, 132, 0.12, () => line(-76, 0, 76, 0, white, 4)));
       group(756, 132, 0.12 + 0.43 * t * t, () => line(-76, 0, 76, 0, gold, 8));
       break;
     case 35:
@@ -1199,6 +1227,12 @@ export function paint(cv, n, t) {
         });
         halo(480, 270, 114, white);
         c.restore();
+        if (t > 0.1) {
+          const depth = 136 + 10 * sin(t * T * 2);
+          ring(480, 270, depth, depth, '#ffe7a9a6', 3);
+          arrow(480 - depth - 65, 270, 480 - depth - 8, 270, ice);
+          arrow(480 - depth + 65, 270, 480 - depth + 8, 270, white);
+        }
         if (t > 0.48) {
           line(511, 270, 685, 171, white, 3);
           dot(777, 172, 115, '#360f1b');
@@ -1290,7 +1324,10 @@ export function paint(cv, n, t) {
         let X = 290 + 376 * ((rand() + t * 0.26) % 1),
           Y = y + 11 + (h - 25) * rand(),
           col = n === 44 ? ice : 'hsl(' + (204 - 186 * a) + ' 94% 72%)';
-        if (n === 44 && i < 6) ring(X, Y, 10, 10, gold, 4);
+        if (n === 44 && i === 0) {
+          ring(X, Y, 17, 17, gold, 4);
+          halo(X, Y, 20, gold, 0.85);
+        }
         dot(X, Y, 4, col);
         line(X, Y, X + cos(4 * i) * (6 + 13 * a), Y + sin(4 * i) * (6 + 13 * a), col, 1.7);
       });
@@ -1324,6 +1361,11 @@ export function paint(cv, n, t) {
       }
       break;
     case 46:
+      if (t > 0.08)
+        ghost(() => {
+          ring(175, 270, 61, 61, ice, 4);
+          ring(785, 270, 61, 61, gold, 4);
+        });
       x = max(0.0, 1 - t * 1.8);
       ball(441 - 266 * x, 270, 61);
       ball(519 + 266 * x, 270, 61, gold);
@@ -1447,6 +1489,11 @@ export function paint(cv, n, t) {
         disk(146 + 668 * t, 201, 248, t * 1.5);
         disk(814 - 668 * t, 332, 230, -t * 1.93);
       }
+      if (take !== 1) {
+        const sx = 146 + 668 * t;
+        star(sx, 194, 9, ice);
+        ring(sx, 194, 21, 21, ice, 3);
+      }
       if (take !== 0)
         alpha(clamp((t - 0.2) * 4) * clamp((1.27 - t) * 1.5), () => {
           halo(480, 270, 180, red, 0.9);
@@ -1459,6 +1506,9 @@ export function paint(cv, n, t) {
         });
       break;
     case 57:
+      many(Math.floor(10 * t) + 1, (i) =>
+        dot(i < 5 ? 106 + i * 59.2 : 402 + (i - 5) * 29.6, 405, 6, i < 5 ? gold : ice),
+      );
       line(453, 196, 453, 403, white, 4);
       arrow(453, 151, 647, 151, ice);
       road(338);
@@ -1513,7 +1563,7 @@ export function paint(cv, n, t) {
       c.filter = 'none';
       line(x, 0, x, 540, white, 4);
       grip(x, 415);
-      ring(481, 224, 69, 69, gold, 4);
+      ring(pin || 481, py || 224, 69, 69, gold, 4);
       break;
     case 62: {
       let name =
@@ -1827,7 +1877,7 @@ export function paint(cv, n, t) {
         c.fill();
       });
       if (t > 0.12) {
-        ring(408, 197, 33, 33, white, 5);
+        ring(pin || 408, py || 197, 33, 33, white, 5);
         band('Cores realçadas', 467);
       }
       break;
@@ -2074,7 +2124,16 @@ export function paint(cv, n, t) {
       many(68, () => dot(57 + 845 * rand(), 32 + 84 * rand(), 3, white));
       star(462 + (n === 92 ? 2 * t - 1 : 1) * (139 - (n === 93 ? 109 * t : 0)), 78, 14, gold);
       star(276, 76, 10, ice);
-      if (n === 93) ghost(() => ring(601, 78, 21, 21, dim, 4));
+      if (n === 93) {
+        star(300, 284, 12, ice);
+        [183, 777].forEach((x) => ghost(() => line(x, 422, 300, 284, ice, 3)));
+        ghost(() => ring(601, 78, 21, 21, gold, 4));
+        ghost(() => ring(323 + 109 * t, 78, 14, 14, gold, 4));
+        ghost(() => ring(136, 76, 10, 10, ice, 4));
+        line(136, 76, 276, 76, ice, 3);
+        line(323 + 109 * t, 78, 601 - 109 * t, 78, gold, 3);
+        label('Duas estrelas', 203, 192, ice);
+      }
       break;
     case 94:
       x = 498 + 238 * t;
@@ -2097,7 +2156,8 @@ export function paint(cv, n, t) {
         dot(480 + u * cos(a), 270 + u * sin(a), 1 + rand() * 1.8, ice);
       });
       if (n === 97) {
-        ring(480, 270, r, r, ice);
+        ring(480, 270, r, r, t > 0.77 ? gold : ice);
+        if (t > 0.77) line(480, 270, 697, 270, gold, 5);
         ring(480, 270, 217, 217, '#ffffff4f');
       }
       star(480, 270, 9, gold);
@@ -2158,18 +2218,22 @@ export function paint(cv, n, t) {
         y = Math.floor(i / 43);
         let k =
           n === 101
-            ? 0.07 * rand() + t * (0.43 + 0.99 * exp(-((x - 22) ** 2 + (y - 8) ** 2) / 34))
+            ? 0.07 * rand() +
+              t *
+                (0.13 +
+                  1.48 * exp(-((x - 14) ** 2 + (y - 8) ** 2) / 14) +
+                  1.01 * exp(-((x - 30) ** 2 + (y - 8) ** 2) / 14))
             : take === 1
               ? 0.64 + 0.1 * rand()
               : (x < 43 * t ? 0 : 0.64) + 0.1 * rand() + 0.97 * exp(-((x - 23) ** 2 + (y - 8) ** 2) / 6);
         alpha(0.065 + 0.925 * clamp(k), () =>
-          box(95 + x * 18, 108 + y * 18, 15, 15, n === 101 && k >= 1 ? gold : ice, 2),
+          box(95 + x * 18, 108 + y * 18, 15, 15, n === 101 && k >= 1 ? white : ice, 2),
         );
       });
       if (n === 101) {
         star(480, 57, 10 + 20 * t, gold);
-        label('Leitura ' + Math.round(min(1, t / 0.7) * 100) + '%', 220, 50);
-        if (t > 0.7) label('Pixels saturados', 480, 502, gold);
+        label('Leitura ' + Math.round(min(1, t * 1.61) * 100) + '%', 220, 50);
+        if (t * 1.61 >= 1) label('Pixels saturados', 480, 502, gold);
       } else if (take === 1) {
         band('Fundo');
       } else {
@@ -2215,7 +2279,7 @@ export function paint(cv, n, t) {
     case 105:
       [0, 1].forEach((i) => {
         x = 244 + i * 472;
-        if (i && !movie && take < 1) return;
+        if (i && !movie && take === 0) return;
         shadow(c, x, 397, 244, 20);
         obj('balanca', x, 238, 330, 343);
         if (i) obj('livro', x, 40, 210, 64);
@@ -2257,6 +2321,7 @@ export function paint(cv, n, t) {
         disk(u, 270, 33);
         ring(u, 270, 39, 39, gold, 4);
         arrow(u, 222, v + 8, 222, gold);
+        many(4, (j) => line(u + ((v - u) * j) / 4, 212, u + ((v - u) * j) / 4, 232, white, 3));
       });
       break;
     case 108:
@@ -2409,6 +2474,7 @@ export function paint(cv, n, t) {
       flash(480 + r, 270, 10);
       break;
     case 117: {
+      const transit = cv.dataset.transition === 'transit';
       const rad = second ? 79 : 39;
       const d = 175;
       x = 127 + t * 706;
@@ -2416,7 +2482,10 @@ export function paint(cv, n, t) {
       planet('sol', 480, 229, d, 0.25, 0);
       dot(x, 229, rad, '#030610');
       ring(x, 229, rad, rad, '#4488c077', 2);
-      if (cv.dataset.prediction != null) {
+      if (cv.dataset.prediction != null && !movie && !opening) {
+        const px = 127 + 706 * Number(cv.dataset.prediction);
+        ghost(() => ring(px, 229, rad, rad, gold, 5));
+      } else if (cv.dataset.prediction != null) {
         let m = 127 + 706 * Number(cv.dataset.prediction);
         line(m, 65, m, 389, gold, 4);
         ring(m, 229, rad, rad, gold, 4);
@@ -2427,6 +2496,10 @@ export function paint(cv, n, t) {
             42,
             gold,
           );
+      }
+      if (transit) {
+        band('Do eclipse ao trânsito', 475, white);
+        break;
       }
       const fraction = covered(abs(x - 480) / d, rad / d);
       label('Luz recebida', 245, 471);
@@ -2474,6 +2547,13 @@ export function paint(cv, n, t) {
       break;
     default:
       throw Error('Cena ausente: ' + n);
+  }
+  if (
+    cv.dataset.town &&
+    (n === 116 || (n === 51 && second) || n === 9 || (n === 1 && abs(t - 0.64) < 0.045))
+  ) {
+    box(245, 8, 470, 53, '#041126dd', 18);
+    label(cv.dataset.town.slice(0, 22) + ' · ilustração', 480, 35, white, 26);
   }
   c.restore();
   return ready;

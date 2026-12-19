@@ -1,3 +1,4 @@
+import { instantes } from './instantes';
 import { useState, useRef, useEffect } from 'react';
 import { challenges } from './desafios';
 import { read, keep, attemptKey, type Attempts } from './memoria';
@@ -60,15 +61,25 @@ export default function Par({ lesson, onClose }: { lesson: Lesson; onClose: () =
     let start = 0,
       last = 0,
       frame = 0;
+    const stopAt = instantes[n][0] / 100;
     const render = (now: number) => {
-      if (document.hidden || (start && now - start > 3200)) {
+      if (document.hidden || (start && now - start > 4950)) {
         run(false);
         return;
       }
       frame = requestAnimationFrame(render);
       if (last && now - last < 32) return;
       last = now;
-      const t = start ? Math.min(1, (now - start) / 2700) : 0;
+      const elapsed = start ? now - start : 0;
+      const clock = Math.max(0, Math.min(1, (elapsed - 1600) / 1800));
+      const t =
+        elapsed < 1600
+          ? stopAt * (1 - (1 - elapsed / 1600) ** 2)
+          : elapsed < 3400
+            ? stopAt
+            : stopAt + (1 - stopAt) * Math.min(1, (elapsed - 3400) / 1450) ** 2;
+      if (start && clock > 0 && clock < 1 && cv.dataset.still === 'yes') return;
+      cv.dataset.still = clock > 0 && clock < 1 ? 'yes' : 'no';
       const twice = t < 0.5 ? t * 2 : (t - 0.5) * 2;
       const variant =
         n === 51 || (n === 17 && t >= 0.52) || (n === 117 && t >= 0.5) || (n === 20 && t >= 0.5);
@@ -205,7 +216,7 @@ export default function Par({ lesson, onClose }: { lesson: Lesson; onClose: () =
         </div>
         {solved ? (
           <button className="replay-action" onClick={() => run(!running)}>
-            {running ? 'Parar movimento' : 'Rever em movimento'}
+            {running ? 'Parar movimento' : 'Rever com pausa'}
           </button>
         ) : (
           <small>Arraste a linha. Toque num nome para ver a cena inteira.</small>
@@ -214,7 +225,7 @@ export default function Par({ lesson, onClose }: { lesson: Lesson; onClose: () =
           {solved ? (
             <>
               <strong>Você descobriu</strong>
-              <p>{turn[1]}</p>
+              <p>{running ? instantes[n][1] : turn[1]}</p>
               <div className="pair-foot">
                 <button
                   onClick={() => {

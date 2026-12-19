@@ -55,7 +55,7 @@ export function Launch({ resume }: { resume: number }) {
           </a>
         )}
         <button data-screen="origem" data-narrated={narrated}>
-          {narrated ? 'Ver filme narrado' : 'Ver filme sem voz'} <span aria-hidden="true">→</span>
+          Assistir ao filme <span aria-hidden="true">→</span>
         </button>
         <label className="listen">
           <input
@@ -66,7 +66,7 @@ export function Launch({ resume }: { resume: number }) {
               keep(narrationKey, e.target.checked);
             }}
           />{' '}
-          Narrado
+          Com narração
         </label>
         <div className="launch-links">
           <a href="#misterios">Escolher um mistério</a>
@@ -203,7 +203,15 @@ export function NextStep({ n, next }: { n: number; next?: string }) {
       )}
       <a
         href={href}
-        onClick={n === 75 ? () => keep('cosmos:desvio', true) : undefined}
+        onClick={
+          n === 75
+            ? () => {
+                keep('cosmos:desvio', true);
+                if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+                  window.dispatchEvent(new Event('cosmos:passagem'));
+              }
+            : undefined
+        }
         className={'next-discovery' + (next && !routes[n] ? ' next-topic' : '')}
       >
         {next && !routes[n] ? (

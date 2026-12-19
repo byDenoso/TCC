@@ -94,16 +94,16 @@ Afaste a estrela|Próxima|Distante|O ângulo entre as linhas diminui. A base de 
 Afaste o mesmo farol|Perto|Longe|O brilho que chega diminui mesmo com a lâmpada ligada na mesma potência.
 Expanda o espaço|Na origem|Na chegada|Os pulsos chegam mais espaçados e com menos energia cada um.
 Reúna mais pares|Poucos pares|Muitos pares|O anel indica uma separação mais frequente entre pares. Ele surge na estatística de muitas galáxias.
-Siga a onda de pressão|Partida|Fim do arrasto|Quando a luz deixa de arrastar a matéria, a régua fica gravada.
+Siga a onda de pressão|Partida|A marca ficou|Quando a luz deixa de arrastar a matéria, a régua fica gravada.
 Gire a régua cósmica|De lado|Em profundidade|Compare a abertura no céu com a separação ao longo da linha de visão.
 Repita a medição|Uma vez|Muitas vezes|A média se estabiliza. A marca inicial errada continua no mesmo lugar.
 Corrija a mira|Desalinhada|Centrada|O agrupamento dos dardos permanece apertado enquanto muda de posição.
 Ilumine o sensor|No escuro|Saturado|Perto do limite, mais iluminação já não aumenta o sinal registrado.
 Desconte o fundo|Leitura bruta|Fundo retirado|A luz da estrela se destaca quando removemos a contribuição comum.
-Mude a frequência esperada|Raras|Comuns|O ponto é o mesmo. O que muda é a frequência de explosões que você supõe.
+Mude a frequência esperada|Poucas explosões|Muitas explosões|O ponto é o mesmo. O que muda é a frequência de explosões que você supõe.
 Inclua ganhos possíveis|Ganho fixo|Ganho incerto|Uma leitura passa a admitir vários brilhos de origem.
 Desregule o zero|Sem desvio|Com desvio|Os dois ponteiros mudam juntos. A distância entre eles permanece igual.
-Alterne a pista observada|Luz primordial|Supernovas|De um lado, a luz do Universo jovem. Do outro, explosões usadas para medir distâncias.
+Alterne a pista observada|Luz antiga|Estrelas próximas|De um lado, a luz do Universo jovem. Do outro, explosões usadas para medir distâncias.
 Aumente o ritmo de expansão|Lento|Rápido|As galáxias mais distantes ganham mais separação no mesmo tempo.
 Aproxime Andrômeda|Repouso relativo|Aproximação|A assinatura de luz se move para o azul. A mudança foi ampliada.
 Encurte a régua|Maior e longe|Menor e perto|A régua encolhe e ocupa o mesmo ângulo.

@@ -85,7 +85,7 @@ export const actions: Record<number, string[]> = {
   30: ['Voltar', 'Escapar'],
   37: ['Desalinhar', 'Fechar anel'],
   40: ['Superfície', 'Núcleo'],
-  103: ['Raras', 'Comuns'],
+  103: ['Poucas explosões', 'Muitas explosões'],
   106: ['Luz antiga', 'Estrelas próximas'],
   65: ['Juntas', 'Afastadas'],
   75: ['Separar', 'Eclipsar'],
