@@ -70,8 +70,8 @@ const copy = {
   group: ['Áudio da viagem', 'Journey audio'],
   ambience: ['Som ambiente', 'Ambient sound'],
   pitch: ['O som fica mais grave nas escalas maiores.', 'The sound gets deeper at larger scales.'],
-  narration: ['Narração', 'Narration'],
-  voice: ['Ouvir Leda em português', 'Listen to Leda in English'],
+  narration: ['Narrado', 'Narrated'],
+  voice: ['Narrado em português', 'Narrated in English'],
   noVoice: ['A narração não carregou. Leia o trecho abaixo.', 'Narration unavailable. Read the passage below.'],
   noSound: ['O áudio está indisponível neste navegador.', 'Audio is unavailable in this browser.'],
   volume: ['Volume do ambiente', 'Ambient volume'],
@@ -109,7 +109,7 @@ export default function AudioControls({ log, lang, station }: AudioProps) {
     if(!Object.hasOwn(tracks,cue)){setTextOnly(true);return}
     const audio=player.current??=new Audio();
     setTextOnly(false);
-    audio.src=asset('/leda/'+cue+'.mp3');
+    audio.src=asset('/narrado/'+cue+'.mp3');
     audio.play().catch(()=>{if(lastCue.current===cue)setTextOnly(true)});
   },[cue]);
 
@@ -189,7 +189,7 @@ export default function AudioControls({ log, lang, station }: AudioProps) {
     </button>
     <button type="button" aria-pressed={narration} onClick={toggleNarration} title={copy.voice[lang]}>
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg>
-      {copy.narration[lang]} · Leda
+      {copy.narration[lang]}
     </button>
     {sound && <label className={styles.volume} htmlFor={volumeId}>
       {copy.volume[lang]}

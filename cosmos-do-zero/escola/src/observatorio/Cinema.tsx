@@ -11,7 +11,7 @@ import {
 } from './misterios';
 import { Voo, Signature } from './Voo';
 import { pauses, caption } from './direcao';
-import { positionAt, secondsAt } from './leda';
+import { positionAt, secondsAt } from './narrado';
 import { asset } from './assets';
 import tracks from './gravacoes.json';
 import { script, recordingId } from './falas';
@@ -20,7 +20,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Atmosphere } from './Travessia';
 import { light, specials } from './Imersao';
 import type { Lesson } from './Journey';
-import { keep, read } from './memoria';
+import { keep, read, narrationKey, narrationPreference } from './memoria';
 import { bookmark } from '../film/drive';
 
 const places: Record<string, [number, number]> = {
@@ -121,7 +121,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
     finger = useRef<number | null>(null);
   function preference(value: boolean) {
     speak(value);
-    keep('cosmos:leda', value);
+    keep(narrationKey, value);
     dispatchEvent(new Event('cosmos:voz'));
   }
   const track = recordingId(n, mode);
@@ -253,7 +253,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       chooseMystery(i);
       city(read('cosmos:cidade', ''));
       pin(undefined);
-      speak(read('cosmos:leda', true));
+      speak(narrationPreference(true));
       if (!dialog.current!.open) dialog.current!.showModal();
       play(mysteries[i].steps[scene], false, resume);
       if (restore) pause(true);
@@ -289,7 +289,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
         dialog.current!.showModal();
       }
       if (target.dataset.narrated != null) preference(target.dataset.narrated === 'true');
-      else speak(read('cosmos:leda', route != null || id === '119'));
+      else speak(narrationPreference(route != null || id === '119'));
       play(id === 'origem' ? -1 : +id, route == null);
     };
     const hide = () => {
@@ -337,7 +337,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       speak(false);
       say('Não foi possível tocar a narração. Você pode seguir com as legendas.');
     };
-    const src = cachedVoice.current || asset('/leda/' + track + '.mp3');
+    const src = cachedVoice.current || asset('/narrado/' + track + '.mp3');
     const offset = secondsAt(cues, pos.current);
     const controller = new AbortController();
     // Alguns servidores respondem sempre com o arquivo inteiro. Nesse caso
@@ -951,7 +951,8 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                   </button>
                   <button
                     aria-pressed={voiced}
-                    aria-label={voiced ? 'Desligar narração da Leda' : 'Ouvir narração da Leda'}
+                    aria-label="Narrado"
+                    title={voiced ? 'Desligar narração' : 'Ouvir narração'}
                     disabled={!cues}
                     onClick={() => {
                       say('');
@@ -962,7 +963,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                       }
                     }}
                   >
-                    {cues ? (voiced ? 'Leda ✓' : 'Leda ○') : 'CC'}
+                    {cues ? (voiced ? 'Narrado ✓' : 'Narrado ○') : 'CC'}
                   </button>
                 </div>
                 {toggles[n] && !ask && (

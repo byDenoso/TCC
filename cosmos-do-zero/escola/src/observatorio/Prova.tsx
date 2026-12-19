@@ -99,8 +99,8 @@ export function Echo({
         }}
         onPause={() => show(false)}
       />
-      <button type="button" aria-pressed={playing} onClick={toggle}>
-        {playing ? 'Ⅱ  Leda' : '▷  Ouvir Leda'}
+      <button type="button" aria-label="Narrado" aria-pressed={playing} onClick={toggle}>
+        {playing ? 'Ⅱ  Narrado' : '▷  Narrado'}
       </button>
       <span>
         {error ? 'Áudio indisponível. ' : ''}

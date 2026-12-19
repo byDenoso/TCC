@@ -45,7 +45,7 @@ try {
     await frame(n);
   };
   const close = async () => $('.theater [aria-label="Fechar cinema"]').tap();
-  const voice = $('.theater [aria-label*="Leda"]');
+  const voice = $('.transport [aria-label="Narrado"]');
   const start = async (n, variant = false) => {
     if (pauses[n]?.[0] === 0)
       await $('.cue-actions button')

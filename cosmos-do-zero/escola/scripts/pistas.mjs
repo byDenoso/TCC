@@ -1,4 +1,4 @@
-// Montagem de frases completas da Leda já gravadas. Rode na raiz da escola com ffmpeg.
+// Montagem de frases já gravadas para o modo Narrado. Rode na raiz da escola com ffmpeg.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const ts = JSON.parse(readFileSync('src/observatorio/gravacoes.json'));
@@ -21,13 +21,13 @@ const captions = takes.map((row, i) =>
       'error',
       '-y',
       '-i',
-      'public/leda/' + id + '.mp3',
+      'public/narrado/' + id + '.mp3',
       '-ss',
       String(from),
       '-t',
       String(to - from),
       '-metadata',
-      'artist=Leda',
+      'artist=Narrado',
       '-b:a',
       '80k',
       'public/pistas/' + i + '-' + j + '.mp3',

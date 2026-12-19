@@ -2,7 +2,7 @@ const fs = require('node:fs'),
   es = require('esbuild');
 const read = (p) => fs.readFileSync(p, 'utf8'),
   b64 = (p) => fs.readFileSync(p).toString('base64');
-const list = ['observatorio', 'luz', 'caranguejo', 'leda', 'pistas']
+const list = ['observatorio', 'luz', 'caranguejo', 'narrado', 'pistas']
   .flatMap((d) => fs.readdirSync('public/' + d).map((x) => '/' + d + '/' + x))
   .concat([
     '/viagem/buraco-negro-1200.webp',

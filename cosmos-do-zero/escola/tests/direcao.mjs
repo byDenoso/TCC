@@ -55,7 +55,7 @@ try {
   await $('.origin input').fill('Barra Mansa');
   await $('.origin button.primary').tap();
   await $('.projection canvas[data-frame="0"]').waitFor();
-  assert.equal(await $('.transport [aria-label*="Leda"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await $('.transport [aria-label="Narrado"]').getAttribute('aria-pressed'), 'true');
   await seek(512);
   await close();
   await p.reload();

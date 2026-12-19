@@ -1,7 +1,7 @@
 import { Voo } from './Voo';
 import { useEffect, useRef, useState } from 'react';
 import { asset } from './assets';
-import { read, keep } from './memoria';
+import { read, keep, narrationKey, narrationPreference } from './memoria';
 import { targets } from './missoes';
 
 export const specials: Record<number, string> = {
@@ -25,7 +25,7 @@ export function light(n: number) {
 export function Launch({ resume }: { resume: number }) {
   const [narrated, setVoice] = useState(true);
   useEffect(() => {
-    const sync = () => setVoice(read('cosmos:leda', true));
+    const sync = () => setVoice(narrationPreference(true));
     sync();
     window.addEventListener('cosmos:voz', sync);
     return () => window.removeEventListener('cosmos:voz', sync);
@@ -55,7 +55,7 @@ export function Launch({ resume }: { resume: number }) {
           </a>
         )}
         <button data-screen="origem" data-narrated={narrated}>
-          {narrated ? 'Ver filme com a Leda' : 'Ver filme sem voz'} <span aria-hidden="true">→</span>
+          {narrated ? 'Ver filme narrado' : 'Ver filme sem voz'} <span aria-hidden="true">→</span>
         </button>
         <label className="listen">
           <input
@@ -63,10 +63,10 @@ export function Launch({ resume }: { resume: number }) {
             checked={narrated}
             onChange={(e) => {
               setVoice(e.target.checked);
-              keep('cosmos:leda', e.target.checked);
+              keep(narrationKey, e.target.checked);
             }}
           />{' '}
-          Narração da Leda
+          Narrado
         </label>
         <div className="launch-links">
           <a href="#misterios">Escolher um mistério</a>

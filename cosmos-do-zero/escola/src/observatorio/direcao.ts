@@ -95,7 +95,7 @@ export const pauses: Record<number, [number, string, string, string?]> = {
     'Acompanhar a mensagem',
   ],
   117: [0.328, 'Quando o brilho vai cair mais? Marque um instante na barra.', 'Testar meu palpite'],
-  118: [0.66, 'O sensor mudou de posição. Qual sinal merece uma nova observação?', 'Conferir com a Leda'],
+  118: [0.66, 'O sensor mudou de posição. Qual sinal merece uma nova observação?', 'Ver resultado narrado'],
 };
 export function divide(line: string): string[] {
   if (line.length <= 80) return [line];
