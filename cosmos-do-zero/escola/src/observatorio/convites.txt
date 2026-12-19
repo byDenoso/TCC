@@ -8,7 +8,7 @@ Arraste a primeira Terra e solte para completar a fila.
 Afaste a lanterna da parede. Veja a mancha se espalhar.
 Siga o último clarão do Sol até a Terra.
 Mande um pulso à Lua e espere a volta.
-Envie um comando e acompanhe a resposta da sonda.
+Envie o sinal e espere a resposta.
 Aqueça o fio até ele mudar de cor.
 Qual estrela é mais quente, a vermelha ou a azul?
 Mantenha a cor e aumente o tamanho da estrela.
@@ -23,7 +23,7 @@ Comece em Órion. Mova a divisória e veja onde a poeira aparece. No cinema, com
 Troque a cor da luz até soltar um elétron.
 Mova a carga e siga a ponta da seta.
 Dobre o caminho do feixe com o ímã.
-Desenhe o impulso de lado. Depois, compare queda, órbita e escape.
+Arraste de lado e solte a estação.
 Escolha o que um cronômetro consegue medir.
 Solte os balanços juntos e veja quem volta primeiro.
 Suba com a balança sem mudar de corpo.

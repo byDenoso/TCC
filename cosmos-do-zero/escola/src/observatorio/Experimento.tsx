@@ -1,8 +1,8 @@
+import { guia } from './guia';
 import { Gestos, options, tone } from './Gestos';
 import { Still } from './Quadro';
 import { NextStep, specials, light } from './Imersao';
 import { keep, position, recordStep } from './memoria';
-import { predictions } from './Pistas';
 import { Address } from './Descoberta';
 import { mode } from './modos';
 import { Switches, Extras, bindExperiment } from './Bancada';
@@ -83,7 +83,7 @@ const origins: Record<number, string> = {
   111: 'Arco simulado sobre imagem do Hubble',
 };
 const fixed: Record<number, number> = { 7: 10, 18: 5, 62: 100 };
-type Controls = { cinema?: boolean; n: number; act: string[]; title: string };
+type Controls = { cinema?: boolean; next?: string; n: number; act: string[]; title: string };
 function Verdict() {
   const host = useRef<HTMLDivElement>(null);
   const [answer, pick] = useState(-1);
@@ -149,12 +149,42 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   const media = matchMedia('(prefers-reduced-motion: reduce)');
   const origin = Number(bar.defaultValue);
   const tools = host.querySelector<HTMLElement>('.ex-tools')!;
+  const ends = tools.querySelectorAll<HTMLButtonElement>('[data-end]');
   const states = tools.querySelectorAll<HTMLButtonElement>('.state');
   const linked = bindExperiment(n, display, tools, bar, stop, draw, set);
 
-  const goal = targets[n],
-    tips = host.querySelectorAll<HTMLElement>('.experiment-goal');
+  const goal = targets[n];
+  const tips = host.querySelectorAll<HTMLElement>('.readout');
+  const guide = display.querySelector<HTMLButtonElement>('.guide-start');
+  const middle = tips[0].dataset.middle!;
+  const [, low, high] = guia[n];
   let prior: boolean | undefined;
+  let lastReading = '';
+  function describe(value: number) {
+    // O escape e a órbita circular usam o mesmo fim de curso, com impulsos distintos.
+    const escape = n === 26 && aux.take === '2';
+    const side = n === 75 && display.dataset.variant === 'yes';
+    const success = !!goal && value >= goal.from && value <= goal.to && !escape && !side;
+    let msg = middle;
+    if (escape) msg = 'O impulso foi maior. A estação escapa em vez de completar a volta.';
+    else if (side) msg = 'Vista de lado, a sombra da Lua atinge só uma parte da Terra.';
+    else if (success) msg = goal.answer;
+    else if (value === 0) msg = low;
+    else if (value === 100) msg = high;
+    else if (n === 1) {
+      msg = value < goal.from
+        ? 'Gire a Terra para a esquerda até o Brasil chegar ao centro.'
+        : 'Gire um pouco para a direita para centralizar o Brasil.';
+    } else if (n === 3 || n === 6 || n === 41) msg = value < goal.from ? low : high;
+    if (success && prior === false && engaged && ![75, 117, 118].includes(n)) light(n);
+    prior = success;
+    if (lastReading === msg) return;
+    lastReading = msg;
+    for (const tip of tips) {
+      tip.textContent = msg;
+      tip.classList.toggle('reached', success);
+    }
+  }
   let canvas: HTMLCanvasElement | undefined,
     gen = 0,
     frame = 0,
@@ -285,16 +315,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
         button.setAttribute('aria-pressed', String(active));
     }
 
-    if (goal) {
-      const success = +bar.value >= goal.from && +bar.value <= goal.to;
-      if (success && prior === false && engaged && ![75, 117, 118].includes(n)) light(n);
-      if (prior !== success) {
-        prior = success;
-        for (const tip of tips) {
-          tip.textContent = success ? goal.answer : goal.ask;
-          tip.classList.toggle('reached', success);
-        }
-      }
+    describe(+bar.value);
+    for (const button of ends) {
+      const selected = String(+bar.value === Number(button.dataset.end));
+      if (button.getAttribute('aria-pressed') !== selected) button.setAttribute('aria-pressed', selected);
     }
     bar.style.setProperty('--fill', 100 * v + '%');
     bar.setAttribute(
@@ -438,6 +462,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       return;
     }
     const v = Number(bar.value);
+    if (media.matches) {
+      set(v > 92 ? 0 : 100);
+      return;
+    }
     const start = v > 92 ? 0 : v;
     const time = performance.now();
     const animateStep = (now: number) => {
@@ -492,6 +520,28 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     animate();
   };
   restart.onclick = restore;
+  // Um toque na capa só abre o modelo. Um arraste continua controlando a cena de imediato.
+  function startExperiment() {
+    stop();
+    if (!engaged) {
+      if (n === 2) dropKey();
+      else if (n === 26 || n === 30) {
+        set(+bar.value);
+        linked.fly();
+      } else set([1, 5, 6, 22, 37, 65, 75, 85, 111, 117, 118].includes(n) ? +bar.value : 0);
+    } else engage();
+  }
+  if (guide)
+    guide.onclick = (e) => {
+      startExperiment();
+      if (!e.detail)
+        (tools.querySelector<HTMLButtonElement>('.alternates button') || bar).focus({ preventScroll: true });
+    };
+  for (const button of ends)
+    button.onclick = () => {
+      const to = Number(button.dataset.end);
+      sweep(to, 1050);
+    };
   function zone(el: HTMLElement) {
     let id = -1,
       x = 0,
@@ -544,6 +594,11 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     el.onpointerup = (e) => {
       if (id === e.pointerId && !shifted && Math.abs(e.clientY - y) < 6) {
         stop();
+        if (el === display && !display.classList.contains('reveal') && !video) {
+          id = -1;
+          startExperiment();
+          return;
+        }
         const rect = el.getBoundingClientRect();
         const px = ((e.clientX - rect.left) * 960) / rect.width;
         if (n === 65) {
@@ -663,7 +718,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     document.removeEventListener('visibilitychange', hidden);
   };
 }
-export default function Experimento({ n, act, title, cinema = false }: Controls) {
+export default function Experimento({ n, act, title, next, cinema = false }: Controls) {
   const ref = useRef<HTMLElement>(null),
     range = useRef<HTMLInputElement>(null),
     modal = useRef<HTMLDialogElement>(null);
@@ -704,13 +759,16 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
   const film = films.includes(n);
   const kind = mode(n);
 
-  const tip = targets[n] ? (
-    <span role="status" className="experiment-goal">
-      {targets[n].ask}
-    </span>
-  ) : predictions[n] ? null : (
-    act[3]
-  );
+  const quick = (kind === 'rail' || kind === 'time') && !options[n] && !film;
+  const tip =
+    n === 50 ? null : (
+      <span
+        className={'readout' + (targets[n] ? ' experiment-goal' : '')}
+        role="status"
+        aria-atomic="true"
+        data-middle={targets[n]?.ask || act[3]}
+      />
+    );
   return (
     <figure className={full ? 'ex-view horizon-full' : 'ex-view'} ref={ref}>
       <div className="lens">
@@ -718,6 +776,23 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
           <div className="still-mask">
             <Still n={n} alt={'Ilustração artística · ' + title} />
           </div>
+          {!film && n !== 50 && (
+            <button type="button" className="guide-start">
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <path d="M11 4v10m-3-3V7a3 3 0 0 1 6 0v4m0-1 5 2q2 1 1 5l-1 4H9l-5-7q-1-2 2-2l5 3M4 6a7 7 0 0 1 14 0" />
+              </svg>
+              {guia[n][0]}
+            </button>
+          )}
           {film && (
             <>
               <video
@@ -843,9 +918,16 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
                   data-b={act[2]}
                   aria-describedby={'dica-' + n}
                 />
-                <div>
-                  <span>{act[1]}</span>
-                  <span>{act[2]}</span>
+                <div className={quick ? 'compare-ends' : undefined}>
+                  {act.slice(1, 3).map((label, i) =>
+                    quick ? (
+                      <button key={i} data-end={100 * i} aria-label={'Comparar · ' + label}>
+                        {label}
+                      </button>
+                    ) : (
+                      <span key={i}>{label}</span>
+                    ),
+                  )}
                 </div>
               </div>
               {kind !== 'rail' && kind !== 'time' && kind !== 'launch' && (
@@ -866,11 +948,34 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
           </div>
         )}
       </div>
-      <Gestos n={n} />
+      <figcaption id={'dica-' + n}>
+        {tip}
+        {ray && (
+          <span role="status" className="readout">
+            {open
+              ? 'Incline a câmera. O azul marca a mesma região atrás do disco em cada vista.'
+              : guia[50][2]}
+          </span>
+        )}
+        <Gestos n={n} />
+        <Extras n={n} />
+        {n === 118 && <Verdict />}
+        {n === 50 && (
+          <button className="mission" aria-pressed={ray} onClick={trace}>
+            {ray ? 'Ocultar trajeto ilustrativo' : guia[50][0]}
+          </button>
+        )}
+        <small className="source-art">
+          {n === 50 ? origins[50] : film ? 'Filme ilustrativo' : 'Ilustração'}
+        </small>
+        {n !== 50 && <small className="source-model">{origins[n] || 'Simulação didática'}</small>}
+        <Evidence n={n} />
+        {n === 1 && <Address />}
+      </figcaption>
       {cinema && (
         <div className="cinema-actions">
           <button data-screen={n} aria-label={'Cinema · ' + (specials[n] || title)}>
-            <span aria-hidden="true" className="play-shape"></span> {specials[n] || 'Ver em modo cinema'}
+            <span aria-hidden="true" className="play-shape"></span> {specials[n] || 'Cinema'}
           </button>
           {n !== 50 && (
             <button
@@ -879,36 +984,22 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
                 const view = ref.current?.querySelector('.ex-window');
                 if (view) {
                   ref.current?.querySelector<HTMLButtonElement>('.play-lab.running')?.click();
+                  if (view.querySelector('video')) {
+                    ref.current?.querySelector<HTMLButtonElement>('.reset-lab')?.click();
+                  }
                   view.classList.remove('reveal');
+                  view
+                    .querySelector<HTMLButtonElement>('.guide-start,.ex-control')
+                    ?.focus({ preventScroll: true });
                 }
               }}
             >
-              Rever imagem
+              {film ? 'Voltar ao vídeo' : 'Rever imagem'}
             </button>
           )}
-          <NextStep n={n} />
+          <NextStep n={n} next={next} />
         </div>
       )}
-      <Extras n={n} />
-      {n === 118 && <Verdict />}
-      {n === 50 && (
-        <button className="mission" aria-pressed={ray} onClick={trace}>
-          {ray ? 'Ocultar trajeto ilustrativo' : 'De onde vem essa luz?'}
-        </button>
-      )}
-      <figcaption id={'dica-' + n}>
-        {tip}
-        {ray && (
-          <span role="status">
-            {open
-              ? 'Incline a câmera. O azul marca a mesma região atrás do disco em cada vista.'
-              : 'A faixa vem do lado de trás do disco. A gravidade desvia a luz no caminho até você.'}
-          </span>
-        )}
-        <small>Arte ilustrativa · {origins[n] || 'Ilustração interativa'}</small>
-        <Evidence n={n} />
-        {n === 1 && <Address />}
-      </figcaption>
       {n !== 50 && (
         <dialog ref={modal} aria-label={act[0]} className="studio">
           <div className="studio-header">

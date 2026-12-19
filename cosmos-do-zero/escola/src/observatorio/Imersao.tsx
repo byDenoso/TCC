@@ -49,11 +49,11 @@ export function Launch({ resume }: { resume: number }) {
       <div className="launch-actions">
         {resume > 0 && (
           <a className="ex-resume" href={'#aula-' + resume}>
-            Continuar de onde parei →
+            Continuar na aula {resume} →
           </a>
         )}
         <button data-screen="origem" data-narrated={narrated}>
-          {narrated ? 'Começar com a Leda' : 'Começar sem voz'} <span aria-hidden="true">→</span>
+          {narrated ? 'Ver filme com a Leda' : 'Ver filme sem voz'} <span aria-hidden="true">→</span>
         </button>
         <label className="listen">
           <input
@@ -66,7 +66,7 @@ export function Launch({ resume }: { resume: number }) {
           />{' '}
           Narração da Leda
         </label>
-        {!resume && <a href="#aula-1">Ir direto à primeira aula ↓</a>}
+        {!resume && <a href="#aula-1">Experimentar desde o início ↓</a>}
       </div>
       <small>Terra · ilustração</small>
     </section>
@@ -103,7 +103,7 @@ export function Dock() {
         !el.closest('.ex-window,.ex-tools,.takes button,.vary,.mission,.ex-rail,.state,.play-lab,.lightbox')
       )
         return;
-      if (el.closest('.enlarge,.reset-lab')) return;
+      if (el.closest('.enlarge,.reset-lab,.adjust,.guide-start,.ex-control')) return;
       if (e.type === 'pointerup' && !el.closest('.ex-window')) return;
       if (e.type === 'input' && !el.matches('input[type=range]')) return;
       requestAnimationFrame(() => {
@@ -174,7 +174,7 @@ const routes: Record<number, [string, string]> = {
   117: ['#tess', 'Ver dados do telescópio caçador de planetas (TESS)'],
   118: ['#diario', 'Abra seu diário de descobertas'],
 };
-export function NextStep({ n }: { n: number }) {
+export function NextStep({ n, next }: { n: number; next?: string }) {
   const [href, text] = routes[n] || ['#aula-' + (n + 1), 'Próxima descoberta'];
   return (
     <>
@@ -183,8 +183,16 @@ export function NextStep({ n }: { n: number }) {
           Continuar para a aula 76 →
         </a>
       )}
-      <a href={href} className="next-discovery">
-        <span>{text}</span> →
+      <a href={href} className={'next-discovery' + (next && !routes[n] ? ' next-topic' : '')}>
+        {next && !routes[n] ? (
+          <span>
+            <small>Próxima aula</small>
+            {next}
+          </span>
+        ) : (
+          <span>{text}</span>
+        )}{' '}
+        →
       </a>
     </>
   );

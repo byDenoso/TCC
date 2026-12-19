@@ -637,7 +637,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                   </button>
                   {!end && (
                     <button onClick={() => play(n + 1)}>
-                      {intro ? 'Ver como filme' : n === 118 ? 'Voltar para casa' : 'Continuar filme'}
+                      {intro ? 'Ver como filme' : n === 118 ? 'Voltar para casa' : 'Próxima aula'}
                     </button>
                   )}
                 </div>

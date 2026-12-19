@@ -57,7 +57,7 @@ export const targets: Record<number, Target> = {
     99,
     100,
     'Arraste de lado e solte para lançar a estação em órbita circular.',
-    'O movimento de lado compensa a queda. A nave continua caindo em volta da Terra.',
+    'A Terra se curva sob a estação enquanto ela cai. Isso é uma órbita.',
   ),
   32: goal(
     49,
