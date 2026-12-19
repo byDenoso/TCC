@@ -202,6 +202,9 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       if (!article) return;
       const bar = article.querySelector<HTMLInputElement>('.ex-rail input');
       const value = read<number | null>(position(n), null);
+      // Só expanda a legenda quando a aula entrar em foco, preservando as âncoras abaixo.
+      if (n === 50 && value === 1)
+        article.querySelector('.ex-view')?.dispatchEvent(new Event('restore-ray'));
       if (bar && value !== null && Number.isFinite(value)) {
         const variant = read<string>('cosmos:vista:' + n, '');
         const view = article.querySelector<HTMLElement>('.ex-window');
