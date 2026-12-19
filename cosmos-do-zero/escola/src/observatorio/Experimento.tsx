@@ -645,6 +645,22 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       y = 0,
       v = 0,
       shifted = false;
+    if (n === 58) {
+      let gap = 0, initial = 0;
+      const distance = ([a, b]: TouchList) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      el.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 2) return;
+        id = -1;
+        stop();
+        gap = distance(e.touches);
+        initial = +bar.value;
+      }, { passive: true });
+      el.addEventListener('touchmove', (e) => {
+        if (e.touches.length !== 2 || !gap) return;
+        if (e.cancelable) e.preventDefault();
+        set(initial + (distance(e.touches) - gap) * 240 / room(el));
+      }, { passive: false });
+    }
     el.onpointerdown = (e) => {
       if (e.button !== 0 || (e.target as Element).closest('button')) return;
       if (n === 26) {
@@ -704,6 +720,11 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
         if (n === 65) {
           engage();
           linked.changeHome(px, (540 * (e.clientY - rect.top)) / rect.height);
+        } else if (n === 58) {
+          const zoom = 1 + 1.8 * +bar.value / 100;
+          aux.pinX = String((px - 480) / zoom);
+          aux.pinY = String(((540 * (e.clientY - rect.top)) / rect.height - 270) / zoom);
+          draw();
         } else if (n === 61 || n === 77) {
           aux.pinX = String(px);
           aux.pinY = String((540 * (e.clientY - rect.top)) / rect.height);
@@ -740,6 +761,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       id = -1;
     };
   }
+  if (n === 45)
+    host.querySelector<HTMLButtonElement>('.vary')?.addEventListener('click', () => {
+      sweep(100, display.dataset.variant === 'yes' ? 3200 : 600, 0);
+    });
   zone(display);
   zone(modal.querySelector('.cinema')!);
 

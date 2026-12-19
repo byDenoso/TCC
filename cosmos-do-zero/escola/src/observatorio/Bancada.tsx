@@ -40,12 +40,14 @@ export function Switches({ n, act }: { n: number; act: string[] }) {
   );
 }
 export function Extras({ n }: { n: number }) {
-  if (![20, 26, 30, 51, 53, 65, 75, 117, 118].includes(n)) return null;
+  if (![20, 26, 30, 45, 51, 53, 65, 75, 105, 117, 118].includes(n)) return null;
   const labels: Record<number, string[]> = {
     20: ['Vista da nave', 'Vista do solo'],
     75: ['Ver de lado', 'Voltar ao eclipse'],
     26: ['Lançar com este impulso'],
     30: ['Lançar com esta velocidade'],
+    45: ['Comprimir devagar', 'Comprimir depressa'],
+    105: ['Pesar só o livro', 'Pesar por diferença'],
     51: ['Comparar os relógios', 'Ver erro no mapa'],
     53: ['Olhar de perfil', 'Olhar de frente'],
     65: ['Mudar de galáxia'],
@@ -153,6 +155,10 @@ export function bindExperiment(
           ? 'O relógio adiantado distorce a distância calculada. Desvio ampliado e ilustrativo.'
           : 'Em altitude, a gravidade mais fraca adianta o relógio. Aqui isolamos esse efeito.',
       );
+    if (n === 45)
+      tell(second ? 'Devagar, o ar tem tempo de perder calor para o ambiente.' : 'Depressa, o ar esquenta mais antes de ceder calor.');
+    if (n === 105)
+      tell(second ? 'Mude o zero. Quanto a balança indica para o livro sozinho?' : 'Subtraia as leituras. O desvio do zero sumiu?');
     if (n === 53)
       tell(
         second

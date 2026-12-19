@@ -55,7 +55,7 @@ Desloque o anel|Núcleo|Borda|A faixa mantém a largura. Observe a área que ela
 Compare a atração prevista|Só luz|Com halo|Veja a órbita externa que a massa inferida ajuda a sustentar.
 Aproxime as galáxias|Antes|Depois|O gás aquece no encontro. Muitas estrelas atravessam a região sem colidir.
 Avance pela colisão|Separados|Engatados|Repare na distância percorrida por batida depois do engate.
-Mergulhe na teia|Panorama|Filamentos|Cada ponto vem do catálogo DESI. Amplie a região central e compare a distribuição.
+Mergulhe na teia|Panorama|Filamentos|Cada ponto vem do catálogo DESI. Afaste dois dedos ou arraste a barra. Toque para marcar uma galáxia.
 Encha a vizinhança|Vazia|Povoada|O grupo dourado continua igual e perde destaque diante de um fundo mais cheio.
 Separe os tamanhos|Detalhe fino|Estrutura larga|Observe as aglomerações pequenas e depois a forma que elas desenham juntas.
 Aumente a janela de média|Local|Ampla|O desfoque apaga primeiro os pequenos grupos. Os maiores ainda se distinguem.

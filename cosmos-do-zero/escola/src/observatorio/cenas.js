@@ -1311,8 +1311,9 @@ export function paint(cv, n, t) {
         box(260, y, 125, 443 - y, '#091424');
         obj('pistao', 323, y - 86, 139, 180);
         metal(218, y - 164, 211, 28);
-        halo(326, 374, 175, red, 0.89 * t);
-        field(324, (y + 440) / 2, 59, (425 - y) / 2, 81, t > 0.5 ? gold : ice, 4);
+        halo(326, 374, 175, red, (second ? 0.13 : 0.89) * t);
+        label(second ? 'Devagar' : 'Depressa', 744, 109);
+        field(324, (y + 440) / 2, 59, (425 - y) / 2, 81, !second && t > 0.5 ? gold : ice, 4);
         hand(253, 367, 1);
         break;
       }
@@ -1523,14 +1524,18 @@ export function paint(cv, n, t) {
         flash(x + 51, 309, 6);
       }
       break;
-    case 58:
-      image('/atlas/desi', 480, 270, 1396 * (1 + 1.8 * t), 540 * (1 + 1.8 * t));
+    case 58: {
+      const zoom = 1 + 1.8 * t;
+      image('/atlas/desi', 480, 270, 1396 * zoom, 540 * zoom);
+      if (Number.isFinite(pin) && Number.isFinite(py))
+        ring(480 + pin * zoom, 270 + py * zoom, 26, 26, gold, 5);
       ring(480, 270, 67 + 121 * t, 67 + 121 * t, white, 3);
       if (t > 0.7) {
         disk(480, 270, 23);
         band('Uma galáxia no vazio · ilustração', 487);
       }
       break;
+    }
     case 59:
       if (movie && t < 0.53) {
         many(t < 0.24 ? 1 : 12, (i) => person(133 + i * 61, 354, ice, 111));
@@ -2277,6 +2282,16 @@ export function paint(cv, n, t) {
       ['Brilho', 'Ganho', 'Leitura'].forEach((s, i) => label(s, [137, 441, 792][i], 270));
       break;
     case 105:
+      if (second) {
+        obj('balanca', 480, 238, 330, 343);
+        obj('livro', 480, 40, 210, 64);
+        group(480, 255, 0, () => {
+          c.scale(1.78, 1.78);
+          dial(0, 0, -0.47 + Math.round(t * 2) * 0.73);
+        });
+        label('Livro · ' + (1 + Math.round(t * 2)) + ' kg', 480, 446);
+        break;
+      }
       [0, 1].forEach((i) => {
         x = 244 + i * 472;
         if (i && !movie && take === 0) return;

@@ -24,27 +24,31 @@ try {
   await page.waitForSelector('.finder');
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator('[data-lesson]').count(), 118);
+  async function tap(control) {
+    await control.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await control.tap();
+  }
   for (let n = first; n <= last; n++) {
     const a = page.locator('#aula-' + n),
       find = (sel) => a.locator(sel);
     await a.evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
     if (n === 50) {
-      await find('.mission').tap();
+      await tap(find('.mission'));
       await find('.ray').waitFor();
       assert.equal(await find('figcaption .readout').innerText(), instantes[n][1]);
     } else {
-      await find('.guide-start, .play-lab').first().tap();
+      await tap(find('.guide-start, .play-lab').first());
       await find('canvas[data-drawn]').waitFor({ state: 'attached' });
       const bar = find('.ex-tools input');
       const checkpoint = find('.watch-point');
       const [at, text] = instantes[n];
-      await checkpoint.tap();
+      await tap(checkpoint);
       await find('canvas[data-drawn="' + at + '"]').waitFor({ state: 'attached' });
       assert.equal(await find('figcaption .readout').innerText(), text);
       assert.ok((await checkpoint.boundingBox()).height >= 44);
-      await checkpoint.tap();
+      await tap(checkpoint);
       if (n === 26 || n === 30) {
-        await find('.vary').tap();
+        await tap(find('.vary'));
         assert.ok(await find('.outcome').textContent());
       }
       await bar.evaluate((e) => {
