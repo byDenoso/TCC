@@ -136,17 +136,27 @@ export function dropAt(view, phase) {
   const drift = 268 * (1 - view);
   return { x: 480 + drift * (phase - 0.5), y: 208 + 138 * phase ** 2 };
 }
-export function train(c, view, p, label) {
+export function train(c, view, phase, label) {
+  const p = Math.min(1, Math.max(0, phase));
   const city = photo('estacao'),
     cab = photo('vagao'),
     key = photo('latao');
   if (!city.naturalWidth || !cab.naturalWidth || !key.naturalWidth) return false;
   const { x, y } = dropAt(view, p);
   const origin = dropAt(view, 0);
-  const dx = view * (p - 0.5) * 268;
-  // A cidade distante e o trilho têm profundidades distintas.
-  c.drawImage(city, -162 - dx * 0.39, -101, 1284, 720);
-  c.drawImage(city, 0, city.height * 0.73, city.width, city.height * 0.27, -162 - dx, 407, 1284, 194);
+  const dx = view * (phase - 0.5) * 268;
+  // A cidade e o trilho se deslocam a velocidades aparentes diferentes.
+  c.drawImage(city, -162 - dx * 0.21, -101, 1284, 720);
+  const rail = (x) =>
+    c.drawImage(city, 0, city.height * 0.73, city.width, city.height * 0.27, x, 407, 1284, 194);
+  const left = -162 - dx;
+  rail(left);
+  if (left > 0) {
+    c.save();
+    c.scale(-1, 1);
+    rail(-left - 0.5);
+    c.restore();
+  }
   shadow(c, x, 436, 600, 31);
   c.drawImage(cab, x - 472, 125, 944, 315);
   const shade = c.createLinearGradient(0, 0, 0, 540);
@@ -192,6 +202,7 @@ export function train(c, view, p, label) {
   c.drawImage(key, (i % 8) * s, Math.floor(i / 8) * s, s, s, x - 34, y - 34, 68, 68);
   c.restore();
   label(view < 0.03 ? 'Da plataforma' : view > 0.97 ? 'De dentro do vagão' : 'Mudando de vista', 480, 58);
+  if (phase < 0) return true;
   label(
     view < 0.03
       ? 'A chave avança enquanto cai.'

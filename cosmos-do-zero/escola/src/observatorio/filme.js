@@ -60,7 +60,8 @@ export function project(cv, n, t, mode, coords) {
   if (n === 2) {
     // A locução explica primeiro o vagão e depois a plataforma.
     const onboard = t < 0.75;
-    cv.dataset.drop = String(clamp(onboard ? (t - 0.38) / 0.34 : (t - 0.75) / 0.223));
+    // Antes de soltar a chave o trem já se move. A terceira fala inicia a queda.
+    cv.dataset.drop = String(onboard ? (t - 0.5) / 0.235 : clamp((t - 0.75) / 0.223));
     return paint(cv, n, onboard ? 1 : 0);
   }
   const mobile = innerWidth < 760;
