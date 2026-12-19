@@ -28,7 +28,7 @@
 .ex .ex-ch article .ex-view figcaption .variation {
   clear: both;
 }
-.ex .ex-ch #aula-48 .ex-window .enlarge {
+.ex .ex-ch #aula-48 .ex-window.reveal .enlarge {
   right: auto;
   left: calc(50% - 22px);
   top: auto;
