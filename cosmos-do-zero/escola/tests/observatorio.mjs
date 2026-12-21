@@ -70,7 +70,11 @@ try {
   await p.goto(url);
   await p.waitForTimeout(400);
   const nav = async (n) => {
-    await p.evaluate((n) => document.querySelector('#aula-' + n).scrollIntoView(), n);
+    // O endereço abre o capítulo da aula.
+    await p.evaluate((n) => {
+      if (location.hash !== '#aula-' + n) location.hash = 'aula-' + n;
+      else document.querySelector('#aula-' + n).scrollIntoView();
+    }, n);
     await p.waitForTimeout(160);
   };
   const rows = await p
@@ -160,6 +164,10 @@ try {
   check(!(await playing()).length, 'pausa fora');
   await p.evaluate(async () => {
     for (const a of document.querySelectorAll('article')) {
+      if (a.closest('[hidden]')) {
+        location.hash = a.id;
+        await new Promise((r) => setTimeout(r, 60));
+      }
       a.scrollIntoView();
       await new Promise(requestAnimationFrame);
       if ([...document.querySelectorAll('video')].filter((v) => !v.paused).length > 1)

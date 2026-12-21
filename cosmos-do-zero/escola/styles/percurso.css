@@ -1,0 +1,225 @@
+/* Percurso da página inicial: um capítulo aberto, próximo passo sempre à mão. */
+.ex .ex-ch > .chapter-lessons[hidden] {
+  display: none;
+}
+.ex .ex-ch.closed .chapter-scene {
+  min-height: 0;
+  height: clamp(132px, 21svh, 190px);
+  padding-block: 0;
+  border-top: 1px solid #ffffff24;
+}
+.ex .ex-ch.closed .chapter-scene h2 {
+  font-size: clamp(24px, 3vw, 44px);
+  max-width: none;
+  margin: 6px 0 0;
+}
+.ex .ex-ch.closed .chapter-scene :is(.opening-line, .feature-link, small) {
+  display: none;
+}
+.ex .chapter-scene .open-chapter {
+  display: none;
+}
+.ex .ex-ch.closed .chapter-scene .open-chapter {
+  display: inline-block;
+  color: #ffdca6;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.ex .ex-ch.closed .chapter-scene .open-chapter:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ex .ex-ch.closed .chapter-scene .open-chapter:focus-visible {
+  outline: 0;
+}
+.ex .ex-ch.closed .chapter-scene .open-chapter:focus-visible:after {
+  outline: 3px solid #ee913f;
+  outline-offset: -5px;
+}
+
+.ex .launch .launch-actions .film-start {
+  border: 1px solid #ffffff73;
+  background: #04091366;
+  padding: 0 22px;
+  gap: 12px;
+}
+.ex .launch .launch-actions .film-start span {
+  font-size: 11px;
+}
+.ex .more-scenes {
+  margin: 20px 0;
+}
+.ex .more-scenes > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #a6d8ff;
+  font-weight: 600;
+}
+.ex .more-scenes > summary:after {
+  content: '+';
+  margin-left: 10px;
+}
+.ex .more-scenes[open] > summary:after {
+  content: '−';
+}
+.ex .more-scenes .reel {
+  margin: 8px 0 0;
+}
+.ex .ex-ch article .after button.two-shots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 10px;
+  color: #084ba7;
+  font-size: 15px;
+  font-weight: 630;
+}
+.ex .ex-ch article.midnight .after button.two-shots {
+  color: #ffda9e;
+}
+
+.ex .pathway {
+  position: fixed;
+  z-index: 22;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: min(720px, calc(100vw - 32px));
+  height: 52px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #061630;
+  color: #fff;
+  box-shadow: 0 8px 30px #0109198c;
+  transform: translate(-50%, calc(100% + 30px));
+  visibility: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.28s;
+}
+.ex .pathway[data-on='true'] {
+  transform: translate(-50%, 0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+body:has(.ex header details[open], dialog[open], .horizon-full) .ex .pathway {
+  transform: translate(-50%, calc(100% + 30px));
+  visibility: hidden;
+}
+.ex .pathway a {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.ex .pathway a:focus-visible {
+  outline-offset: -5px;
+}
+.ex .pathway .path-back {
+  flex: 0 0 56px;
+  justify-content: center;
+  font-size: 20px;
+}
+.ex .pathway .path-place {
+  position: relative;
+  flex: 1 1 auto;
+  gap: 12px;
+  justify-content: space-between;
+  padding-right: 18px;
+  font-size: 14px;
+}
+.ex .pathway .path-place strong {
+  font-weight: 620;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ex .pathway .path-place span {
+  flex: none;
+  color: #b9cdeb;
+  font-variant-numeric: tabular-nums;
+}
+.ex .pathway .path-place i {
+  position: absolute;
+  inset: auto 18px 7px 0;
+  height: 3px;
+  border-radius: 3px;
+  background: #ffca86;
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.ex .pathway .path-next {
+  flex: 0 1 55%;
+  gap: 10px;
+  padding: 0 22px;
+  background: #fff4dc;
+  color: #0a152d;
+  font-weight: 680;
+  font-size: 16px;
+}
+.ex .pathway a.path-next span {
+  display: inline;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+.ex .pathway a:hover {
+  text-decoration: none;
+}
+.ex .pathway .path-next em {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-style: normal;
+  font-weight: 480;
+  font-size: 14px;
+}
+.ex .pathway .path-next:hover {
+  background: #ffdfa8;
+}
+html:has(.pathway) {
+  scroll-padding-bottom: 92px;
+}
+@media (max-width: 760px) {
+  .ex .pathway {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: calc(100vw - 20px);
+    height: 54px;
+  }
+  .ex .pathway .path-back {
+    flex-basis: 48px;
+  }
+  .ex .pathway .path-next {
+    flex: none;
+    padding: 0 18px;
+  }
+  .ex .pathway .path-next em {
+    display: none;
+  }
+  /* Dentro de uma aula, a barra do percurso ocupa o lugar do menu. */
+  body:has(.pathway[data-on='true']) .travel-dock:not(:focus-within) {
+    transform: translateY(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex .pathway,
+  .ex .pathway .path-place i {
+    transition: none;
+  }
+}
+/* O toque alcança a página mesmo durante a passagem. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+}

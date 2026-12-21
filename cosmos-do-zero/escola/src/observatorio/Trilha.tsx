@@ -20,14 +20,16 @@ export function Shortcuts({ map = false }: { map?: boolean } = {}) {
             : 'Toque em uma cena ou continue rolando para fazer a viagem inteira.'}
         </p>
         {!map && (
+          <details className="more-scenes">
+            <summary>Mais {Object.keys(specials).length} cenas para mexer</summary>
           <div className="reel">
-            <span>Cinema interativo</span>
             {Object.entries(specials).map(([k, v]) => (
               <button key={k} data-screen={k}>
                 <span aria-hidden="true" className="play-shape" /> {v}
               </button>
             ))}
           </div>
+          </details>
         )}
         <div className="shortlist">
           {stops.map(([title, description, file, n]) => (

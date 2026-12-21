@@ -35,3 +35,4 @@ import '../styles/viagem-viva.css';
 import '../styles/orbita.css';
 import '../styles/descobertas.css';
 import '../styles/descobrir.css';
+import '../styles/percurso.css';

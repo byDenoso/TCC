@@ -5,6 +5,7 @@ import { verifyWorkerScenes } from './scene-workers.mjs';
 import { verifyLabPerformance } from './lab-performance.mjs';
 import { verifyMobileUsability } from './mobile-usability.mjs';
 import { verifyExpansion } from './expansion-checks.mjs';
+import { verifyPathway } from './percurso.mjs';
 import { verifyPremium } from './premium-checks.mjs';
 import { verifyLessonScenes } from './lesson-scenes.mjs';
 import { mkdir, readFile } from 'node:fs/promises';
@@ -339,6 +340,8 @@ try {
   await verifyViagem(browser, base);
   checks.push('Museu e Escola: catálogo, aulas correspondentes, navegação sem JavaScript e links de retorno');
   await verifyMobileUsability(browser, base);
+  await verifyPathway(browser, base);
+  checks.push('Percurso: capítulos, barra, palpite e abertura das cenas');
   checks.push('Usabilidade mobile: alvos de toque, leitura de gráficos, menu e largura');
   await verifySiteMotion(browser, base);
   checks.push('Movimento global, teclado, menu, modo reduzido e aba oculta');

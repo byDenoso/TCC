@@ -1,7 +1,7 @@
 import { Voo } from './Voo';
 import { useEffect, useRef, useState } from 'react';
 import { asset } from './assets';
-import { read, keep, narrationKey, narrationPreference } from './memoria';
+import { read, keep, narrationPreference } from './memoria';
 import { targets } from './missoes';
 
 export const specials: Record<number, string> = {
@@ -49,28 +49,14 @@ export function Launch({ resume }: { resume: number }) {
         <p>Saia da sua rua e descubra como ver a luz que vem de trás de um buraco negro.</p>
       </div>
       <div className="launch-actions">
-        {resume > 0 && (
-          <a className="ex-resume" href={'#aula-' + resume}>
-            Continuar na aula {resume} →
-          </a>
-        )}
-        <button data-screen="origem" data-narrated={narrated}>
-          Assistir ao filme <span aria-hidden="true">→</span>
+        <a className="ex-resume" href={'#aula-' + (resume || 1)}>
+          {resume > 0 ? 'Continuar na aula ' + resume : 'Começar a viagem'} <span aria-hidden="true">→</span>
+        </a>
+        <button className="film-start" data-screen="origem" data-narrated={narrated}>
+          <span aria-hidden="true">▶</span> Assistir ao filme
         </button>
-        <label className="listen">
-          <input
-            type="checkbox"
-            checked={narrated}
-            onChange={(e) => {
-              setVoice(e.target.checked);
-              keep(narrationKey, e.target.checked);
-            }}
-          />{' '}
-          Com narração
-        </label>
         <div className="launch-links">
           <a href="#misterios">Escolher um mistério</a>
-          <a href="#aula-1">Primeira aula ↓</a>
         </div>
       </div>
       <small>Terra · ilustração</small>

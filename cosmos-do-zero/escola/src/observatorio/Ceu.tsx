@@ -18,7 +18,7 @@ const intro = [
   'O olhar de quem pesquisa',
   'Perguntas em aberto',
 ];
-export function Banner({ i, name }: { i: number; name: string }) {
+export function Banner({ i, name, count }: { i: number; name: string; count: number }) {
   return (
     <div className="chapter-scene">
       <div className="chapter-frame">
@@ -27,6 +27,9 @@ export function Banner({ i, name }: { i: number; name: string }) {
       <div>
         <span className="kicker">{intro[i]}</span>
         <h2>{name}</h2>
+        <a className="open-chapter" href={'#capitulo-' + (i + 1)} aria-label={'Abrir ' + name}>
+          Abrir · {count} aulas
+        </a>
         <p className="opening-line">
           {
             [
