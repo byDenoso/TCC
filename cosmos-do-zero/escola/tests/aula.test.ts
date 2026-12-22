@@ -113,3 +113,13 @@ test('a pergunta numérica não revela o número antes da resposta', () => {
     }
   }
 });
+
+test('o desenho só entrega a resposta de uma pergunta depois que o aluno escolhe', () => {
+  for (const r of roteiros) {
+    const p = planejar(r);
+    for (const k of p.paradas) {
+      const antes = instante(r, p, k.t - 0.01).acao;
+      for (const o of k.pausa.opcoes) assert.ok(o.falas[0].acao && o.falas[0].acao !== antes, `${r.slug} ${o.texto}`);
+    }
+  }
+});

@@ -12,6 +12,11 @@ export const VISUAIS = {
   'relogio-de-luz': ['parado', 'movendo', 'rastro', 'triangulo'],
   numero: ["pergunta", "revelar"],
   cartao: ['entrar'],
+  esteira: ['na-esteira', 'no-chao', 'passos', 'lados', 'soma', 'duelo', 'empate'],
+  trilho: ['passa', 'marcas', 'travessia', 'contar', 'sinal', 'medir', 'medido'],
+  'rolo-de-papel': ['riscar', 'parado', 'rapido', 'cruza', 'vai-e-volta'],
+  frenagem: ['dois', 'quatro-vezes', 'correndo', 'freando', 'metades', 'susto', 'reacao', 'fatias', 'media', 'conta', 'total', 'dobro'],
+  torre: ['misterio', 'olhar', 'duas', 'rampas-do-olhar', 'magico', 'um-metro', 'outros-angulos', 'olhos', 'conta', 'resposta'],
   fecho: ['entrar'],
 } as const;
 export type TipoVisual = keyof typeof VISUAIS;
