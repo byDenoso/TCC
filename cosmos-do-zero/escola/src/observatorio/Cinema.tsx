@@ -774,7 +774,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                           : n === 79
                             ? 'Movimento observado em azul · halo ilustrativo'
                             : n === 22
-                              ? 'Caranguejo · VLA, Spitzer, Hubble, XMM-Newton e Chandra'
+                              ? 'Caranguejo · VLA, Spitzer, ESO/VLT, XMM-Newton e Chandra'
                               : n === 0 || end
                                 ? 'Ilustração · distâncias fora de escala'
                                 : 'Modelo ilustrativo · deslize para controlar'}

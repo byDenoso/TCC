@@ -11,10 +11,10 @@
     },
     "sistema-solar": {
       "glb": "sistema-solar.glb",
-      "bytes": 3310796,
-      "sha256": "0f5a56b336a000485198c61446dfd10a6d664292c07518edb7aadc8b272e6128",
+      "bytes": 3243636,
+      "sha256": "0ff0be1cf3d43f47df49ba2d3aa65c3a772aa56a47795dad081ae512e248e49b",
       "glb_movel": "sistema-solar-m.glb",
-      "bytes_movel": 1980588,
+      "bytes_movel": 1947736,
       "poster": "sistema-solar.webp",
       "poster_sha256": "0fa1e05ce87abb4ca6cb3ace087b7f7ac982abb2a5e193c28835dfa8e8c38dc7"
     },

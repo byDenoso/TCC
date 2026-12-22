@@ -66,8 +66,8 @@ try {
   assert.equal(await rocky.isChecked(), false);
 
   const orion = desktop.locator('#orion');
-  await orion.getByRole('button', { name: 'Infravermelho longo' }).click();
-  assert.match(await orion.locator('img').getAttribute('src'), /orion-long\.webp/);
+  await orion.getByRole('button', { name: 'Infravermelho' }).click();
+  assert.match(await orion.locator('img').getAttribute('src'), /orion-infravermelho\.webp/);
   await orion.getByRole('button', { name: 'Trapézio na imagem' }).click();
   await orion.getByRole('button', { name: 'Ampliar ponto' }).click();
   assert.equal(await orion.locator('.atlas-photo').getAttribute('data-zoom'), 'true');

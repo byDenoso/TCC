@@ -41,6 +41,7 @@ html[data-theme='dark'],
   .exp-hero,
   .atlas-stage,
   .ex-hero,
+  .evidence,
   .star-map,
   .logbook,
   .chapter-scene,
@@ -87,6 +88,7 @@ html[data-theme='dark'],
   .exp-hero,
   .atlas-stage,
   .ex-hero,
+  .evidence,
   .star-map,
   .logbook,
   .chapter-scene,
@@ -2188,4 +2190,31 @@ html .ex .mystery-copy .enter-story {
 /* O terceiro convite do Guia tem fundo próprio no tema claro e pede respiro. */
 html[data-theme='light'] #cosmos-guia .jr-invite .jr-free {
   padding-inline: 1.1rem;
+}
+/* Céu de Órion: título na cor da noite e crédito da foto inteiro, sem encostar no botão. */
+.ex .ex-hero .hero-copy h2 {
+  color: var(--nx-ink);
+}
+@media (max-width: 800px) {
+  .ex .ex-hero {
+    padding-bottom: calc(var(--nx-tabs) + 112px);
+  }
+  .ex .ex-hero small {
+    bottom: calc(var(--nx-tabs) + 14px);
+    max-width: calc(100vw - 2 * var(--g) - 60px);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}
+/* Guia de Saturno em tema claro: as paradas usam a tinta do tema, e não o creme pensado para o fundo escuro. */
+#cosmos-guia :is(.gx-lead, .gx-end p) {
+  color: color-mix(in srgb, var(--nx-ink) 82%, var(--nx-bg));
+}
+#cosmos-guia :is(.gx-credit, .gx-credit a, .gx-next span, .gx-next) {
+  color: var(--nx-muted) !important;
+}
+html[data-theme='light'] #cosmos-guia .gx-end .gx-btn {
+  border-color: var(--nx-fill);
+  background: var(--nx-fill);
+  color: var(--nx-on-fill) !important;
 }

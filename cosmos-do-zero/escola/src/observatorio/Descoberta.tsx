@@ -273,8 +273,8 @@ export async function postcard(n: number, title: string) {
     text(line.trim(), 76, y, 41, 480);
   }
   text(row.querySelector('figcaption small')!.textContent!, 76, 1690, 26, 510, '#c0d0e5');
-  text('Fundo · Órion / Webb · NASA, ESA, CSA, M. McCaughrean e S. Pearson', 76, 1755, 22, 450, '#b4c3da');
-  text('Recorte · CC BY-SA 3.0 IGO', 76, 1788, 22, 450, '#b4c3da');
+  text('Fundo · Órion · ESO/J. Emerson/VISTA e R. Gendler · CASU', 76, 1755, 22, 450, '#b4c3da');
+  text('Recorte · CC BY 4.0', 76, 1788, 22, 450, '#b4c3da');
   const blob = await new Promise<Blob | null>((ok) => card.toBlob(ok));
   if (!blob) throw Error('Sem imagem');
   const a = document.createElement('a');

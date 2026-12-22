@@ -43,7 +43,7 @@ try {
   assert.equal(await p.locator('article').count(), 118);
   console.log('Alterar infravermelho e som');
   await p.locator('.scope-caption button').last().click();
-  assert.match(await p.locator('.oculus').evaluate((e) => e.style.backgroundImage), /blob:|orion-long/);
+  assert.match(await p.locator('.oculus').evaluate((e) => e.style.backgroundImage), /blob:|orion-visivel/);
   await p.locator('.sound').click();
   await p.waitForSelector('.sound[aria-pressed=true]');
   await p.locator('.sound').click();

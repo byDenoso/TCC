@@ -446,8 +446,8 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
               <div className="hero-copy">
                 <h2>O que a poeira esconde?</h2>
                 <p>
-                  É o mesmo pedaço de céu. Troque a luz e procure uma estrela que quase desaparece. Arraste a
-                  lente para explorar.
+                  É o mesmo pedaço de céu. Dentro da lente, o infravermelho atravessa a poeira e mostra estrelas
+                  que os olhos não veem. Arraste a lente para explorar.
                 </p>
                 <div className="depart">
                   <a href="#aula-22">Investigar Órion</a>
@@ -455,8 +455,8 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
               </div>
               <Ocular />
               <small>
-                Órion · NASA, ESA, CSA, M. McCaughrean e S. Pearson · Webb/NIRCam · CC BY-SA 3.0 IGO · recortes
-                e redimensionamento
+                Órion · ESO/J. Emerson/VISTA e R. Gendler. Agradecimento: Cambridge Astronomical Survey Unit · CC BY
+                4.0 · recorte e alinhamento
               </small>
             </section>
           </div>

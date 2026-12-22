@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 mkdirSync('public/filme', { recursive: true });
 const models = {
   luz: { 'earth-bmng-200407': 'terra', lua: 'lua', 'lua-normal': 'relevo' },
-  'sistema-solar': { 'jupiter-hubble-opal-2015.tif-polos': 'jupiter', sol: 'sol' },
+  'sistema-solar': { 'jupiter-cassini-pia07782': 'jupiter', sol: 'sol' },
   saturno: { 'aneis-4k': 'aneis', 'saturno-4k': 'saturno' },
 };
 for (const [file, maps] of Object.entries(models)) {

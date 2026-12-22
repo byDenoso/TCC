@@ -317,7 +317,7 @@ export const book = [
     'Os filamentos e o centro brilham de modos diferentes. Elétrons muito energéticos perdem energia depressa e a emissão de raios X se concentra perto do pulsar.',
     'Imagine ouvir um conjunto de instrumentos e isolar um de cada vez.',
     'Um mesmo processo pode emitir em várias faixas. As cores foram atribuídas para tornar a radiação visível e os instrumentos têm resoluções distintas.',
-    'A luz da explosão foi registrada na Terra em 1054. VLA, Spitzer, Hubble, XMM-Newton e Chandra revelam o remanescente de hoje.',
+    'A luz da explosão foi registrada na Terra em 1054. VLA, Spitzer, VLT, XMM-Newton e Chandra revelam o remanescente de hoje.',
     'Cada faixa de luz revela uma parte da nebulosa. No rádio e nos raios X, a região brilhante tem extensões diferentes.',
   ),
   stop(

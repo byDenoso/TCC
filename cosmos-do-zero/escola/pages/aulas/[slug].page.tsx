@@ -14,6 +14,7 @@ import { LessonScene } from '../../src/components/LessonScene';
 import { relatedLab, visualScene, type LessonVisualSlug } from '../../src/lib/lessonVisual';
 import { firstLook } from '../../src/lib/firstLook';
 import dynamic from 'next/dynamic';
+import { roteiros } from '../../src/aula/roteiros';
 
 const KeplerScroll = dynamic(() => import('../../src/components/KeplerScroll'));
 
@@ -36,6 +37,7 @@ export async function getStaticProps({ params }: { params: { slug: string } }) {
       lesson: v.meta,
       html: await renderBody(v.body),
       path,
+      assistir: roteiros().some((r) => r.slug === v.meta.slug),
     },
   };
 }
@@ -47,6 +49,7 @@ export default function Article({
   museum,
   html,
   path,
+  assistir,
 }: Awaited<ReturnType<typeof getStaticProps>>['props']) {
   const lab = labs.find((b) => b.id === relatedLab(l.slug));
   // Keep links from bookmarks and older study notes working in collapsed sections.
@@ -78,6 +81,12 @@ export default function Article({
             </span>
             <h1>{guide.question}</h1>
             <p className="deck">{guide.imagine}</p>
+            {assistir && (
+              <a className="aula-assistir" href={'/assistir/' + l.slug + '/'}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                Assistir com a Leda
+              </a>
+            )}
           </header>
           <LessonScene lesson={l}>
             <GuidedGraph lesson={l} guide={guide} />

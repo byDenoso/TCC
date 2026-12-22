@@ -147,8 +147,8 @@ export const scenes: Scene[] = [
       'The last time the Sun was at this same point in the galaxy, the first dinosaurs were just appearing.',
     ],
     credit: {
-      text: ['NGC 1300 · NASA, ESA e Hubble Heritage Team (STScI/AURA)', 'NGC 1300 · NASA, ESA and Hubble Heritage Team (STScI/AURA)'],
-      href: 'https://science.nasa.gov/asset/hubble/barred-spiral-galaxy-ngc-1300/',
+      text: ['NGC 1300 · Legacy Surveys / D. Lang (Perimeter Institute)', 'NGC 1300 · Legacy Surveys / D. Lang (Perimeter Institute)'],
+      href: 'https://www.legacysurvey.org/viewer?ra=49.9208&dec=-19.4111&layer=ls-dr10&zoom=14',
     },
   },
   {

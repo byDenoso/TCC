@@ -7,8 +7,8 @@ const list = ['observatorio', 'luz', 'caranguejo', 'narrado', 'pistas']
   .concat([
     '/viagem/buraco-negro-1200.webp',
     '/viagem/buraco-negro-m.glb',
-    '/atlas/orion-short.webp',
-    '/atlas/orion-long.webp',
+    '/atlas/orion-visivel.webp',
+    '/atlas/orion-infravermelho.webp',
     '/atlas/virgo.webp',
     '/atlas/desi.webp',
     '/museu/fotografias/sgr-a-eht.webp',

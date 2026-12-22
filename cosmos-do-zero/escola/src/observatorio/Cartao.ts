@@ -54,8 +54,8 @@ export async function saveInvestigation() {
   line('Basta perder luz para provar', 1588, 58, 700);
   line('que há um planeta ali?', 1657, 58, 700);
   line('cosmos.denerpereira.com.br', 1760, 33, 610, amber);
-  line('Fundo · Órion / Webb · NASA, ESA, CSA, M. McCaughrean e S. Pearson', 1821, 23, 450, '#c0cde4');
-  line('Recorte · CC BY-SA 3.0 IGO    /    Luz · WASP-18, setor 2, MAST', 1855, 23, 450, '#c0cde4');
+  line('Fundo · Órion · ESO/J. Emerson/VISTA e R. Gendler · CASU', 1821, 23, 450, '#c0cde4');
+  line('Recorte · CC BY 4.0    /    Luz · WASP-18, setor 2, MAST', 1855, 23, 450, '#c0cde4');
   const blob = await new Promise<Blob | null>((resolve) => card.toBlob(resolve));
   if (!blob) throw Error('Sem imagem');
   const a = document.createElement('a');

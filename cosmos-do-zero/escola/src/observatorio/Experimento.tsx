@@ -70,19 +70,19 @@ const starts: Record<number, number> = {
 const origins: Record<number, string> = {
   1: 'Modelo · mapa NASA e nuvens ilustrativas',
   5: 'Modelo · Lua, dados LROC',
-  7: 'Modelo · NASA e Hubble',
-  22: 'Webb · Órion em duas faixas do infravermelho',
-  37: 'Ilustração sobre imagem do Hubble',
+  7: 'Modelo · NASA, mapa da sonda Cassini',
+  22: 'ESO/J. Emerson/VISTA e R. Gendler · Órion em luz visível e infravermelho',
+  37: 'Ilustração sobre imagem dos Legacy Surveys / D. Lang (Perimeter Institute)',
   58: 'DESI · David Kirkby e colaboração DESI',
   50: 'Modelo · disco de acreção',
-  55: 'Ilustração sobre imagem do Hubble',
+  55: 'Ilustração sobre imagem do SDSS',
   72: 'Ilustração sobre fotografia da estação espacial',
   77: 'Mapa de micro-ondas · ESA e colaboração Planck',
   81: 'Supernova ilustrativa sobre imagem do SDSS',
-  103: 'Hipóteses ilustrativas · imagem do Webb',
-  106: 'Planck e Hubble · clarão ilustrativo',
-  108: 'Hubble · Andrômeda e espectro ilustrativo',
-  111: 'Arco simulado sobre imagem do Hubble',
+  103: 'Hipóteses ilustrativas · imagem do SDSS',
+  106: 'Planck e SDSS · clarão ilustrativo',
+  108: 'Andrômeda · T.A. Rector e B.A. Wolpa/NOIRLab/NSF/AURA · espectro ilustrativo',
+  111: 'Arco simulado sobre imagem dos Legacy Surveys / D. Lang (Perimeter Institute)',
 };
 const fixed: Record<number, number> = { 7: 10, 18: 5, 62: 100 };
 type Controls = { cinema?: boolean; n: number; act: string[]; title: string };

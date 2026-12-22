@@ -279,9 +279,9 @@ export function Guess({ n }: { n: number }) {
 
 export const real: Record<number, [string, string, string]> = {
   37: [
-    '/luz/hubble-lens',
-    'Telescópio Hubble',
-    'Procure os arcos alaranjados ao redor do grupo central. A massa está espalhada. A lente real tem bem menos simetria que o nosso modelo.',
+    '/luz/ferradura-cosmica',
+    'Ferradura Cósmica · Legacy Surveys / D. Lang (Perimeter Institute)',
+    'O anel azul é uma galáxia distante. A gravidade da galáxia amarela, no meio do caminho, curvou a luz dela. O anel real se abre de um lado.',
   ],
   50: [
     '/museu/fotografias/sgr-a-eht',
@@ -290,7 +290,7 @@ export const real: Record<number, [string, string, string]> = {
   ],
   53: [
     '/museu/fotografias/galaxias',
-    'Galáxia NGC 1300 · Hubble, NASA e ESA',
+    'Galáxia NGC 1300 · Legacy Surveys / D. Lang (Perimeter Institute)',
     'Veja a barra que cruza o centro de outra galáxia espiral. Nossa visão da Via Láctea vem de dentro do disco.',
   ],
   58: [
@@ -304,24 +304,24 @@ export const real: Record<number, [string, string, string]> = {
     'Olhe o campo antes de inserir a explosão simulada. O registro real inclui muitas fontes que também contribuem para o brilho.',
   ],
   89: [
-    '/luz/carina-cosmic-cliffs',
-    'Nebulosa de Carina · Webb, NASA, ESA e CSA',
-    'Observe os pequenos pontos de luz junto às bordas da nuvem. Coletar mais luz ajuda a enxergar fontes fracas.',
+    '/luz/carina-nuvens',
+    'Nebulosa de Carina · ESO. Agradecimento: VPHAS+ Consortium/Cambridge Astronomical Survey Unit',
+    'Observe os pequenos pontos de luz junto às bordas escuras da nuvem. Coletar mais luz ajuda a enxergar fontes fracas.',
   ],
   103: [
-    '/luz/webb-deep-field',
-    'Campo profundo · telescópio Webb',
+    '/luz/aglomerado-coma',
+    'Aglomerado de Coma · SDSS',
     'Escolha um dos pontos. Somente a forma nesta imagem permite dizer se ele variou de brilho? Seria preciso comparar épocas.',
   ],
   108: [
     '/atlas/m31',
-    'Andrômeda · Hubble, NASA e ESA',
+    'Andrômeda · T.A. Rector e B.A. Wolpa/NOIRLab/NSF/AURA',
     'As faixas escuras recortam o disco. Uma foto como esta mostra a estrutura. Para medir a aproximação, analisamos o espectro.',
   ],
   111: [
-    '/luz/hubble-lens',
-    'Telescópio Hubble',
-    'Há arcos em torno do centro. A geometria de várias imagens ajuda a reconstruir a distribuição de massa.',
+    '/luz/ferradura-cosmica',
+    'Ferradura Cósmica · Legacy Surveys / D. Lang (Perimeter Institute)',
+    'Há um anel quase completo em torno do centro. A geometria de várias imagens ajuda a reconstruir a distribuição de massa.',
   ],
 };
 export function Evidence({ n }: { n: number }) {

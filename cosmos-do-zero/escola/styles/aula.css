@@ -1,0 +1,385 @@
+/* Modo aula: uma lição tocada como filme, com as cores da identidade do site (dia e noite).
+   O âmbar fica só na luz e no que a voz está apontando. */
+.aula-pagina,
+.aula-player {
+  --aula-fundo: var(--nx-soft);
+  --aula-papel: var(--nx-bg);
+  --aula-tinta: var(--nx-ink);
+  --aula-azul: var(--nx-accent);
+  --aula-azul-claro: color-mix(in srgb, var(--nx-accent) 38%, var(--nx-bg));
+  --aula-luz: #ef9100;
+  --aula-suave: var(--nx-control);
+}
+html[data-theme='dark'] :is(.aula-pagina, .aula-player) {
+  --aula-luz: #ffc46b;
+}
+.aula-pagina {
+  max-width: 1120px;
+  padding-block: 1.6rem 3rem;
+}
+.aula-pagina > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  margin: 0 0 1.1rem;
+}
+.aula-pagina h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.aula-pagina > header p {
+  margin: 0;
+  color: var(--nx-muted);
+}
+.aula-palco {
+  border-radius: var(--nx-round);
+  background: var(--aula-fundo);
+  overflow: hidden;
+}
+.aula-svg {
+  display: block;
+  width: 100%;
+  /* desenho, fala e controles cabem juntos na tela */
+  height: clamp(240px, calc(100svh - 418px), 66svh);
+  font-family: inherit;
+  overflow: visible;
+}
+/* A fala, o começo e a pergunta dividem a mesma faixa, abaixo do desenho. */
+.aula-faixa {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 10rem;
+  padding: 1rem 1.5rem 1.2rem;
+  background: var(--nx-bg);
+  border: 1.5px solid var(--nx-line);
+  border-top: 0;
+  border-radius: 0 0 var(--nx-round) var(--nx-round);
+}
+.aula-rotulo {
+  font-size: 19px;
+  font-weight: 500;
+  fill: var(--aula-tinta);
+}
+.aula-leitura {
+  font-size: 26px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.aula-selo {
+  font-size: 17px;
+  font-weight: 650;
+  fill: #0c1017;
+}
+.aula-titulo {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  fill: var(--aula-tinta);
+}
+.aula-titulo-pequeno {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  fill: var(--aula-tinta);
+}
+.aula-numero {
+  font-size: 118px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.aula-legenda p {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--aula-tinta);
+  font-size: clamp(1.12rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  animation: aula-entra 0.25s var(--nx-ease);
+}
+.aula-legenda mark {
+  background: linear-gradient(var(--aula-luz), var(--aula-luz)) left bottom / calc(var(--sub, 0) * 100%) 3px no-repeat;
+  color: inherit;
+  font-weight: 700;
+  padding-bottom: 2px;
+}
+/* A estrela da Leda acompanha o volume da voz. */
+.aula-estrela {
+  display: inline-block;
+  width: 1.75em;
+  height: 1.75em;
+  margin: -0.4em 0.35em -0.45em -0.35em;
+  overflow: visible;
+  vertical-align: baseline;
+}
+.aula-estrela circle {
+  fill: var(--aula-luz);
+  opacity: calc(0.1 + var(--v) * 0.32);
+  transform: scale(calc(0.62 + var(--v) * 0.62));
+  transition: transform 0.09s linear, opacity 0.09s linear;
+}
+.aula-estrela path {
+  fill: var(--aula-luz);
+  transform: scale(calc(0.78 + var(--v) * 0.5)) rotate(calc(var(--v) * 14deg));
+  transition: transform 0.09s linear;
+}
+@keyframes aula-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.aula-comeco {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+.aula-comeco p {
+  margin: 0;
+  color: var(--nx-muted);
+  text-align: center;
+}
+.aula-grande {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 56px;
+  padding: 0 1.7rem 0 1.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+  font-size: 1.1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.aula-grande:hover {
+  background: var(--nx-fill-hover);
+}
+.aula-grande svg {
+  width: 26px;
+  fill: currentColor;
+}
+.aula-pergunta {
+  width: 100%;
+  max-width: 52rem;
+  color: var(--aula-tinta);
+  animation: aula-entra 0.3s var(--nx-ease);
+}
+.aula-pergunta h2 {
+  margin: 0.15rem 0 1rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+.aula-pergunta > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.aula-pergunta :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.5rem 1.2rem;
+  border: 1.5px solid var(--nx-control);
+  border-radius: 999px;
+  background: var(--nx-bg);
+  color: var(--nx-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.aula-pergunta :is(button, a):is(:hover, :focus-visible) {
+  background: var(--nx-fill);
+  border-color: var(--nx-fill);
+  color: var(--nx-on-fill);
+}
+.aula-pergunta kbd {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+.aula-kicker {
+  margin: 0;
+  color: var(--nx-star);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.aula-espera {
+  position: absolute;
+  top: 0.7rem;
+  right: 1rem;
+  color: var(--nx-muted);
+  font-size: 0.85rem;
+}
+.aula-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  padding: 0.8rem 0.1rem;
+}
+.aula-controles > button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+  cursor: pointer;
+}
+.aula-controles > button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.aula-controles > button svg {
+  width: 24px;
+  fill: currentColor;
+}
+.aula-controles select {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1.5px solid var(--nx-line);
+  border-radius: 999px;
+  background: var(--nx-bg);
+  color: var(--nx-ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.aula-tempo {
+  min-width: 6rem;
+  color: var(--nx-muted);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.aula-barra {
+  position: relative;
+  flex: 1 1 260px;
+}
+.aula-barra input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--nx-fill);
+}
+.aula-marca {
+  position: absolute;
+  top: 4px;
+  width: 2px;
+  height: 7px;
+  background: var(--nx-control);
+  pointer-events: none;
+}
+.aula-marca-pergunta {
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: var(--aula-luz);
+}
+.aula-marca-pergunta.feita {
+  background: var(--nx-fill);
+}
+.aula-refs,
+.aula-dica {
+  color: var(--nx-muted);
+  font-size: 0.88rem;
+}
+.aula-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}
+.aula-refs a {
+  color: inherit;
+}
+.aula-assistir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  margin-top: 0.8rem;
+  padding: 0 1.4rem 0 1.1rem;
+  border-radius: 999px;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+  font-weight: 650;
+  text-decoration: none;
+}
+.aula-assistir:hover {
+  background: var(--nx-fill-hover);
+  color: var(--nx-on-fill);
+}
+.aula-assistir svg {
+  width: 20px;
+  fill: currentColor;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 640px) {
+  .aula-svg {
+    height: auto;
+    aspect-ratio: 16 / 9.4;
+  }
+  .aula-faixa {
+    min-height: 10.5rem;
+    padding: 0.9rem 1rem 1.1rem;
+  }
+  .aula-pergunta :is(button, a) {
+    width: 100%;
+  }
+  .aula-rotulo {
+    font-size: 27px;
+  }
+  .aula-leitura {
+    font-size: 32px;
+  }
+  .aula-controles {
+    gap: 0.4rem 0.6rem;
+  }
+  .aula-barra {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .aula-tempo {
+    flex: 1;
+  }
+  .aula-controles label {
+    flex: 1 1 auto;
+  }
+  .aula-controles select {
+    width: 100%;
+    padding: 0 0.6rem;
+    font-size: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aula-legenda p,
+  .aula-pergunta {
+    animation: none;
+  }
+  .aula-estrela :is(circle, path) {
+    transform: none;
+    transition: none;
+  }
+}

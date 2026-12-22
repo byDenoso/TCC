@@ -112,7 +112,7 @@ export const estacoes: Estacao[] = [
         { rotulo: 'Planeta mais próximo', valor: `${perto.name} (${perto.a.toLocaleString('pt-BR', { maximumFractionDigits: 3 })} au; ${perto.years.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} anos)` },
       ];
     },
-    nota: 'Mapas planetários: NASA/JPL-Caltech, Hubble (OPAL) e USGS. Tamanhos e distâncias comprimidos; semieixos de J2000 e períodos siderais do JPL compartilhados com o Explorador.',
+    nota: 'Mapas planetários: NASA/JPL-Caltech (Cassini em Júpiter) e USGS. Tamanhos e distâncias comprimidos; semieixos de J2000 e períodos siderais do JPL compartilhados com o Explorador.',
     aprofundar: [
       { href: '/aulas/o-periodo-revela-a-orbita/', texto: 'O que o período revela sobre a órbita?' },
       { href: '/laboratorios/orbitas/', texto: 'Laboratório de órbitas' },

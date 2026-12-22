@@ -1,0 +1,63 @@
+{
+  "versao": 1,
+  "slug": "SLUG-DA-AULA (igual ao nome do arquivo em content/, sem .mdx)",
+  "titulo": "A pergunta da aula, como aparece no site",
+  "voz": "Leda",
+  "palavras_por_segundo": 2.45,
+  "referencias": [
+    { "texto": "Autor (ano), obra, seção" },
+    { "texto": "Fonte da aula (a mesma do campo reference do .mdx)", "url": "https://..." }
+  ],
+  "cenas": [
+    {
+      "id": "conflito",
+      "capitulo": "Nome curto do capítulo",
+      "papel": "conflito",
+      "visual": { "tipo": "titulo", "params": { "titulo": "Frase que choca", "subtitulo": "opcional" } },
+      "falas": [
+        { "id": "c01", "texto": "Frase curta que contraria a intuição em 2 segundos. *Destaque* entre asteriscos.", "acao": "entrar" }
+      ]
+    },
+    {
+      "id": "analogia",
+      "capitulo": "Nome curto do capítulo",
+      "papel": "analogia",
+      "visual": { "tipo": "cartao", "params": { "icone": "relogio", "titulo": "Título do cartão", "texto": "legenda curta" } },
+      "falas": [
+        { "id": "a01", "texto": "Uma situação do dia a dia que o aluno já viveu." },
+        { "id": "a02", "texto": "A pergunta que o aluno vai responder na pausa." }
+      ],
+      "pausa": {
+        "pergunta": "Pergunta curta, terminada em reticências ou interrogação…",
+        "opcoes": [
+          { "texto": "Opção certa", "correta": true, "falas": [{ "id": "a03c", "texto": "Retorno para quem acertou, com o porquê." }] },
+          { "texto": "Opção intuitiva errada", "correta": false, "falas": [{ "id": "a03e", "texto": "Retorno que acolhe o erro e explica." }] }
+        ]
+      },
+      "depois": [{ "id": "a04", "texto": "Fala comum depois da pausa, qualquer que tenha sido a resposta." }]
+    },
+    {
+      "id": "wow",
+      "capitulo": "Pondo número",
+      "papel": "wow",
+      "visual": { "tipo": "numero", "params": { "de": "6 s", "para": "10 s", "legenda": "condição do cálculo" } },
+      "falas": [{ "id": "w01", "texto": "O enunciado do exercício da aula, em linguagem falada.", "acao": "pergunta" }],
+      "pausa": {
+        "pergunta": "A pergunta numérica do exercício da aula",
+        "exercicio": true,
+        "opcoes": [
+          { "texto": "Valor certo com unidade", "valor": "10", "correta": true, "falas": [{ "id": "w02a", "texto": "Retorno.", "acao": "revelar" }] },
+          { "texto": "Erro típico 1", "valor": "6", "correta": false, "falas": [{ "id": "w02b", "texto": "Retorno.", "acao": "revelar" }] },
+          { "texto": "Erro típico 2", "valor": "3.6", "correta": false, "falas": [{ "id": "w02c", "texto": "Retorno.", "acao": "revelar" }] }
+        ]
+      }
+    },
+    {
+      "id": "fecho",
+      "capitulo": "E você?",
+      "papel": "fecho",
+      "visual": { "tipo": "fecho" },
+      "falas": [{ "id": "f01", "texto": "Uma frase que resume a aula. A aula fica registrada no seu espaço. Até a próxima." }]
+    }
+  ]
+}
