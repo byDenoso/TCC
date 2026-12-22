@@ -8,13 +8,10 @@
   border: 1px solid currentColor;
   border-radius: 22px;
   font:
-    600 14px 'Inter Variable',
+    600 14px 'Figtree Variable',
     sans-serif;
-  color: #104594;
+  color: var(--nx-accent);
   background: transparent;
-}
-.ex .ex-ch article.midnight .ex-view figcaption button.watch-point {
-  color: #ffdda6;
 }
 .ex .ex-ch article .ex-view:has(.ex-window.reveal) figcaption button.watch-point {
   display: inline-flex;
@@ -38,15 +35,6 @@
   right: auto;
   left: 8px;
 }
-.ex #aula-75 .ex-view .cinema-actions a.next-discovery {
-  background: transparent;
-  color: #ffdfaa;
-  border: 1px solid #ffdfaa75;
-  font-weight: 500;
-}
-.ex .ex-ch article .ex-view .cinema-actions a.next-topic {
-  border-top: 1px solid #829cc73d;
-}
 .ex .town-flag,
 .town-flag {
   position: absolute;
@@ -69,8 +57,8 @@
   width: fit-content;
   margin: 12px 0;
   box-shadow: none;
-  background: #113e94;
-  color: white;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
 }
 .ex article:has(> .back-to-clue),
 .ex #tess:has(.back-to-clue) {
@@ -111,9 +99,6 @@
   .ex .ex-ch article .ex-view figcaption button.two-shots {
     min-height: 44px;
     padding-block: 4px;
-  }
-  .ex .ex-ch article .ex-view .cinema-actions a.next-topic {
-    padding-block: 6px;
   }
   .ex .ex-ch article .ex-view .cinema-actions .chapter-bridge {
     margin-block: 6px;

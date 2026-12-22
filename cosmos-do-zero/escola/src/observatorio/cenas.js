@@ -233,7 +233,7 @@ export function paint(cv, n, t) {
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     size = Math.max(39, size);
-    c.font = '550 ' + size + 'px "Inter Variable",Arial';
+    c.font = '550 ' + size + 'px "Figtree Variable",Arial';
     c.shadowColor = '#010513';
     c.shadowBlur = 6;
     c.fillStyle = col;
@@ -356,7 +356,7 @@ export function paint(cv, n, t) {
   function band(text, y = 493, col = white) {
     if (cv.dataset.split === 'yes') return;
     c.save();
-    c.font = '550 39px "Inter Variable",Arial';
+    c.font = '550 39px "Figtree Variable",Arial';
     const w = min(944, c.measureText(text).width + 48);
     box(480 - w / 2, y - 31, w, 62, '#02091be0', 19);
     label(text, 480, y, col);
@@ -2254,7 +2254,7 @@ export function paint(cv, n, t) {
       box(0, 402, 960, 138, '#010712de');
       if (cv.dataset.split === 'yes') {
         c.fillStyle = t < 0.5 ? ice : gold;
-        c.font = '600 39px "Inter Variable",Arial';
+        c.font = '600 39px "Figtree Variable",Arial';
         c.textAlign = 'center';
         c.fillText(t < 0.5 ? 'Estrela' : 'Explosão', t < 0.5 ? 208 : 752, 476);
         break;

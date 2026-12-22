@@ -174,14 +174,14 @@ export function Logbook({ panel = false }: { panel?: boolean }) {
                 {expanded && <Memory url={m.id} />}
                 <p>Meu primeiro palpite · {m.first}</p>
                 <p>{m.observation}</p>
-                <a href={(panel ? '/' : '') + m.id}>Rever cena →</a>
+                <a href={(panel ? '/' : '') + m.id}>Rever cena</a>
               </div>
             ))}
           </details>
         )}
         {!panel && (
           <button className="homecoming" data-screen="119">
-            Voltar {town ? 'à minha cidade' : 'para casa'} →
+            Voltar {town ? 'à minha cidade' : 'para casa'}
           </button>
         )}
         {text && (
@@ -197,15 +197,15 @@ export function Logbook({ panel = false }: { panel?: boolean }) {
               )
             }
           >
-            Guardar diário ↓
+            Guardar diário
           </a>
         )}
         {complete && (
           <button className="card-download" onClick={exportCard}>
-            Salvar cartão ↓
+            Salvar cartão
           </button>
         )}
-        {!panel && <a href="#meu-ceu">Ver meu céu →</a>}
+        {!panel && <a href="#meu-ceu">Ver meu céu</a>}
         {message && <p role="status">{message}</p>}
       </div>
       <ol>
@@ -215,7 +215,7 @@ export function Logbook({ panel = false }: { panel?: boolean }) {
               <b aria-hidden>{log[k] ? '✓' : '◇'}</b>
               <div>
                 <strong>{s}</strong>
-                {log[k] ? t : action + ' →'}
+                {log[k] ? t : action}
               </div>
             </a>
           </li>
@@ -266,7 +266,7 @@ export function Route({ n }: { n: number }) {
         <b>→</b>
       </a>
       {n === 75 ? (
-        <a href="#aula-76">Seguir em ordem ↓</a>
+        <a href="#aula-76">Seguir em ordem</a>
       ) : (
         <a href={n === 117 ? '#aula-75' : '#tess'}>
           ← {n === 117 ? 'Voltar ao eclipse' : 'Voltar à estrela'}

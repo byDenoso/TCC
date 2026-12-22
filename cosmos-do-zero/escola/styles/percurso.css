@@ -1,0 +1,90 @@
+/* Percurso da página inicial: um capítulo aberto, próximo passo sempre à mão. */
+.ex .ex-ch > .chapter-lessons[hidden] {
+  display: none;
+}
+.ex .ex-ch.closed .chapter-scene {
+  min-height: 0;
+  height: clamp(132px, 21svh, 190px);
+  padding-block: 0;
+  border-top: 1px solid #ffffff24;
+}
+.ex .ex-ch.closed .chapter-scene h2 {
+  font-size: clamp(24px, 3vw, 44px);
+  max-width: none;
+  margin: 6px 0 0;
+}
+.ex .ex-ch.closed .chapter-scene :is(.opening-line, .feature-link, small) {
+  display: none;
+}
+.ex .chapter-scene .open-chapter {
+  display: none;
+}
+.ex .ex-ch.closed .chapter-scene .open-chapter {
+  display: inline-block;
+  color: #ffdca6;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.ex .ex-ch.closed .chapter-scene .open-chapter:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ex .ex-ch.closed .chapter-scene .open-chapter:focus-visible {
+  outline: 0;
+}
+.ex .ex-ch.closed .chapter-scene .open-chapter:focus-visible:after {
+  outline: 3px solid #ee913f;
+  outline-offset: -5px;
+}
+
+.ex .launch .launch-actions .ex-resume {
+  border: 1px solid #ffffff73;
+  background: #04091366;
+  padding: 0 22px;
+  gap: 12px;
+}
+.ex .launch .launch-actions .ex-resume span {
+  font-size: 1.15em;
+}
+.ex .launch .launch-actions .ray-start {
+  gap: 13px;
+}
+.ex .launch .launch-actions .ray-again {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #a9d4ff87;
+}
+.ex .launch .ray-failed {
+  font-size: 15px;
+  margin: 0;
+}
+.ex .ex-ch article .after button.two-shots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 10px;
+  color: var(--nx-accent);
+  font-size: 15px;
+  font-weight: 630;
+}
+@media (max-width: 760px) {
+  /* Dentro de uma aula, a barra do percurso ocupa o lugar do menu. */
+}
+/* O toque alcança a página mesmo durante a passagem. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+}
+
+/* No celular, os dois botões da capa precisam de respiro entre si. */
+@media (max-width: 760px) {
+  .ex .launch .launch-actions .ex-resume {
+    margin-top: 10px;
+  }
+}

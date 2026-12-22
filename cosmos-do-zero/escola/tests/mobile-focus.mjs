@@ -31,6 +31,7 @@ try {
   for (let n = first; n <= last; n++) {
     const a = page.locator('#aula-' + n),
       find = (sel) => a.locator(sel);
+    await page.evaluate((n) => (location.hash = 'aula-' + n), n);
     await a.evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
     if (n === 50) {
       await tap(find('.mission'));

@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
-import { NEXO, ORIGIN } from '../lib/school';
+import { ORIGIN } from '../lib/school';
 import { usePremiumMotion } from './premium-motion';
-import CosmosHeader, { OrbitMark } from './CosmosHeader';
-export { OrbitMark };
+import CosmosHeader from './CosmosHeader';
+import { Footer } from './Rodape';
+
+export const pathOf = (address: string) => (address.split(/[?#]/)[0] || '/').replace(/\/?$/, '/');
 
 export function Frame({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -17,21 +19,11 @@ export function Frame({ children }: { children: React.ReactNode }) {
       <a className="skip" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <CosmosHeader section="school" />
+      <CosmosHeader path={pathOf(router.asPath)} />
       <main id="conteudo" tabIndex={-1}>
         {children}
       </main>
-      <footer>
-        <div className="foot wrap">
-          <a className="wordmark" href="/">
-            <OrbitMark />
-            Cosmos do Zero
-          </a>
-          <p>Escola de Física, Astronomia e Cosmologia</p>
-          <a href="/fontes/">Fontes e créditos</a>
-          <a href={NEXO}>NEXO Research ↗</a>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
@@ -62,31 +54,32 @@ export function Meta({
       <meta property="og:image:alt" content="Ilustração de Saturno e seus anéis" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <meta name="theme-color" content="#090a0b" />
+      <meta name="theme-color" content="#02050b" />
       <link rel="icon" href="/simbolo.svg" />
     </Head>
   );
 }
 export function Lead({
-  tag,
   title,
   text,
+  aside,
   children,
 }: {
-  tag: string;
   title: string;
   text?: string;
+  aside?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <div className="lead">
-      <div className="wrap">
-        <p className="kicker">{tag}</p>
-        <h1>{title}</h1>
-        {text && <p className="deck">{text}</p>}
-        {children}
+    <div className="nx-head wrap">
+      <div className="nx-head-row">
+        <div>
+          <h1>{title}</h1>
+          {text && <p className="deck">{text}</p>}
+          {children}
+        </div>
+        {aside}
       </div>
     </div>
   );
 }
-

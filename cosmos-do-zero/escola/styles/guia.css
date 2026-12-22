@@ -1,24 +1,16 @@
 /* Guia visual do Cosmos do Zero: uma pergunta, um brinquedo e uma ideia por parada. */
 #cosmos-guia {
-  --g-back: #08090a;
-  --g-panel: #101214;
-  --g-line: #2a2d30;
-  --g-text: #f3efe6;
-  --g-muted: #aeb0ad;
-  --g-gold: #e9d1a3;
-  --g-warm: #f4d097;
-  --g-sky: #8fc1ff;
   min-height: 100vh;
   color-scheme: dark;
   background: var(--g-back);
   color: var(--g-text);
-  font: 400 1.0625rem/1.6 'Inter Variable', system-ui, sans-serif;
+  font: 400 1.0625rem/1.6 'Figtree Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 #cosmos-guia * {
   box-sizing: border-box;
 }
-#cosmos-guia a {
+#cosmos-guia a:not(:where(.cz-header, .nx-tabs, .nx-foot, .nx-finder) *) {
   color: inherit;
 }
 #cosmos-guia :focus-visible {
@@ -47,15 +39,13 @@ html:has(#cosmos-guia) {
   color: #111;
   padding: 0.5rem 0.8rem;
 }
-.gx-main,
-.gx-footer {
+.gx-main {
   width: min(1320px, 100%);
   margin: 0 auto;
   padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
 }
 @media (min-width: 720px) {
-  .gx-main,
-  .gx-footer {
+  .gx-main {
     padding-inline: clamp(1.5rem, 4vw, 4rem);
   }
 }
@@ -76,16 +66,14 @@ html:has(#cosmos-guia) {
 .gx-kicker,
 .gx-stop,
 .gx-act-title {
-  font: 500 0.78rem/1.2 'IBM Plex Mono', ui-monospace, monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 0.82rem/1.2 'Figtree Variable', sans-serif;
   color: var(--g-gold);
   margin: 0 0 0.9rem;
 }
 .gx-hero h1 {
   font-size: clamp(2.6rem, 7.4vw, 5.6rem);
   line-height: 0.98;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   font-weight: 640;
   margin: 0 0 1.2rem;
   text-wrap: balance;
@@ -128,7 +116,7 @@ html:has(#cosmos-guia) {
 }
 .gx-hero-art figcaption,
 .gx-credit {
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   color: #8d8f8c;
   margin-top: 0.7rem;
 }
@@ -147,7 +135,7 @@ html:has(#cosmos-guia) {
   border: 1px solid var(--g-gold);
   background: var(--g-gold);
   color: #17140f !important;
-  font: 600 0.98rem/1.1 'Inter Variable', system-ui, sans-serif;
+  font: 600 0.98rem/1.1 'Figtree Variable', system-ui, sans-serif;
   text-decoration: none;
   cursor: pointer;
   transition: background 0.15s, transform 0.15s;
@@ -205,7 +193,7 @@ html:has(#cosmos-guia) {
     justify-content: flex-end;
     gap: 0.6rem;
     text-decoration: none;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     color: transparent;
     min-height: 18px;
   }
@@ -291,9 +279,7 @@ html:has(#cosmos-guia) {
   max-width: 36rem;
 }
 .gx-idea h3 {
-  font: 500 0.75rem/1.2 'IBM Plex Mono', ui-monospace, monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 0.82rem/1.2 'Figtree Variable', sans-serif;
   color: var(--g-gold);
   margin: 0 0 0.4rem;
 }
@@ -304,7 +290,7 @@ html:has(#cosmos-guia) {
 }
 .gx-idea .gx-credit {
   margin-top: 0.9rem;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
 }
 .gx-next {
   display: inline-flex;
@@ -351,7 +337,7 @@ html:has(#cosmos-guia) {
 }
 .gx-svg-label {
   fill: #e6e2d8;
-  font: 500 22px/1 'Inter Variable', system-ui, sans-serif;
+  font: 500 22px/1 'Figtree Variable', system-ui, sans-serif;
 }
 .gx-actions {
   display: flex;
@@ -516,7 +502,7 @@ html:has(#cosmos-guia) {
   position: absolute;
   top: -1.6rem;
   white-space: nowrap;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   color: #fff;
   background: #000a;
   padding: 0.1rem 0.4rem;
@@ -651,7 +637,7 @@ html:has(#cosmos-guia) {
   position: absolute;
   top: 18px;
   white-space: nowrap;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: #8c8e8b;
   border-top: 1px solid #ffffff22;
   padding-top: 0.3rem;
@@ -699,7 +685,7 @@ html:has(#cosmos-guia) {
   background: none;
   border: none;
   color: var(--g-muted);
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   padding: 0.3rem 0;
   cursor: pointer;
 }
@@ -793,7 +779,7 @@ html:has(#cosmos-guia) {
   text-shadow: 0 1px 3px #000;
 }
 .gx-via-center {
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   color: #ffffffb0;
   text-shadow: 0 1px 3px #000;
   margin-top: 1.4rem;
@@ -827,7 +813,7 @@ html:has(#cosmos-guia) {
   position: absolute;
   top: 0.7rem;
   width: 7.5rem;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   line-height: 1.25;
   color: #7f817f;
   transform: translateX(-50%);
@@ -930,9 +916,7 @@ html:has(#cosmos-guia) {
   left: 0.8rem;
   bottom: 0.6rem;
   margin: 0;
-  font: 500 0.8rem/1.2 'IBM Plex Mono', ui-monospace, monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 500 0.82rem/1.2 'Figtree Variable', sans-serif;
   background: #000a;
   padding: 0.3rem 0.55rem;
   border-radius: 6px;
@@ -940,7 +924,7 @@ html:has(#cosmos-guia) {
 .gx-timeline {
   display: flex;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: #7f817f;
   margin-top: -0.5rem;
 }
@@ -993,7 +977,7 @@ html:has(#cosmos-guia) {
   position: absolute;
   left: -2.4rem;
   bottom: 0.1rem;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: var(--g-muted);
 }
 .gx-corridor i {
@@ -1037,15 +1021,6 @@ html:has(#cosmos-guia) {
 .gx-link {
   color: var(--g-muted) !important;
   font-size: 0.95rem;
-}
-.gx-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.6rem;
-  padding-block: 2rem 3rem;
-  border-top: 1px solid var(--g-line);
-  font-size: 0.85rem;
-  color: #8d8f8c;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -105,7 +105,7 @@ export function buildScene(canvas: HTMLCanvasElement, redraw: () => void, film =
   function label(s: string, x: number, y: number, color = ice, size = 24, align: CanvasTextAlign = 'center') {
     c.save();
     c.textAlign = align;
-    c.font = `500 ${size}px "Inter Variable",sans-serif`;
+    c.font = `500 ${size}px "Figtree Variable",sans-serif`;
     c.fillStyle = color;
     c.shadowColor = '#030917';
     c.shadowBlur = 6;

@@ -234,7 +234,7 @@ function Lesson({ s, path, scene }: { s: Stop; path: Thread; scene: string }) {
                   <h3>Como sabemos?</h3>
                   {statusOfEvidence[s.id] && <p className="jr-eyebrow">{statusOfEvidence[s.id]}</p>}
                   <p>{s.evidence}</p>
-                  <a href={sources[s.source][1]}>{sources[s.source][0]} ↗</a>
+                  <a href={sources[s.source][1]}>{sources[s.source][0]}</a>
                   {s.id === 'janelas' && (
                     <ul>
                       {bands.map((b, j) => (
@@ -246,7 +246,7 @@ function Lesson({ s, path, scene }: { s: Stop; path: Thread; scene: string }) {
                   )}
                   {further[s.id]?.map((ref) => (
                     <p key={ref}>
-                      <a href={sources[ref][1]}>{sources[ref][0]} ↗</a>
+                      <a href={sources[ref][1]}>{sources[ref][0]}</a>
                     </p>
                   ))}
                   {s.id === 'endereco' && (
@@ -269,7 +269,7 @@ function Lesson({ s, path, scene }: { s: Stop; path: Thread; scene: string }) {
                   </summary>
                   <p>{info[0]}</p>
                   <a href={'https://nexoresearch.org/pt/' + info[1]}>
-                    NEXO Research Institute · Investigação técnica ↗
+                    NEXO Research Institute · Investigação técnica
                   </a>
                 </details>
               )}

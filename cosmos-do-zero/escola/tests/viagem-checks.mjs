@@ -17,7 +17,7 @@ export async function verifyViagem(browser, base) {
     for (const [index, chapter] of catalog.entries()) {
       const row = stations.nth(index);
       assert.equal(await row.getAttribute('data-station'), chapter.anchor);
-      assert.equal(await row.locator('h3').innerText(), chapter.name[0]);
+      assert.equal(await row.locator('h2').innerText(), chapter.name[0]);
       assert.equal(await row.locator('.school-station-title span').innerText(), chapter.measure[0]);
       assert.equal(await row.locator('.school-stop-link').getAttribute('href'), '/#' + chapter.anchor);
       assert.equal(await row.locator('.school-station-title small').innerText(), chapter.subject[0]);
@@ -31,8 +31,8 @@ export async function verifyViagem(browser, base) {
       } finally { await lesson.close(); }
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.getByRole('button', { name: 'Abrir menu' }).click();
-    await page.locator('#mobile-menu').getByRole('link', { name: 'Trilhas' }).click();
-    assert.equal(new URL(page.url()).pathname, '/trilhas/');
+    // Sem JavaScript, a barra do celular continua levando aos outros lugares.
+    await page.locator('.nx-tabs').getByRole('link', { name: 'Experimentos' }).click();
+    assert.equal(new URL(page.url()).pathname, '/laboratorios/');
   } finally { await context.close(); }
 }

@@ -88,6 +88,10 @@ try {
     for (const [i, [q, right, wrong, hint]] of challenges.entries()) {
       const n = i + 1;
       if (process.argv.includes('--sample') && !sample.includes(n)) continue;
+      await p.evaluate((n) => {
+        location.hash = 'aula-' + n;
+        document.querySelector('#aula-' + n + ' .after details').open = true;
+      }, n);
       const a = $('#aula-' + n + ' .two-shots');
       await a.evaluate((e) => e.scrollIntoView({ behavior: 'instant', block: 'center' }));
       await a.tap();

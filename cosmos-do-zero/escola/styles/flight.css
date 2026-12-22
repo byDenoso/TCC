@@ -2,45 +2,7 @@
    in the existing film engine. Motion only enhances a fully visible resting state. */
 :is(#cosmos-guia.film-home, .cosmos-school) {
   --flight-ease: cubic-bezier(.18, .72, .24, 1);
-  --flight-glow: #ffdc9f;
-  --flight-rule: #93bad440;
 }
-
-:is(#cosmos-guia.film-home, .cosmos-school) .cz-header {
-  background: #060d18;
-  border-color: var(--flight-rule);
-}
-#cosmos-guia.film-home > .cz-header[data-scrolled],
-.cosmos-school .cz-header[data-scrolled] {
-  background: #060d18f5;
-  backdrop-filter: none;
-}
-.cz-header .cz-primary a { position: relative; }
-.cz-header .cz-primary a::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 .12rem;
-  height: 1px;
-  background: #edcf9b;
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.cz-header .cz-primary a:is([data-active='true'], :focus-visible, :hover)::after {
-  transform: scaleX(1);
-}
-.cz-header .cz-disclosure[open] .cz-menu-bars i:first-child {
-  transform: translateY(5.5px) rotate(45deg);
-}
-.cz-header .cz-disclosure[open] .cz-menu-bars i:nth-child(2) { opacity: 0; }
-.cz-header .cz-disclosure[open] .cz-menu-bars i:last-child {
-  transform: translateY(-5.5px) rotate(-45deg);
-}
-.cz-header #mobile-menu {
-  background: #0b1625;
-  border-color: #344a64;
-  box-shadow: 0 20px 54px #0006;
-}
-.cz-header #mobile-menu a:is(:hover, [aria-current]) { background: #17263a; }
 
 /* Saturn is an interactive illustration. Leave the texture and shader untouched;
    frame both ansae, provide a clear drag target and a matching tilt glyph. */
@@ -58,19 +20,18 @@
 #cosmos-guia.film-home .gx-hero h1 {
   font-size: clamp(3.05rem, 6.05vw, 6.65rem);
   font-weight: 590;
-  letter-spacing: -.067em;
+  letter-spacing: -0.04em;
   line-height: 1.045;
 }
 #cosmos-guia.film-home .gx-hero h1 > span { display: block; }
 #cosmos-guia.film-home .gx-hero h1 em {
   font-weight: 370;
   color: #f2d6a6;
-  letter-spacing: -.065em;
+  letter-spacing: -0.04em;
 }
 #cosmos-guia.film-home .gx-hero-copy { animation: none; }
 .film-home .gx-hero .jr-sign {
   color: #c0dcf4;
-  letter-spacing: .12em;
   text-wrap: balance;
 }
 .gx-hero .jr-sign svg { color: var(--flight-glow); flex: none; }
@@ -201,7 +162,7 @@
 .film-story .film-title h2 {
   font-weight: 555;
   line-height: 1.055;
-  letter-spacing: -.059em;
+  letter-spacing: -0.04em;
   max-width: 15ch;
 }
 .film-story .film-beat h2 { font-weight: 545; line-height: 1.12; }
@@ -272,7 +233,7 @@
 .film-menu details[open] summary { color: var(--flight-glow); }
 .film-menu details[open] summary::before { transform: rotate(45deg); }
 .film-menu summary small {
-  font: 400 .76rem/1.4 var(--mono);
+  font: 400 0.82rem/1.4 var(--mono);
   color: #b8d0ea;
   text-align: right;
   white-space: nowrap;
@@ -311,8 +272,7 @@
 }
 .guided-lesson .first-deeper > details[open] > summary { color: var(--flight-glow); }
 .guided-lesson .first-deeper > details > summary:focus-visible,
-.path-passage .path-next:focus-visible,
-.cz-header :is(button, a, summary):focus-visible {
+.path-passage .path-next:focus-visible {
   outline: 2px solid #ffe1ab;
   outline-offset: 3px;
 }
@@ -340,10 +300,10 @@
   .film-home .gx-hero .cosmos-sky__instrument label svg { display: none; }
   .film-home .jr-sat { padding-right: .6rem; margin: 0; }
   .film-home .jr-sat strong { font-size: .95rem; }
-  .film-home .gx-hero .cosmos-sky__instrument { gap: .55rem; font-size: .74rem; }
+  .film-home .gx-hero .cosmos-sky__instrument { gap: .55rem; font-size: 0.82rem; }
   .film-home .gx-hero .cosmos-sky__instrument input[type='range'] { width: 92px; }
   .film-home .gx-hero .cosmos-sky__instrument output { font-size: .87rem; }
-  #cosmos-guia.film-home .jr-hero-link { gap: .6rem; font-size: .76rem; }
+  #cosmos-guia.film-home .jr-hero-link { gap: .6rem; font-size: 0.82rem; }
   .film-home .jr-hero-link span:first-of-type { display: none; }
   .film-home .jr-hero-link span + span { padding: 0; border: 0; }
   .film-home .film-start > * { font-size: .9rem; padding-inline: 1rem; }
@@ -356,7 +316,7 @@
     font-size: clamp(2.5rem, 12.4vw, 4.85rem);
     line-height: 1.05;
   }
-  .film-home .gx-hero .jr-sign { font-size: .675rem; letter-spacing: .085em; }
+  .film-home .gx-hero .jr-sign { font-size: 0.82rem; }
   #cosmos-guia.film-home .gx-hero-lead { margin: 1rem 0 1.28rem; }
   .film-home .gx-hero .cosmos-sky__world {
     width: min(99vw, 584px);
@@ -377,7 +337,7 @@
     gap: 0 .8rem;
     padding: 0;
     bottom: .65rem;
-    font-size: .8rem;
+    font-size: 0.82rem;
   }
   .film-home .gx-hero .jr-sat {
     display: block;
@@ -390,7 +350,7 @@
     min-height: 0;
     grid-column: 2;
     letter-spacing: 0;
-    font-size: .8rem;
+    font-size: 0.82rem;
   }
   .film-home .gx-hero .cosmos-sky__instrument label svg { width: 22px; height: 22px; }
   .film-home .gx-hero .cosmos-sky__instrument input[type='range'] {
@@ -406,7 +366,7 @@
     justify-self: end;
     font-size: .93rem;
   }
-  .film-home .gx-hero .jr-rotate { min-width: 66px; font-size: .78rem; grid-column: 3; grid-row: 2; }
+  .film-home .gx-hero .jr-rotate { min-width: 66px; font-size: 0.82rem; grid-column: 3; grid-row: 2; }
   .film-home .gx-hero .cosmos-sky__instrument:not(:has(.jr-rotate)) input { grid-column-end: -1; }
   #cosmos-guia.film-home .jr-invite { gap: .12rem 1.1rem; }
   #cosmos-guia.film-home .jr-invite a:not(.jr-start) { min-height: 44px; padding: 0; }
@@ -429,18 +389,18 @@
   .film-home .gx-hero .cosmos-sky__instrument label svg { display: none; }
 }
 @media (max-width: 365px) {
-  .film-home .gx-hero .jr-sign { font-size: .64rem; letter-spacing: .06em; }
+  .film-home .gx-hero .jr-sign { font-size: 0.82rem; }
   .film-home .gx-hero .cosmos-sky__instrument { gap: 0 .6rem; }
-  .film-home .gx-hero .cosmos-sky__instrument label { font-size: .72rem; white-space: normal; }
+  .film-home .gx-hero .cosmos-sky__instrument label { font-size: 0.82rem; white-space: normal; }
   .film-home .film-keys button { min-width: 36px; }
   .film-dock .film-keys .film-speed { width: 36px; }
   .film-home .film-controls .film-contents { min-width: 40px; }
-  .film-home .film-controls .film-count { font-size: .68rem; }
+  .film-home .film-controls .film-count { font-size: 0.82rem; }
   #cosmos-guia.film-home .jr-invite { gap: 0 .8rem; }
-  #cosmos-guia.film-home .jr-invite a:not(.jr-start) { font-size: .77rem; }
+  #cosmos-guia.film-home .jr-invite a:not(.jr-start) { font-size: 0.82rem; }
 }
 @media (max-width: 320px) {
-  .film-home .film-start > * { font-size: .79rem; padding-inline: .55rem; }
+  .film-home .film-start > * { font-size: 0.82rem; padding-inline: .55rem; }
   .film-home .gx-hero .cosmos-sky__instrument label span { white-space: normal; line-height: 1.14; }
   #cosmos-guia.film-home .jr-invite { gap: .2rem .6rem; }
 }
@@ -479,14 +439,12 @@
   .film-dock .film-keys button[data-playing='true'] {
     animation: flight-instrument .48s ease-out;
   }
-  .cz-header .cz-primary a::after,
-  .cz-menu-bars i,
   .film-home .film-landmarks i,
-  .film-home .film-menu summary::before,
-  .film-home .film-start svg,
-  .film-home .jr-hero-link svg,
-  .film-home .film-action svg,
-  .path-passage .path-next span:last-child {
+.film-home .film-menu summary::before,
+.film-home .film-start svg,
+.film-home .jr-hero-link svg,
+.film-home .film-action svg,
+.path-passage .path-next span:last-child {
     transition: transform .32s var(--flight-ease), opacity .2s ease;
   }
   .film-home :is(.film-start > *, .film-choices button, .film-keys button, .film-menu a),
@@ -515,9 +473,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .film-home :is(.gx-hero-copy, .film-menu, .film-count, .film-start > *, .film-keys button),
-  .cz-header .cz-primary a::after,
-  .film-home .gx-hero .cosmos-sky__stars,
-  .path-passage .path-next {
+.film-home .gx-hero .cosmos-sky__stars,
+.path-passage .path-next {
     transition: none;
     animation: none;
   }
@@ -592,8 +549,7 @@
     to { scale: 1; }
   }
   .film-screen[data-shot='chapter'] { --reframe: flight-arrive; }
-  .film-screen:is([data-scene='capitulo-2'], [data-scene='capitulo-4'], [data-scene='capitulo-6'],
-    [data-scene='capitulo-8'], [data-scene='capitulo-10']) { --reframe: flight-recede; }
+  .film-screen:is([data-scene='capitulo-2'], [data-scene='capitulo-4'], [data-scene='capitulo-6'], [data-scene='capitulo-8'], [data-scene='capitulo-10']) { --reframe: flight-recede; }
   .film-screen[data-shot='chapter'] .film-earth,
   .film-screen[data-shot='chapter'] .film-plate:not([data-visible='false']) img {
     animation: var(--reframe) 1.25s cubic-bezier(.16,.68,.24,1);

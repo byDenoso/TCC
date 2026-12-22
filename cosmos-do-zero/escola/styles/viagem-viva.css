@@ -1,38 +1,8 @@
 /* A viagem usa a mesma tipografia e as mesmas fotografias da escola. */
-.ex header:not(.in-space) {
-  background: rgba(249, 251, 255, 0.96);
-  backdrop-filter: blur(18px);
-}
-.ex header nav .space-link {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  min-height: 44px;
-}
-.ex .space-link i {
-  font: 26px/1 Arial;
-}
-.ex header nav .ex-start,
-.ex header.in-space nav .ex-start {
-  order: -1;
-  background: transparent;
-  color: inherit;
-  border: 0;
-  padding: 0;
-  backdrop-filter: none;
-}
-.ex header nav .ex-start:hover {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-.ex header nav .sound {
-  order: 1;
-}
 .ex .ex-hero .hero-copy h1 {
   margin: 22px 0;
   max-width: 10em;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.04em;
   font-size: clamp(60px, min(7.1vw, 11svh), 126px);
   line-height: 1.01;
 }
@@ -109,11 +79,6 @@
   border-radius: 25px;
   border: 1px solid #0035b9;
 }
-.ex article.midnight .ex-view .observation {
-  background: #192f4b;
-  border-color: #6882a8;
-  color: #fff;
-}
 .ex article .ex-view .observation:hover {
   background: #154cc6;
   color: white;
@@ -123,66 +88,9 @@
   min-height: 47px;
   padding: 10px 18px;
 }
-.ex .logbook button.card-download,
-.wrap .logbook button.card-download {
-  display: inline-flex;
-  border: 1px solid #b3cdea;
-  color: white;
-  background: #102b53;
-  border-radius: 30px;
-  padding: 12px 20px;
-  margin: 14px 0 0 8px;
-  font:
-    600 16px/1.35 'Inter Variable',
-    sans-serif;
-}
-@media (max-width: 800px) {
-  .ex .logbook button.card-download,
-  .wrap .logbook button.card-download {
-    margin-left: 0;
-    display: flex;
-  }
-}
 .ex .hero-copy .ex-eyebrow {
   font:
-    500 13px/1.35 'IBM Plex Mono',
-    monospace;
-  letter-spacing: 0.15em;
-}
-.ex .catalog .tabs {
-  margin-top: 6px;
-}
-.ex .catalog .random {
-  border-radius: 10px;
-  color: #fff;
-  background: #073480;
-  margin: 4px 0 8px;
-  padding: 10px 14px;
-  text-align: left;
-}
-.ex .catalog .quick-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px 14px;
-  margin-bottom: 10px;
-}
-.ex nav details .catalog .quick-nav a {
-  font-size: 14px;
-  color: #003892;
-  min-height: 45px;
-  padding: 6px 0;
-  gap: 5px;
-}
-.ex .catalog p {
-  padding-block: 9px;
-  color: #4d5b75;
-  font-size: 14px;
-}
-.ex .catalog p:empty {
-  display: none;
-}
-.ex nav details .catalog {
-  overscroll-behavior: contain;
+    500 13px/1.35 'Figtree Variable', sans-serif;
 }
 .ex :is(article, .ex-ch, #atalhos, #diario, #tess):focus {
   outline: none;
@@ -215,114 +123,15 @@
   max-width: 14ch;
   text-wrap: balance;
 }
-.ex .shortcut,
-.jr-map .shortcut {
-  background: #060e20;
-  color: #fff;
-}
-.ex .shortcut {
-  padding-block: clamp(48px, 7vw, 116px);
-}
-.ex .shortcut h2 {
-  letter-spacing: -0.06em;
-  max-width: none;
-}
-.ex .shortcut .kicker {
-  color: #ffd5a7;
-}
-.ex .shortcut p,
-.jr-map .shortcut p {
-  color: #bfcfe7;
-}
-.ex .shortcut .shortlist,
-.jr-map .shortlist {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(9px, 1vw, 18px);
-  margin-top: 36px;
-}
-:is(.ex, .jr-map) .shortcut .shortlist a {
-  isolation: isolate;
-  position: relative;
-  display: flex;
-  align-items: start;
-  justify-content: end;
-  flex-direction: column;
-  gap: 8px;
-  min-height: clamp(305px, 28vw, 450px);
-  border-radius: 18px;
-  padding: clamp(14px, 1.4vw, 28px);
-  color: #fff;
-  overflow: hidden;
-  text-decoration: none;
-  border: 1px solid #ffffff30;
-  background: #020916;
-}
-:is(.ex, .jr-map) .shortcut .shortlist a img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  object-fit: cover;
-  opacity: 0.88;
-  transition:
-    transform 0.75s,
-    opacity 0.32s;
-}
-:is(.ex, .jr-map) .shortcut .shortlist a:before {
-  position: absolute;
-  inset: 0;
-  content: '';
-  background: linear-gradient(0deg, #010712 1%, #020a19ce 29%, transparent 78%);
-  z-index: -1;
-}
-:is(.ex, .jr-map) .shortcut .shortlist a:hover img {
-  transform: scale(1.07);
-  opacity: 1;
-}
-:is(.ex, .jr-map) .shortcut .shortlist strong {
-  font-size: clamp(20px, 1.9vw, 33px);
-  line-height: 1.07;
-  letter-spacing: -0.046em;
-  font-weight: 640;
-  text-wrap: balance;
-}
-:is(.ex, .jr-map) .shortcut .shortlist span {
-  font-size: 15px;
-  line-height: 1.35;
-  color: #e6eefc;
-}
-:is(.ex, .jr-map) .shortcut .shortlist i {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  border: 1px solid #fff6;
-  border-radius: 50%;
-  font:
-    20px/1 Inter,
-    Arial;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  background: #01091388;
-  color: white;
-}
 .ex .ex-ch article {
   min-height: calc(90svh - var(--top));
   padding-block: clamp(52px, 6vw, 106px);
   background-image: linear-gradient(to bottom, #13377c06, transparent 40%);
   border-top: 1px solid #7895c331;
 }
-.ex article.midnight {
-  background-color: #040d1d;
-  background-image: radial-gradient(ellipse at 75% 44%, #10294c85, transparent 60%);
-}
 .ex article .ex-copy h3 {
   line-height: 1.06;
-  letter-spacing: -0.057em;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 .ex article .invitation {
@@ -341,10 +150,7 @@
 .ex .ex-ch article .guess > span {
   color: var(--muted);
   font:
-    500 12px/1.3 'IBM Plex Mono',
-    monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+    500 13px/1.3 'Figtree Variable', sans-serif;
 }
 .ex article .guess [role='status']:not(:empty) {
   font-size: 16px;
@@ -353,10 +159,6 @@
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 18px 45px #07142e1c;
-}
-.ex .midnight .ex-view .lens {
-  border: 1px solid #c8d9ff21;
-  background: #070f1d;
 }
 .ex .ex-view .ex-window {
   border-radius: 0;
@@ -406,8 +208,8 @@
   background: #ffae50;
 }
 .ex .decision .mission[aria-pressed='true'] {
-  background: white;
-  color: #002d80;
+  background: var(--nx-bg);
+  color: var(--nx-ink);
 }
 .ex .decision strong {
   font-size: 18px;
@@ -496,22 +298,22 @@
   align-items: center;
   gap: 17px;
   padding: 10px 18px 10px 10px;
-  color: white;
+  color: var(--nx-ink);
   border-radius: 14px;
-  border: 1px solid #8fbaff44;
-  background: #11223e;
+  border: 1px solid var(--nx-line);
+  background: var(--nx-soft);
   font-size: 17px;
   line-height: 1.3;
   text-decoration: none;
 }
 .ex .shadow-route a:first-child:hover {
-  background: #1b3561;
+  border-color: var(--nx-accent);
 }
 .ex .shadow-route a:nth-child(2) {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: #c4dbfc;
+  color: var(--nx-accent);
 }
 .ex .shadow-route b {
   margin-left: auto;
@@ -526,7 +328,7 @@
 .ex .shadow-route small {
   display: block;
   font-size: 13px;
-  color: #ffc282;
+  color: var(--nx-muted);
   margin-bottom: 4px;
 }
 .ex #aula-117 #tess {
@@ -540,14 +342,14 @@
 }
 .ex #tess h4 {
   font-size: clamp(30px, 4vw, 54px);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   line-height: 1.06;
   font-weight: 630;
 }
 .ex #tess .lightbox {
   margin: 25px 0 8px;
   display: flex;
-  border: 1px solid #34465b;
+  border: 1px solid var(--nx-line);
   overflow: hidden;
   border-radius: 17px;
   min-height: 190px;
@@ -561,8 +363,8 @@
 }
 .ex #tess .camera-link,
 .ex #tess .again {
-  background: #ffbd7b;
-  color: #081631;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -574,157 +376,17 @@
   border-radius: 28px;
 }
 .ex #tess .again {
-  background: #193150;
-  color: #fff;
+  background: var(--nx-soft);
+  color: var(--nx-ink);
 }
 .ex #tess small {
   display: block;
   font-size: 14px;
   line-height: 1.45;
-  color: #b6c9e8;
-}
-.ex .logbook,
-.wrap .logbook {
-  background: radial-gradient(ellipse at 0 100%, #183361, #081832 65%);
-  color: #fff;
-  padding: clamp(36px, 7vw, 130px) max(var(--g, 5vw), (100% - 1260px)/2);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 8%;
-}
-.wrap .logbook {
-  margin: 35px auto;
-  border-radius: 24px;
-  padding: clamp(25px, 5vw, 80px);
-}
-:is(.wrap, .ex) .logbook h2 {
-  color: #fff;
-  font-size: clamp(34px, 4vw, 62px);
-  font-weight: 630;
-  line-height: 1.05;
-  letter-spacing: -0.055em;
-  margin: 14px 0 20px;
-}
-:is(.wrap, .ex) .logbook p {
-  color: #ccd9f0;
-  font-size: 18px;
-  line-height: 1.55;
-}
-:is(.wrap, .ex) .logbook > div > span {
-  font-size: 13px;
-  color: #ffbf7c;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-}
-:is(.wrap, .ex) .logbook ol {
-  padding: 0;
-  list-style: none;
-  margin: 0;
-}
-:is(.wrap, .ex) .logbook li {
-  border-top: 1px solid #ffffff42;
-}
-:is(.wrap, .ex) .logbook li a {
-  display: flex;
-  gap: 20px;
-  line-height: 1.4;
-  font-size: 16px;
-  padding: 19px 0;
-  color: #d8e5fb;
-}
-:is(.wrap, .ex) .logbook li b {
-  color: #ffbb73;
-  font-size: 24px;
-}
-:is(.wrap, .ex) .logbook li strong {
-  display: block;
-  color: white;
-  font-size: 21px;
-  font-weight: 610;
-}
-:is(.wrap, .ex) .logbook [download] {
-  display: inline-block;
-  color: #081c36;
-  padding: 12px 20px;
-  border-radius: 23px;
-  background: #ffc07e;
-  margin-top: 24px;
-  font-weight: 620;
-}
-.ex footer {
-  background: #001f66;
-}
-.ex footer h2 {
-  letter-spacing: -0.05em;
+  color: var(--nx-muted);
 }
 .ex article .ex-tools button:focus-visible {
   outline-offset: -3px;
-}
-.jr-map .shortcut {
-  padding: 24px 28px 28px;
-  border-radius: 22px;
-  margin: 30px 0;
-}
-.jr-map .shortcut .kicker,
-.jr-map .shortcut p {
-  display: none;
-}
-.jr-map .shortcut h2 {
-  font-size: 25px;
-  margin: 0;
-  color: white !important;
-  letter-spacing: -0.04em;
-}
-.jr-map .shortcut .shortlist {
-  margin-top: 20px;
-}
-.jr-map .shortcut .shortlist a {
-  min-height: 225px;
-}
-.jr-map .shortcut .shortlist strong {
-  font-size: 21px;
-}
-.jr-map .chapter-rail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 0 0 20px;
-}
-.jr-map .chapter-rail a {
-  font-size: 15px;
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 14px;
-  min-height: 44px;
-  border-radius: 10px;
-  border: 1px solid #7d92b780;
-}
-.jr-map .chapter-rail [aria-current] {
-  background: #0033a0;
-  color: white;
-}
-a.return-sky,
-.lead .return-sky,
-.lesson header .return-sky,
-.jr-lesson .return-sky {
-  display: flex;
-  gap: 12px;
-  width: fit-content;
-  max-width: 100%;
-  align-items: center;
-  color: #003280;
-  background: #e9f1ff;
-  line-height: 1.35;
-  font-weight: 500;
-  font-size: 15px;
-  margin: 14px 0 18px;
-  padding: 12px 16px;
-  border-radius: 12px;
-}
-.return-sky strong {
-  display: block;
-  font-weight: 680;
 }
 #medidas {
   scroll-margin-top: 92px;
@@ -739,11 +401,6 @@ a.return-sky,
   gap: 8px;
   font-weight: 630;
 }
-.lab-entry > button {
-  background: #0033a0;
-  color: white;
-  border-radius: 25px;
-}
 .lab-entry #visual-lab {
   margin-top: 20px;
   border-radius: 20px;
@@ -756,49 +413,24 @@ a.return-sky,
   order: 6;
   display: block;
   margin-top: 20px;
-  color: #b3d6ff;
+  color: var(--nx-accent);
   font-size: 16px;
 }
 .lab-entry .ex .ex-copy {
   margin-bottom: 22px;
 }
 @media (min-width: 801px) {
-  .ex .ex-ch article.midnight.ex-wide:has(.guess) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-    grid-template-rows: auto auto auto auto;
-    align-content: center;
-  }
-  .ex .ex-ch article.midnight.ex-wide:has(.guess) .ex-copy {
-    grid-column: 1;
-    align-self: end;
-  }
-  .ex .ex-ch article.midnight.ex-wide:has(.guess) .after {
-    grid-area: 2/1;
-  }
-  .ex .ex-ch article.midnight.ex-wide:has(.guess) figure {
-    grid-area: 1/2/3/3;
-    align-self: center;
-  }
-  .ex .ex-ch article.midnight .guess strong {
-    color: white;
-  }
-  .ex article.ex-wide.midnight:has(.guess) .guess {
-    margin-top: 22px;
-  }
-  .ex .ex-ch .midnight .ex-view figcaption {
-    width: 100%;
-  }
-  .ex .ex-ch article.ex-wide:not(.midnight) .ex-copy:has(.guess) {
+  .ex .ex-ch article.ex-wide .ex-copy:has(.guess) {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     gap: 0 6%;
     align-items: center;
   }
-  .ex .ex-ch article.ex-wide:not(.midnight) .ex-copy:has(.guess) .guess {
+  .ex .ex-ch article.ex-wide .ex-copy:has(.guess) .guess {
     grid-row: 1/4;
     grid-column: 2;
   }
-  .ex .ex-ch article.ex-wide:not(.midnight) .ex-copy:has(.guess) > :not(.guess) {
+  .ex .ex-ch article.ex-wide .ex-copy:has(.guess) > :not(.guess) {
     grid-column: 1;
   }
 }
@@ -806,40 +438,8 @@ a.return-sky,
   .ex nav {
     gap: 14px;
   }
-  :is(.ex, .jr-map) .shortcut .shortlist {
-    grid-template-columns: repeat(6, 1fr);
-  }
-  :is(.ex, .jr-map) .shortcut .shortlist a {
-    grid-column: span 2;
-    min-height: 228px;
-  }
-  :is(.ex, .jr-map) .shortcut .shortlist a:nth-child(n + 4) {
-    grid-column: span 3;
-  }
 }
 @media (max-width: 800px) {
-  .ex header {
-    padding-inline: var(--g);
-  }
-  .ex header .ex-brand {
-    gap: 7px;
-    font-size: 21px;
-  }
-  .ex header .space-link span {
-    display: none;
-  }
-  .ex header nav {
-    gap: 8px;
-    font-size: 14px;
-  }
-  .ex header nav .sound,
-  .ex header nav .space-link {
-    width: 44px;
-    justify-content: center;
-  }
-  .ex header nav .ex-start {
-    font-size: inherit;
-  }
   .ex .ex-hero .hero-copy {
     width: 100%;
     padding: 0;
@@ -866,7 +466,7 @@ a.return-sky,
     min-height: 44px;
   }
   .ex .ex-hero .ex-eyebrow {
-    font-size: 11px;
+    font-size: 13px;
   }
   .ex .ex-hero {
     padding-bottom: 11svh;
@@ -896,8 +496,7 @@ a.return-sky,
   }
   .ex .ex-ch article .ex-copy .kicker {
     margin: 0 0 12px;
-    font-size: 11px;
-    letter-spacing: 0.105em;
+    font-size: 13px;
   }
   .ex .ex-ch article .ex-copy h3 {
     font-size: clamp(28px, 7.65vw, 44px);
@@ -989,80 +588,14 @@ a.return-sky,
   .ex #tess .lightbox button {
     height: 145px;
   }
-  .ex .logbook,
-  .wrap .logbook {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
   .ex .chapter-scene {
     min-height: 56svh;
   }
   .ex .chapter-scene .feature-link {
     font-size: 15px;
   }
-  .jr-map .shortcut {
-    margin-inline: -4vw;
-    padding: 22px 4vw;
-  }
-  .jr-map .chapter-rail {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding: 4px;
-  }
-  .jr-map .chapter-rail a {
-    flex-shrink: 0;
-  }
-}
-@media (max-width: 640px) {
-  :is(.ex, .jr-map) .shortcut .shortlist {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 24px;
-    gap: 10px;
-  }
-  :is(.ex, .jr-map) .shortcut .shortlist a:nth-child(n) {
-    grid-column: span 1;
-    min-height: 210px;
-    padding: 14px;
-    gap: 7px;
-  }
-  :is(.ex, .jr-map) .shortcut .shortlist a:first-child {
-    grid-column: span 2;
-    min-height: 158px;
-    background: #030914;
-  }
-  :is(.ex, .jr-map) .shortcut .shortlist a:first-child img {
-    left: 32%;
-    width: 80%;
-    object-fit: cover;
-  }
-  :is(.ex, .jr-map) .shortcut .shortlist a:first-child:before {
-    background: linear-gradient(90deg, #010713 20%, transparent 90%);
-  }
-  :is(.ex, .jr-map) .shortcut .shortlist strong {
-    font-size: 20px;
-  }
-  :is(.ex, .jr-map) .shortcut .shortlist a:first-child span {
-    max-width: 19ch;
-  }
-  :is(.ex, .jr-map) .shortcut .shortlist span {
-    font-size: 14px;
-    line-height: 1.25;
-  }
-  :is(.ex, .jr-map) .shortcut .shortlist i {
-    height: 31px;
-    width: 31px;
-    top: 9px;
-    right: 9px;
-  }
 }
 @media (max-width: 380px) {
-  .ex header {
-    padding-inline: 12px;
-  }
-  .ex header nav {
-    gap: 5px;
-    font-size: 13px;
-  }
   .ex .hero-copy .depart a {
     padding-inline: 11px;
     font-size: 13px;
@@ -1131,7 +664,7 @@ a.return-sky,
   }
   .ex .ex-hero .scope-caption button {
     min-height: 41px;
-    font-size: 12px;
+    font-size: 13px;
     padding: 4px 10px;
   }
   .ex .ex-hero .pause-drift {
@@ -1143,8 +676,7 @@ a.return-sky,
   .ex .ex-ch article.ex-wide {
     padding-block: 18px 32px;
   }
-  .ex .ex-ch article .ex-copy h3,
-  .ex .ex-ch article.ex-wide.midnight:has(.guess) .ex-copy h3 {
+  .ex .ex-ch article .ex-copy h3 {
     font-size: clamp(21px, 3vw, 27px);
   }
   .ex .ex-ch article .ex-copy .invitation,
@@ -1156,8 +688,7 @@ a.return-sky,
   .ex .ex-ch article .ex-copy .guess > span {
     display: none;
   }
-  .ex .ex-ch article .ex-copy .guess,
-  .ex .ex-ch article.ex-wide.midnight:has(.guess) .ex-copy .guess {
+  .ex .ex-ch article .ex-copy .guess {
     padding: 0;
     margin: 0 0 8px;
     border: 0;
@@ -1183,7 +714,7 @@ a.return-sky,
     display: none;
   }
   .ex .ex-hero .scope-caption button {
-    font-size: 11px;
+    font-size: 13px;
     padding-inline: 7px;
   }
   .ex .ex-hero .hero-copy {
@@ -1246,8 +777,7 @@ a.return-sky,
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ex *,
-  .jr-map .shortlist * {
+  .ex * {
     animation: none !important;
     transition: none !important;
   }

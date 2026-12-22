@@ -5,12 +5,10 @@ const existing = '.section-title, .level-card, .feature, .index-card, .research-
 // Keep motion on finite, lightweight surfaces. Never transform a scene, sticky panel, or
 // scrolling canvas; charts use only a short, one-time opacity entrance, not data interpolation.
 const entrances = [
-  '.editorial-opening h1', '.editorial-opening .deck',
-  '.editorial-opening > div > .kicker', '.editorial-actions', '.editorial-continue',
-  '.lead h1', '.lead .deck',
+  '.nx-head h1', '.nx-head .deck',
   '.wrap.reading > h2', '.wrap.reading > h3',
   '.module > h3', '.lab-group > h2', '.lesson-list > li',
-  '.home-atlas-card', '.viagem-painel > h3', '.viagem-aprofundar',
+  '.viagem-painel > h3', '.viagem-aprofundar',
   '.lesson > header', '.lesson .prose > h2', '.lesson .prose > h3',
   '.lesson #grafico > h2', '.lesson .related', '.lesson-next',
   '.account-box > h2', '.panel-grid h2', '.progress-list > div',

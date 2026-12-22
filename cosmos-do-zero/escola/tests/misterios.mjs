@@ -99,7 +99,11 @@ try {
     await page.waitForTimeout(430);
     await shot('chapter');
     const jump = async (n) => {
-      await $('#aula-' + n).evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      await page.evaluate((n) => (location.hash = 'aula-' + n), n);
+      await $('#aula-' + n).evaluate((el) => {
+        el.querySelector('.after details').open = true;
+        el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
     };
     const count = process.argv.includes('--sample')
       ? [1, 2, 4, 15, 22, 26, 37, 47, 50, 51, 75, 79, 103, 117, 118]

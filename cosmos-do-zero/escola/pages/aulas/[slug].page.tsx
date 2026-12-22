@@ -112,12 +112,12 @@ export default function Article({
             <details>
               <summary>Consultar as fontes</summary>
               <p>
-                <a href={l.reference.url}>{l.reference.name} ↗</a>
+                <a href={l.reference.url}>{l.reference.name}</a>
               </p>
               {l.level === 6 && (
                 <p>
                   <a href="https://nexoresearch.org/pt/results/t-05ae703af393">
-                    Estudo de caso do NEXO · sensibilidade de um ajuste à seleção por desvio para o vermelho ↗
+                    Estudo de caso do NEXO · sensibilidade de um ajuste à seleção por desvio para o vermelho
                   </a>
                 </p>
               )}
@@ -127,7 +127,7 @@ export default function Article({
             <section className="related">
               <div>
                 <p className="kicker">Bancada complementar</p>
-                <h3>{lab.title}</h3>
+                <h2 className="nx-sub">{lab.title}</h2>
                 <p>{lab.description}</p>
               </div>
               <a className="btn dark" href={'/laboratorios/' + lab.id + '/'}>

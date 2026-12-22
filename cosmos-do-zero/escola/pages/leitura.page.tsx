@@ -16,10 +16,10 @@ export default function Reader() {
     return (
       <>
         <Meta title="Material editorial" />
-        <Lead tag="Acervo" title="Material editorial" />
+        <Lead title="Material editorial" />
         <div className="wrap block">
           <p>
-            Consulte as edições publicadas no <a href="/trilhas/">catálogo de aulas</a>.
+            Consulte as edições publicadas no <a href="/trilhas/">lista de aulas por matéria</a>.
           </p>
         </div>
       </>
@@ -28,7 +28,7 @@ export default function Reader() {
   return (
     <>
       <Meta title={p.title} />
-      <Lead tag={p.type + ' / Revisão ' + item.version} title={p.title} text={p.subject} />
+      <Lead title={p.title} text={p.subject} />
       <article className="wrap reading block prose">
         <p style={{ whiteSpace: 'pre-line' }}>{p.body}</p>
         {p.lab && (

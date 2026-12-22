@@ -2,7 +2,8 @@ import { instantes } from './instantes';
 import { guia } from './guia';
 import { Gestos, options, tone } from './Gestos';
 import { Still } from './Quadro';
-import { NextStep, specials, light } from './Imersao';
+import { NextStep, light } from './Imersao';
+import { specials } from './capitulos';
 import { read, keep, position, recordStep } from './memoria';
 import { Address } from './Descoberta';
 import { mode } from './modos';
@@ -84,7 +85,7 @@ const origins: Record<number, string> = {
   111: 'Arco simulado sobre imagem do Hubble',
 };
 const fixed: Record<number, number> = { 7: 10, 18: 5, 62: 100 };
-type Controls = { cinema?: boolean; next?: string; n: number; act: string[]; title: string };
+type Controls = { cinema?: boolean; n: number; act: string[]; title: string };
 function Verdict() {
   const host = useRef<HTMLDivElement>(null);
   const [answer, pick] = useState(-1);
@@ -192,7 +193,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
           ? 'Gire a Terra para a esquerda até o Brasil chegar ao centro.'
           : 'Gire um pouco para a direita para centralizar o Brasil.';
     } else if (n === 3 || n === 6 || n === 41) msg = value < goal.from ? low : high;
-    if (success && prior === false && engaged && ![75, 117, 118].includes(n)) light(n);
+    if (success && prior === false && engaged && !demo && ![75, 117, 118].includes(n)) light(n);
     prior = success;
     if (lastReading === msg) return;
     lastReading = msg;
@@ -301,11 +302,51 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   host.addEventListener('take', take);
   host.addEventListener('release', release);
   let pending = 0;
-  const reveal = () => display.classList.add('reveal');
-  host.closest('article')?.querySelector('.guess')?.addEventListener('click', reveal);
+  // O palpite põe a cena para rodar. A resposta aparece na imagem e no texto ao mesmo tempo.
+  const guess = host.closest('article')?.querySelector('.guess');
+  const tryGuess = (e: Event) => {
+    const choice = (e.target as Element).closest('button');
+    display.classList.add('reveal');
+    if (!choice || choice.getAttribute('aria-pressed') === 'true' || video || playFrame) return;
+    demo = false;
+    startExperiment();
+    if (!media.matches && ![2, 26, 118].includes(n)) sweep(100, 3200);
+  };
+  guess?.addEventListener('click', tryGuess);
+  // Sem palpite, a cena se abre com um movimento curto e espera a mão do leitor.
+  let demo = false,
+    dwell = 0;
+  const invite = new IntersectionObserver(
+    ([e]) => {
+      clearTimeout(dwell);
+      if (!e.isIntersecting || engaged || guess || video || media.matches) return;
+      const open = () => {
+        if (engaged || modal.open || document.hidden || document.querySelector('dialog[open]')) return;
+        // No meio do trajeto, abrir a cena mudaria a altura da página e tiraria a chegada do lugar.
+        if (document.documentElement.dataset.passing) {
+          dwell = window.setTimeout(open, 200);
+          return;
+        }
+        const box = display.getBoundingClientRect();
+        if (box.bottom < box.height / 2 || box.top > innerHeight - box.height / 2) return;
+        demo = true;
+        startExperiment();
+        if (!linked.launch && n !== 7) sweep(origin || 22, 1700, Math.max(0, (origin || 22) - 27));
+      };
+      dwell = window.setTimeout(open, 900);
+    },
+    { threshold: 0.75 },
+  );
+  invite.observe(display);
+  const takeOver = () => {
+    clearTimeout(dwell);
+    demo = false;
+  };
+  for (const name of ['pointerdown', 'keydown']) host.addEventListener(name, takeOver, true);
   const storeValue = () => {
     clearTimeout(pending);
     pending = 0;
+    if (demo) return;
     keep(position(n), Number(bar.value));
     if (display.dataset.variant && [20, 51, 53, 75, 117, 118].includes(n))
       keep('cosmos:vista:' + n, display.dataset.variant);
@@ -842,7 +883,10 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     window.clearTimeout(preload);
     stop();
     flush();
-    host.closest('article')?.querySelector('.guess')?.removeEventListener('click', reveal);
+    guess?.removeEventListener('click', tryGuess);
+    invite.disconnect();
+    clearTimeout(dwell);
+    for (const name of ['pointerdown', 'keydown']) host.removeEventListener(name, takeOver, true);
     window.removeEventListener('pagehide', flush);
     tools.removeEventListener('experiment', dropKey);
     sound?.stop();
@@ -858,7 +902,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     document.removeEventListener('visibilitychange', hidden);
   };
 }
-export default function Experimento({ n, act, title, next, cinema = false }: Controls) {
+export default function Experimento({ n, act, title, cinema = false }: Controls) {
   const ref = useRef<HTMLElement>(null),
     range = useRef<HTMLInputElement>(null),
     modal = useRef<HTMLDialogElement>(null);
@@ -959,8 +1003,13 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
     if (n !== 50) return;
     const figure = ref.current!;
     const restore = () => showRay(true);
+    const guess = figure.closest('article')?.querySelector('.guess');
     figure.addEventListener('restore-ray', restore);
-    return () => figure.removeEventListener('restore-ray', restore);
+    guess?.addEventListener('click', restore);
+    return () => {
+      figure.removeEventListener('restore-ray', restore);
+      guess?.removeEventListener('click', restore);
+    };
   }, [n]);
   useEffect(() => {
     if (n === 50) ref.current?.dispatchEvent(new Event('trace'));
@@ -1220,17 +1269,11 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
         {n !== 50 && <small className="source-model">{origins[n] || 'Simulação didática'}</small>}
         <Evidence n={n} />
         {n === 1 && <Address />}
-        {cinema && (
-          <button type="button" className="two-shots" data-pair={n} aria-haspopup="dialog">
-            <i aria-hidden="true" />
-            Comparar e descobrir
-          </button>
-        )}
       </figcaption>
       {cinema && (
         <div className="cinema-actions">
           <button data-screen={n} aria-label={'Cinema · ' + (specials[n] || title)}>
-            <span aria-hidden="true" className="play-shape"></span> {specials[n] || 'Cinema'}
+            <span aria-hidden="true" className="play-shape"></span> {specials[n] || 'Ver em filme'}
           </button>
           {n !== 50 && (
             <button
@@ -1252,7 +1295,7 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
               {film ? 'Voltar ao vídeo' : 'Rever imagem'}
             </button>
           )}
-          <NextStep n={n} next={next} />
+          <NextStep n={n} />
         </div>
       )}
       {n !== 50 && (

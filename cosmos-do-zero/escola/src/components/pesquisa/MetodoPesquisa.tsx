@@ -108,7 +108,7 @@ export function MetodoPesquisa() {
             cosmologia e uma das linhas do NEXO Research.
           </p>
           <a className="text-link" href={NEXO}>
-            Conhecer o NEXO Research ↗
+            Conhecer o NEXO Research
           </a>
         </div>
         <figure className="metodo-figura">

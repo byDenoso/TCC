@@ -15,9 +15,9 @@ export default function Level({ id, all }: { id: number; all: Card[] }) {
   return (
     <>
       <Meta title={level.name} />
-      <Lead tag={'Trilhas / Nível ' + id} title={level.name} text={level.blurb}>
+      <Lead title={level.name} text={level.blurb}>
         <div className="row-actions">
-          <a className="btn light" href={'/aulas/' + all[0].slug + '/'}>
+          <a className="btn dark" href={'/aulas/' + all[0].slug + '/'}>
             Começar este nível
           </a>
           <a className="btn ghost" href={'/avaliacao/' + id + '/?modo=diagnostico'}>
@@ -25,14 +25,16 @@ export default function Level({ id, all }: { id: number; all: Card[] }) {
           </a>
         </div>
       </Lead>
-      <div className="wrap reading block">
+      <div className="wrap block">
         <h2>Disciplinas e sequência</h2>
-        {level.subjects.map((s) => (
-          <section className="module" key={s}>
-            <h3>{s}</h3>
-            <LessonList items={all.filter((l) => l.subject === s)} />
-          </section>
-        ))}
+        <div className="nx-subjects">
+          {level.subjects.map((s) => (
+            <section className="module" key={s}>
+              <h3>{s}</h3>
+              <LessonList grouped items={all.filter((l) => l.subject === s)} />
+            </section>
+          ))}
+        </div>
         {editorial.length > 0 && (
           <section className="module">
             <h3>Publicações da escola</h3>

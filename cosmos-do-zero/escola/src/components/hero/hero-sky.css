@@ -64,7 +64,7 @@
   gap: 0.65rem;
   pointer-events: auto;
   font:
-    500 0.81rem/1.22 system-ui,
+    500 0.82rem/1.22 system-ui,
     sans-serif;
   color: #e2e9f5;
   background: rgb(6 12 24 / 0.76);
@@ -132,8 +132,7 @@
   width: 3ch;
   text-align: right;
   font:
-    500 0.81rem/1.1 ui-monospace,
-    monospace;
+    500 0.82rem/1.1 'Figtree Variable', sans-serif;
   color: #f4f7fd;
 }
 @media (max-width: 900px) and (min-width: 681px) {

@@ -135,10 +135,9 @@ try {
     }
   }
   await desktop.goto(site.href);
-  await desktop.getByRole('link', { name: 'Escola', exact: true }).click();
-  await desktop.waitForURL('**/programa/');
-  await desktop.getByRole('button', { name: 'Abrir menu' }).click();
-  await desktop.locator('#mobile-menu').getByRole('link', { name: 'Explorador' }).click();
+  await desktop.locator('.cz-primary').getByRole('link', { name: 'Experimentos' }).click();
+  await desktop.waitForURL('**/laboratorios/');
+  await desktop.getByRole('link', { name: /^Explorador/ }).first().click();
   await desktop.locator('.atlas-nav a[href="#orion"]').click();
   assert.equal(new URL(desktop.url()).hash, '#orion');
   console.log('Atlas verificado em seis capítulos, com fotos, órbitas, trânsitos, viagem, 3D opcional e fallback móvel.');

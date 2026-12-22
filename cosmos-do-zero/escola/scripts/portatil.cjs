@@ -16,6 +16,7 @@ const list = ['observatorio', 'luz', 'caranguejo', 'narrado', 'pistas']
     '/imagens/m51.webp',
     '/museu/fotografias/planck-cmb-mapa.webp',
     '/atlas/m31.webp',
+    ...['terra', 'lua', 'relevo', 'saturno', 'aneis'].map((x) => '/filme/' + x + '.webp'),
   ]);
 // Os arquivos ficam fora do código compilado. Quando uma mídia entra em uso,
 // a URL local toma o lugar da cópia em base64.
@@ -50,14 +51,18 @@ function setupMedia(paths) {
 }
 const app = JSON.parse(read('.next/server/pages/index.json')).pageProps;
 const css =
-  '*,*::before,*::after{box-sizing:border-box}body{margin:0} @font-face{font-family:"Inter Variable";font-weight:100 900;src:url(data:font/woff2;base64,' +
-  b64('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') +
+  ':root{--sans:"Figtree Variable",system-ui,sans-serif}*,*::before,*::after{box-sizing:border-box}body{margin:0} @font-face{font-family:"Figtree Variable";font-weight:100 900;src:url(data:font/woff2;base64,' +
+  b64('node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') +
   ')}' +
   read('styles/observatorio.css') +
   read('styles/travessia.css') +
   read('styles/viagem-viva.css') +
   read('styles/orbita.css') +
-  read('styles/descobertas.css');
+  read('styles/descobertas.css') +
+  read('styles/descobrir.css') +
+  read('styles/percurso.css') +
+  read('styles/raio.css') +
+  read('styles/nexo.css').replaceAll("url('/marca.svg')", 'url(data:image/svg+xml;base64,' + b64('public/marca.svg') + ')');
 es.build({
   tsconfigRaw: { compilerOptions: { jsx: 'react-jsx' } },
   stdin: {

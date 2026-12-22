@@ -30,6 +30,10 @@ try {
   for (let n = 1; n <= 118; n++) {
     const a = p.locator('#aula-' + n);
     const panel = a.locator('.ex-window');
+    await p.evaluate((n) => (location.hash = 'aula-' + n), n);
+    // O primeiro toque monta a cena e o segundo cancela o movimento de abertura.
+    // Assim o pôster sai sempre da posição inicial.
+    for (let i = 0; i < 2; i++) await a.locator('.ex-view > figcaption').dispatchEvent('keydown', { key: 'Shift' });
     await panel.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     const issue = await a.evaluate((el) => {
       const errors = [];
@@ -69,6 +73,7 @@ try {
     const canvas = panel.locator('canvas[data-drawn]');
     await canvas.waitFor({ state: 'attached', timeout: 6000 });
     if (posters && !video) {
+      assert.equal(await a.locator('.ex-window.reveal').count(), 0, 'Pôster antes de qualquer movimento');
       const data = await canvas.evaluate((c) => c.toDataURL('image/webp', 0.82).split(',')[1]);
       await writeFile('out/observatorio/' + n + '.webp', Buffer.from(data, 'base64'));
       count++;

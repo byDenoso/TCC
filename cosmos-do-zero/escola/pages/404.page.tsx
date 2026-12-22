@@ -4,12 +4,11 @@ export default function NotFound() {
     <>
       <Meta title="Página não encontrada" />
       <Lead
-        tag="Cosmos / 404"
         title="Esta página saiu de órbita."
-        text="Encontre a aula ou a experiência pelo catálogo."
+        text="O endereço mudou ou nunca existiu. As aulas continuam no lugar."
       >
-        <a className="btn light" href="/trilhas/">
-          Consultar as trilhas
+        <a className="btn dark" href="/mapa/">
+          Ver as aulas
         </a>
       </Lead>
     </>

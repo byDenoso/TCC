@@ -1,24 +1,8 @@
-import { Sound } from '../journey/navigation';
-import { useEffect, useRef, type ReactNode } from 'react';
-import { useRouter } from 'next/router';
-
-export function OrbitMark() {
-  return (
-    <svg viewBox="0 0 48 42" fill="none" aria-hidden="true">
-      <circle cx="24" cy="21" r="11" stroke="currentColor" strokeWidth="1.7" />
-      <ellipse
-        cx="24"
-        cy="21"
-        rx="22"
-        ry="6.7"
-        transform="rotate(-31 24 21)"
-        stroke="currentColor"
-        strokeWidth="1.65"
-      />
-      <circle cx="41.3" cy="9.8" r="2.5" fill="currentColor" />
-    </svg>
-  );
-}
+import { useEffect, useRef } from 'react';
+import { Atmosphere } from '../observatorio/Travessia';
+import { Search, type Topic } from './Busca';
+import { Lens } from './Marca';
+import { places, section } from './lugares';
 
 type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -30,7 +14,7 @@ function ReadingTheme({ en }: { en: boolean }) {
     const dark = mode === 'system' ? window.matchMedia('(prefers-color-scheme: dark)').matches : mode === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
     root.style.colorScheme = root.dataset.theme;
-    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', dark ? '#060d18' : '#f4f8fb');
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', dark ? '#02050b' : '#ffffff');
     if (select.current) select.current.value = mode;
   }
   useEffect(() => {
@@ -80,95 +64,75 @@ function ReadingTheme({ en }: { en: boolean }) {
 }
 
 type Props = {
-  section: 'museum' | 'school';
+  path: string;
   lang?: 0 | 1;
   onLanguageChange?: (lang: 0 | 1) => void;
-  children?: ReactNode;
+  // A página inicial entrega as aulas que já carregou.
+  lessons?: Topic[];
 };
 
-const destinations = [
-  ['/', 'Viagem', 'Journey'],
-  ['/mapa/', 'Explorar', 'Explore (PT)'],
-  ['/guia/', 'Guia de Saturno', 'Saturn guide'],
-  ['/programa/', 'Escola', 'School (PT)'],
-  ['/universo/', 'História do Universo', 'History of the Universe (PT)'],
-  ['/escala/', 'Régua do Universo', 'Scale of the Universe'],
-  ['/trilhas/', 'Trilhas', 'Courses (PT)'],
-  ['/laboratorios/', 'Laboratórios', 'Labs (PT)'],
-  ['/explorador/', 'Explorador', 'Explorer (PT)'],
-  ['/painel/', 'Meu espaço', 'My space (PT)'],
-  ['/fontes/', 'Fontes', 'Sources (PT)'],
-] as const;
-
-export default function CosmosHeader({ section, lang = 0, onLanguageChange, children }: Props) {
+export default function CosmosHeader({ path, lang = 0, onLanguageChange, lessons }: Props) {
   const header = useRef<HTMLElement>(null);
+  const here = section(path);
   useEffect(() => {
-    const sync = () => header.current?.toggleAttribute('data-scrolled', window.scrollY > 16);
+    const sync = () => header.current?.toggleAttribute('data-scrolled', window.scrollY > 8);
     sync();
     window.addEventListener('scroll', sync, { passive: true });
     return () => window.removeEventListener('scroll', sync);
   }, []);
-  const menu = useRef<HTMLDetailsElement>(null);
-  const router = useRouter();
-  const path = (router.asPath.split(/[?#]/)[0] || '/').replace(/\/?$/, '/');
-  useEffect(() => {
-    if (menu.current) menu.current.open = false;
-  }, [router.asPath]);
-  useEffect(() => {
-    const close = (event: PointerEvent) => {
-      const current = menu.current;
-      if (current?.open && !current.contains(event.target as Node)) current.open = false;
-    };
-    document.addEventListener('pointerdown', close, { passive: true });
-    return () => document.removeEventListener('pointerdown', close);
-  }, []);
-  const langControls = () => onLanguageChange && (
-    <div className="cz-languages" role="group" aria-label={lang ? 'Museum language' : 'Idioma do Museu'}>
-      {(['PT', 'EN'] as const).map((label, i) => (
-        <button type="button" key={label} lang={i ? 'en' : 'pt-BR'}
-          aria-pressed={i === lang} onClick={() => onLanguageChange(i as 0 | 1)}>{label}</button>
-      ))}
-    </div>
-  );
+  const links = (icons: boolean) =>
+    places.map(({ href, pt, en, icon }) => (
+      <a
+        key={href}
+        href={href}
+        hrefLang={lang && href !== '/' ? 'pt-BR' : undefined}
+        aria-current={here === href ? (path === href ? 'page' : 'true') : undefined}
+      >
+        {icons && (
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d={icon} />
+          </svg>
+        )}
+        {lang ? en : pt}
+      </a>
+    ));
   return (
-    <header ref={header} className="cz-header" data-section={section}>
-      <div className="cz-header-inner">
-        <a className="cz-brand" href="/" aria-label={lang ? 'Cosmos do Zero, home' : 'Cosmos do Zero, início'}>
-          <OrbitMark /><span>Cosmos<span className="cz-brand-end"> do Zero</span></span>
-        </a>
-        <nav className="cz-primary" aria-label={lang ? 'Primary navigation' : 'Navegação principal'}>
-          {destinations.slice(0, 2).map(([url, pt, en]) => (
-            <a key={url} href={url} aria-current={path === url ? 'page' : undefined}
-              data-active={path === url || (url==='/mapa/' && path.startsWith('/viagem/'))}>{lang ? en : pt}</a>
-          ))}
-          <a className="orbit-nav" href="/painel/">{lang ? 'My space (PT)' : 'Meu espaço'}</a>
-          {children}
-        </nav>
-        <Sound en={!!lang}/>
-        <ReadingTheme en={!!lang} />
-        {onLanguageChange && <div className="cz-desktop-languages">{langControls()}</div>}
-        <details className="mobile-disclosure cz-disclosure" ref={menu} onKeyDown={event => {
-          if (event.key === 'Escape' && menu.current?.open) {
-            menu.current.open = false;
-            menu.current.querySelector('summary')?.focus();
-          }
-        }}>
-          <summary role="button" aria-controls="mobile-menu">
-            <span aria-hidden="true" className="cz-menu-bars"><i/><i/><i/></span>
-            <span className="cz-desktop-menu" aria-hidden="true">Menu</span>
-            <span className="screen-reader-only menu-collapsed">{lang ? 'Open menu' : 'Abrir menu'}</span>
-            <span className="screen-reader-only menu-expanded">{lang ? 'Close menu' : 'Fechar menu'}</span>
-          </summary>
-          <nav id="mobile-menu" className="cz-menu" aria-label={lang ? 'All sections' : 'Todas as seções'}>
-            {destinations.map(([url, pt, en]) => (
-              <a key={url} href={url} hrefLang={url==='/'?undefined:'pt-BR'} aria-current={path === url ? 'page' : undefined}>
-                {lang ? en : pt}
-              </a>
-            ))}
-            {onLanguageChange && <div className="cz-mobile-languages">{langControls()}</div>}
+    <>
+      <header ref={header} className="cz-header" data-over={path === '/' || undefined}>
+        <div className="cz-header-inner">
+          <a className="cz-brand" href="/" aria-label={lang ? 'NEXO, Cosmos do Zero, home' : 'NEXO, Cosmos do Zero, início'}>
+            <Lens />
+            <strong>NEXO</strong>
+            <span>Cosmos do Zero</span>
+          </a>
+          <nav className="cz-primary" aria-label={lang ? 'Primary navigation' : 'Navegação principal'}>
+            {links(false)}
           </nav>
-        </details>
-      </div>
-    </header>
+          <div className="cz-tools">
+            <Search path={path} lessons={lessons} />
+            <Atmosphere en={!!lang} />
+            <ReadingTheme en={!!lang} />
+            {onLanguageChange && (
+              <div className="cz-languages" role="group" aria-label={lang ? 'Language' : 'Idioma'}>
+                {(['PT', 'EN'] as const).map((label, i) => (
+                  <button
+                    type="button"
+                    key={label}
+                    lang={i ? 'en' : 'pt-BR'}
+                    aria-pressed={i === lang}
+                    onClick={() => onLanguageChange(i as 0 | 1)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+      <nav className="nx-tabs" aria-label={lang ? 'Sections' : 'Seções'}>
+        {links(true)}
+      </nav>
+    </>
   );
 }

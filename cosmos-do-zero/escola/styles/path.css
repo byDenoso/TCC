@@ -11,7 +11,7 @@
 .guided-lesson a.path-position,
 .path-count,
 .path-next > span:first-child {
-  color: #e9d1a3;
+  color: var(--nx-accent);
   font: 0.83rem/1.45 var(--mono);
   letter-spacing: 0.02em;
 }
@@ -19,17 +19,17 @@
   min-height: 44px;
   margin: 0 0 0.65rem;
   padding-bottom: 0.55rem;
-  border-bottom: 1px solid #30435a;
+  border-bottom: 1px solid var(--nx-line);
   text-decoration: none;
 }
 .guided-lesson a.path-position:hover {
-  color: #fff;
+  color: var(--nx-ink);
 }
 .path-position span:last-child {
-  color: #c4d7eb;
+  color: var(--nx-muted);
 }
 .path-passage {
-  border-top: 1px solid #30435a;
+  border-top: 1px solid var(--nx-line);
   margin: 2.25rem 0 1.5rem;
   padding-top: 1.25rem;
   min-width: 0;
@@ -37,7 +37,7 @@
 .path-count > span:nth-child(2) {
   height: 3px;
   flex: 1;
-  background: #293c54;
+  background: var(--nx-soft);
   display: block;
 }
 .path-count i {
@@ -46,13 +46,13 @@
   background: linear-gradient(90deg, #bcdef7, #e9d1a3);
 }
 .path-passage a {
-  color: #bcdef7;
+  color: var(--nx-muted);
   text-underline-offset: 0.22em;
   min-height: 44px;
   line-height: 1.4;
 }
 .path-passage a:hover {
-  color: #fff;
+  color: var(--nx-ink);
 }
 .path-passage .path-count a,
 .path-return a,
@@ -64,7 +64,7 @@
 }
 .path-passage > p {
   max-width: 65ch;
-  color: #dfebfa;
+  color: var(--nx-ink);
   line-height: 1.65;
   margin: 1rem 0 1.4rem;
   font-size: clamp(1rem, 1.3vw, 1.15rem);
@@ -75,7 +75,7 @@
   align-items: center;
   gap: 0.45rem 1rem;
   background: linear-gradient(105deg, #13273d, #0a1423);
-  border: 1px solid #496682;
+  border: 1px solid var(--nx-line);
   border-radius: 12px;
   text-decoration: none;
   padding: clamp(1rem, 2.6vw, 1.7rem);
@@ -83,7 +83,7 @@
 .path-next strong {
   grid-column: 1;
   font-size: clamp(1.12rem, 1.9vw, 1.52rem);
-  color: #f5f8ff;
+  color: var(--nx-ink);
   line-height: 1.32;
   letter-spacing: -0.025em;
   font-weight: 540;
@@ -95,19 +95,19 @@
   font-size: 1.65rem;
 }
 .path-passage .path-next:hover {
-  border-color: #bcdef7;
+  border-color: var(--nx-line);
 }
 .path-passage .path-return {
   margin-top: 0.7rem;
 }
 .path-topics {
   margin-top: 0.75rem;
-  border-bottom: 1px solid #273546;
+  border-bottom: 1px solid var(--nx-line);
 }
 .path-topics summary {
   font-size: 1rem;
   letter-spacing: normal;
-  color: #dfebfa;
+  color: var(--nx-ink);
   font-weight: 500;
   cursor: pointer;
   min-height: 48px;
@@ -115,7 +115,7 @@
 }
 .jr-page .path-topics summary::after {
   content: '+';
-  color: #bcdef7;
+  color: var(--nx-muted);
   margin-left: auto;
 }
 .jr-page .path-topics[open] summary::after {
@@ -123,56 +123,19 @@
 }
 .path-topics a {
   width: 100%;
-  border-top: 1px solid #273546;
+  border-top: 1px solid var(--nx-line);
   gap: 1rem;
   padding: 0.7rem 0.25rem;
 }
-.path-topics a span,
-.jr-list a > span:first-child {
+.path-topics a span {
   font: 0.83rem var(--mono);
-  color: #e9d1a3;
+  color: var(--nx-accent);
 }
 .path-passage p.path-balance {
   font-size: 0.96rem;
-  color: #c0d3e7;
+  color: var(--nx-muted);
   padding-left: 1rem;
-  border-left: 2px solid #e9d1a3;
-}
-.jr-page .path-map-intro {
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #c0d3e7;
-  max-width: 52ch;
-}
-.jr-list a.path-map-stop,
-.jr-list a.path-map-extra {
-  display: grid;
-  grid-template-columns: 2.15rem minmax(0, 1fr) auto;
-  gap: 0.5rem;
-  padding: 0.85rem 0.25rem;
-  line-height: 1.45;
-}
-.jr-list a.path-map-stop {
-  color: #f5f8ff;
-  font-weight: 570;
-  font-size: 1.06rem;
-}
-.jr-list a.path-map-extra {
-  color: #c0d3e7;
-}
-.jr-list a[aria-current='step'] {
-  color: #e9d1a3;
-}
-.jr-list a:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-.jr-list a small {
-  color: #e9d1a3;
-  font-size: 0.82rem;
-}
-.jr-list a svg {
-  flex-shrink: 0;
+  border-left: 2px solid var(--nx-accent);
 }
 .star-clocks,
 .pull-demo {
@@ -218,12 +181,12 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.4rem 1rem;
-  color: #e9d1a3;
+  color: var(--nx-accent);
   font-size: 0.97rem;
   margin: 1.1rem 0;
 }
 .clock-line + .clock-line {
-  color: #bcdef7;
+  color: var(--nx-muted);
 }
 .clock-line b {
   font: 0.9rem/1.45 var(--mono);
@@ -232,7 +195,7 @@
   width: 100%;
   height: 8px;
   border-radius: 5px;
-  background: #213449;
+  background: var(--nx-soft);
 }
 .clock-line i {
   display: block;
@@ -262,7 +225,7 @@
     gap: 0.5rem;
   }
   .path-position span {
-    font-size: 0.78rem;
+    font-size: 0.82rem;
   }
   .jr-crumb > div {
     white-space: nowrap;
@@ -280,7 +243,7 @@
 }
 .jr-crumb > div > span {
   display: inline;
-  font-size: 0.79rem;
+  font-size: 0.82rem;
 }
 @media (max-width: 600px) {
   .jr-page .jr-crumb {
@@ -294,7 +257,6 @@
     gap: 0.55rem;
   }
 }
-.jr-list details[id],
 #jornada {
   scroll-margin-top: 6rem;
 }
@@ -318,12 +280,12 @@
   transform: rotate(45deg);
 }
 .guided-lesson .study-tools .path-read {
-  color: #e9d1a3;
+  color: var(--nx-accent);
   min-height: 44px;
-  border: 1px solid #776b56;
+  border: 1px solid var(--nx-line);
 }
 .guided-lesson .study-tools .path-read[aria-pressed='true'] {
-  background: #152b40;
-  color: #bcdef7;
-  border-color: #698aa4;
+  background: var(--nx-soft);
+  color: var(--nx-muted);
+  border-color: var(--nx-line);
 }

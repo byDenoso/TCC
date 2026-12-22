@@ -36,6 +36,14 @@ Use uma base isolada para os testes PostgreSQL. O teste cria duas contas tempor�
 
 O workflow de Pages constrói e testa a escola antes da implantação no domínio configurado no repositório. O projeto cosmos-do-zero na Vercel usa esta subpasta como raiz e o preset Next.js. O commit anterior e seu histórico preservam a implementação Astro e os dados originais das imagens.
 
+## Navegação e identidade
+
+O site tem quatro lugares, declarados em `src/components/lugares.ts`: Início, Aulas, Experimentos e Meu céu. O cabeçalho, a barra do celular, o rodapé e a busca leem dessa lista. Uma página nova informa a qual lugar pertence.
+
+As cores, a letra, os raios e os espaços ficam em `styles/nexo.css`, nas variáveis `--nx-*`, com um conjunto claro e um escuro. As folhas antigas apontam para elas. O laranja fica reservado à luz e às estrelas dentro das cenas. O símbolo do NEXO vem de `public/marca.svg` e de `src/components/Marca.tsx`.
+
+`tests/navegacao.mjs` confere a marca, os quatro lugares, a página atual e a busca em treze páginas.
+
 ## Viagem interativa
 
 A página inicial leva ao percurso guiado ou ao mapa em /mapa/. As 36 rotas /viagem/[id]/ são geradas a partir de src/journey/book.ts. Cada estação declara pergunta, pista visual, previsão, experiência, explicação, analogia e seu limite, evidência, fonte, tipo de visualização e descoberta. Os controles ficam em instruments.ts, a física em physics.ts e o desenho em scene.ts. Stage.tsx coordena reprodução, gestos e comparação. A régua, o guia, o explorador, os laboratórios e o currículo MDX continuam acessíveis. As relações com o currículo ficam em bridges.ts.

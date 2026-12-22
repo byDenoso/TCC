@@ -46,8 +46,7 @@ function Assessment({
     <>
       <Meta title={(diagnostic ? 'Diagnóstico' : 'Avaliação') + ' de ' + levels[id - 1].name} />
       <Lead
-        tag={'Nível ' + id + ' / ' + levels[id - 1].name}
-        title={diagnostic ? 'Diagnóstico do nível' : 'Avaliação do nível'}
+        title={(diagnostic ? 'Diagnóstico de ' : 'Avaliação de ') + levels[id - 1].name}
         text={
           diagnostic
             ? 'Uma questão por disciplina para identificar por onde começar.'

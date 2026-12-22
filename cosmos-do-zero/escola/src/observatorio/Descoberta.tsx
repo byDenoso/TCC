@@ -105,7 +105,7 @@ export function Detective() {
             : 'Esse momento tem brilho habitual. Compare o halo de cada ponto com o dos vizinhos.'}
       </div>
       <a className="camera-link" href="#aula-118">
-        {hit ? 'E se fosse a câmera? Testar agora →' : 'Ir ao teste da câmera →'}
+        {hit ? 'E se fosse a câmera? Testar agora' : 'Ir ao teste da câmera'}
       </a>
       {hit && !end && (
         <fieldset className="forecast">
@@ -134,7 +134,7 @@ export function Detective() {
             go((round + 1) % 3);
           }}
         >
-          {end ? 'Recomeçar' : 'Tentar outra passagem →'}
+          {end ? 'Recomeçar' : 'Tentar outra passagem'}
         </button>
       )}
       <small>
@@ -188,7 +188,7 @@ export function Address() {
             ?.click()
         }
       >
-        Criar meu cartão ↓
+        Criar meu cartão
       </button>
       <small>A cidade entra na imagem. Nenhum dado é enviado.</small>
     </div>
@@ -222,7 +222,7 @@ export async function postcard(n: number, title: string) {
   ctx.fillStyle = fade;
   ctx.fillRect(0, 0, 1080, 1920);
   function text(s: string, x: number, y: number, size: number, weight = 600, color = '#fff') {
-    ctx.font = weight + ' ' + size + 'px "Inter Variable",Arial,sans-serif';
+    ctx.font = weight + ' ' + size + 'px "Figtree Variable",Arial,sans-serif';
     ctx.fillStyle = color;
     ctx.fillText(s, x, y, 930);
   }
@@ -234,7 +234,7 @@ export async function postcard(n: number, title: string) {
   let y = 435,
     line = '';
   const size = question.length > 55 ? 72 : 83;
-  ctx.font = '720 ' + size + 'px "Inter Variable",Arial';
+  ctx.font = '720 ' + size + 'px "Figtree Variable",Arial';
   for (const word of question.split(' ')) {
     if (ctx.measureText(line + word).width > 924) {
       text(line.trim(), 76, y, size, 720);
@@ -260,7 +260,7 @@ export async function postcard(n: number, title: string) {
     text('Grupo Local   /   Universo observável', 76, y + 149, 42);
   } else {
     const lead = row.querySelector('.after p strong')!.textContent!;
-    ctx.font = '480 41px "Inter Variable",Arial';
+    ctx.font = '480 41px "Figtree Variable",Arial';
     line = '';
     for (const word of lead.split(' ')) {
       if (ctx.measureText(line + word).width > 920) {

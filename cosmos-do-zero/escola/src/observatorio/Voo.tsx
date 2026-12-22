@@ -208,7 +208,7 @@ export function Mysteries() {
           ))}
         </div>
         <a className="to-course" href="#capitulo-1">
-          Seguir pelas 118 aulas ↓
+          Seguir pelas 118 aulas
         </a>
       </div>
     </section>

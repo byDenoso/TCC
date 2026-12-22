@@ -1,14 +1,16 @@
-import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
 import { Lead, Meta } from '../src/components/Frame';
 import { levels } from '../src/lib/school';
 import { CLASSROOM, isPages } from '../src/lib/student';
+
 export default function Certificate() {
   const id = useRouter().query.id,
     [data, set] = useState<{ name: string; level: number; issued: string } | null>(null),
-    [msg, setMsg] = useState('Informe o identificador do certificado.');
+    [msg, setMsg] = useState('');
   useEffect(() => {
-    if (typeof id !== 'string') return;
+    if (typeof id !== 'string' || !id) return;
+    setMsg('Procurando o certificado…');
     const link =
       (isPages() ? CLASSROOM : '') + '/api/school/?op=certificate-view&id=' + encodeURIComponent(id);
     fetch(link)
@@ -22,7 +24,14 @@ export default function Certificate() {
   return (
     <>
       <Meta title="Certificado" />
-      <Lead tag="Escola Cosmos" title="Certificado de conclusão" />
+      <Lead
+        title="Certificado"
+        text={
+          data
+            ? undefined
+            : 'Resolva os exercícios de um nível e passe na avaliação. O certificado aparece em Meu céu, na aba Conquistas.'
+        }
+      />
       <div className="wrap reading block">
         {data ? (
           <>
@@ -39,7 +48,25 @@ export default function Certificate() {
             </button>
           </>
         ) : (
-          <p>{msg}</p>
+          <>
+            <div className="row-actions">
+              <a className="btn dark" href="/trilhas/">
+                Escolher um nível
+              </a>
+              <a className="btn ghost" href="/painel/">
+                Ver meu progresso
+              </a>
+            </div>
+            <h2>Conferir um certificado</h2>
+            <form className="nx-check" action="/certificado/">
+              <label>
+                Código do certificado
+                <input className="field" name="id" required autoComplete="off" />
+              </label>
+              <button className="btn dark">Conferir</button>
+            </form>
+            <p role="status">{msg}</p>
+          </>
         )}
       </div>
     </>

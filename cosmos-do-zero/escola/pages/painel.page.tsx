@@ -1,5 +1,8 @@
 import { SkyMap } from '../src/observatorio/Imersao';
-import { Resume } from '../src/observatorio/Ponte';
+import { Resume } from '../src/components/Aulas';
+import { directory } from '../src/journey/thread';
+import { saved } from '../src/observatorio/memoria';
+import { Thumb } from '../src/observatorio/Quadro';
 import { Logbook } from '../src/observatorio/Diario';
 import { useEffect, useMemo, useState } from 'react';
 import { Meta, Lead } from '../src/components/Frame';
@@ -19,7 +22,7 @@ import { book, findStop, route } from '../src/journey/book';
 import { resumePlace, itinerary, completed } from '../src/journey/bridges';
 import { summarize } from '../src/lib/records';
 export function getStaticProps() {
-  return { props: { all: cards() } };
+  return { props: { all: cards(), titles: directory.map((d) => d.question) } };
 }
 function Account() {
   const s = useStudent(),
@@ -160,7 +163,9 @@ function Account() {
     </section>
   );
 }
-export default function Panel({ all }: { all: Card[] }) {
+export default function Panel({ all, titles }: { all: Card[]; titles: string[] }) {
+  const [pins, setPins] = useState<number[]>([]);
+  useEffect(() => setPins(saved()), []);
   const s = useStudent(),
     stats = useMemo(() => summarize(s.entries), [s.entries]),
     lookup = new Map(all.map((l) => [l.slug, l])),
@@ -186,36 +191,41 @@ export default function Panel({ all }: { all: Card[] }) {
   const url = (id: string) => (stop(id) ? route(id.slice(7)) : '/aulas/' + id + '/');
   return (
     <>
-      <Meta title="Meu espaço" />
+      <Meta title="Meu céu" />
       <Lead
-        tag="Área do estudante"
-        title="Meu espaço"
-        text="Retome a última aula e acompanhe os conceitos que já praticou."
-      >
-        <Resume>
-          <a className="btn light" href={resume?.href ?? (stats.latest ? '/mapa/' : itinerary[0].href)}>
-            {resume
-              ? 'Continuar estudos · Aula ' + resume.number + ' de ' + itinerary.length
-              : stats.latest
-                ? 'Rever a jornada'
-                : 'Começar a aprender'}
-          </a>
-        </Resume>
-      </Lead>
-      <div className="wrap">
-        <SkyMap panel/><Logbook panel />
+        title="Meu céu"
+        text="Cada cena em que você mexe acende uma estrela. Tudo fica guardado neste navegador."
+        aside={<Resume titles={titles} />}
+      />
+      <div className="wrap nx-sky">
+        <SkyMap panel />
+        <Logbook panel />
       </div>
+      {pins.length > 0 && (
+        <section className="wrap nx-shelf" aria-labelledby="salvas">
+          <h2 id="salvas">Aulas salvas</h2>
+          <ol className="lesson-list">
+            {pins
+              .filter((n) => titles[n - 1])
+              .map((n) => (
+                <li key={n}>
+                  <a href={'/#aula-' + n}>
+                    <Thumb n={n} />
+                    <div>
+                      <strong>{titles[n - 1]}</strong>
+                    </div>
+                  </a>
+                </li>
+              ))}
+          </ol>
+        </section>
+      )}
       <div className="wrap block panel-grid">
         <div>
-          <h2>Seu percurso</h2>
+          <h2>Seu estudo</h2>
           <p>
-            <a href="/mapa/#jornada">
-              Jornada completa · {itinerary.filter((p) => completed(p, stats)).length} de {itinerary.length}{' '}
-              aulas concluídas
-            </a>
-          </p>
-          <p>
-            {stats.discoveries.size} de {book.length} descobertas registradas nas estações
+            {itinerary.filter((p) => completed(p, stats)).length} de {itinerary.length} aulas concluídas e{' '}
+            {stats.discoveries.size} de {book.length} descobertas registradas
           </p>
           {s.loaded ? (
             <p>
@@ -227,7 +237,7 @@ export default function Panel({ all }: { all: Card[] }) {
           )}
           {resume && (
             <a className="text-link" href={resume.href}>
-              Abrir atividade do acervo · Aula {resume.number} →
+              Continuar a leitura da aula {resume.number}
             </a>
           )}
           <h3>Exercícios por nível</h3>

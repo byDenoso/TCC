@@ -39,13 +39,11 @@ export async function verifyMobileUsability(browser, base) {
     }
     await page.setViewportSize({ width: 390, height: 740 });
     await ready('/trilhas/');
-    await page.getByRole('button', { name: 'Abrir menu' }).tap();
-    const disclosure = page.locator('.mobile-disclosure');
-    assert.equal(await disclosure.evaluate((element) => element.open), true);
-    const menu = await page.locator('#mobile-menu').boundingBox();
-    assert(menu);
-    await page.touchscreen.tap(8, Math.ceil(menu.y + menu.height + 10));
-    await page.waitForFunction(() => !document.querySelector('.mobile-disclosure').open);
+    await page.getByRole('button', { name: 'Buscar no site' }).tap();
+    await page.locator('.nx-finder[open]').waitFor();
+    await reflow();
+    await page.getByRole('button', { name: 'Fechar' }).tap();
+    await page.waitForFunction(() => !document.querySelector('.nx-finder').open);
 
     for (const route of ['/laboratorios/orbitas/', '/aulas/curvatura-e-distancia-transversal/']) {
       await page.setViewportSize({ width: 320, height: 740 });

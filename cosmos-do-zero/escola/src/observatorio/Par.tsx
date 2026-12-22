@@ -244,7 +244,7 @@ export default function Par({ lesson, onClose }: { lesson: Lesson; onClose: () =
                     else location.hash = 'diario';
                   }}
                 >
-                  Meu diário →
+                  Meu diário
                 </button>
               </div>
             </>

@@ -26,12 +26,13 @@ try {
     assert.equal(await mode(), 'light');
     assert.equal(await theme.inputValue(), 'light');
     assert.equal(await page.locator('.scene').count(), 8);
-    assert.equal(await page.locator('#inicio').getAttribute('data-motion'),'finished');
+    // A cena começa sozinha quando a pessoa chega.
+    assert.match(await page.locator('#inicio').getAttribute('data-motion'),/^(playing|finished)$/);
     await page.screenshot({path:report + '/story-' + width + '-light.png'});
     const check = async () => {
       const result = await page.evaluate(() => {
         const box = selector => document.querySelector(selector).getBoundingClientRect();
-        const tabs = [...document.querySelectorAll('.masthead > :not([hidden])')].map(e=>e.getBoundingClientRect());
+        const tabs = [...document.querySelectorAll('.masthead > :not([hidden])')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
         const story = document.querySelectorAll('.scene');
         const regions = [...story].map(scene=>[scene.getBoundingClientRect(),scene.querySelector('.age').getBoundingClientRect(),
           scene.querySelector('.stage').getBoundingClientRect(),scene.querySelector('.copy').getBoundingClientRect()]);
@@ -45,7 +46,7 @@ try {
       assert.deepEqual(result,{visible:true,fits:true,clear:true},width+': '+JSON.stringify(result));
     };
     await check();
-    await page.locator('#motion').click();
+    if (await page.locator('#inicio').getAttribute('data-motion') === 'finished') await page.locator('#motion').click();
     await page.waitForSelector('#inicio[data-motion="playing"]');
     await page.locator('#motion').click();
     await page.waitForSelector('#inicio[data-motion="paused"]');

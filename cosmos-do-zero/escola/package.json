@@ -21,8 +21,7 @@
     "precheck": "node scripts/bank.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.2.0",
-    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource-variable/figtree": "^5.3.1",
     "@mdx-js/mdx": "3.1.1",
     "@react-three/fiber": "9.8.2",
     "d3-scale": "4.0.3",
