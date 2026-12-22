@@ -303,6 +303,8 @@ try {
     '/laboratorios/expansao/',
     '/painel/',
     '/explorador/',
+    '/aulas/dois-eventos-um-relogio/',
+    '/assistir/dois-eventos-um-relogio/',
   ]) {
     await page(path);
     assert(
