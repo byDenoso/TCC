@@ -2206,3 +2206,15 @@ html[data-theme='light'] #cosmos-guia .jr-invite .jr-free {
     line-height: 1.35;
   }
 }
+/* Guia de Saturno em tema claro: as paradas usam a tinta do tema, e não o creme pensado para o fundo escuro. */
+#cosmos-guia :is(.gx-lead, .gx-end p) {
+  color: color-mix(in srgb, var(--nx-ink) 82%, var(--nx-bg));
+}
+#cosmos-guia :is(.gx-credit, .gx-credit a, .gx-next span, .gx-next) {
+  color: var(--nx-muted) !important;
+}
+html[data-theme='light'] #cosmos-guia .gx-end .gx-btn {
+  border-color: var(--nx-fill);
+  background: var(--nx-fill);
+  color: var(--nx-on-fill) !important;
+}
