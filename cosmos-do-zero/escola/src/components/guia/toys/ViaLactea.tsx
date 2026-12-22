@@ -12,7 +12,7 @@ const marks = [
 ] as const;
 
 // Centro e órbita desenhados sobre a fotografia de NGC 1300 (proporção 1536 × 876).
-const C = { x: 0.5, y: 0.49 };
+const C = { x: 0.496, y: 0.531 };
 const R = { x: 0.2, y: 0.2 * 0.62 * (1536 / 876) };
 const START = 0.62 * Math.PI;
 

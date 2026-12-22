@@ -345,7 +345,7 @@ html[data-theme='dark'] :is(.aula-pagina, .aula-player) {
     min-height: 10.5rem;
     padding: 0.9rem 1rem 1.1rem;
   }
-  .aula-pergunta button {
+  .aula-pergunta :is(button, a) {
     width: 100%;
   }
   .aula-rotulo {
