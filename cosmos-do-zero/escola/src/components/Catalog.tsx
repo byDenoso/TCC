@@ -1,110 +1,60 @@
 import { terms, score } from '../observatorio/busca';
 import { book, route, chapters } from '../journey/book';
-import { byKey, resumePlace, itinerary } from '../journey/bridges';
+import { byKey } from '../journey/bridges';
 import { useState } from 'react';
-import { CourseImage } from './CourseImage';
+import { Picture, Thumb } from '../observatorio/Quadro';
 import { matchesText, matchesLesson, levels, type Card } from '../lib/school';
 import { summarize } from '../lib/records';
 import { usePublished, useStudent } from '../lib/student';
-export function Journey({ courses }: { courses: Pick<Card, 'level' | 'slug' | 'title'>[] }) {
-  const { entries } = useStudent();
-  const stats = summarize(entries);
-  const { done, read, latest } = stats;
-  const next = resumePlace(stats) ?? (latest ? undefined : itinerary[0]);
-  const title = next?.station
-    ? book.find((s) => s.id === next.group)?.q
-    : courses.find((c) => c.slug === next?.key)?.title;
-  return (
-    <>
-      <a className="orbit-resume" href={next?.href ?? '/painel/'}>
-        <small>
-          {next ? (latest ? 'Próxima atividade do acervo' : 'Comece pelos exercícios') : 'Percurso concluído'}
-        </small>
-        <strong>{title ?? 'Rever meu progresso'} →</strong>
-      </a>
-      <nav className="orbit-stops" aria-label="Níveis de estudo">
-        <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 30 Q250 -18 500 30 T1000 30" fill="none" stroke="currentColor" />
-        </svg>
-        {levels.map((level, i) => (
-          <a
-            href={'#nivel-' + (i + 1)}
-            key={level.name}
-            aria-label={level.name}
-            aria-current={courses.find((c) => c.slug === next?.key)?.level === i + 1 ? 'step' : undefined}
-          >
-            0{i + 1}
-          </a>
-        ))}
-      </nav>
-      <div className="level-grid">
-        {levels.map((level, i) => {
-          const list = courses.filter((c) => c.level === i + 1);
-          return (
-            <LevelCard
-              key={level.name}
-              i={i}
-              progress={[list.filter((c) => done.has(c.slug) || read.has(c.slug)).length, list.length]}
-            />
-          );
-        })}
-      </div>
-    </>
-  );
-}
-export function LevelCard({ i, progress }: { i: number; progress?: [number, number] }) {
+// Uma ilustração do próprio Cosmos para cada nível.
+const levelArt = [27, 28, 98, 17, 58, 107];
+function LevelCard({ i, seen, total }: { i: number; seen: number; total: number }) {
   const l = levels[i];
   return (
     <a id={'nivel-' + (i + 1)} className="level-card" href={'/niveis/' + (i + 1) + '/'}>
-      <div className="card-art">
-        <CourseImage
-          file={l.image}
-          sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 1079px) 45vw, (max-width: 1300px) 40vw, 510px"
-          alt={
-            i === 2
-              ? 'Fotografia de M51 e sua companheira, Hubble'
-              : i === 4
-                ? 'Mapa de temperatura do céu observado pelo Planck'
-                : ''
-          }
-        />
-        <span className="level-index">Nível {String(i + 1).padStart(2, '0')}</span>
-      </div>
+      <Picture n={levelArt[i]} />
       <div className="card-copy">
-        <h3>{l.name}</h3>
+        <h2>{l.name}</h2>
         <p>{l.blurb}</p>
-        {progress && (
-          <div className="orbit-progress">
-            <progress value={progress[0]} max={progress[1]} aria-label={l.name} />
-            <span>
-              {progress[0]} / {progress[1]} aulas
-            </span>
-          </div>
-        )}
+        <div className="orbit-progress">
+          <progress value={seen} max={total} aria-label={l.name} />
+          <span>{seen ? seen + ' de ' + total + ' aulas' : total + ' aulas'}</span>
+        </div>
       </div>
     </a>
   );
 }
-export function LessonList({ items }: { items: Card[] }) {
+function Row({ href, n, title, about }: { href: string; n: number; title: string; about?: string }) {
+  return (
+    <li>
+      <a href={href}>
+        <Thumb n={n} />
+        <div>
+          <strong>{title}</strong>
+          {about && <small>{about}</small>}
+        </div>
+      </a>
+    </li>
+  );
+}
+// Sob o título de uma disciplina, repetir o nome dela em cada aula não ajuda.
+export function LessonList({ items, grouped = false }: { items: Card[]; grouped?: boolean }) {
   return (
     <ol className="lesson-list">
       {items.map((l) => (
-        <li key={l.slug}>
-          <a href={'/aulas/' + l.slug + '/'}>
-            <div>
-              <small>
-                Aula {byKey.get(l.slug)?.number} · {l.subject}
-              </small>
-              <strong>{l.title}</strong>
-            </div>
-            <span aria-hidden="true">›</span>
-          </a>
-        </li>
+        <Row
+          key={l.slug}
+          href={'/aulas/' + l.slug + '/'}
+          n={byKey.get(l.slug)!.number}
+          title={l.title}
+          about={grouped ? undefined : l.subject}
+        />
       ))}
     </ol>
   );
 }
-export function LibrarySearch({ all, heading }: { all: Card[]; heading?: React.ReactNode }) {
+export function LibrarySearch({ all }: { all: Card[] }) {
+  const { done, read } = summarize(useStudent().entries);
   const [s, setS] = useState(''),
     [lvl, setLvl] = useState(0);
   const q = terms(s);
@@ -127,16 +77,10 @@ export function LibrarySearch({ all, heading }: { all: Card[]; heading?: React.R
     (e) => (!lvl || e.payload.level === lvl) && matchesText([e.payload.title, e.payload.subject], s),
   );
   return (
-    <section className="wrap block">
-      <div className="section-title">
-        <div>
-          <p className="kicker">Catálogo</p>
-          <h2>Encontre uma aula</h2>
-        </div>
-      </div>
+    <section className="wrap nx-library">
       <div className="search-row">
         <label>
-          Buscar por tema
+          Assunto
           <input
             className="field"
             type="search"
@@ -164,28 +108,38 @@ export function LibrarySearch({ all, heading }: { all: Card[]; heading?: React.R
           : ''}
         .
       </p>
-      {!s && !lvl && heading}
+      {!s && !lvl && (
+        <div className="level-grid">
+          {levels.map((l, i) => {
+            const list = all.filter((c) => c.level === i + 1);
+            return (
+              <LevelCard
+                key={l.name}
+                i={i}
+                total={list.length}
+                seen={list.filter((c) => done.has(c.slug) || read.has(c.slug)).length}
+              />
+            );
+          })}
+        </div>
+      )}
       {stations.length > 0 && (
         <>
-          <h3>{stations.length === 1 ? 'Estação da viagem' : 'Estações da viagem'}</h3>
+          <h2>Cenas para mexer</h2>
           <ol className="lesson-list">
             {stations.map((stop) => (
-              <li key={stop.id}>
-                <a href={route(stop.id)}>
-                  <div>
-                    <small>
-                      Aula {byKey.get('viagem-' + stop.id)?.number} · {stop.name}
-                    </small>
-                    <strong>{stop.q}</strong>
-                  </div>
-                  <span aria-hidden="true">›</span>
-                </a>
-              </li>
+              <Row
+                key={stop.id}
+                href={route(stop.id)}
+                n={byKey.get('viagem-' + stop.id)!.number}
+                title={stop.q}
+                about={stop.name}
+              />
             ))}
           </ol>
         </>
       )}
-      {items.length > 0 && <h3>{items.length === 1 ? 'Aprofundamento' : 'Aprofundamentos'}</h3>}
+      {items.length > 0 && <h2>Leitura e contas</h2>}
       <LessonList items={items} />
       {extra.map((e) => (
         <p key={e.key}>

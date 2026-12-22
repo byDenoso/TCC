@@ -1,19 +1,17 @@
 html:has(.ex > main > .ex-flight),
 body:has(.ex > main > .ex-flight) {
-  background: white;
-  color-scheme: light;
+  background: var(--nx-bg);
   scroll-behavior: auto;
   overflow-x: clip;
   margin: 0;
 }
 .ex {
-  --blue: #0033a0;
   --g: clamp(22px, 6vw, 100px);
   --top: 66px;
-  color: #081936;
-  background: #fff;
+  color: var(--nx-ink);
+  background: var(--nx-bg);
   font:
-    normal 18px/1.55 'Inter Variable',
+    normal 18px/1.55 'Figtree Variable',
     Arial,
     sans-serif;
   text-align: left;
@@ -24,25 +22,7 @@ body:has(.ex > main > .ex-flight) {
   box-sizing: border-box;
 }
 .ex
-  :is(
-    main,
-    section,
-    article,
-    header,
-    footer,
-    p,
-    h1,
-    h2,
-    h3,
-    figure,
-    figcaption,
-    details,
-    summary,
-    nav,
-    a,
-    button,
-    small
-  ) {
+  :is(main, section, article, header, footer, p, h1, h2, h3, figure, figcaption, details, summary, nav, a, button, small) {
   font: inherit;
   letter-spacing: inherit;
   color: inherit;
@@ -74,34 +54,6 @@ body:has(.ex > main > .ex-flight) {
 .ex [id] {
   scroll-margin-top: var(--top);
 }
-.ex header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: white;
-  color: var(--blue);
-  height: var(--top);
-  padding: 0 var(--g);
-  border-bottom: 1px solid #dde5f1;
-}
-.ex .ex-brand {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  font-size: 24px;
-}
-.ex .ex-brand span {
-  font-size: 15px;
-  font-weight: 580;
-  border-left: 1px solid #c3cede;
-  padding-left: 17px;
-  letter-spacing: -0.035em;
-}
 .ex nav {
   display: flex;
   align-items: center;
@@ -109,14 +61,13 @@ body:has(.ex > main > .ex-flight) {
   font-size: 15px;
   font-weight: 650;
 }
-.ex nav .ex-start,
 .ex .ex-switch {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 20px;
   border-radius: 30px;
-  background: var(--blue);
+  background: var(--nx-fill);
   color: #fff;
 }
 .ex nav summary {
@@ -130,7 +81,7 @@ body:has(.ex > main > .ex-flight) {
   right: var(--g);
   top: 100%;
   width: min(375px, 96vw);
-  background: #fff;
+  background: var(--nx-bg);
   padding: 14px 24px;
   max-height: 75svh;
   overflow: auto;
@@ -217,7 +168,7 @@ body:has(.ex > main > .ex-flight) {
 .ex h2,
 .ex h3 {
   font-weight: 730;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
   line-height: 1.04;
   text-wrap: balance;
 }
@@ -230,7 +181,7 @@ body:has(.ex > main > .ex-flight) {
   font-weight: 420;
   display: block;
   font-style: normal;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
 }
 .ex .ex-hero small {
   position: absolute;
@@ -275,8 +226,7 @@ body:has(.ex > main > .ex-flight) {
   font-size: clamp(52px, 7vw, 112px);
   margin: 18px 0;
 }
-.ex .ex-scale p,
-.ex footer p {
+.ex .ex-scale p {
   font-size: clamp(21px, 2vw, 32px);
   line-height: 1.38;
   max-width: 28em;
@@ -300,7 +250,7 @@ body:has(.ex > main > .ex-flight) {
   align-items: center;
   min-height: 72svh;
   padding: clamp(60px, 9vw, 145px) 0;
-  border-bottom: 1px solid #d6dfed;
+  border-bottom: 1px solid var(--nx-line);
 }
 .ex .ex-copy {
   grid-row: 2;
@@ -312,7 +262,7 @@ body:has(.ex > main > .ex-flight) {
   font-size: clamp(20px, 1.7vw, 29px);
   line-height: 1.42;
   margin-top: 21px;
-  color: #334766;
+  color: var(--nx-muted);
   letter-spacing: -0.023em;
 }
 .ex figure {
@@ -342,7 +292,7 @@ body:has(.ex > main > .ex-flight) {
 }
 .ex figcaption {
   margin: 10px 0;
-  color: #485e7d;
+  color: var(--nx-muted);
 }
 .ex .ex-control {
   position: absolute;
@@ -432,42 +382,13 @@ body:has(.ex > main > .ex-flight) {
   max-height: 69svh;
   margin: auto;
 }
-.ex footer {
-  background: var(--blue);
-  color: #fff;
-  padding: 10vh var(--g);
-}
-.ex footer h2 {
-  font-size: clamp(40px, 5vw, 90px);
-}
-.ex footer p {
-  margin: 25px 0;
-}
-.ex footer a {
-  display: inline-block;
-  margin: 16px 32px 30px 0;
-  text-decoration: underline;
-}
-.ex footer small {
-  display: block;
-}
 @media (max-width: 800px) {
   .ex {
     --top: 60px;
   }
-  .ex .ex-brand span {
-    display: none;
-  }
-  .ex .ex-brand {
-    font-size: 21px;
-  }
   .ex nav {
     font-size: 14px;
     gap: 14px;
-  }
-  .ex nav .ex-start {
-    padding: 0 13px;
-    min-height: 40px;
   }
   .ex h1 {
     font-size: clamp(37px, min(11.4vw, 7.4svh), 71px);
@@ -544,11 +465,8 @@ body:has(.ex > main > .ex-flight) {
 }
 @media (max-width: 360px) {
   .ex nav {
-    font-size: 12px;
+    font-size: 13px;
     gap: 9px;
-  }
-  .ex .ex-brand {
-    font-size: 18px;
   }
   .ex {
     --g: 16px;
@@ -637,80 +555,19 @@ html:has(.ex) {
   }
 }
 /* Observatório de bolso */
-.ex header:after {
-  content: '';
-  height: 2px;
-  background: #1264e6;
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  transform-origin: left;
-  transform: scaleX(var(--read, 0));
-}
-.ex .orbit-symbol {
-  width: 25px;
-  height: 25px;
-  display: inline-block;
-  position: relative;
-  margin-right: -7px;
-  border: 2px solid;
-  border-radius: 50%;
-  transform: rotate(-35deg);
-}
-.ex .orbit-symbol:before {
-  content: '';
-  position: absolute;
-  inset: 6px -10px;
-  border: 1.5px solid;
-  border-radius: 50%;
-}
-.ex .orbit-symbol:after {
-  content: '';
-  position: absolute;
-  background: #ff8b3d;
-  right: -7px;
-  top: 5px;
-  width: 7px;
-  height: 7px;
-  border-radius: 100%;
-}
-.ex nav details .catalog {
-  width: min(450px, 96vw);
-  border-radius: 0 0 16px 16px;
-  overscroll-behavior: contain;
-}
-.ex .catalog input {
-  display: block;
-  position: sticky;
-  top: -14px;
-  width: 100%;
-  border: 1px solid #a4b4ce;
-  border-radius: 8px;
-  background: white;
-  color: #142547;
-  font: inherit;
-  min-height: 49px;
-  font-size: 16px;
-  padding: 10px 13px;
-  margin: 8px 0;
-}
-.ex .catalog a + a {
-  border-top: 1px solid #dbe4f2;
-}
 .ex .hero-copy {
   width: 55%;
 }
 .ex h1 {
   font-size: clamp(50px, min(6vw, 10svh), 123px);
   line-height: 1.01;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
   text-wrap: pretty;
   margin: 27px 0 40px;
 }
 .ex h1 em {
   font-size: 0.63em;
-  letter-spacing: -0.043em;
+  letter-spacing: -0.04em;
   font-weight: 420;
   margin-top: 0.51em;
   line-height: 1.1;
@@ -718,9 +575,7 @@ html:has(.ex) {
 .ex .ex-eyebrow,
 .ex .kicker {
   font-size: 14px;
-  letter-spacing: 0.14em;
   font-weight: 650;
-  text-transform: uppercase;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -894,7 +749,6 @@ html:has(.ex) {
 }
 .ex .ex-scale small {
   font-size: 14px;
-  letter-spacing: 0.04em;
 }
 .ex .ex-ch {
   padding-top: 0;
@@ -1020,12 +874,12 @@ html:has(.ex) {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #fff;
-  color: #0033a0;
+  background: var(--nx-bg);
+  color: var(--nx-accent);
 }
 .ex .ex-tools button:hover {
-  background: #b1dcff;
-  color: #00224b;
+  background: var(--nx-soft);
+  color: var(--nx-ink);
 }
 .ex .play-lab i {
   width: 0;
@@ -1126,12 +980,12 @@ html:has(.ex) {
   font-size: 17px;
   letter-spacing: -0.014em;
   line-height: 1.4;
-  color: #193555;
+  color: var(--nx-ink);
   font-weight: 460;
 }
 .ex figcaption small {
   display: block;
-  color: #526584;
+  color: var(--nx-muted);
   margin-top: 7px;
   font-weight: 450;
   font-size: 14px;
@@ -1186,8 +1040,8 @@ html:has(.ex) {
 }
 .ex .ex-switch {
   margin: 0;
-  background: #fff;
-  color: #0033a0;
+  background: var(--nx-bg);
+  color: var(--nx-accent);
   font-weight: 600;
 }
 .ex .loading {
@@ -1259,9 +1113,6 @@ html:has(.studio[open]) {
   max-width: 44em;
 }
 @media (max-width: 800px) {
-  .ex .orbit-symbol {
-    display: none;
-  }
   .ex .ex-hero {
     align-items: end;
     padding-bottom: 10svh;
@@ -1275,7 +1126,7 @@ html:has(.studio[open]) {
   }
   .ex .ex-eyebrow,
   .ex .kicker {
-    font-size: 12px;
+    font-size: 13px;
   }
   .ex h1 {
     font-size: clamp(30px, min(10.1vw, 5.9svh), 62px);
@@ -1344,7 +1195,7 @@ html:has(.studio[open]) {
   }
   .ex .chapter-scene small {
     left: var(--g);
-    font-size: 12px;
+    font-size: 13px;
   }
   .ex .chapter-scene h2 {
     font-size: clamp(42px, 10.4vw, 66px);
@@ -1357,7 +1208,7 @@ html:has(.studio[open]) {
     font-size: 15px;
   }
   .ex .ex-rail div {
-    font-size: 12.5px;
+    font-size: 13px;
   }
   .ex .ex-rail input {
     height: 36px;
@@ -1481,7 +1332,7 @@ html:has(.studio[open]) {
 }
 .ex .experiment-goal.reached {
   border-color: #2364c7;
-  color: #0033a0;
+  color: var(--nx-accent);
   font-weight: 600;
 }
 .ex .studio .experiment-goal {

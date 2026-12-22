@@ -7,6 +7,7 @@ import { useEffect, useState, useRef, type ComponentType } from 'react';
 import dynamic from 'next/dynamic';
 import Head from 'next/head';
 import CosmosHeader from '../CosmosHeader';
+import { Footer } from '../Rodape';
 import { acts, scenes, ui, type SceneId } from './copy';
 import type { Lang } from './shared';
 
@@ -114,12 +115,12 @@ export default function Guia({ cuts }: { cuts: Cut[] }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#070e1a" />
         <link rel="icon" href="/simbolo.svg" />
-        <link rel="canonical" href="https://cosmos.denerpereira.com.br/" />
+        <link rel="canonical" href="https://cosmos.denerpereira.com.br/guia/" />
       </Head>
       <a href="#guia-main" className="gx-skip">
         {t(ui.skip)}
       </a>
-      <CosmosHeader section="museum" lang={lang} onLanguageChange={switchLang} />
+      <CosmosHeader path="/guia/" lang={lang} onLanguageChange={switchLang} />
 
       <nav
         className="gx-rail"
@@ -198,7 +199,7 @@ export default function Guia({ cuts }: { cuts: Cut[] }) {
               ? 'From far away, Earth too can leave a faint signal in the light of its star.'
               : 'A Terra também pode deixar um sinal discreto na luz de sua estrela. De um lugar distante, alguém poderia estar tentando distinguir esse pequeno sinal do acaso.'}
           </p>
-          <a href="/painel/">{lang ? 'My discoveries (PT)' : 'Minhas descobertas'} ↗</a>
+          <a href="/painel/">{lang ? 'My discoveries (PT)' : 'Minhas descobertas'}</a>
           <a href="#guia-main">{lang ? 'Return to Saturn' : 'Voltar a Saturno'} ↑</a>
         </section>
         <div id="destaques">
@@ -240,7 +241,7 @@ export default function Guia({ cuts }: { cuts: Cut[] }) {
                     <p>{t(s.takeaway)}</p>
                     {s.id === 'expansao' && (
                       <a className="orbit-lab-link" href="/laboratorios/expansao/">
-                        {lang ? 'Try the expansion lab (PT)' : 'Testar a expansão'} →
+                        {lang ? 'Try the expansion lab (PT)' : 'Testar a expansão'}
                       </a>
                     )}
                     {s.credit && (
@@ -252,7 +253,7 @@ export default function Guia({ cuts }: { cuts: Cut[] }) {
                 </div>
                 {next && (
                   <a className="gx-next" href={'#' + next.id}>
-                    <span>{t(ui.next)}</span> {t(next.short)} <span aria-hidden="true">↓</span>
+                    <span>{t(ui.next)}</span> {t(next.short)}
                   </a>
                 )}
               </section>
@@ -275,13 +276,7 @@ export default function Guia({ cuts }: { cuts: Cut[] }) {
           </div>
         </section>
       </main>
-      <footer className="gx-footer">
-        <span>Cosmos do Zero · Dener Pereira</span>
-        <a href="/escala/">
-          {lang ? 'The scale of the Universe, with measurements' : 'A régua do Universo, com medidas'}
-        </a>
-        <a href="/fontes/">{t(ui.endSources)}</a>
-      </footer>
+      <Footer lang={lang} />
     </div>
   );
 }

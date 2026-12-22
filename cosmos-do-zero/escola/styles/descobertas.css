@@ -21,34 +21,10 @@
   height: 62%;
   mask-image: linear-gradient(#0006, #000, transparent);
 }
-.ex .launch .launch-links {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
-  flex-wrap: wrap;
-}
-.ex .launch .launch-links a {
-  font-size: 15px;
-  color: white;
-  display: inline-flex;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  text-decoration-color: #a9d4ff87;
-  min-height: 44px;
-  width: auto;
-  gap: 4px;
-  padding: 0 5px;
-  white-space: nowrap;
-}
-.ex .launch .launch-links a:first-child {
-  color: #ffe1b2;
-}
 .ex .ex-ch .chapter-scene .opening-line {
   color: #edf4ff;
   font:
-    470 clamp(17px, 1.6vw, 23px)/1.42 'Inter Variable',
+    470 clamp(17px, 1.6vw, 23px)/1.42 'Figtree Variable',
     sans-serif;
   max-width: 33em;
   margin: 14px 0;
@@ -62,7 +38,6 @@
   background: linear-gradient(0deg, #02091ee0, transparent 88%);
 }
 .ex .ex-ch article .ex-copy .kicker {
-  letter-spacing: 0.11em;
   text-wrap: balance;
   line-height: 1.4;
 }
@@ -90,9 +65,6 @@
 }
 .ex .ex-ch article .lens {
   box-shadow: 0 12px 32px -21px #092f647d;
-}
-.ex .ex-ch article.midnight .lens {
-  box-shadow: 0 10px 36px -21px #2854928a;
 }
 .ex .ex-ch article .ex-view figcaption .decision:not(:empty) {
   order: -4;
@@ -174,10 +146,7 @@
 }
 .ex .mystery-controls span {
   font:
-    600 12px/1.2 'IBM Plex Mono',
-    monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+    600 13px/1.2 'Figtree Variable', sans-serif;
 }
 .ex .mystery-controls button {
   display: grid;
@@ -194,9 +163,9 @@
 }
 .ex .mystery-copy h2 {
   font:
-    660 clamp(44px, 5.4vw, 81px)/1.01 'Inter Variable',
+    660 clamp(44px, 5.4vw, 81px)/1.01 'Figtree Variable',
     sans-serif;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.04em;
   margin: 22px 0 16px;
   color: white;
   text-wrap: balance;
@@ -204,7 +173,7 @@
 }
 .ex .mystery-copy p {
   font:
-    430 clamp(18px, 1.45vw, 24px)/1.44 'Inter Variable',
+    430 clamp(18px, 1.45vw, 24px)/1.44 'Figtree Variable',
     sans-serif;
   color: #ddeaff;
   margin: 0;
@@ -327,8 +296,7 @@
 }
 .theater .thread span {
   font:
-    500 12px/1.4 'IBM Plex Mono',
-    monospace;
+    500 13px/1.4 'Figtree Variable', sans-serif;
   color: #eaf2ff;
   margin-left: 7px;
 }
@@ -366,12 +334,6 @@
     left: 0;
     width: 100%;
     height: 55%;
-  }
-  .ex .launch .launch-links {
-    gap: 5px;
-  }
-  .ex .launch .launch-links a {
-    font-size: clamp(13px, 3.7vw, 15px);
   }
   .ex .mysteries {
     display: block;
@@ -423,23 +385,16 @@
     margin: 9px auto 11px;
   }
   .ex .ex-ch article .ex-copy .kicker {
-    font-size: 11px;
+    font-size: 13px;
   }
   .ex article .meaning summary {
     font-size: 15px;
   }
   .theater .show .subtitle strong {
-    letter-spacing: 0.07em;
-    font-size: 11.5px;
+    font-size: 13px;
   }
 }
 @media (max-width: 380px) {
-  .ex .launch .launch-links {
-    gap: 0;
-  }
-  .ex .launch .launch-links a {
-    padding: 0 4px;
-  }
   .ex .launch .listen {
     min-height: 44px;
   }
@@ -459,7 +414,7 @@
     margin: 0;
   }
   .theater .show.mystery-playing .projection small {
-    font-size: 11px;
+    font-size: 13px;
     margin: 0;
   }
   .theater .show .subtitle p {
@@ -552,17 +507,14 @@
   gap: 9px;
   min-height: 44px;
   min-width: 44px;
-  color: #084ba7;
+  color: var(--nx-accent);
   background: none;
   border: 0;
   font:
-    630 15px/1.25 'Inter Variable',
+    630 15px/1.25 'Figtree Variable',
     sans-serif;
   padding: 0 6px 0 0;
   margin: 2px 0 0;
-}
-.ex .ex-ch article.midnight .ex-view figcaption button.two-shots {
-  color: #ffda9e;
 }
 .two-shots i {
   width: 21px;
@@ -601,7 +553,7 @@
   max-height: 95dvh;
   margin: auto;
   font:
-    510 16px/1.4 'Inter Variable',
+    510 16px/1.4 'Figtree Variable',
     sans-serif;
   overscroll-behavior: contain;
 }
@@ -621,11 +573,8 @@
 }
 .pair-top span {
   color: #ffdb9e;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
   font:
-    600 12px/1.4 'IBM Plex Mono',
-    monospace;
+    600 13px/1.4 'Figtree Variable', sans-serif;
 }
 .duo-card button {
   border: 1px solid #6487ab80;
@@ -635,7 +584,7 @@
   background: #112944;
   color: white;
   font:
-    580 15px/1.22 'Inter Variable',
+    580 15px/1.22 'Figtree Variable',
     sans-serif;
   padding: 7px 11px;
   cursor: pointer;
@@ -645,7 +594,7 @@
   border-radius: 100%;
 }
 .duo-card h2 {
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   font-size: clamp(26px, 4.9vw, 40px);
   text-wrap: balance;
   line-height: 1.08;
@@ -704,7 +653,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #fff;
+  background: var(--nx-bg);
   box-shadow: 0 0 12px #000;
 }
 .wipe i:after {
@@ -717,8 +666,8 @@
   width: 34px;
   height: 34px;
   box-shadow: 0 1px 18px #0005;
-  background: white;
-  color: #092751;
+  background: var(--nx-bg);
+  color: var(--nx-ink);
   border-radius: 100%;
   font-size: 19px;
 }
@@ -736,7 +685,7 @@
 }
 .pair-buttons button[aria-pressed='true'] {
   background: #ffda9e;
-  color: #041b34;
+  color: var(--nx-ink);
 }
 @media (max-width: 560px) {
   .wipe {
@@ -777,7 +726,7 @@
   }
 }
 .comparison .duo-card h2 {
-  font-family: 'Inter Variable', sans-serif;
+  font-family: 'Figtree Variable', sans-serif;
   font-weight: 650;
 }
 .theater .show .cue-actions.choices button {
@@ -790,20 +739,6 @@
 }
 .wipe i:after {
   top: 82%;
-}
-.ex .catalog a:has(.mini-answer) {
-  display: block;
-  font-weight: 650;
-}
-.ex .catalog .mini-answer {
-  display: block;
-  font:
-    480 16px/1.47 'Inter Variable',
-    sans-serif;
-  margin: 0 0 8px;
-  padding: 0 0 0 11px;
-  border-left: 3px solid #db9d41;
-  color: inherit;
 }
 .theater .signature {
   display: flex;
@@ -839,7 +774,7 @@
 .theater .show .transport .next-shot span {
   display: block;
   color: var(--ray);
-  font-size: 12px;
+  font-size: 13px;
 }
 .theater .show .transport .read-again {
   margin: 0 auto;
@@ -947,11 +882,11 @@
   display: flex;
   align-items: center;
   border-radius: 28px;
-  background: #103b91;
-  color: white;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
   min-height: 46px;
   font:
-    600 14px 'Inter Variable',
+    600 14px 'Figtree Variable',
     sans-serif;
   box-shadow: 0 3px 13px #050a2530;
   text-decoration: none;
@@ -1017,8 +952,7 @@
   background: radial-gradient(ellipse at 50% 165%, #244869, transparent 67%), #030912;
 }
 .theater .tess-exhibit span {
-  font: 600 13px monospace;
-  letter-spacing: 0.07em;
+  font: 600 13px 'Figtree Variable', sans-serif;
   color: #ffdc9a;
 }
 .theater .tess-exhibit > div {
@@ -1143,7 +1077,7 @@
     width: min(100%, 50dvh);
   }
   .theater .show .echo span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .theater .show .keep-hint {
     font-size: 13px;
@@ -1169,13 +1103,13 @@
     width: 100%;
   }
   .theater .show .echo span {
-    font-size: 11px;
+    font-size: 13px;
   }
   .theater .show .choices button {
     min-height: 44px;
   }
   .theater .show.mystery-playing.closing-shot .subtitle strong {
-    font-size: 10px;
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1192,11 +1126,8 @@
 }
 .duo-card .my-test strong {
   color: #a0f6da;
-  letter-spacing: 0.08em;
   font:
-    600 12px/1.3 'IBM Plex Mono',
-    monospace;
-  text-transform: uppercase;
+    600 13px/1.3 'Figtree Variable', sans-serif;
 }
 .duo-card .my-test p {
   margin: 5px 0 12px;
@@ -1218,7 +1149,7 @@
 .duo-card .answer-options button,
 .duo-card .pair-foot button:last-child {
   background: #ffdda2;
-  color: #0b1a2b;
+  color: var(--nx-ink);
   border-color: transparent;
   padding: 10px 8px;
 }
@@ -1269,46 +1200,6 @@
   background: #13243d;
   color: white;
   border: 1px solid #426795;
-}
-.logbook .findings {
-  margin: 14px 0;
-  max-width: 44ch;
-  font-size: 16px;
-  line-height: 1.42;
-}
-.logbook .findings summary {
-  padding: 13px 0;
-  color: #ffdb9f;
-  cursor: pointer;
-}
-.logbook .findings > div {
-  border-top: 1px solid #6784ad66;
-  padding: 17px 0;
-}
-.logbook .findings > div p {
-  font-size: 15px;
-  line-height: 1.44;
-  margin: 8px 0;
-}
-.logbook .findings > div strong {
-  color: #ffe5b2;
-}
-.logbook .findings > div a,
-.logbook .homecoming {
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 14px;
-  border-radius: 30px;
-  background: #1c3758;
-  color: white;
-  min-height: 45px;
-  font-weight: 620;
-  border: none;
-  cursor: pointer;
-  margin: 5px 5px 5px 0;
-}
-.logbook > div > span {
-  overflow-wrap: anywhere;
 }
 @media (max-height: 745px) {
   .duo-card {
@@ -1365,16 +1256,6 @@
   border: none;
   color: #ffdfa7;
   font-size: 15px;
-}
-.logbook .findings[open] {
-  max-height: 57dvh;
-  overflow: auto;
-}
-.logbook .findings[open] summary {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: #081931;
 }
 .memory-scene {
   aspect-ratio: 16/9;

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 
-export function Atmosphere() {
+export function Atmosphere({ en = false }: { en?: boolean }) {
   const sound = useRef<AudioContext | null>(null);
   const [playing, set] = useState(false);
   useEffect(() => {
@@ -48,8 +48,8 @@ export function Atmosphere() {
       className="sound"
       onClick={toggle}
       aria-pressed={playing}
-      title="Trilha ambiente"
-      aria-label={playing ? 'Desligar trilha ambiente' : 'Ouvir trilha ambiente'}
+      title={en ? 'Ambient score' : 'Trilha ambiente'}
+      aria-label={en ? 'Ambient score' : 'Trilha ambiente'}
     >
       <i />
       <i />

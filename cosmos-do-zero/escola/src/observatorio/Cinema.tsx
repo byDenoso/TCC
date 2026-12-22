@@ -18,7 +18,8 @@ import { script, recordingId } from './falas';
 import { Still } from './Quadro';
 import { useEffect, useRef, useState } from 'react';
 import { Atmosphere } from './Travessia';
-import { light, specials } from './Imersao';
+import { light } from './Imersao';
+import { specials } from './capitulos';
 import type { Lesson } from './Journey';
 import { keep, read, narrationKey, narrationPreference } from './memoria';
 import { bookmark } from '../film/drive';
@@ -276,14 +277,14 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
       if (route != null) {
         const i = Number(route),
           scene = mysteries[i].steps.indexOf(+id);
-        document.querySelector<HTMLButtonElement>('.ex header .sound[aria-pressed="true"]')?.click();
+        document.querySelector<HTMLButtonElement>('.cz-header .sound[aria-pressed="true"]')?.click();
         history.pushState(history.state, '', routeFor(i, scene));
         enter(i, scene, target.dataset.continue === 'true');
         return;
       }
       chooseMystery(-1);
       if (!dialog.current!.open) {
-        document.querySelector<HTMLButtonElement>('.ex header .sound[aria-pressed="true"]')?.click();
+        document.querySelector<HTMLButtonElement>('.cz-header .sound[aria-pressed="true"]')?.click();
         city(read('cosmos:cidade', ''));
         pin(undefined);
         dialog.current!.showModal();
@@ -696,7 +697,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                     ? 'Vamos usar o nome na viagem. Para marcar o ponto no planeta, use sua localização.'
                     : 'A cidade fica neste navegador. As coordenadas não são gravadas.')}
               </p>
-              <button className="primary">Partir da Terra →</button>
+              <button className="primary">Partir da Terra</button>
               <button type="button" onClick={() => close('aula-1')}>
                 Pular abertura
               </button>
@@ -867,7 +868,7 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                       );
                     }}
                   >
-                    Testar minha ideia →
+                    Testar minha ideia
                   </button>
                 )}
                 {end && idx === 6 && <small>NEXO Research Institute</small>}
@@ -983,18 +984,18 @@ export default function Cinema({ lessons, chapters }: { lessons: Lesson[]; chapt
                   <div className="destinations">
                     {finished && !lastStep && (
                       <button className="primary" onClick={() => play(story.steps[index + 1])}>
-                        Seguir a pista →
+                        Seguir a pista
                       </button>
                     )}
                     {solved && (
                       <button className="primary" onClick={() => close(story.lab)}>
-                        {story.label} →
+                        {story.label}
                       </button>
                     )}
                     {finished && lastStep && !solved && (
                       <button onClick={() => play(story.steps[0])}>Rever pistas</button>
                     )}
-                    {!finished && !ask && <button onClick={() => close(backTo)}>Experimentar →</button>}
+                    {!finished && !ask && <button onClick={() => close(backTo)}>Experimentar</button>}
                     <button onClick={() => close('misterios')}>
                       {solved ? 'Outro mistério' : 'Sair da história'}
                     </button>

@@ -1,3 +1,4 @@
+import { type CSSProperties } from 'react';
 import type { Lesson } from './Journey';
 
 // Leva o leitor de uma aula a outra. Perto, a página desliza. Longe, a imagem se dissolve.
@@ -120,19 +121,18 @@ export function Pathway({ now, lessons, chapters }: { now: number; lessons: Less
             aria-label={now > 1 ? 'Aula anterior · ' + lessons[now - 2].copy[0] : 'Voltar às experiências'}
             href={now > 1 ? '#aula-' + (now - 1) : '#atalhos'}
           >
-            ←
+            <i className="nx-chevron" aria-hidden="true" />
           </a>
           <a className="path-place" href={'#capitulo-' + lesson.chapter}>
             <strong>{chapters[lesson.chapter - 1]}</strong>
             <span>
               {place} de {group.length}
             </span>
-            <i aria-hidden="true" style={{ transform: 'scaleX(' + place / group.length + ')' }} />
+            <i aria-hidden="true" style={{ '--part': place / group.length } as CSSProperties} />
           </a>
           <a className="path-next" href={next ? '#aula-' + (now + 1) : '#diario'}>
             <span>{next ? 'Próxima' : 'Ver meu diário'}</span>
             <em>{next && next.copy[0]}</em>
-            <b aria-hidden="true">→</b>
           </a>
         </>
       )}

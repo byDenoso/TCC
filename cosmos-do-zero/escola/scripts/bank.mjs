@@ -61,3 +61,21 @@ writeFileSync(
     paths.map((p) => '<url><loc>' + origin + p + '</loc></url>').join('') +
     '</urlset>'
 );
+
+// Índice da busca. As páginas internas baixam este arquivo só quando alguém abre a busca.
+const { directory } = await import('../src/journey/thread.ts');
+const rows = (name) => readFileSync('src/observatorio/' + name + '.txt', 'utf8').trim().split('\n');
+const [copy, invites] = [rows('roteiro'), rows('convites')];
+writeFileSync(
+  'public/busca.json',
+  JSON.stringify({
+    lessons: directory.map(({ number, chapter, question }, i) => ({
+      number,
+      chapter,
+      question,
+      invite: invites[i],
+      copy: copy[i].split('|'),
+    })),
+    labs: labs.map(({ id, title, question }) => ({ id, title, question })),
+  }) + '\n'
+);

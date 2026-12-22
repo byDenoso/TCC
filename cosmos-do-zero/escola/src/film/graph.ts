@@ -72,7 +72,7 @@ function pen(c: C) {
     cap = 700,
   ) => {
     c.fillStyle = color;
-    c.font = '500 ' + size + 'px "Inter Variable",sans-serif';
+    c.font = '500 ' + size + 'px "Figtree Variable",sans-serif';
     c.textAlign = align;
     c.textBaseline = 'middle';
     c.fillText(s, x, y, cap);

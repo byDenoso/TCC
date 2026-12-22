@@ -1,13 +1,15 @@
 import { ReturnToStory } from './Prova';
 import { Mysteries } from './Voo';
-import { Dock, Launch, SkyMap } from './Imersao';
+import { Launch, SkyMap, useLights } from './Imersao';
 import Cinema from './Cinema';
-import { Atmosphere } from './Travessia';
+import CosmosHeader from '../components/CosmosHeader';
+import { Footer } from '../components/Rodape';
 import { Pocket, Shortcuts } from './Trilha';
 import { Guess } from './Pistas';
 import { layout } from './modos';
-import { Banner, Find, Ocular } from './Ceu';
+import { Banner, Ocular } from './Ceu';
 import Experimento from './Experimento';
+import { anchors } from './atalhos';
 import { asset } from './assets';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { bookmark } from '../film/drive';
@@ -27,43 +29,6 @@ export type Lesson = {
   turn: string[];
 };
 const Par = lazy(() => import('./Par'));
-const old: Record<string, number> = {
-  'terra-lua': 5,
-  sol: 40,
-  'luz-do-sol': 9,
-  'sistema-solar': 11,
-  'proxima-centauri': 93,
-  'buraco-negro': 50,
-  'via-lactea': 53,
-  'teia-cosmica': 58,
-  expansao: 65,
-  'luz-fossil': 77,
-  'como-medimos': 94,
-  destaques: 1,
-  voce: 1,
-  humano: 1,
-  'escala-humana': 1,
-  cidade: 1,
-  terra: 1,
-  luz: 9,
-  lua: 5,
-  estrelas: 47,
-  saturno: 7,
-  'ano-luz': 11,
-  proxima: 93,
-  'sagitario-a': 50,
-  'ngc-1300': 53,
-  galaxias: 53,
-  teia: 58,
-  'universo-observavel': 65,
-  cmb: 77,
-  horizonte: 116,
-  medidas: 94,
-  'como-sabemos': 94,
-  proton: 94,
-  atomo: 94,
-  celula: 94,
-};
 function players() {
   const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('.ex-window video'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -172,10 +137,10 @@ function players() {
   };
 }
 export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chapters: string[] }) {
+  useLights();
   const [compare, setPair] = useState(0);
   const trigger = useRef<HTMLButtonElement | null>(null);
-  const [resume, setResume] = useState(0),
-    hero = useRef<HTMLDivElement>(null);
+  const [resume, setResume] = useState(0);
   const [chapter, openChapter] = useState(1),
     [now, setNow] = useState(0);
   const shown = useRef(1),
@@ -247,7 +212,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
         location.replace('/programa/#programa');
         return;
       }
-      const n = old[h] || (h === 'retomar-filme' ? saved || 1 : lessons.find((s) => s.key === h)?.number);
+      const n = anchors[h] || (h === 'retomar-filme' ? saved || 1 : lessons.find((s) => s.key === h)?.number);
       const el = document.getElementById(n ? 'aula-' + n : h);
       if (el) {
         if (h === 'aula-117' && (window.history.state?.fromEclipse || read('cosmos:desvio', false)))
@@ -324,12 +289,6 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
     };
     schedule();
     addEventListener('scroll', schedule, { passive: true });
-    const head = document.querySelector('.ex header')!;
-    const intro = new IntersectionObserver(
-      ([entry]) => head.classList.toggle('in-space', entry.isIntersecting),
-      { rootMargin: '-55px 0px 0px' },
-    );
-    intro.observe(hero.current!);
     const shot = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -356,12 +315,6 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
         previous = saved;
         setResume(saved);
       }
-      document
-        .querySelector<HTMLElement>('.ex header')
-        ?.style.setProperty(
-          '--read',
-          String(saved / lessons.length),
-        );
     };
     progress();
     addEventListener('scroll', progress, { passive: true });
@@ -378,61 +331,23 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       removeEventListener('scroll', schedule);
       removeEventListener('pagehide', saveCurrent);
       removeEventListener('hashchange', jump);
-      intro.disconnect();
       shot.disconnect();
       document.removeEventListener('click', openPair);
     };
   }, [lessons]);
   return (
     <>
-      {' '}
+      <a className="nx-skip" href="#guia-main">
+        Pular para o conteúdo
+      </a>
+      <CosmosHeader path="/" lessons={lessons} />
       <div className="ex" lang="pt-BR">
-        <header className="in-space">
-          <a className="ex-brand" href="#guia-main">
-            <i className="orbit-symbol" aria-hidden="true" />
-            NEXO <span>Cosmos do Zero</span>
-          </a>
-          <nav aria-label="Navegação principal">
-            <Atmosphere />
-            <Find chapters={chapters} lessons={lessons} />
-            <a className="ex-start" href="#atalhos">
-              Viagem
-            </a>
-            <a className="space-link" aria-label="Meu espaço" href="/painel/">
-              <i aria-hidden="true">☆</i>
-              <span>Meu espaço</span>
-            </a>
-          </nav>
-        </header>
         <main id="guia-main">
-          <div className="ex-flight" ref={hero}>
+          <div className="ex-flight">
             <Launch resume={resume} lessons={lessons} />
-            <div className="ex-sticky" id="orion" tabIndex={-1}>
-              <section className="ex-layer ex-hero">
-                <img data-defer={asset('/observatorio/ceu.webp')} alt="" loading="lazy" decoding="async" />
-                <div className="hero-copy">
-                  <span className="ex-eyebrow">Cosmos do Zero</span>
-                  <h1>
-                    O que a poeira <em>esconde?</em>
-                  </h1>
-                  <p>
-                    É o mesmo pedaço de céu. Troque a luz e procure uma estrela que quase desaparece. Arraste
-                    a lente para explorar.
-                  </p>
-                  <div className="depart">
-                    <a href="#aula-22">Investigar Órion →</a>
-                    <a className="second" href="#aula-75">
-                      Criar eclipse
-                    </a>
-                  </div>
-                </div>
-                <Ocular />
-                <small>Órion · Webb / NIRCam</small>
-              </section>
-            </div>
           </div>
-          <Mysteries />
           <Shortcuts />
+          <Mysteries />
           {chapters.map((name, i) => (
             <section
               key={name}
@@ -453,7 +368,6 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
                     href,
                     invite,
                     question,
-                    turn,
                   }) => (
                     <article
                       tabIndex={-1}
@@ -464,12 +378,11 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
                       className={layout(n)}
                     >
                       <div className="ex-copy">
-                        <span className="kicker">{turn[0]}</span>
                         <h3>{title}</h3>
                         <p className="invitation">{invite}</p>
                         <Guess n={n} />
                       </div>
-                      <Experimento cinema next={lessons[n]?.copy[0]} n={n} title={title} act={act} />
+                      <Experimento cinema n={n} title={title} act={act} />
                       <div className="after">
                         <Pocket now={n} title={title} />
                         <details>
@@ -484,7 +397,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
                             <p>
                               <strong>Até onde vale</strong> {limit}
                             </p>
-                            <a href={href}>No acervo · {question} →</a>
+                            <a href={href}>Leitura e contas: {question}</a>
                             <button type="button" className="two-shots" data-pair={n} aria-haspopup="dialog">
                               <i aria-hidden="true" />
                               Comparar e descobrir
@@ -498,14 +411,14 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
                             <span>Rever meu ponto em Órion</span>
                             <b>↑</b>
                           </a>
-                          <a href="#aula-23">Seguir em ordem ↓</a>
+                          <a href="#aula-23">Seguir em ordem</a>
                         </div>
                       )}
                       {n !== 75 && <Route n={n} />}
                       {n === 117 && (
                         <>
                           <a className="resume-order" href="#aula-76">
-                            Retomar a sequência na aula 76 →
+                            Retomar a sequência na aula 76
                           </a>
                           <Detective />
                         </>
@@ -527,25 +440,30 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
           </div>
           <Logbook />
           <SkyMap />
-          <footer id="fim-da-viagem">
-            <h2>O que você vê em Órion agora?</h2>
-            <p>
-              Volte à primeira imagem. Escolha um ponto e mude a faixa de luz. A estrela sumiu ou foi a sua
-              maneira de olhar que mudou?
-            </p>
-            <a href="#guia-main">Voltar ao início ↑</a> <a href="/guia/">Guia interativo →</a>{' '}
-            <a href="/programa/">
-              Escola<span aria-hidden="true"> →</span>
-            </a>{' '}
-            <a href="/fontes/">Fontes e créditos →</a>
-            <small>
-              Órion · NASA, ESA, CSA, M. McCaughrean e S. Pearson · Webb/NIRCam · CC BY-SA 3.0 IGO · recortes
-              e redimensionamento.
-            </small>
-          </footer>
+          <div className="ex-sticky" id="orion" tabIndex={-1}>
+            <section className="ex-layer ex-hero">
+              <img data-defer={asset('/observatorio/ceu.webp')} alt="" loading="lazy" decoding="async" />
+              <div className="hero-copy">
+                <h2>O que a poeira esconde?</h2>
+                <p>
+                  É o mesmo pedaço de céu. Troque a luz e procure uma estrela que quase desaparece. Arraste a
+                  lente para explorar.
+                </p>
+                <div className="depart">
+                  <a href="#aula-22">Investigar Órion</a>
+                </div>
+              </div>
+              <Ocular />
+              <small>
+                Órion · NASA, ESA, CSA, M. McCaughrean e S. Pearson · Webb/NIRCam · CC BY-SA 3.0 IGO · recortes
+                e redimensionamento
+              </small>
+            </section>
+          </div>
         </main>
         <Pathway now={now} lessons={lessons} chapters={chapters} />
       </div>
+      <Footer />
       {compare > 0 && (
         <Suspense
           fallback={
@@ -563,7 +481,6 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
           />
         </Suspense>
       )}
-      <Dock />
       <ReturnToStory />
       <Cinema lessons={lessons} chapters={chapters} />
     </>

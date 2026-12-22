@@ -85,7 +85,6 @@ export default function Admin({ base }: { base: { key: string; payload: Payload 
     <>
       <Meta title="Gestão editorial" />
       <Lead
-        tag="Escola Cosmos"
         title="Gestão editorial"
         text="Revisões científicas, publicações didáticas e progresso agregado."
       />

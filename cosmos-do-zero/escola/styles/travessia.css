@@ -6,69 +6,6 @@
   --g: clamp(22px, 5.8vw, 110px);
   -webkit-font-smoothing: antialiased;
 }
-.ex header {
-  transition:
-    background 0.45s,
-    color 0.35s;
-  z-index: 25;
-}
-.ex header.in-space {
-  background: linear-gradient(180deg, #02060cee, #02060c99 58%, transparent);
-  color: white;
-  border-color: transparent;
-}
-.ex header.in-space:after {
-  opacity: 0;
-}
-.ex header.in-space .ex-start {
-  background: #ffffff0a;
-  border: 1px solid #ffffff85;
-  color: #fff;
-  backdrop-filter: blur(12px);
-}
-.ex header .ex-start:hover {
-  background: #154cd0;
-  color: white;
-  text-decoration: none;
-}
-.ex header.in-space .ex-brand span {
-  border-color: #ffffff68;
-}
-.ex .sound {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  gap: 3px;
-  align-items: center;
-  justify-content: center;
-}
-.ex .sound i {
-  height: 5px;
-  width: 2px;
-  background: currentColor;
-  border-radius: 3px;
-}
-.ex .sound i:nth-child(2) {
-  height: 12px;
-  animation-delay: -0.8s;
-}
-.ex .sound i:nth-child(3) {
-  height: 19px;
-  animation-delay: -0.4s;
-}
-.ex .sound i:nth-child(4) {
-  height: 10px;
-  animation-delay: -0.3s;
-}
-.ex .sound[aria-pressed='true'] i {
-  animation-name: volume;
-  animation-iteration-count: infinite;
-  animation-duration: 1s;
-  animation-direction: alternate;
-}
-.ex .in-space .sound[aria-pressed='true'] {
-  color: var(--amber);
-}
 @keyframes volume {
   to {
     height: 4px;
@@ -76,40 +13,6 @@
   40% {
     height: 18px;
   }
-}
-.ex nav details .catalog {
-  right: max(12px, var(--g));
-  width: min(500px, 100vw - 24px);
-  box-shadow: 0 18px 45px #0004;
-  color: #071833;
-  max-height: min(78dvh, 770px);
-  border-radius: 14px;
-  background: #fff;
-  top: 98%;
-  padding: 12px 20px 18px;
-}
-.ex .catalog input {
-  top: 0;
-  z-index: 2;
-  box-shadow: 0 -12px 0 12px white;
-}
-.ex nav details .catalog a {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 52px;
-}
-.ex .catalog a img {
-  width: 70px;
-  height: 42px;
-  object-fit: cover;
-  border-radius: 5px;
-}
-.ex .catalog a:after {
-  content: '↗';
-  margin-left: auto;
-  font-size: 18px;
-  color: var(--blue);
 }
 .ex .tabs {
   display: flex;
@@ -121,12 +24,12 @@
   font-weight: 600;
   padding: 10px 14px;
   color: var(--blue);
-  background: #edf3ff;
+  background: var(--nx-soft);
   border-radius: 24px;
   min-height: 42px;
 }
 .ex .tabs [aria-pressed='true'] {
-  background: var(--blue);
+  background: var(--nx-fill);
   color: white;
 }
 .ex .random {
@@ -143,25 +46,6 @@
 .ex .ex-wide .after {
   width: min(100%, max(760px, 103svh));
   margin-inline: auto;
-}
-.ex .pocket {
-  float: right;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  position: relative;
-  color: var(--action);
-  margin-top: 8px;
-}
-.ex .pocket button {
-  height: 44px;
-  width: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-.ex .pocket button:hover {
-  background: var(--button);
 }
 .ex .share-symbol {
   position: relative;
@@ -212,30 +96,8 @@
     12% 9%
   );
 }
-.ex .pocket [aria-pressed='true'] .ribbon {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0% 100%);
-  color: var(--action);
-}
-.ex .pocket [role='status']:not(:empty) {
-  position: absolute;
-  bottom: 51px;
-  right: 0;
-  width: max-content;
-  font-size: 14px;
-  max-width: 84vw;
-  text-align: center;
-  padding: 12px 19px;
-  background: #0033a0;
-  color: white;
-  border-radius: 24px;
-  z-index: 5;
-}
 .ex :focus-visible {
   scroll-margin-bottom: 85px;
-}
-body:has(.ex dialog[open]) .pocket,
-body:has(.ex .horizon-full) .pocket {
-  display: none;
 }
 /* Abertura */
 .ex .ex-flight {
@@ -261,7 +123,7 @@ body:has(.ex .horizon-full) .pocket {
   font-weight: 690;
   max-width: 11em;
   font-size: clamp(54px, min(6vw, 10.7svh), 119px);
-  letter-spacing: -0.063em;
+  letter-spacing: -0.04em;
   line-height: 1.015;
   text-wrap: balance;
 }
@@ -426,7 +288,7 @@ body:has(.ex .horizon-full) .pocket {
 }
 .ex .travel-words h2 {
   font-size: clamp(46px, 6.15vw, 115px);
-  letter-spacing: -0.065em;
+  letter-spacing: -0.04em;
   line-height: 0.99;
   margin: 16px 0 24px;
 }
@@ -532,7 +394,7 @@ body:has(.ex .horizon-full) .pocket {
 .ex .separation b {
   width: 0.9%;
   left: 100%;
-  background: #dae1e6;
+  background: var(--nx-soft);
 }
 .ex .separation span,
 .ex .local-group b,
@@ -589,80 +451,6 @@ body:has(.ex .horizon-full) .pocket {
   opacity: var(--text-opacity, 1);
 }
 /* Escolha do percurso */
-.ex .shortcut {
-  padding: clamp(65px, 9vw, 148px) var(--g);
-  background: #f5f8ff;
-}
-.ex .shortcut > div {
-  max-width: 1330px;
-  margin: auto;
-}
-.ex .shortcut h2 {
-  font-size: clamp(36px, 4.5vw, 89px);
-  margin: 20px 0 15px;
-  max-width: 17em;
-}
-.ex .shortcut p {
-  font-size: clamp(18px, 1.5vw, 24px);
-  color: #354563;
-}
-.ex .shortcut .kicker {
-  color: var(--blue);
-}
-.ex .shortlist {
-  margin-top: 40px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 18px;
-}
-.ex .shortlist a {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  padding-bottom: 15px;
-  gap: 10px;
-  color: #10203a;
-  font-size: 16px;
-}
-.ex .shortlist a img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  background: #010613;
-  margin: 0 0 7px;
-  transition:
-    filter 0.24s,
-    transform 0.24s;
-}
-.ex .shortlist strong {
-  font-weight: 680;
-  font-size: clamp(19px, 1.5vw, 28px);
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-}
-.ex .shortlist i {
-  position: absolute;
-  top: 11px;
-  right: 11px;
-  display: grid;
-  place-items: center;
-  background: #0008;
-  color: white;
-  font-style: normal;
-  border: 1px solid #fff7;
-  border-radius: 50%;
-  width: 35px;
-  height: 35px;
-}
-.ex .shortlist a:hover {
-  text-decoration: none;
-  color: var(--blue);
-}
-.ex .shortlist a:hover img {
-  filter: brightness(1.25);
-  transform: translateY(-4px);
-}
 
 /* Laboratório • duas colunas, cinema e caderno */
 .ex .ex-ch {
@@ -682,7 +470,7 @@ body:has(.ex .horizon-full) .pocket {
     linear-gradient(0deg, #02061198, transparent 45%);
 }
 .ex .chapter-scene h2 {
-  letter-spacing: -0.06em;
+  letter-spacing: -0.04em;
   line-height: 1;
 }
 .ex .chapter-scene .kicker {
@@ -694,20 +482,11 @@ body:has(.ex .horizon-full) .pocket {
   padding: clamp(66px, 7vw, 124px) max(var(--g), (100% - 1290px)/2);
   min-height: 78svh;
   border: none;
-  --ink: #061a36;
-  --text: #294062;
-  --action: #0033a0;
-  --muted: #4b6482;
-  --button: #e6efff;
-  --line: #c7d8eb;
-  --selected: #0033a0;
-  --onselected: white;
   color: var(--ink);
 }
 .ex .ex-copy .kicker {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.33;
-  letter-spacing: 0.15em;
   margin-bottom: 19px;
   color: var(--action);
 }
@@ -716,7 +495,7 @@ body:has(.ex .horizon-full) .pocket {
   width: 30px;
 }
 .ex .ex-copy h3 {
-  letter-spacing: -0.053em;
+  letter-spacing: -0.04em;
   font-weight: 690;
 }
 .ex .ex-copy p,
@@ -740,20 +519,8 @@ body:has(.ex .horizon-full) .pocket {
   color: var(--text);
 }
 .ex .workbench {
-  background: #f0f5ff;
+  background: var(--nx-soft);
 }
-.ex article.midnight {
-  --ink: #fff;
-  --text: #dae5f6;
-  --muted: #b6cbe8;
-  --action: #95ceff;
-  --button: #16253e;
-  --line: #39506b;
-  --selected: white;
-  --onselected: #0b327a;
-  background: #030914;
-}
-.ex article.midnight + .midnight,
 .ex article.paper + .paper,
 .ex article.workbench + .workbench {
   border-top: 1px solid var(--line);
@@ -766,12 +533,9 @@ body:has(.ex .horizon-full) .pocket {
   box-shadow: none;
   background: #030915;
 }
-.ex article:not(.midnight) .lens {
+.ex article .lens {
   border-radius: 12px;
   box-shadow: 0 26px 52px -38px #071c4c94;
-}
-.ex article.midnight .ex-window {
-  background: #030914;
 }
 .ex .ex-view .experiment-goal {
   min-height: 0;
@@ -784,13 +548,6 @@ body:has(.ex .horizon-full) .pocket {
   color: var(--action);
   border-color: var(--action);
   background: transparent;
-}
-.ex .midnight .ex-window:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  box-shadow: inset 0 0 40px #0309145c;
 }
 .ex .ex-wide .ex-window {
   max-height: none;
@@ -943,8 +700,8 @@ body:has(.ex .horizon-full) .pocket {
   color: white;
 }
 .ex .ex-tools .alternates button[aria-pressed='true'] {
-  background: #f5f8ff;
-  color: #0033a0;
+  background: var(--nx-soft);
+  color: var(--nx-accent);
 }
 .ex .ex-tools .alternates .state {
   border: 1px solid #ffffff42;
@@ -1026,16 +783,16 @@ body:has(.ex .horizon-full) .pocket {
   box-shadow: none;
 }
 .ex .ex-tools .play-lab {
-  background: #edf4ff;
+  background: var(--nx-soft);
   color: var(--blue);
 }
 .ex .ex-tools button:hover {
   color: var(--blue);
-  background: white;
+  background: var(--nx-bg);
 }
 .ex .ex-tools .play-lab.running {
-  background: #ffbf73;
-  color: #06182a;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
 }
 .ex .ex-tools .reset-lab:hover,
 .ex .ex-tools .adjust:hover {
@@ -1153,49 +910,14 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   cursor: zoom-out;
 }
 @media (min-width: 801px) {
-  .ex .midnight.ex-wide .ex-copy {
-    width: min(100%, 1190px);
-  }
-  .ex .midnight.ex-wide .ex-copy h3 {
-    font-size: clamp(39px, 4.2vw, 76px);
-  }
-  .ex .midnight.ex-wide:has(.guess) {
-    display: grid;
-    grid-template-columns: 1fr 1.57fr;
-    gap: 0 6%;
-    min-height: 90svh;
-  }
-  .ex .midnight.ex-wide:has(.guess) .ex-copy {
-    display: block;
-    margin: 0;
-  }
-  .ex .midnight.ex-wide:has(.guess) .ex-copy h3 {
-    font-size: clamp(32px, 3.65vw, 67px);
-  }
-  .ex .midnight.ex-wide:has(.guess) .ex-copy .guess {
-    margin-top: 28px;
-  }
   .ex article.ex-wide:has(.guess) .ex-copy p {
     font-size: clamp(18px, 1.48vw, 26px);
-  }
-  .ex .midnight.ex-wide:has(.guess) figure {
-    align-self: center;
-  }
-  .ex .midnight.ex-wide:has(.guess) .ex-copy,
-  .ex .midnight.ex-wide:has(.guess) details {
-    grid-column: 1;
-  }
-  .ex .midnight.ex-wide:has(.guess) .lens {
-    overflow: hidden;
   }
   .ex article:not(.ex-wide).workbench {
     grid-template-columns: 1fr 1.12fr;
   }
   .ex article.ex-left.workbench {
     grid-template-columns: 1.12fr 1fr;
-  }
-  .ex .midnight:has(.guess) .guess strong {
-    font-size: 17px;
   }
   .ex .ex-wide:not(:has(.guess)) .ex-copy {
     display: grid;
@@ -1219,16 +941,10 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
     font-size: 14px;
     padding-inline: 6px;
   }
-  .ex .shortlist {
-    gap: 13px;
-  }
 }
 @media (max-width: 800px) {
   .ex nav {
     gap: 9px;
-  }
-  .ex .sound {
-    width: 39px;
   }
   .ex .ex-hero {
     padding-bottom: 15svh;
@@ -1276,7 +992,7 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   .ex .ex-hero small {
     bottom: 4.3%;
     max-width: 52vw;
-    font-size: 12px;
+    font-size: 13px;
   }
   .ex .ex-hero .pause-drift {
     bottom: 3%;
@@ -1329,42 +1045,6 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   .ex .separation span {
     font-size: 14px;
   }
-  .ex .shortlist {
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin-top: 22px;
-  }
-  .ex .shortlist a {
-    display: grid;
-    grid-template-columns: 24% 1fr 23px;
-    align-items: center;
-    padding: 12px 0;
-    border-top: 1px solid #d8e2f1;
-    gap: 2px 14px;
-  }
-  .ex .shortlist strong {
-    font-size: 20px;
-    align-self: end;
-  }
-  .ex .shortlist a img {
-    aspect-ratio: 1/1;
-    grid-row: 1/3;
-    margin: 0;
-    border-radius: 6px;
-  }
-  .ex .shortlist a span {
-    font-size: 15px;
-    line-height: 1.24;
-    align-self: start;
-  }
-  .ex .shortlist i {
-    position: static;
-    grid-area: 1/3/3/4;
-    width: auto;
-    height: auto;
-    color: var(--blue);
-    background: none;
-  }
   .ex .chapter-scene {
     min-height: 53svh;
   }
@@ -1383,7 +1063,7 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   }
   .ex .ex-copy .kicker {
     margin-bottom: 14px;
-    font-size: 11px;
+    font-size: 13px;
     order: 0;
   }
   .ex .ex-copy h3 {
@@ -1400,9 +1080,6 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
     order: 3;
     max-width: none;
     margin: 0 -3vw;
-  }
-  .ex .midnight figure {
-    margin: 0 calc(-1 * var(--g));
   }
   .ex .ex-wide .lens {
     width: 100%;
@@ -1461,16 +1138,9 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
     flex-wrap: wrap;
     gap: 10px;
   }
-  .ex .midnight .variation,
-  .ex .midnight figcaption {
-    margin-inline: var(--g);
-  }
   .ex .ex-wide .ex-view figcaption {
     width: auto;
     margin-inline: 3vw;
-  }
-  .ex .ex-wide.midnight .ex-view figcaption {
-    margin-inline: var(--g);
   }
   .ex article figcaption small {
     font-size: 14px;
@@ -1481,12 +1151,6 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   .ex .disc-control {
     gap: 9px;
   }
-  .ex .pocket {
-    font-size: 13px;
-  }
-  .ex .pocket {
-    margin-top: 3px;
-  }
 }
 @media (max-width: 370px) {
   .ex .ex-hero .hero-copy h1 {
@@ -1494,9 +1158,6 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   }
   .ex nav {
     gap: 5px;
-  }
-  .ex .ex-start {
-    font-size: 12px;
   }
   .ex .tabs button {
     padding-inline: 8px;
@@ -1727,10 +1388,6 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   outline-offset: 0;
 }
 @media (max-width: 800px) {
-  .ex .midnight .ex-view figcaption,
-  .ex .midnight .ex-view .variation {
-    margin-inline: var(--g);
-  }
   .ex .ex-wide .ex-copy,
   .ex .ex-wide:not(:has(.guess)) .ex-copy {
     display: contents;
@@ -1740,9 +1397,6 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   }
   .ex .guess button {
     font-size: 14px;
-  }
-  .ex .pocket button {
-    height: 44px;
   }
   .ex .magnified {
     height: min(18svh, 32vw);
@@ -1763,15 +1417,6 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
     gap: 8px;
     white-space: nowrap;
   }
-  .ex .sound {
-    width: 29px;
-  }
-  .ex nav .ex-start {
-    padding: 0 9px;
-  }
-  .ex .ex-brand {
-    font-size: 17px;
-  }
 }
 @media (max-height: 590px) and (orientation: portrait) {
   .ex .finder {
@@ -1790,7 +1435,7 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
     padding-bottom: 14svh;
   }
   .ex .ex-hero small {
-    font-size: 11px;
+    font-size: 13px;
     bottom: 4%;
   }
 }
@@ -1805,7 +1450,7 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
     --size: 31svh;
   }
   .ex .scope-caption button {
-    font-size: 12px;
+    font-size: 13px;
     min-height: 36px;
   }
 }
@@ -1838,7 +1483,7 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
 }
 .ex .address {
   margin: 24px 0 4px;
-  border-top: 1px solid #dae4f2;
+  border-top: 1px solid var(--nx-line);
   padding-top: 20px;
 }
 .ex .address label {
@@ -1854,8 +1499,8 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   min-height: 48px;
   border-radius: 7px;
   border: 1px solid #829bbd;
-  background: white;
-  color: #071833;
+  background: var(--nx-bg);
+  color: var(--nx-ink);
   font: inherit;
   font-size: 17px;
   padding: 0 15px;
@@ -1879,7 +1524,7 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   border-top: 1px solid #345175;
 }
 .ex .detective .kicker {
-  font-size: 12px;
+  font-size: 13px;
   color: #a2d6ff;
 }
 .ex .detective h4 {
@@ -1950,8 +1595,8 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   margin: 16px 0;
 }
 .ex .detective .again {
-  background: #fff;
-  color: #0033a0;
+  background: var(--nx-bg);
+  color: var(--nx-accent);
   padding: 10px 20px;
   min-height: 46px;
   font-weight: 630;
@@ -2000,20 +1645,17 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
     min-width: 0;
   }
   .ex .ex-tools .alternates:has(.state:nth-child(3)) .state {
-    font-size: clamp(12px, 3.4vw, 16px);
+    font-size: clamp(13px, 3.4vw, 16px);
     padding-inline: 3px;
   }
 }
 @media (max-width: 360px) {
-  .ex .pocket {
-    gap: 0;
-  }
   .ex .after details summary {
     font-size: 15px;
     gap: 6px;
   }
   .ex .ex-tools .alternates button {
-    font-size: 12px;
+    font-size: 13px;
   }
   .ex .ex-tools .alternates {
     gap: 2px;
@@ -2026,11 +1668,6 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
 }
 .ex article .ex-copy > p {
   color: var(--text);
-}
-.ex article.midnight,
-.ex article.midnight .ex-copy,
-.ex article.midnight .after {
-  color: #fff;
 }
 
 /* Reserve o espaço dos capítulos fora da tela durante a abertura. A jornada
@@ -2060,7 +1697,7 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
 }
 .ex .mission:is(:hover, [aria-pressed='true']) {
   background: #ffe0ad;
-  color: #08234a;
+  color: var(--nx-ink);
 }
 .ex .decision {
   color: var(--ink);
@@ -2125,8 +1762,8 @@ html:has(.ex :is(.evidence[open], .horizon-full)) {
   width: auto;
   border-radius: 24px;
   padding-inline: 16px;
-  background: #ffcf8e;
-  color: #081c38;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
   z-index: 3;
 }
 .ex .ex-window:has(video):not(.experimenting) + .ex-slot .play-lab i {

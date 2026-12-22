@@ -339,7 +339,7 @@ export function Evidence({ n }: { n: number }) {
           ref.current?.showModal();
         }}
       >
-        Ver a observação real ↗
+        Ver a observação real
       </button>
       <dialog
         className="evidence"

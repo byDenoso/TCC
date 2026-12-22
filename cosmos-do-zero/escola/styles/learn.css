@@ -1,13 +1,5 @@
 /* Core lesson and deeper reading share the journey colours. */
 .cosmos-school:has(.guided-lesson) {
-  --paper: #070e1a;
-  --panel: #0c1829;
-  --blue: #e9d1a3;
-  --ink: #f5f8ff;
-  --muted: #bfd0e4;
-  --line: #293c54;
-  --c-teal: #bcdef7;
-  --c-rotulo: #e9d1a3;
   background: radial-gradient(ellipse 90% 640px at 72% 0, #12243c88, transparent), #070e1a;
 }
 .guided-lesson {
@@ -49,13 +41,13 @@
 .guided-lesson .lesson header h1 {
   font-size: clamp(1.9rem, 3.3vw, 3.2rem);
   line-height: 1.12;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   max-width: 32ch;
   margin: 0.7rem 0 1rem;
   text-wrap: balance;
 }
 .guided-lesson .lesson header .deck {
-  color: #e1edfc;
+  color: var(--nx-ink);
   font-size: clamp(1.04rem, 1.42vw, 1.24rem);
   line-height: 1.5;
   max-width: 67ch;
@@ -78,7 +70,7 @@
 }
 .first-prompt {
   color: var(--jr-gold);
-  font: 0.81rem var(--mono);
+  font: 0.82rem var(--mono);
   letter-spacing: 0.03em;
 }
 .first-choices {
@@ -129,7 +121,7 @@
   padding-left: 1rem;
   line-height: 1.55;
   border-left: 2px solid var(--jr-gold);
-  color: #dfecf9;
+  color: var(--nx-ink);
 }
 .first-reply strong {
   font-weight: 560;
@@ -150,15 +142,15 @@
   font-size: 0.94rem;
   padding: 0.4rem 0.25rem;
   background: none;
-  border-color: #374f68;
+  border-color: var(--nx-line);
 }
 .first-pair button[aria-pressed='true'] {
-  background: #192d44;
+  background: var(--nx-soft);
   color: var(--jr-blue);
 }
 .first-pair button:nth-child(3)[aria-pressed='true'] {
   color: var(--jr-gold);
-  background: #282623;
+  background: var(--nx-soft);
   border-color: var(--jr-gold);
 }
 .first-pair-row span {
@@ -204,13 +196,13 @@
   stroke: var(--jr-gold);
 }
 .first-look .plot .reference-point {
-  stroke: #bcdef7;
+  stroke: var(--nx-accent);
   stroke-width: 2.5;
-  fill: #070e1a;
+  fill: var(--nx-bg);
 }
 .first-look .plot .cursorpoint {
-  fill: #ffda91;
-  stroke: #2b2417;
+  fill: var(--nx-star);
+  stroke: var(--nx-bg);
   stroke-width: 1;
 }
 .first-look .plot-reader {
@@ -229,7 +221,7 @@
   min-height: 44px;
   flex: none;
   margin: 0;
-  accent-color: #f0d6a0;
+  accent-color: var(--nx-accent);
   cursor: pointer;
 }
 .first-look .plot-reader output {
@@ -248,7 +240,7 @@
 }
 .first-look .plot-reader output b {
   font: 1.1rem var(--mono);
-  color: #ffda91;
+  color: var(--nx-star);
 }
 .first-look .plot-reader output span + span {
   text-align: right;

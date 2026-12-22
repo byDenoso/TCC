@@ -11,6 +11,8 @@ export function read<T>(key: string, fallback: T): T {
     return fallback;
   }
 }
+export const savedKey = 'cosmos:salvas';
+export const saved = () => read<number[]>(savedKey, []);
 export const narrationKey = 'cosmos:narrado';
 export function narrationPreference(fallback: boolean) {
   return read<boolean>(narrationKey, read<boolean>('cosmos:leda', fallback));

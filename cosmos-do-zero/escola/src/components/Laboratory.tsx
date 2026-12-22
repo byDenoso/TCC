@@ -512,17 +512,17 @@ export function LabView({ id, mini = false }: { id: string; mini?: boolean }) {
 
           <LabChallenge lab={lab} values={values} onMeasure={measure} />
           <aside className="method">
-            <h3>Hipóteses e limites</h3>
+            <h2 className="nx-sub">Hipóteses e limites</h2>
             <p>{lab.assumptions}</p>
             {expansion && (
               <p>
                 Os valores da bancada vêm do modelo didático. Em 1929, Edwin Hubble estimou a relação a partir de medidas de distância e velocidade.
               </p>
             )}
-            <a href={lab.reference.url}>{lab.reference.name} ↗</a>
-            {expansion && <a href="https://doi.org/10.1073/pnas.15.3.168">Edwin Hubble · Artigo de 1929 ↗</a>}
-            {id === 'fator-de-escala' && <a href="https://arxiv.org/abs/1807.06209">Planck 2018 · Parâmetros cosmológicos ↗</a>}
-            {id === 'cmb' && <a href="https://arxiv.org/abs/0911.1955">Fixsen (2009) · Temperatura atual da CMB ↗</a>}
+            <a href={lab.reference.url}>{lab.reference.name}</a>
+            {expansion && <a href="https://doi.org/10.1073/pnas.15.3.168">Edwin Hubble · Artigo de 1929</a>}
+            {id === 'fator-de-escala' && <a href="https://arxiv.org/abs/1807.06209">Planck 2018 · Parâmetros cosmológicos</a>}
+            {id === 'cmb' && <a href="https://arxiv.org/abs/0911.1955">Fixsen (2009) · Temperatura atual da CMB</a>}
           </aside>
         </>
       )}

@@ -30,7 +30,7 @@ export type Geo = {
   resetView: number;
 };
 
-const FUNDO = '#0c1517';
+const FUNDO = '#060b16';
 const SEM_VISUAL = {} as (typeof VISUAL)[string];
 const ESTRELA = new THREE.Color('#ffbb54');
 const CORPO = new THREE.Color('#64d8ff');

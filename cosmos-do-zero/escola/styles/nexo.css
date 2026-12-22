@@ -1,0 +1,2186 @@
+/* Identidade do NEXO no Cosmos do Zero.
+   As cores do site inteiro nascem aqui, com os valores do instituto. As outras folhas
+   só usam os nomes. Um instrumento que simula o céu fica sempre na noite. */
+:root {
+  --nx-bg: #ffffff;
+  --nx-surface: #ffffff;
+  --nx-soft: #f1f4fa;
+  --nx-line: #d9dfeb;
+  --nx-control: #7a859c;
+  --nx-ink: #0c1017;
+  --nx-muted: #4a5160;
+  --nx-accent: #0033a0;
+  --nx-accent-hover: #002775;
+  --nx-fill: #0033a0;
+  --nx-fill-hover: #002775;
+  --nx-on-fill: #ffffff;
+  --nx-star: #8a4a00;
+  --nx-ok: #136347;
+  --nx-ok-soft: #e4f4ed;
+  --nx-warn: #784807;
+  --nx-warn-soft: #fdf1dc;
+  --nx-round: 16px;
+  --nx-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --top: 64px;
+  --nx-tabs: 0px;
+  --ex-space: #02050b;
+  color-scheme: light;
+}
+html[data-theme='dark'],
+:is(
+  .viagem,
+  .film-screen,
+  .film-dock,
+  .gx-stagewrap,
+  .jr-stage,
+  .lesson-scene,
+  .pull-demo,
+  .star-clocks,
+  .lab-stage,
+  .lab-visual,
+  .exp-hero,
+  .atlas-stage,
+  .ex-hero,
+  .star-map,
+  .logbook,
+  .chapter-scene,
+  .lens,
+  .detective,
+  .atlas-photo,
+  .atlas-portrait,
+  .exp-map
+) {
+  --nx-bg: #02050b;
+  --nx-surface: #0a0e16;
+  --nx-soft: #121824;
+  --nx-line: #222938;
+  --nx-control: #69728a;
+  --nx-ink: #f3f4f6;
+  --nx-muted: #a8afbd;
+  --nx-accent: #9bb9ff;
+  --nx-accent-hover: #bdd0ff;
+  --nx-fill: #9bb9ff;
+  --nx-fill-hover: #bdd0ff;
+  --nx-on-fill: #0b1430;
+  --nx-star: #f8ce83;
+  --nx-ok: #78ddb6;
+  --nx-ok-soft: #0d2a20;
+  --nx-warn: #f8ce83;
+  --nx-warn-soft: #2b2110;
+  color-scheme: dark;
+}
+/* Nomes antigos, um só significado. */
+:root,
+html[data-theme='dark'],
+.ex article,
+:is(
+  .viagem,
+  .film-screen,
+  .film-dock,
+  .gx-stagewrap,
+  .jr-stage,
+  .lesson-scene,
+  .pull-demo,
+  .star-clocks,
+  .lab-stage,
+  .lab-visual,
+  .exp-hero,
+  .atlas-stage,
+  .ex-hero,
+  .star-map,
+  .logbook,
+  .chapter-scene,
+  .lens,
+  .detective,
+  .atlas-photo,
+  .atlas-portrait,
+  .exp-map
+) {
+  --ink: var(--nx-ink);
+  --paper: var(--nx-bg);
+  --muted: var(--nx-muted);
+  --line: var(--nx-line);
+  --panel: var(--nx-surface);
+  --navy: var(--nx-soft);
+  --ice: var(--nx-soft);
+  --blue: var(--nx-accent);
+  --back: var(--nx-bg);
+  --mint: var(--nx-accent);
+  --text: var(--nx-muted);
+  --action: var(--nx-accent);
+  --button: var(--nx-soft);
+  --selected: var(--nx-fill);
+  --onselected: var(--nx-on-fill);
+  --c-teal: var(--nx-accent);
+  --c-teal-claro: var(--nx-accent-hover);
+  --c-rotulo: var(--nx-accent);
+  --c-rotulo-escuro: var(--nx-accent);
+  --c-escuro: var(--nx-soft);
+  --c-escuro-2: var(--nx-surface);
+  --c-texto-escuro: var(--nx-ink);
+  --c-suave-escuro: var(--nx-muted);
+  --c-linha-escura: var(--nx-line);
+  --cz-page: var(--nx-bg);
+  --cz-paper: var(--nx-surface);
+  --cz-ink: var(--nx-ink);
+  --cz-quiet: var(--nx-muted);
+  --cz-selected: var(--nx-accent);
+  --cz-line: var(--nx-line);
+  --cz-hover: var(--nx-soft);
+  --cz-amber: var(--nx-star);
+  --jr-deep: var(--nx-bg);
+  --jr-paper: var(--nx-ink);
+  --jr-blue: var(--nx-accent);
+  --jr-gold: var(--nx-accent);
+  --jr-rule: var(--nx-line);
+  --jr-sub: var(--nx-muted);
+  --g-back: var(--nx-bg);
+  --g-panel: var(--nx-surface);
+  --g-line: var(--nx-line);
+  --g-text: var(--nx-ink);
+  --g-muted: var(--nx-muted);
+  --g-gold: var(--nx-accent);
+  --g-warm: var(--nx-accent);
+  --g-sky: var(--nx-accent);
+  --night: var(--nx-bg);
+  --air: var(--nx-muted);
+  --sun: var(--nx-accent);
+  --flight-glow: var(--nx-accent);
+  --flight-rule: var(--nx-line);
+  --ex-ink: var(--nx-ink);
+  --ex-blue: var(--nx-accent);
+  --ex-mute: var(--nx-muted);
+  --ex-line: var(--nx-line);
+  --v-fundo: var(--nx-bg);
+  --v-texto: var(--nx-ink);
+  --v-suave: var(--nx-muted);
+  --v-rotulo: var(--nx-accent);
+  --v-linha: var(--nx-line);
+  --cosmos-accent: var(--nx-accent);
+  --cosmos-surface: var(--nx-surface);
+}
+/* Dentro de um instrumento, o dourado é a luz das estrelas. */
+:is(.film-screen, .film-dock, .gx-stagewrap, .jr-stage, .lens) {
+  --g-gold: var(--nx-star);
+  --g-warm: var(--nx-star);
+  --sun: var(--nx-star);
+  --flight-glow: var(--nx-star);
+}
+@media (max-width: 860px) {
+  :root {
+    --top: 58px;
+    --nx-tabs: calc(58px + env(safe-area-inset-bottom));
+  }
+}
+
+/* O seletor de tema cobre o ícone inteiro e fica invisível. */
+.cz-theme select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 1rem;
+  opacity: 0;
+  cursor: pointer;
+}
+.cz-theme :is([data-mode], span) {
+  display: none;
+}
+html:not([data-theme-mode]) .cz-theme [data-mode='system'],
+html[data-theme-mode='system'] .cz-theme [data-mode='system'],
+html[data-theme-mode='light'] .cz-theme [data-mode='light'],
+html[data-theme-mode='dark'] .cz-theme [data-mode='dark'] {
+  display: block;
+}
+@media (forced-colors: active) {
+  .cz-theme select {
+    position: static;
+    width: auto;
+    max-width: 6.2rem;
+    height: 44px;
+    opacity: 1;
+  }
+}
+
+/* Letra e página */
+html,
+body {
+  background: var(--nx-bg);
+  color: var(--nx-ink);
+  font-family: var(--sans);
+}
+html {
+  scroll-padding-top: calc(var(--top) + 1rem);
+}
+.cosmos-school,
+.cosmos-school:has(.guided-lesson) {
+  min-height: 0;
+  background: var(--nx-bg);
+  color: var(--nx-ink);
+}
+.cosmos-school :is(h1, h2, h3, h4) {
+  font-family: var(--sans);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.cosmos-school :is(h1, h2) {
+  font-weight: 640;
+}
+.cosmos-school h1 {
+  font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.6rem);
+  line-height: 1.04;
+}
+.cosmos-school h2 {
+  font-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.35rem);
+  line-height: 1.12;
+}
+.cosmos-school .wrap {
+  max-width: 1240px;
+}
+.cosmos-school main {
+  min-height: 62vh;
+  outline: none;
+}
+.cosmos-school .deck {
+  color: var(--nx-muted);
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  line-height: 1.5;
+}
+:is(.cosmos-school, .cz-header, .nx-tabs, .nx-foot, .nx-finder, #cosmos-museum) :focus-visible {
+  outline: 2px solid var(--nx-accent);
+  outline-offset: 3px;
+}
+.nx-skip {
+  position: fixed;
+  z-index: 300;
+  left: 1rem;
+  top: 0.6rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 99px;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+  transform: translateY(-200%);
+}
+.nx-skip:focus {
+  transform: none;
+}
+
+/* Um botão principal, um de contorno, um de texto. */
+html :is(
+  .btn,
+  .small-btn,
+  .exp-primary,
+  .exp-secondary,
+  .mu-primary-action,
+  :where(.row-actions) > button:where(:not(.text-link))
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.6rem 1.4rem;
+  border: 1.5px solid var(--nx-control);
+  border-radius: 99px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--nx-ink);
+  font: 620 1rem/1.2 var(--sans);
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+html .small-btn {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.95rem;
+}
+html :is(.btn, .small-btn, .exp-secondary):hover {
+  border-color: var(--nx-accent);
+  background: var(--nx-soft);
+  color: var(--nx-accent);
+  transform: none;
+}
+html body :is(.btn.dark, .btn.light, .btn.editorial-primary, .exp-primary, .mu-primary-action) {
+  border-color: var(--nx-fill);
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+}
+html body :is(.btn.dark, .btn.light, .btn.editorial-primary, .exp-primary, .mu-primary-action):hover {
+  border-color: var(--nx-fill-hover);
+  background: var(--nx-fill-hover);
+  color: var(--nx-on-fill);
+}
+html :is(.btn, .small-btn):disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.cosmos-school :is(.field, select, textarea) {
+  min-height: 48px;
+  border: 1.5px solid var(--nx-control);
+  border-radius: 12px;
+  background: var(--nx-surface);
+  color: var(--nx-ink);
+}
+
+/* Cabeçalho */
+.cz-header {
+  position: sticky;
+  z-index: 90;
+  top: 0;
+  height: var(--top);
+  border-bottom: 1px solid transparent;
+  background: var(--nx-bg);
+  color: var(--nx-ink);
+  font: 500 1rem/1.2 var(--sans);
+  letter-spacing: -0.01em;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+.cz-header[data-scrolled] {
+  border-color: var(--nx-line);
+}
+.cz-header-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 2rem);
+  height: 100%;
+  max-width: 1440px;
+  margin: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+.cz-header a {
+  color: inherit;
+  text-decoration: none;
+}
+.cz-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  white-space: nowrap;
+}
+.cz-brand .nx-lens {
+  width: 34px;
+  height: 34px;
+  color: var(--nx-accent);
+}
+.nx-lens-ring {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+}
+.cz-brand strong {
+  font-size: 1.22rem;
+  font-weight: 680;
+  letter-spacing: 0.01em;
+}
+.cz-brand > span {
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--nx-line);
+  color: var(--nx-muted);
+}
+.cz-primary {
+  display: flex;
+  gap: 0.15rem;
+}
+.cz-primary a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border-radius: 99px;
+}
+.cz-primary a[aria-current] {
+  color: var(--nx-accent);
+  font-weight: 640;
+}
+.cz-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+.cz-header :is(.nx-search, .sound, .cz-theme) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.cz-header .cz-theme > span {
+  display: none;
+}
+.cz-header :is(.cz-primary a, .nx-search, .sound, .cz-theme):hover {
+  background: var(--nx-soft);
+}
+.cz-header .cz-theme:focus-within {
+  outline: 2px solid var(--nx-accent);
+  outline-offset: 2px;
+}
+.cz-header .nx-search span {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .cz-header .nx-search {
+    justify-content: start;
+    gap: 0.6rem;
+    width: 260px;
+    padding: 0 1rem;
+    border: 1.5px solid var(--nx-line);
+    color: var(--nx-muted);
+  }
+  .cz-header .nx-search:hover {
+    border-color: var(--nx-accent);
+  }
+  .cz-header .nx-search span {
+    display: inline;
+  }
+}
+.cz-languages {
+  display: flex;
+}
+.cz-languages button {
+  min-width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--nx-muted);
+  font: 600 0.95rem var(--sans);
+  cursor: pointer;
+}
+.cz-languages button[aria-pressed='true'] {
+  background: var(--nx-soft);
+  color: var(--nx-accent);
+}
+/* Sobre a abertura, o céu continua atrás do cabeçalho. */
+.cz-header[data-over] {
+  margin-bottom: calc(-1 * var(--top));
+}
+.cz-header[data-over]:not([data-scrolled]) {
+  --nx-ink: #fff;
+  --nx-muted: #e6ecf8;
+  --nx-accent: #fff;
+  --nx-line: #ffffff70;
+  --nx-soft: #ffffff24;
+  background: transparent;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .cz-primary {
+    display: none;
+  }
+}
+@media (max-width: 430px) {
+  .cz-brand > span {
+    display: none;
+  }
+}
+.nx-tabs {
+  display: none;
+}
+@media (max-width: 860px) {
+  .nx-tabs {
+    position: fixed;
+    z-index: 88;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: var(--nx-tabs);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--nx-line);
+    background: var(--nx-bg);
+    font: 560 0.8rem/1 var(--sans);
+    transition: transform 0.3s var(--nx-ease), visibility 0.3s;
+  }
+  .nx-tabs a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--nx-muted);
+    text-decoration: none;
+  }
+  .nx-tabs a[aria-current] {
+    color: var(--nx-accent);
+    font-weight: 680;
+  }
+  .nx-tabs a[aria-current] svg {
+    fill: color-mix(in srgb, currentColor 16%, transparent);
+  }
+  /* Dentro de uma aula, a barra da aula ocupa este lugar. */
+  body:has(.pathway[data-on='true']) .nx-tabs {
+    visibility: hidden;
+    transform: translateY(105%);
+  }
+  body {
+    padding-bottom: var(--nx-tabs);
+  }
+}
+
+.cz-header .sound {
+  gap: 3px;
+}
+.sound i {
+  width: 2.5px;
+  height: 7px;
+  border-radius: 9px;
+  background: currentColor;
+}
+.sound i:nth-child(2n) {
+  height: 13px;
+}
+.sound i:nth-child(3) {
+  height: 19px;
+}
+.cz-header .sound[aria-pressed='true'] {
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cz-header .sound[aria-pressed='true'] i {
+    animation: nx-sound 1.1s ease-in-out infinite alternate;
+  }
+  .cz-header .sound i:nth-child(2n) {
+    animation-delay: -0.5s !important;
+  }
+  @keyframes nx-sound {
+    to {
+      scale: 1 0.35;
+    }
+  }
+}
+
+/* Rodapé */
+.nx-foot {
+  margin: 0;
+  padding: clamp(2.6rem, 5vw, 4.5rem) 0;
+  border-top: 1px solid var(--nx-line);
+  background: var(--nx-bg);
+  color: var(--nx-muted);
+  font: 400 1rem/1.5 var(--sans);
+}
+.nx-foot .foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+  gap: 2.4rem clamp(1.6rem, 4vw, 4rem);
+  max-width: 1240px;
+  margin: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+.nx-signature {
+  display: block;
+  width: 190px;
+  aspect-ratio: 350/110;
+  margin: 0 0 0.9rem -2px;
+  background: var(--nx-accent);
+  -webkit-mask: url('/marca.svg') left center/contain no-repeat;
+  mask: url('/marca.svg') left center/contain no-repeat;
+}
+.nx-foot p {
+  max-width: 34ch;
+  margin: 0;
+  color: inherit;
+}
+.nx-foot p[lang='en'] {
+  margin-bottom: 0.9rem;
+  color: var(--nx-ink);
+}
+.nx-foot h2 {
+  margin: 0 0 0.4rem;
+  color: var(--nx-ink);
+  font: 640 1rem/1.4 var(--sans);
+  letter-spacing: -0.01em;
+}
+.nx-foot ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nx-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.nx-foot a:hover {
+  color: var(--nx-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 860px) {
+  .nx-foot .foot {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nx-foot-brand {
+    grid-column: 1/-1;
+  }
+}
+
+/* A ilustração da aula, na lista e no cartão */
+.nx-thumb,
+.nx-pic {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  container-type: size;
+  background: #0a1430;
+}
+.nx-thumb {
+  flex: none;
+  width: 88px;
+  aspect-ratio: 16/10;
+  border-radius: 10px;
+}
+.nx-pic {
+  width: 100%;
+  aspect-ratio: 16/10;
+  border-radius: var(--nx-round);
+}
+:is(.nx-thumb, .nx-pic) img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: scale 0.5s var(--nx-ease);
+}
+:is(.nx-thumb, .nx-pic) .film-still {
+  inset: 50% auto auto 50%;
+  width: max(206cqw, 314cqh);
+  height: auto;
+  aspect-ratio: 1;
+  translate: calc(-1 * var(--cx)) calc(-1 * var(--cy));
+  transform: none;
+}
+a:hover > :is(.nx-pic, .nx-thumb) img {
+  scale: 1.05;
+}
+.nx-thumb-place {
+  background: var(--nx-soft);
+}
+.nx-thumb-place::after {
+  position: absolute;
+  inset: 0;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  border: 3px solid var(--nx-accent);
+  border-radius: 50%;
+  content: '';
+}
+
+/* Busca */
+.nx-finder {
+  width: min(720px, calc(100vw - 32px));
+  max-width: none;
+  height: min(760px, calc(100dvh - 11vh));
+  max-height: none;
+  margin: 7vh auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+  background: var(--nx-surface);
+  color: var(--nx-ink);
+  font: 400 1rem/1.45 var(--sans);
+  letter-spacing: -0.01em;
+}
+.nx-finder::backdrop {
+  background: #02050bb8;
+}
+.nx-finder-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.nx-finder form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 0.9rem 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--nx-line);
+}
+.nx-finder input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--nx-ink);
+  font: 560 clamp(1.15rem, 1rem + 0.8vw, 1.45rem) / 1.2 var(--sans);
+  letter-spacing: -0.02em;
+}
+.nx-finder input::placeholder {
+  color: var(--nx-muted);
+  opacity: 1;
+}
+.nx-finder input::-webkit-search-cancel-button {
+  display: none;
+}
+.nx-finder-close {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--nx-soft);
+  color: var(--nx-ink);
+  font: 600 0.95rem var(--sans);
+  cursor: pointer;
+}
+.nx-finder-count {
+  margin: 0;
+  padding: 0.9rem 1.5rem 0;
+  color: var(--nx-muted);
+}
+.nx-finder-list {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.6rem 0.75rem 1.5rem;
+}
+.nx-finder-list h2 {
+  margin: 1rem 0.75rem 0.3rem;
+  color: var(--nx-muted);
+  font: 600 1rem/1.4 var(--sans);
+  letter-spacing: -0.01em;
+}
+.nx-finder-list > p {
+  margin: 1rem 0.75rem;
+}
+.nx-finder ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nx-finder li a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.nx-finder li a:is(:hover, :focus-visible) {
+  background: var(--nx-soft);
+}
+.nx-finder li strong {
+  display: block;
+  font-weight: 600;
+}
+.nx-finder li small {
+  display: block;
+  color: var(--nx-muted);
+  font-size: 0.93rem;
+}
+@media (max-width: 600px) {
+  .nx-finder {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+  .nx-finder form {
+    padding-left: 1.2rem;
+  }
+  .nx-finder-list {
+    padding-inline: 0.45rem;
+  }
+}
+
+/* Topo das páginas */
+.cosmos-school .nx-head {
+  margin: 0 auto;
+  padding-block: clamp(2rem, 5vw, 4.2rem) clamp(1.4rem, 2.6vw, 2.2rem);
+  border: 0;
+  background: none;
+}
+.nx-head-row {
+  display: grid;
+  gap: 1.6rem clamp(2rem, 5vw, 5rem);
+}
+.nx-head-row .deck {
+  max-width: 52ch;
+  margin: 0.8rem 0 0;
+}
+.nx-head-row .btn {
+  margin-top: 1.5rem;
+}
+@media (min-width: 900px) {
+  .nx-head-row:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+    align-items: end;
+  }
+}
+.cosmos-school .nx-resume {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem;
+  border-radius: var(--nx-round);
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.cosmos-school .nx-resume:hover {
+  background: var(--nx-fill-hover);
+  color: var(--nx-on-fill);
+}
+.nx-resume .nx-thumb {
+  width: 116px;
+}
+.nx-resume span {
+  min-width: 0;
+}
+.cosmos-school .nx-resume small {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: inherit;
+  font-size: 0.93rem;
+}
+.nx-resume strong {
+  display: block;
+  font-weight: 640;
+  line-height: 1.22;
+}
+.nx-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: clamp(1.5rem, 3vw, 2.4rem);
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--nx-soft);
+}
+.cosmos-school .nx-ways a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.3rem;
+  border-radius: 99px;
+  color: var(--nx-ink);
+  font-weight: 560;
+  text-decoration: none;
+}
+.cosmos-school .nx-ways a:hover {
+  color: var(--nx-accent);
+}
+.cosmos-school .nx-ways a[aria-current] {
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+}
+@media (max-width: 480px) {
+  .nx-ways {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+  }
+  .cosmos-school .nx-ways a {
+    padding: 0 0.3rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Aulas por capítulo. A lente enche conforme a pessoa avança. */
+.nx-chapters {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+.nx-chapters > details {
+  border-top: 1px solid var(--nx-line);
+  scroll-margin-top: calc(var(--top) + 8px);
+}
+.nx-chapters > details:last-child {
+  border-bottom: 1px solid var(--nx-line);
+}
+.cosmos-school .nx-chapters summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(0.9rem, 2.4vw, 1.8rem);
+  padding: 1rem 0;
+  color: var(--nx-ink);
+  list-style: none;
+  cursor: pointer;
+}
+.nx-chapters summary::-webkit-details-marker {
+  display: none;
+}
+.nx-ring {
+  display: block;
+  width: 72px;
+  aspect-ratio: 1;
+  padding: 5px;
+  border-radius: 50%;
+  background: conic-gradient(var(--nx-accent) calc(var(--part) * 1turn), var(--nx-line) 0);
+}
+.nx-ring .nx-thumb {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  border: 3px solid var(--nx-bg);
+  border-radius: 50%;
+}
+.nx-chapter-name strong {
+  display: block;
+  font-size: clamp(1.2rem, 1rem + 0.9vw, 1.65rem);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.nx-chapter-name span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--nx-muted);
+}
+.nx-chapter-count {
+  color: var(--nx-muted);
+  white-space: nowrap;
+}
+.nx-chevron {
+  width: 11px;
+  height: 11px;
+  margin: 0 8px 5px;
+  border: solid var(--nx-accent);
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 45deg;
+  transition: rotate 0.25s var(--nx-ease);
+}
+details[open] > summary > .nx-chevron {
+  margin-bottom: -5px;
+  rotate: 225deg;
+}
+.nx-chapters summary:hover strong {
+  color: var(--nx-accent);
+}
+.nx-lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 0.35rem 1.6rem;
+  margin: 0;
+  padding: 0.4rem 0 2.2rem;
+  list-style: none;
+}
+.nx-lessons li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cosmos-school .nx-lessons a:first-child {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 72px;
+  color: var(--nx-ink);
+  text-decoration: none;
+}
+.nx-lessons strong {
+  font-weight: 580;
+  line-height: 1.28;
+}
+.nx-lessons a:hover strong {
+  color: var(--nx-accent);
+}
+.nx-seen {
+  color: var(--nx-ok);
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.cosmos-school .nx-deep {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  margin-left: calc(88px + 1rem);
+  margin-top: -10px;
+  color: var(--nx-muted);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-decoration-color: var(--nx-line);
+  text-underline-offset: 0.3em;
+}
+.cosmos-school .nx-deep:hover {
+  color: var(--nx-accent);
+  text-decoration-color: currentColor;
+}
+@media (max-width: 600px) {
+  .cosmos-school .nx-chapters summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.9rem;
+  }
+  .nx-ring {
+    width: 60px;
+    grid-row: span 2;
+  }
+  .nx-chapter-count {
+    grid-area: 2/2;
+    font-size: 0.95rem;
+  }
+  .nx-chapters summary > .nx-chevron {
+    grid-area: 1/3;
+  }
+}
+
+/* Cartões: a ilustração e o nome, sem moldura. */
+.nx-shelf,
+.nx-start {
+  padding-block: clamp(2rem, 4.5vw, 4rem);
+}
+.cosmos-school .nx-head + .nx-shelf {
+  padding-top: 0.6rem;
+}
+.nx-shelf > h2 + p {
+  max-width: 60ch;
+  margin-top: 0.6rem;
+  color: var(--nx-muted);
+}
+.nx-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: clamp(1.4rem, 2.6vw, 2.2rem) clamp(1rem, 2vw, 1.6rem);
+  margin-top: 1.4rem;
+}
+.nx-tiles-wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+}
+:is(.cosmos-school, .ex) .nx-tiles .nx-tile {
+  display: block;
+  color: var(--nx-ink);
+  text-decoration: none;
+}
+.nx-tiles .nx-tile strong {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.nx-tiles-wide .nx-tile strong {
+  font-size: 1.22rem;
+}
+.nx-tiles .nx-tile > span:last-child:not(.nx-pic) {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--nx-muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.nx-tiles .nx-tile:hover strong {
+  color: var(--nx-accent);
+}
+@media (max-width: 600px) {
+  .nx-tiles:not(.nx-tiles-wide) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Simuladores */
+.lab-group {
+  margin-top: 2.2rem;
+}
+.cosmos-school .lab-group h3 {
+  margin-bottom: 1rem;
+  color: var(--nx-muted);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.cosmos-school .index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 1.8rem 1.4rem;
+}
+.cosmos-school .index-card {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--nx-ink);
+  text-decoration: none;
+}
+.index-card h4 {
+  margin: 0.75rem 0 0.2rem;
+  font-size: 1.12rem;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.cosmos-school .index-card p {
+  margin: 0;
+  color: var(--nx-muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.index-card:hover h4 {
+  color: var(--nx-accent);
+}
+@media (max-width: 600px) {
+  .cosmos-school .index-card {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-content: start;
+    column-gap: 1rem;
+  }
+  .index-card .nx-pic {
+    grid-row: span 2;
+    border-radius: 12px;
+  }
+  .index-card h4 {
+    margin-top: 0;
+  }
+}
+
+/* Por tamanho */
+.cosmos-school .school-catalog {
+  margin-block: 0;
+  padding: 0 0 1rem;
+  list-style: none;
+}
+.cosmos-school .school-catalog li {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) minmax(240px, 320px);
+  align-items: center;
+  gap: 1.2rem clamp(1.2rem, 3vw, 2.6rem);
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--nx-line);
+  border-bottom: 0;
+  box-shadow: none;
+}
+.cosmos-school .school-catalog li:is(:hover, :focus-within) {
+  background: none;
+  box-shadow: none;
+}
+.school-catalog .nx-thumb {
+  width: 100%;
+  border-radius: 14px;
+}
+.cosmos-school .school-station-title h2 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem);
+}
+.cosmos-school .school-station-title span {
+  color: var(--nx-accent);
+  font: 640 1.05rem/1.4 var(--sans);
+}
+.cosmos-school .school-station-title small {
+  display: inline;
+  margin: 0 0 0 0.5rem;
+  color: var(--nx-muted);
+  font-size: 1rem;
+}
+.cosmos-school .school-station-title p {
+  max-width: 52ch;
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+}
+.school-links {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+}
+.cosmos-school .school-catalog .school-stop-link {
+  color: var(--nx-on-fill);
+  font-size: 1rem;
+}
+.cosmos-school .school-catalog .school-lesson {
+  min-height: 44px;
+  color: var(--nx-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--nx-line);
+  text-underline-offset: 0.3em;
+}
+.cosmos-school .school-lesson:hover {
+  color: var(--nx-accent);
+}
+@media (max-width: 860px) {
+  .cosmos-school .school-catalog li {
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: start;
+  }
+  .cosmos-school .school-station-title {
+    grid-column: auto;
+    margin: 0;
+  }
+  .school-links {
+    grid-column: 2;
+  }
+}
+@media (max-width: 480px) {
+  .school-links {
+    grid-column: 1/-1;
+  }
+}
+.nx-more {
+  padding-block: 1.2rem 4rem;
+}
+.cosmos-school .nx-more a {
+  color: var(--nx-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.nx-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.nx-check label {
+  flex: 1 1 260px;
+}
+
+/* De volta à cena, de dentro de uma aula de cálculo */
+.cosmos-school .return-sky {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin: 0.4rem 0 0.8rem;
+  color: var(--nx-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.cosmos-school .return-sky:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.return-sky .nx-chevron {
+  width: 9px;
+  height: 9px;
+  margin: 0 2px 0 4px;
+  rotate: 135deg;
+}
+
+/* Páginas de texto */
+.cosmos-school .nx-head + :is(.wrap, .block),
+.cosmos-school .nx-head + * > .block:first-child {
+  padding-top: 0.6rem;
+}
+.cosmos-school .nx-head .row-actions {
+  margin-top: 1.4rem;
+}
+.cosmos-school .nx-head .row-actions > * {
+  margin: 0;
+}
+.cosmos-school .row-actions + h2 {
+  margin-top: 3rem;
+}
+.lab-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.lab-entry #visual-lab {
+  flex: 0 0 100%;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.lab-entry #visual-lab .ex-wide {
+  padding: 2rem 0;
+}
+.lab-entry .ex article > a {
+  color: var(--nx-accent);
+  text-decoration: underline;
+}
+
+/* Régua do Universo */
+#cosmos-museum .mu-opening h1 {
+  color: var(--nx-ink);
+  font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem);
+  font-weight: 640;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+.mu-cover-plate .nx-pic {
+  aspect-ratio: 1.55;
+}
+#cosmos-museum .mu-kicker {
+  color: var(--nx-muted);
+}
+
+/* Guia de Saturno */
+#cosmos-guia.film-home .gx-hero h1,
+html[data-theme] #cosmos-guia.film-home .gx-hero h1 em {
+  color: var(--nx-ink);
+  font-weight: 640;
+}
+#cosmos-guia.film-home .film-primary,
+html[data-theme='light'] #cosmos-guia.film-home .gx-hero .film-primary {
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+}
+#cosmos-guia.film-home .film-primary:is(:hover, :focus-visible) {
+  background: var(--nx-fill-hover);
+}
+
+/* Explorador: a foto e o modelo ficam na noite, o texto segue o tema. */
+:is(.atlas-photo, .atlas-portrait, .exp-map) {
+  border-radius: 18px;
+  background: #02050b;
+  color: var(--nx-ink);
+}
+.cosmos-school :is(.atlas-modes, .atlas-choices, .tabs) button {
+  min-height: 44px;
+  border-radius: 99px;
+  padding-inline: 1.2rem;
+  font-size: 1rem;
+}
+
+/* Lente da aula: um botão principal, o dourado só na luz. */
+.ex .lens :is(.ex-tools .play-lab, .ex-control) {
+  color: var(--nx-on-fill);
+}
+.ex .ex-tools .play-lab {
+  background: var(--nx-fill);
+}
+.ex .ex-tools .play-lab i {
+  color: inherit;
+}
+.ex article .ex-view .observation {
+  border: 1.5px solid var(--nx-control);
+  background: transparent;
+  color: var(--nx-ink);
+}
+.ex article .ex-view .observation:hover {
+  border-color: var(--nx-accent);
+  background: var(--nx-soft);
+  color: var(--nx-accent);
+}
+.ex article.ex-wide .cinema-actions {
+  width: min(100%, max(760px, 103svh));
+  margin-inline: auto;
+}
+.ex .ex-ch #tess.detective,
+.ex #tess {
+  border: 0;
+  border-radius: 20px;
+  background: var(--nx-surface);
+  color: var(--nx-ink);
+}
+
+/* Aula de cálculo: palpite e comparação usam os mesmos botões do site. */
+.cosmos-school .first-look :is(.first-choices, .first-pair) button {
+  min-height: 48px;
+  padding: 0.5rem 1.2rem;
+  border: 1.5px solid var(--nx-control);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--nx-ink);
+  font-weight: 600;
+}
+.cosmos-school .first-look :is(.first-choices, .first-pair) button:hover {
+  border-color: var(--nx-accent);
+  background: var(--nx-soft);
+}
+.cosmos-school .first-look :is(.first-choices, .first-pair) button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+}
+.cosmos-school .first-look button.first-skip {
+  border-color: transparent;
+  color: var(--nx-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Botões principais das páginas antigas */
+.cosmos-school .jr-page :is(a, button).jr-action,
+#cosmos-museum .mu-opening .mu-primary-action,
+#cosmos-museum .mu-primary-action {
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+}
+
+/* Bancada */
+.cosmos-school .laboratory {
+  overflow: hidden;
+  border-radius: 20px;
+}
+.cosmos-school .laboratory :is(.bench-actions, .scene-toolbar, .scene-clock, .lab-visual) button {
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  border: 1.5px solid var(--nx-control);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--nx-ink);
+  font-weight: 600;
+}
+.cosmos-school .laboratory :is(.bench-actions, .scene-toolbar, .scene-clock, .lab-visual) button:hover {
+  border-color: var(--nx-accent);
+  background: var(--nx-soft);
+}
+
+/* Fontes e referências: uma por linha, fáceis de tocar. */
+.cosmos-school :is(.film-details, .reading.prose) :is(li, dd) > a:first-child,
+.cosmos-school .film-details > a,
+.cosmos-school :is(.jr-crumb a, .school-museum-return) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Um nível: cada disciplina é uma coluna quando há espaço. */
+.nx-subjects {
+  display: grid;
+  gap: 2.4rem 3rem;
+  margin-block: 1.6rem 2.6rem;
+}
+.cosmos-school .nx-subjects .module {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.nx-subjects .lesson-list {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .nx-subjects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Subtítulo dentro de uma bancada */
+.cosmos-school .nx-sub {
+  margin: 0 0 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Respostas de múltipla escolha: a linha inteira responde. */
+.cosmos-school .choices label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 52px;
+  padding: 0.7rem 1.1rem;
+  border: 1.5px solid var(--nx-line);
+  border-radius: 16px;
+  cursor: pointer;
+}
+.cosmos-school .choices label:hover {
+  border-color: var(--nx-control);
+}
+.cosmos-school .choices label:has(:checked) {
+  border-color: var(--nx-accent);
+  background: var(--nx-soft);
+}
+.cosmos-school .choices label:has(:focus-visible) {
+  outline: 3px solid var(--nx-accent);
+  outline-offset: 2px;
+}
+
+/* Tudo que se toca tem pelo menos 44 px de altura. */
+.cosmos-school
+  :is(
+    .lesson .subject a,
+    .atlas-source,
+    .atlas-next-links a,
+    .orbit-paper > a,
+    a.text-link,
+    .open-chapter,
+    .progress-list a,
+    .method > a
+  ) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.cosmos-school :is(.plot, .first-look, .controls, .lab, details) > summary,
+.cosmos-school summary {
+  min-height: 44px;
+}
+.cosmos-school input[type='range'] {
+  min-height: 44px;
+}
+.cosmos-school input:is([type='checkbox'], [type='radio']) {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  accent-color: var(--nx-fill);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nx-lens-ring {
+    transition: rotate 0.7s var(--nx-ease);
+  }
+  .cz-brand:hover .nx-lens-ring {
+    rotate: 180deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a:hover > :is(.nx-pic, .nx-thumb) img {
+    scale: none;
+  }
+}
+@media print {
+  .cz-header,
+  .nx-tabs,
+  .nx-foot {
+    display: none;
+  }
+}
+
+/* Níveis e listas de leitura */
+.nx-library {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+.nx-library h2 {
+  margin: 2.6rem 0 1rem;
+}
+.nx-library > [role='status'] {
+  margin: 1rem 0 0;
+  color: var(--nx-muted);
+}
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+  gap: 1rem;
+}
+.search-row label {
+  font-weight: 560;
+}
+.search-row .field {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 2rem 1.6rem;
+  margin-top: 1.6rem;
+}
+.cosmos-school .level-card {
+  display: block;
+  color: var(--nx-ink);
+  text-decoration: none;
+}
+.cosmos-school .level-card h2 {
+  margin: 0.85rem 0 0.2rem;
+  font-size: 1.45rem;
+}
+.level-card:hover h2 {
+  color: var(--nx-accent);
+}
+.level-card p {
+  margin: 0;
+  color: var(--nx-muted);
+}
+.orbit-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+  color: var(--nx-muted);
+}
+:is(.cosmos-school, .cosmos-school .progress-list) progress {
+  flex: 1;
+  height: 6px;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--nx-line);
+}
+.cosmos-school progress::-webkit-progress-bar {
+  background: var(--nx-line);
+}
+.cosmos-school progress::-webkit-progress-value {
+  background: var(--nx-accent);
+}
+.cosmos-school progress::-moz-progress-bar {
+  background: var(--nx-accent);
+}
+.lesson-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 0.6rem 1.8rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cosmos-school .lesson-list li a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  min-height: 72px;
+  color: var(--nx-ink);
+  text-decoration: none;
+}
+.lesson-list strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.28;
+}
+.cosmos-school main .lesson-list small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--nx-muted);
+  font-size: 0.95rem;
+}
+.lesson-list a:hover strong {
+  color: var(--nx-accent);
+}
+@media (max-width: 600px) {
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+  .cosmos-school .level-card {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .cosmos-school .level-card h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+  .level-card .nx-pic {
+    aspect-ratio: 1;
+    border-radius: 12px;
+  }
+}
+
+/* Meu céu: o mapa de estrelas e o diário, sempre de noite. */
+:is(.wrap, .ex) .star-map,
+:is(.wrap, .ex) .logbook {
+  scroll-margin-top: var(--top);
+  background: var(--nx-bg);
+  color: var(--nx-ink);
+  letter-spacing: -0.01em;
+}
+:is(.wrap, .ex) .star-map {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 440px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(2.4rem, 6vw, 5.5rem) clamp(20px, 5vw, 80px);
+}
+.star-map canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  cursor: pointer;
+}
+:is(.wrap, .ex) :is(.star-map, .logbook) h2 {
+  margin: 0;
+  color: var(--nx-ink);
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.2rem);
+  font-weight: 640;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+:is(.wrap, .ex) :is(.star-map, .logbook) p {
+  margin: 1rem 0 1.4rem;
+  color: var(--nx-muted);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+:is(.wrap, .ex) .star-map label {
+  display: block;
+  color: var(--nx-muted);
+}
+:is(.wrap, .ex) .star-map select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0.4rem 0 1rem;
+  padding: 0 1rem;
+  border: 1.5px solid var(--nx-control);
+  border-radius: 12px;
+  background: var(--nx-surface);
+  color: var(--nx-ink);
+  font: 500 1rem var(--sans);
+}
+:is(.wrap, .ex) :is(.star-map, .logbook) :is(a, button) {
+  color: var(--nx-accent);
+}
+:is(.wrap, .ex) .star-map > div > :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin: 0.7rem 0 0;
+  padding: 0.6rem 1.2rem;
+  border: 1.5px solid var(--nx-control);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--nx-ink);
+  font: 620 1rem/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+:is(.wrap, .ex) .star-map > div > a {
+  border-color: var(--nx-fill);
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+}
+:is(.wrap, .ex) .star-map small {
+  display: block;
+  margin-top: 1rem;
+  color: var(--nx-muted);
+  font-size: 0.93rem;
+}
+:is(.wrap, .ex) .logbook {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(2.4rem, 6vw, 5.5rem) max(clamp(20px, 5vw, 80px), (100% - 1240px) / 2);
+}
+:is(.wrap, .ex) .logbook ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:is(.wrap, .ex) .logbook li {
+  border-top: 1px solid var(--nx-line);
+}
+:is(.wrap, .ex) .logbook li a {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  padding: 1.1rem 0;
+  color: var(--nx-muted);
+  font-size: 1rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+:is(.wrap, .ex) .logbook li b {
+  color: var(--nx-star);
+  font-size: 1.3rem;
+}
+:is(.wrap, .ex) .logbook li strong {
+  display: block;
+  color: var(--nx-ink);
+  font-size: 1.2rem;
+  font-weight: 620;
+}
+.nx-sky > * + * {
+  margin-top: 1.2rem;
+}
+.wrap.nx-sky > * {
+  border-radius: 24px;
+}
+@media (max-width: 860px) {
+  :is(.wrap, .ex) .star-map,
+  :is(.wrap, .ex) .logbook {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .star-map canvas {
+    max-width: 420px;
+    margin: auto;
+  }
+}
+
+/* Página inicial: escolher por onde começar */
+.ex .nx-start {
+  max-width: calc(1240px + 2 * var(--g));
+  margin: auto;
+  padding: clamp(3rem, 7vw, 6rem) var(--g);
+  outline: none;
+}
+.ex .nx-start h2 {
+  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.4rem);
+  font-weight: 640;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.ex .nx-start > p {
+  max-width: 56ch;
+  margin-top: 0.8rem;
+  color: var(--nx-muted);
+  font-size: 1.15rem;
+}
+.ex .nx-start-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2.4rem;
+}
+.ex .nx-start-more :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 1.5px solid var(--nx-control);
+  border-radius: 99px;
+  color: var(--nx-ink);
+  font-size: 1rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+.ex .nx-start-more :is(a, button):hover {
+  border-color: var(--nx-accent);
+  background: var(--nx-soft);
+  color: var(--nx-accent);
+}
+.nx-start-more .play-shape {
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 7px 0 7px 11px;
+  border-left-color: currentColor;
+}
+
+/* Um só botão principal também sobre as ilustrações */
+html .ex :is(.launch, .mysteries, .ex-hero) :is(.ray-start, .enter-story, .depart a),
+html .ex .launch .launch-actions .ex-resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: auto;
+  min-height: 54px;
+  margin: 0;
+  padding: 0 1.7rem;
+  border: 1.5px solid transparent;
+  border-radius: 99px;
+  background: #9bb9ff;
+  box-shadow: none;
+  color: #0b1430;
+  font: 640 1.08rem/1.2 var(--sans);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+}
+html .ex :is(.launch, .mysteries, .ex-hero) :is(.ray-start, .enter-story, .depart a):hover {
+  background: #bdd0ff;
+}
+html .ex .launch .launch-actions .ex-resume {
+  border-color: #ffffff9c;
+  background: #02050b73;
+  color: #fff;
+}
+html .ex .launch .launch-actions .ex-resume:hover {
+  border-color: #fff;
+  background: #02050bcc;
+}
+.ex .mysteries .mystery-controls span {
+  color: #d5dcec;
+  font-size: 1rem;
+}
+
+/* Portas dos capítulos: fechadas ficam baixas, abertas viram a capa. */
+.ex .chapter-scene .feature-link {
+  color: #cfdcff;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: #cfdcff80;
+}
+.ex .ex-ch.closed .chapter-scene .open-chapter {
+  color: #cfdcff;
+}
+.ex .ex-ch.closed .chapter-scene:hover h2 {
+  color: #cfdcff;
+}
+
+/* A aula */
+.ex article,
+.ex article.ex-wide {
+  min-height: 0;
+  padding: clamp(3rem, 6vw, 6rem) max(var(--g), (100% - 1240px) / 2);
+  border: 0;
+  background: var(--nx-bg);
+}
+.ex article.workbench {
+  background: var(--nx-soft);
+}
+.ex article .ex-copy h3 {
+  color: var(--nx-ink);
+  font-weight: 640;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.ex article .lens {
+  border-radius: 18px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.ex .pocket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 1.4rem;
+  margin-left: -4px;
+}
+.ex .pocket button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--nx-muted);
+  font-size: 1rem;
+  font-weight: 560;
+  cursor: pointer;
+}
+.ex .pocket button:is(:hover, [aria-pressed='true']) {
+  color: var(--nx-accent);
+}
+.ex .pocket button i {
+  flex: none;
+}
+.ex .pocket [role='status'] {
+  color: var(--nx-ok);
+  font-size: 1rem;
+}
+.ex .pocket [role='status']:empty {
+  display: none;
+}
+
+/* Barra da aula: voltar, onde estou, próxima. */
+.ex .pathway {
+  position: fixed;
+  z-index: 86;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 1rem;
+  height: calc(66px + env(safe-area-inset-bottom));
+  padding: 0 max(12px, (100% - 1240px) / 2) env(safe-area-inset-bottom);
+  border-top: 1px solid var(--nx-line);
+  background: var(--nx-bg);
+  color: var(--nx-ink);
+  visibility: hidden;
+  transform: translateY(105%);
+  transition: transform 0.28s var(--nx-ease), visibility 0s 0.28s;
+}
+.ex .pathway[data-on='true'] {
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.ex .pathway a {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 48px;
+}
+.ex .pathway .path-back {
+  justify-content: center;
+  border-radius: 99px;
+}
+.ex .pathway .path-back .nx-chevron {
+  margin: 0 -5px 0 0;
+  rotate: 135deg;
+}
+.ex .pathway .path-back:hover {
+  background: var(--nx-soft);
+}
+.ex .pathway .path-place {
+  position: relative;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  max-width: 420px;
+}
+.ex .pathway .path-place strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ex .pathway .path-place span {
+  color: var(--nx-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ex .pathway .path-place i {
+  position: relative;
+  flex: 0 0 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--nx-line);
+}
+.ex .pathway .path-place i::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  background: var(--nx-accent);
+  content: '';
+  transform: scaleX(var(--part));
+  transform-origin: left;
+  transition: transform 0.35s var(--nx-ease);
+}
+.ex .pathway .path-next {
+  gap: 0.7rem;
+  max-width: min(480px, 46vw);
+  padding: 0 1.5rem;
+  border-radius: 99px;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+}
+.ex .pathway .path-next:hover {
+  background: var(--nx-fill-hover);
+}
+.ex .pathway .path-next span {
+  color: inherit;
+  font-weight: 660;
+}
+.ex .pathway .path-next em {
+  overflow: hidden;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html:has(.pathway) {
+  scroll-padding-bottom: 92px;
+}
+body:has(.pathway[data-on='true']) {
+  padding-bottom: calc(66px + env(safe-area-inset-bottom));
+}
+body:has(dialog[open]) :is(.pathway, .nx-tabs) {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  .ex .pathway {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 0 0.5rem;
+  }
+  .ex .pathway .path-next em {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex .pathway,
+  .nx-tabs,
+  .ex .pathway .path-place i::after {
+    transition: none;
+  }
+}
+
+/* Página inicial: ritmo e alinhamento */
+.ex :is(.ex-ch, [data-lesson], .mysteries, .nx-start) {
+  scroll-margin-top: calc(var(--top) - 2px);
+}
+.ex .launch .launch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+html .ex .mystery-copy .enter-story {
+  margin-block: 1.6rem 1.2rem;
+}
+.ex .story-list button[aria-pressed='true'] {
+  outline-color: #fff;
+  border-color: #fff;
+  box-shadow: none;
+}
+.ex .logbook > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+}
+:is(.wrap, .ex) .logbook > div > :is(span, h2, p, details) {
+  flex: 0 0 100%;
+}
+:is(.wrap, .ex) .logbook > div > span {
+  margin-bottom: 0.4rem;
+  color: var(--nx-muted);
+}
+:is(.wrap, .ex) .logbook > div > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 620 1rem var(--sans);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+.ex article .ex-view :is(figcaption, .cinema-actions) {
+  padding-inline: 2px;
+}
+.ex article .ex-view .cinema-actions :is(button, a) {
+  min-height: 44px;
+  color: var(--nx-accent);
+  font-size: 1rem;
+  font-weight: 620;
+}
+.ex article .ex-view .cinema-actions button span {
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+}
+.ex article .ex-view .cinema-actions a.next-discovery {
+  margin-left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--nx-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.ex article .ex-view.success .cinema-actions a.next-discovery {
+  padding: 0 1.1rem;
+  border-radius: 99px;
+  background: var(--nx-fill);
+  color: var(--nx-on-fill);
+  text-decoration: none;
+}
+.ex article figure.ex-view figcaption .readout {
+  border-color: var(--nx-accent);
+  color: var(--nx-ink);
+}
+.ex article figure.ex-view figcaption .readout.reached {
+  border-color: var(--nx-ok);
+}
+.ex .after {
+  align-self: start;
+  margin-top: 1.2rem;
+}
+.ex article .after details {
+  margin-top: 0.4rem;
+}
+@media (min-width: 900px) {
+  .ex article:not(.ex-wide) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .ex article.ex-left:not(.ex-wide) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+@media (max-width: 760px) {
+  .ex article .lens {
+    border-radius: 0;
+  }
+  .ex .launch .launch-actions {
+    justify-content: center;
+  }
+}

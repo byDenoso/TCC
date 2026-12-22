@@ -5,16 +5,16 @@ export async function verifyPremium(browser, base) {
   try {
     const p = await context.newPage();
     await p.bringToFront();
-    await p.goto(base + '/programa/', { waitUntil: 'domcontentloaded' });
+    await p.goto(base + '/trilhas/', { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     const cards = p.locator('.level-card');
     assert.equal(await cards.count(), 6);
     const first = cards.first();
-    assert.equal(await first.evaluate(el => getComputedStyle(el).gridColumnStart), 'span 5');
+    const tops = await cards.evaluateAll(all => all.map(el => el.offsetTop));
+    assert(tops.filter(top => Math.abs(top - tops[0]) < 2).length > 1, 'Níveis lado a lado no computador');
     await first.scrollIntoViewIfNeeded();
     await p.waitForFunction(() => document.querySelector('.level-card')?.dataset.cosmosEnter === 'shown');
     await first.locator('img').evaluate(img => img.decode());
-    await p.waitForFunction(() => document.querySelector('.level-card img')?.dataset.imageState === 'ready');
     if (await p.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches)) {
       await first.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished.catch(() => {}))));
       await p.mouse.move(1,1);

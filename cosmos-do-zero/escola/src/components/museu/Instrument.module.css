@@ -11,8 +11,7 @@
 }
 .mu-instrument svg text {
   font:
-    12px/1.2 'IBM Plex Mono',
-    monospace;
+    12px/1.2 'Figtree Variable', sans-serif;
   fill: #d6e3db;
 }
 .mu-instrument figcaption {

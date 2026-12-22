@@ -16,7 +16,6 @@
   }
 
   /* No height transitions or hidden-before-hydration content: disclosure is native. */
-  .mobile-disclosure[open] #mobile-menu,
   .viagem-indice[open] > :not(summary) {
     animation: cosmos-menu-enter .2s ease-out backwards;
   }
@@ -25,25 +24,39 @@
     to { opacity: 1; translate: 0 0; }
   }
 
-  .desktop-nav a, #mobile-menu a, .atlas-nav a,
-  .lesson-next a, .lesson-aside a, .atlas-source,
-  .atlas-next-links a, .viagem-aprofundar a {
+  .desktop-nav a,
+.atlas-nav a,
+.lesson-next a,
+.lesson-aside a,
+.atlas-source,
+.atlas-next-links a,
+.viagem-aprofundar a {
     transition: color .18s ease, background-color .18s ease, opacity .18s ease;
   }
-  .menu-button, .atlas-choices button, .atlas-modes button, .atlas-action,
-  .atlas-guide-start, .exp-primary, .exp-secondary,
-  .viagem-trilho button, .viagem-trilho a, .viagem-trilho-curto button,
-  .lesson-scene-girar, .lesson-next a, .atlas-next-links a {
+  .menu-button,
+.atlas-choices button,
+.atlas-modes button,
+.atlas-action,
+.atlas-guide-start,
+.viagem-trilho button,
+.viagem-trilho a,
+.viagem-trilho-curto button,
+.lesson-scene-girar,
+.lesson-next a,
+.atlas-next-links a {
     transition: transform .18s cubic-bezier(.2,.65,.3,1), background-color .18s ease,
       color .18s ease, border-color .18s ease;
   }
   /* Touch/keyboard activation remains native; short feedback, no animated layout. */
-  .menu-button:active, .small-btn:not(:disabled):active, .tabs button:not(:disabled):active,
-  .atlas-action:not(:disabled):active, .atlas-choices button:not(:disabled):active,
-  .atlas-modes button:not(:disabled):active, .atlas-guide-start:not(:disabled):active,
-  .exp-primary:not(:disabled):active, .exp-secondary:not(:disabled):active,
-  .scene-toolbar button:not(:disabled):active, .scene-bottom button:not(:disabled):active,
-  .lesson-scene-girar:not(:disabled):active {
+  .menu-button:active,
+.tabs button:not(:disabled):active,
+.atlas-action:not(:disabled):active,
+.atlas-choices button:not(:disabled):active,
+.atlas-modes button:not(:disabled):active,
+.atlas-guide-start:not(:disabled):active,
+.scene-toolbar button:not(:disabled):active,
+.scene-bottom button:not(:disabled):active,
+.lesson-scene-girar:not(:disabled):active {
     transform: scale(.985);
   }
 
@@ -74,9 +87,12 @@
   .review-item[open] > :not(summary), .legacy[open] > :not(summary) {
     animation: cosmos-menu-enter .24s ease-out backwards;
   }
-  .atlas-pin span, .atlas-choices button, .atlas-modes button,
-  .progress-list progress, .editorial-actions a, .foot a,
-  .lesson-list a, .row-actions button, .controls select {
+  .atlas-pin span,
+.atlas-choices button,
+.atlas-modes button,
+.progress-list progress,
+.row-actions button,
+.controls select {
     transition: color .18s ease, background-color .18s ease,
       border-color .18s ease, transform .18s var(--cosmos-ease), opacity .18s ease;
   }
@@ -88,9 +104,10 @@
     60% { transform: scale(1.12); }
     100% { transform: scale(1); }
   }
-  .home-atlas-card:active, .index-card:active, .lesson-list a:active,
-  .atlas-next-links a:active, .viagem-acoes .btn:active,
-  .row-actions a:active, .row-actions button:not(:disabled):active {
+  .home-atlas-card:active,
+.atlas-next-links a:active,
+.row-actions a:active,
+.row-actions button:not(:disabled):active {
     transform: scale(.99);
   }
   .viagem-trilho > ol a::after { transition: none; }
@@ -119,36 +136,30 @@
   @media (max-width: 680px) {
     [data-cosmos-enter='shown'][data-cosmos-motion-kind='entry'] { animation-duration: .28s; }
     [data-cosmos-enter='shown'][data-cosmos-motion-kind='fade'] { animation-duration: .22s; }
-    /* Avoid repainting an animated gradient across every pending thumbnail. */
-    html[data-ready='true'] img[data-image-state='pending'] {
-      animation: cosmos-preview-wait .44s ease-in-out 2;
-    }
-    @keyframes cosmos-preview-wait { 50% { opacity: .9; } }
     .plot[data-cosmos-enter='shown']:not([data-selection]) .plotline { animation-duration: .34s; }
   }
   /* Pause finite motion when the tab is hidden. 3D scheduling is handled by the scene itself. */
   html[data-cosmos-motion-paused='true'] [data-cosmos-enter],
-  html[data-cosmos-motion-paused='true'] .hero-text,
-  html[data-cosmos-motion-paused='true'] .hero-text > *,
-  html[data-cosmos-motion-paused='true'] .hero h1,
-  html[data-cosmos-motion-paused='true'] .hero-deck,
-  html[data-cosmos-motion-paused='true'] .hero-actions,
-  html[data-cosmos-motion-paused='true'] img[data-image-state='pending'],
-  html[data-cosmos-motion-paused='true'] .feedback,
-  html[data-cosmos-motion-paused='true'] .atlas-status,
-  html[data-cosmos-motion-paused='true'] #mobile-menu,
-  html[data-cosmos-motion-paused='true'] .viagem-indice[open] > :not(summary) {
+html[data-cosmos-motion-paused='true'] .hero-text,
+html[data-cosmos-motion-paused='true'] .hero-text > *,
+html[data-cosmos-motion-paused='true'] .hero h1,
+html[data-cosmos-motion-paused='true'] .hero-deck,
+html[data-cosmos-motion-paused='true'] .hero-actions,
+html[data-cosmos-motion-paused='true'] .feedback,
+html[data-cosmos-motion-paused='true'] .atlas-status,
+html[data-cosmos-motion-paused='true'] .viagem-indice[open] > :not(summary) {
     animation-play-state: paused;
   }
   html[data-cosmos-motion-paused='true'] .viagem-trilho a::after,
-  html[data-cosmos-motion-paused='true'] :is(.plot [class], .atlas-pin span,
-      .review-item[open] > :not(summary), .legacy[open] > :not(summary)) {
+html[data-cosmos-motion-paused='true'] :is(.plot [class], .atlas-pin span, .review-item[open] > :not(summary), .legacy[open] > :not(summary)) {
     animation-play-state: paused;
   }
 }
 @media (prefers-reduced-motion: reduce), print {
-  [data-cosmos-motion-kind], .feedback, .atlas-status,
-  .mobile-disclosure[open] #mobile-menu, .viagem-indice[open] > :not(summary) {
+  [data-cosmos-motion-kind],
+.feedback,
+.atlas-status,
+.viagem-indice[open] > :not(summary) {
     animation: none !important;
     translate: none !important;
   }

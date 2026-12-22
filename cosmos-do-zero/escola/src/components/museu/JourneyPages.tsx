@@ -1,14 +1,13 @@
 import { final, journey, micro, type Stop } from './catalog';
+import { Picture } from '../../observatorio/Quadro';
 import { Measurement } from './Experiment';
 
 type Language = 0 | 1;
 
 export function Opening({ lang }: { lang: Language }) {
-  const cover = journey.find((s) => s.id === 'galaxias')!;
   return (
     <section className="mu-opening" aria-labelledby="opening-title">
       <div className="mu-opening-copy">
-        <p className="mu-kicker">{lang ? 'Interactive museum' : 'Museu interativo'}</p>
         <h1 id="opening-title" tabIndex={-1}>
           {lang ? 'From a proton to the cosmic horizon' : 'Do próton ao horizonte do Universo'}
         </h1>
@@ -18,7 +17,7 @@ export function Opening({ lang }: { lang: Language }) {
             : 'Comece à sua altura. Role para baixo em direção às estrelas e galáxias, ou para cima em direção às células, aos átomos e aos prótons.'}
         </p>
         <a className="mu-primary-action" href={'#' + journey[0].anchor}>
-          {lang ? 'Start the journey' : 'Começar a viagem'} <span aria-hidden="true">→</span>
+          {lang ? 'Start the journey' : 'Começar a viagem'}
         </a>
         <p className="mu-opening-count">
           {journey.length}{' '}
@@ -26,18 +25,8 @@ export function Opening({ lang }: { lang: Language }) {
         </p>
       </div>
       <figure className="mu-cover-plate">
-        <img
-          src={cover.image}
-          srcSet={`${cover.image!.replace('.webp', '-608.webp')} 608w, ${cover.image} ${cover.width}w`}
-          sizes="(max-width:800px) 100vw, 62vw"
-          width={cover.width}
-          height={cover.height}
-          fetchPriority="high"
-          alt={cover.description?.[lang]}
-        />
-        <figcaption>
-          <strong>NGC 1300</strong> <a href={cover.archive}>{cover.credit[lang]}</a>
-        </figcaption>
+        <Picture n={58} />
+        <figcaption>{lang ? 'Cosmic web · illustration' : 'Teia cósmica · ilustração'}</figcaption>
       </figure>
     </section>
   );
@@ -98,7 +87,7 @@ export function ContinueJourney({
         : 'Voltar a você';
   const link = (
     <a className={compact ? 'mu-short-next' : 'mu-primary-action'} href={'#' + target.anchor}>
-      {label} <span aria-hidden="true">→</span>
+      {label}
     </a>
   );
   if (compact) return link;
@@ -179,7 +168,7 @@ export function Finale({ lang, embedded = false }: { lang: Language; embedded?: 
       </p>
       <div className="mu-finale-links">
         <a className="mu-primary-action" href={'/aulas/' + final.lesson + '/'}>
-          {lang ? 'Study this lesson (PT)' : 'Aprofundar na aula'} <span aria-hidden="true">→</span>
+          {lang ? 'Study this lesson (PT)' : 'Aprofundar na aula'}
         </a>
         <a href="https://nexoresearch.org/">
           {lang ? 'Explore the research at NEXO Research' : 'Explore a pesquisa no NEXO Research'}

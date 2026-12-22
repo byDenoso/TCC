@@ -29,7 +29,6 @@ export default function Sources({ sources }: { sources: { name: string; url: str
     <>
       <Meta title="Fontes e créditos" />
       <Lead
-        tag="Acervo da escola"
         title="Fontes e créditos"
         text="Cada aula e bancada indica a referência usada para a relação física. Gráficos gerados pela escola identificam os modelos e suas aproximações."
       />

@@ -11,6 +11,7 @@ import {
 import dynamic from 'next/dynamic';
 import Head from 'next/head';
 import CosmosHeader from '../CosmosHeader';
+import { Footer } from '../Rodape';
 import { Opening, Finale, JourneyProgress, ContinueJourney } from './JourneyPages';
 import { estacoes } from '../viagem/estacoes';
 import { stops, journey, micro, final, findStop, type Stop } from './catalog';
@@ -660,7 +661,7 @@ function Chapter({
                 <p className="mu-story">{s.story[lang]}</p>
                 <p className="mu-lesson-links">
                   <a href={'/aulas/' + s.lesson + '/'}>
-                    {txt('Aprofundar na aula →', 'Study this lesson (PT) →')}
+                    {txt('Aprofundar na aula', 'Study this lesson (PT)')}
                   </a>{' '}
                   <a href={s.source}>{txt('Referência científica', 'Scientific reference')}</a>
                 </p>
@@ -870,7 +871,7 @@ export default function Museum() {
       <a href="#museum-main" className="mu-skip">
         {txt('Pular para o conteúdo', 'Skip to content')}
       </a>
-      <CosmosHeader section="museum" lang={lang} onLanguageChange={switchLang} />
+      <CosmosHeader path="/escala/" lang={lang} onLanguageChange={switchLang} />
       <main id="museum-main" className="mu-main">
         <noscript>
           <p>
@@ -890,15 +891,7 @@ export default function Museum() {
           />
         )}
       </main>
-      <footer className="mu-footer">
-        <span>Cosmos do Zero · Dener Pereira</span>
-        <a href="/programa/" hrefLang="pt-BR">
-          {txt('Programa de estudos', 'Study programme (PT)')}
-        </a>
-        <a href="/fontes/" hrefLang="pt-BR">
-          {txt('Fontes e créditos', 'Sources and credits (PT)')}
-        </a>
-      </footer>
+      <Footer lang={lang} />
     </div>
   );
 }

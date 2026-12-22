@@ -48,7 +48,9 @@ export async function verifyPathway(browser, base) {
     await p.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     assert.equal(await p.locator('[data-lesson]').count(), 118);
     assert.deepEqual(await open(), ['capitulo-1']);
-    await p.getByRole('link', { name: 'Ir para as aulas' }).click();
+    await p.getByRole('link', { name: 'Escolher por onde começar' }).click();
+    await p.waitForFunction(() => location.hash === '#atalhos' && document.activeElement?.id === 'atalhos');
+    await p.evaluate(() => (location.hash = 'aula-1'));
     await at(1);
     const next = p.locator('.pathway .path-next');
     // Um aparelho lento pode congelar logo depois do toque. A página não pode somar duas rolagens.

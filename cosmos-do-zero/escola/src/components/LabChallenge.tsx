@@ -20,7 +20,7 @@ export default memo(function LabChallenge({
   return (
     <section className="challenge">
       <p className="kicker">Experimento avaliativo</p>
-      <h3>Reproduza uma medida</h3>
+      <h2 className="nx-sub">Reproduza uma medida</h2>
       <p>
         Configure{' '}
         {lab.parameters

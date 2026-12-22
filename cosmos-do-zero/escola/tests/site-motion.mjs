@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 
 const coverage = [
-  ['/programa/', '.editorial-opening h1', 'cosmos-content-enter'],
+  ['/programa/', '.nx-head h1', 'cosmos-content-enter'],
   ['/niveis/1/', '.module h3', 'cosmos-content-enter'],
   ['/aulas/medir-com-a-luz/', '.lesson > header', 'cosmos-content-enter'],
   ['/laboratorios/ondas/', '.metric', 'cosmos-content-fade'],
   ['/explorador/', '.atlas-heading h1', 'cosmos-content-enter'],
-  ['/painel/', '.lead h1', 'cosmos-content-enter'],
-  ['/programa/', '.editorial-actions', 'cosmos-content-enter'],
+  ['/painel/', '.nx-head h1', 'cosmos-content-enter'],
+  ['/trilhas/', '.nx-head .deck', 'cosmos-content-enter'],
   ['/programa/', '.foot', 'cosmos-content-enter'],
   ['/aulas/medir-com-a-luz/', '.lesson .prose > p:first-of-type', 'cosmos-content-fade'],
   ['/explorador/', '.atlas-guide-start', 'cosmos-content-enter'],
@@ -78,10 +78,7 @@ export async function verifySiteMotion(browser, base) {
           });
           assert.equal(await page.locator('html').getAttribute('data-cosmos-motion-paused'), null);
           await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-          await page.getByRole('button', { name: 'Abrir menu' }).click();
-          assert.equal(await page.locator('#mobile-menu').evaluate(el => getComputedStyle(el).animationName), 'cosmos-menu-enter');
-          await page.getByRole('button', { name: 'Fechar menu' }).click();
-
+          assert(await page.locator('.nx-tabs').isVisible());
         }
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.waitForFunction(() => !document.querySelector('[data-cosmos-enter], [data-cosmos-spotlight]'));
@@ -141,13 +138,11 @@ export async function verifySiteMotion(browser, base) {
   try {
     const page = await staticContext.newPage();
     await page.goto(base + '/programa/', { waitUntil: 'domcontentloaded' });
-    assert.equal(await page.locator('.editorial-opening h1').evaluate(el => getComputedStyle(el).opacity), '1');
-    await page.getByRole('button', { name: 'Abrir menu' }).click();
-    assert(await page.locator('#mobile-menu').isVisible());
-    assert(await page.locator('#mobile-menu').getByRole('link', { name: 'Trilhas' }).isVisible());
+    assert.equal(await page.locator('.nx-head h1').evaluate(el => getComputedStyle(el).opacity), '1');
+    assert(await page.locator('.nx-tabs').getByRole('link', { name: 'Aulas' }).isVisible());
     assert.equal(await page.locator('[data-cosmos-enter]').count(), 0);
   } finally { await staticContext.close(); }
-  console.log(JSON.stringify({ tested: results.length, coverage: results, reduced: true, staticMenu: true, graphFocus: true }));
+  console.log(JSON.stringify({ tested: results.length, coverage: results, reduced: true, staticTabs: true, graphFocus: true }));
   return results;
 }
 

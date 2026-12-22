@@ -1,16 +1,7 @@
 /* The star field is shared by the guide, the map and the observing deck. */
-:root {
-  --jr-deep: #070e1a;
-  --jr-paper: #f5f8ff;
-  --jr-blue: #bcdef7;
-  --jr-gold: #e9d1a3;
-  --jr-rule: #273546;
-  --jr-sub: #b9c9da;
-}
 .jr-page,
 .jr-feature,
 .jr-guide,
-.jr-sound,
 .jr-invite,
 .jr-hero-link,
 .jr-eyebrow,
@@ -45,7 +36,7 @@
   font-weight: 540;
   color: var(--jr-paper);
   line-height: 1.14;
-  letter-spacing: -0.047em;
+  letter-spacing: -0.04em;
   margin: 0;
   text-wrap: balance;
 }
@@ -65,8 +56,7 @@
   margin: 0;
   font: 400 1rem/1.6 var(--sans);
 }
-.jr-page :is(button, a, select, input, summary, textarea):focus-visible,
-.jr-sound:focus-visible {
+.jr-page :is(button, a, select, input, summary, textarea):focus-visible {
   outline: 3px solid var(--jr-gold);
   outline-offset: 4px;
 }
@@ -75,7 +65,7 @@
   text-underline-offset: 0.26em;
 }
 .jr-page a:hover {
-  color: #ffe3b0;
+  color: var(--nx-accent);
 }
 .jr-page svg,
 .jr-feature svg,
@@ -85,7 +75,6 @@
 .jr-page button,
 .jr-page select,
 .jr-page summary,
-.jr-sound,
 .jr-feature button,
 .jr-rotate,
 .jr-page input {
@@ -94,7 +83,6 @@
   touch-action: manipulation;
 }
 .jr-page button,
-.jr-sound,
 .jr-feature button,
 .jr-rotate {
   display: inline-flex;
@@ -111,18 +99,16 @@
 }
 .jr-page button:hover,
 .jr-feature button:hover,
-.jr-sound:hover,
 .jr-rotate:hover {
-  border-color: #7993ad;
+  border-color: var(--nx-line);
   background: #a5c3ed12;
 }
 .jr-page button:disabled {
   opacity: 0.48;
   cursor: default;
 }
-.jr-page button[aria-pressed='true'],
-.jr-sound[aria-pressed='true'] {
-  background: #203650;
+.jr-page button[aria-pressed='true'] {
+  background: var(--nx-soft);
   color: var(--jr-gold);
   border-color: var(--jr-gold);
 }
@@ -164,48 +150,8 @@
 .jr-topline > span,
 .jr-crumb span,
 .jr-sat span {
-  font: 400 0.76rem/1.5 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 400 0.82rem/1.5 var(--mono);
   color: var(--jr-gold);
-}
-.jr-sound {
-  color: var(--jr-blue);
-  position: relative;
-}
-.jr-sound small {
-  position: absolute;
-  top: 100%;
-  background: var(--jr-deep);
-}
-.cz-header .cz-brand {
-  font-weight: 580;
-  letter-spacing: -0.04em;
-}
-.cz-header .cz-primary {
-  justify-content: center;
-  margin: 0;
-  gap: clamp(1.2rem, 2.7vw, 3rem);
-}
-.cz-header .cz-primary a {
-  font-weight: 460;
-  font-size: 0.93rem;
-}
-.cz-header .cz-header-inner {
-  height: 74px;
-  width: min(1540px, 100%);
-  gap: 1.2rem;
-  padding-inline: 4.5vw;
-}
-.cz-header .cz-brand svg {
-  color: #f4d19b;
-  width: 41px;
-  height: 41px;
-}
-.cz-header .cz-disclosure summary {
-  border: 1px solid #ffffff25;
-  border-radius: 3rem;
-  padding: 0.45rem 1rem;
 }
 #cosmos-guia .gx-main {
   width: min(1570px, 100%);
@@ -219,7 +165,7 @@
 #cosmos-guia .gx-hero h1 {
   font-size: clamp(3rem, 5.7vw, 6.3rem);
   line-height: 1.04;
-  letter-spacing: -0.067em;
+  letter-spacing: -0.04em;
   font-weight: 540;
   color: #f5f8ff;
   font-family: var(--sans);
@@ -228,7 +174,7 @@
 #cosmos-guia .gx-hero h1 em {
   font-weight: 450;
   color: #e9d1a3;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.04em;
 }
 #cosmos-guia .gx-hero-lead {
   font-size: clamp(1.05rem, 1.42vw, 1.4rem);
@@ -240,7 +186,6 @@
 }
 .gx-hero .jr-sign {
   gap: 0.8rem;
-  letter-spacing: 0.16em;
   margin: 0 0 1.7rem;
   color: var(--jr-blue);
 }
@@ -270,26 +215,26 @@
 }
 #cosmos-guia .jr-action,
 .jr-page .jr-action {
-  color: #0d1a2a;
+  color: var(--nx-ink);
   background: var(--jr-gold);
   border: 1px solid transparent;
 }
 #cosmos-guia .jr-action:hover,
 .jr-page .jr-action:hover {
-  background: #ffdfac;
+  background: var(--nx-fill);
 }
 #cosmos-guia .jr-free,
 .jr-page .jr-free,
 .jr-alt {
   color: var(--jr-paper);
   background: #08152688;
-  border: 1px solid #b2c9e064;
+  border: 1px solid var(--nx-line);
 }
 #cosmos-guia .jr-free:hover,
 .jr-page .jr-free:hover,
 .jr-alt:hover {
   border-color: var(--jr-blue);
-  background: #1d3149;
+  background: var(--nx-soft);
 }
 #cosmos-guia .jr-start {
   font-size: 0.87rem;
@@ -304,7 +249,7 @@
   gap: 0.85rem;
   color: #c1d1e2;
   text-decoration: none;
-  font-size: 0.71rem;
+  font-size: 0.82rem;
 }
 .jr-hero-link svg {
   border: 1px solid #9dbfe063;
@@ -334,7 +279,7 @@
   box-shadow: none;
   gap: 1rem;
   min-height: 56px;
-  font: 400 0.81rem var(--mono);
+  font: 400 0.82rem var(--mono);
   color: var(--jr-blue);
   padding: 0;
 }
@@ -358,12 +303,12 @@
   color: var(--jr-paper);
 }
 .jr-sat span {
-  font-size: 0.65rem;
+  font-size: 0.82rem;
   color: #b7c5d7;
 }
 .jr-rotate {
-  border-color: #678099;
-  font-size: 0.8rem;
+  border-color: var(--nx-line);
+  font-size: 0.82rem;
   min-width: 72px;
 }
 #destaques {
@@ -374,7 +319,7 @@
   border-top: 1px solid var(--jr-rule);
 }
 .jr-feature button {
-  border-color: #40536a;
+  border-color: var(--nx-line);
   color: var(--jr-blue);
 }
 .jr-film {
@@ -396,14 +341,14 @@
   flex: 0 0 calc((100% - 60px) / 4);
   overflow: hidden;
   border-radius: 14px;
-  background: #0c192b;
+  background: var(--nx-soft);
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 1.3rem;
   text-decoration: none;
-  border: 1px solid #2e4053;
+  border: 1px solid var(--nx-line);
 }
 .jr-film img,
 .jr-film a:after {
@@ -445,12 +390,8 @@
   border-top: 1px solid var(--jr-rule);
 }
 .jr-guide p,
-.jr-map .jr-eyebrow,
 .jr-bottom .jr-eyebrow {
   margin-bottom: 0.66rem;
-}
-.jr-map {
-  padding-block: 2rem;
 }
 .jr-grid-map {
   display: grid;
@@ -462,81 +403,8 @@
     linear-gradient(90deg, #070e1a66, #070e1afa),
     url('/cosmos-hero/campo-estelar.webp') center / cover;
 }
-.jr-orbits {
-  position: relative;
-  width: min(100%, 580px);
-  aspect-ratio: 1;
-  margin: auto;
-}
-.jr-orbits svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.jr-orbits a {
-  display: grid;
-  place-content: center;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  min-width: 44px;
-  min-height: 44px;
-  width: 10%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 30% 15%, #345984, #081426 80%);
-  color: var(--jr-paper);
-  border: 1px solid #77a1ca;
-  text-decoration: none;
-  font: 1rem var(--mono);
-}
-.jr-orbits a[aria-current],
-.jr-orbits a:hover {
-  background: var(--jr-gold);
-  color: #07111e;
-  border-color: #fce7c6;
-  box-shadow: 0 0 0 6px #d4ac6033;
-}
-.jr-route h2 {
-  padding-bottom: 1.7rem;
-}
-.jr-route > a,
-.jr-route .jr-between a,
-.jr-list summary,
-.jr-list a {
-  display: flex;
-  align-items: center;
-  gap: 1.3rem;
-  padding: 1rem 0;
-  color: var(--jr-paper);
-  border-top: 1px solid var(--jr-rule);
-  text-decoration: none;
-  font-size: 1.12rem;
-}
-.jr-route svg,
-.jr-list svg,
 .jr-page summary svg {
   margin-left: auto;
-}
-.jr-route .jr-between {
-  border-top: 1px solid var(--jr-rule);
-}
-.jr-route .jr-between a {
-  border: none;
-  color: var(--jr-blue);
-  font-size: 0.92rem;
-  gap: 0.5rem;
-}
-.jr-list {
-  margin: 2rem 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 4rem;
-  align-items: start;
-}
-.jr-list a {
-  color: var(--jr-blue);
-  font-size: 0.95rem;
-  padding: 0.75rem 0 0.75rem 2.4rem;
 }
 .jr-links {
   flex-wrap: wrap;
@@ -584,13 +452,11 @@
 }
 .jr-predict summary {
   font-size: 0.98rem;
-  color: #deebfb;
+  color: var(--nx-ink);
 }
 .jr-predict summary span {
   color: var(--jr-gold);
-  font: 0.76rem var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font: 0.82rem var(--mono);
 }
 .jr-predict p {
   margin-top: 1rem;
@@ -625,7 +491,7 @@
   background: #040b16;
 }
 .jr-machine {
-  background: #040b16;
+  background: var(--nx-soft);
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -671,7 +537,7 @@
 }
 .jr-topline > span {
   color: var(--jr-blue);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
 }
 .jr-metric {
   display: flex;
@@ -723,7 +589,7 @@
   border: 0;
 }
 .jr-toolbar option {
-  background: #0b1626;
+  background: var(--nx-soft);
 }
 .jr-stage .jr-play {
   background: var(--jr-blue);
@@ -739,7 +605,7 @@
 }
 .jr-page .jr-caption {
   padding-block: 1.1rem 1.4rem;
-  color: #b5c5d8;
+  color: var(--nx-muted);
   font-size: 0.88rem;
 }
 .jr-panel {
@@ -758,7 +624,7 @@
 .jr-knob {
   display: block;
   padding-top: 1rem;
-  border-top: 1px solid #314157;
+  border-top: 1px solid var(--nx-line);
   margin-top: 1.28rem;
   font: 500 0.98rem/1.45 var(--sans);
 }
@@ -784,7 +650,7 @@
   margin-top: 0.95rem;
 }
 .jr-presets button {
-  border-color: #465e77;
+  border-color: var(--nx-line);
   padding-inline: 0.87rem;
   color: var(--jr-blue);
 }
@@ -800,7 +666,7 @@
   padding: 3.2rem 0;
 }
 .jr-story .jr-insight {
-  color: #d9e8fc;
+  color: var(--nx-ink);
   font-size: clamp(1.16rem, 1.95vw, 1.68rem);
   line-height: 1.48;
   letter-spacing: -0.018em;
@@ -821,7 +687,7 @@
 }
 .jr-bottom details {
   padding: 0.8rem 0;
-  border-block: 1px solid #273546;
+  border-block: 1px solid var(--nx-line);
 }
 .jr-bottom summary,
 .jr-continue strong {
@@ -838,10 +704,10 @@
   width: 100%;
   max-width: 100%;
   margin: 1rem 0;
-  background: #101e32;
+  background: var(--nx-soft);
   color: var(--jr-paper);
   border-radius: 0.55rem;
-  border: 1px solid #6683a0;
+  border: 1px solid var(--nx-line);
   font: 1rem/1.5 var(--sans);
 }
 .jr-continue {
@@ -867,25 +733,12 @@
   color: var(--jr-gold);
   margin-top: 1rem;
 }
-
-.cosmos-school {
-  --paper: #070e1a;
-  --navy: #080f1c;
-  --panel: #101c2b;
-  --line: #2d4054;
-  --ink: #f5f8ff;
-  --muted: #c1cfdf;
-  --blue: #e9d1a3;
-}
 .cosmos-school :is(h1, h2) {
   font-family: var(--sans);
-  letter-spacing: -0.047em;
+  letter-spacing: -0.04em;
 }
 .cosmos-school main .jr-page summary {
   color: var(--jr-paper);
-}
-.cosmos-school .jr-page button.jr-action {
-  color: #0d1a2a;
 }
 .cosmos-school .jr-page .jr-fields small {
   color: var(--jr-gold);
@@ -898,12 +751,6 @@
 @media (max-width: 1080px) {
   .jr-film a {
     flex-basis: calc((100% - 40px) / 3);
-  }
-  .cz-header .cz-header-inner {
-    gap: 0.7rem;
-  }
-  .cz-header .cz-primary {
-    gap: 1.25rem;
   }
   .jr-panel {
     padding: 1.15rem;
@@ -947,32 +794,8 @@
     gap: 2rem;
     grid-template-columns: 1fr 1fr;
   }
-  .jr-orbits a {
-    font-size: 0.9rem;
-  }
-  .jr-list {
-    column-gap: 1.5rem;
-  }
 }
 @media (max-width: 820px) {
-  .cz-header .cz-header-inner {
-    height: 63px;
-    padding-inline: 4.8vw;
-  }
-  .cz-header .cz-brand {
-    font-size: 1.06rem;
-    gap: 0.45rem;
-  }
-  .cz-header .cz-brand svg {
-    width: 34px;
-    height: 34px;
-  }
-  .cz-header .cz-disclosure summary {
-    padding: 0.42rem;
-  }
-  .jr-sound {
-    margin-left: auto;
-  }
   #cosmos-guia .gx-main {
     padding-inline: 5.2vw;
   }
@@ -990,8 +813,7 @@
     max-width: 34ch;
   }
   .gx-hero .jr-sign {
-    font-size: 0.66rem;
-    letter-spacing: 0.1em;
+    font-size: 0.82rem;
     gap: 0.6rem;
     margin-bottom: 1rem;
   }
@@ -1017,7 +839,7 @@
   }
   .gx-hero .cosmos-sky__instrument label,
   .gx-hero .cosmos-sky__instrument output {
-    font-size: 0.73rem;
+    font-size: 0.82rem;
   }
   .gx-hero .cosmos-sky__instrument input[type='range'] {
     width: clamp(52px, 17vw, 110px);
@@ -1034,7 +856,7 @@
     display: none;
   }
   .jr-rotate {
-    font-size: 0.73rem;
+    font-size: 0.82rem;
     min-width: 52px;
     padding: 0.36rem;
   }
@@ -1063,10 +885,6 @@
     align-items: flex-start;
     flex-direction: column;
   }
-  .jr-map {
-    padding-top: 0.5rem;
-  }
-  .jr-map > .jr-between,
   .jr-explain {
     align-items: start;
     flex-direction: column;
@@ -1075,11 +893,7 @@
     grid-template-columns: minmax(0, 1fr);
     margin: 1rem 0 3rem;
   }
-  .jr-orbits {
-    max-width: 420px;
-  }
-  .jr-compare,
-  .jr-list {
+  .jr-compare {
     grid-template-columns: 1fr;
     gap: 0;
   }
@@ -1163,11 +977,10 @@
     margin: 0;
   }
   .jr-topline > span {
-    font-size: 0.63rem;
-    letter-spacing: 0.07em;
+    font-size: 0.82rem;
   }
   .jr-metric span {
-    font-size: 0.74rem;
+    font-size: 0.82rem;
   }
   .jr-continue {
     flex-direction: column;
@@ -1185,7 +998,7 @@
     position: sticky;
     top: 63px;
     z-index: 1;
-    background: #040b16;
+    background: var(--nx-soft);
     padding-block: 0.42rem;
   }
   .jr-feature .jr-between {
@@ -1212,7 +1025,7 @@
   }
   #cosmos-guia .jr-invite a:not(.jr-start) {
     padding-inline: 0.6rem;
-    font-size: 0.79rem;
+    font-size: 0.82rem;
   }
   .jr-invite svg {
     width: 15px;
@@ -1226,19 +1039,15 @@
   .jr-crumb {
     gap: 0.3rem;
   }
-  .jr-orbits a {
-    font-size: 0.76rem;
-  }
   .jr-topline {
     gap: 0.15rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .jr-fields,
-  .jr-story,
-  .jr-route,
-  .jr-lesson,
-  .jr-feature {
+.jr-story,
+.jr-lesson,
+.jr-feature {
     animation: jr-arrive 0.46s ease both;
   }
   @keyframes jr-arrive {
@@ -1262,22 +1071,7 @@
     transition: none !important;
   }
 }
-@media (min-width: 1001px) and (max-width: 1190px) {
-  .cz-header .cz-primary {
-    gap: 1rem;
-  }
-  .cz-header .cz-primary a {
-    font-size: 0.84rem;
-  }
-  .cz-header .cz-header-inner {
-    gap: 0.55rem;
-    padding-inline: 2.5vw;
-  }
-}
 @media (max-width: 500px) {
-  .cz-header .cz-brand-end {
-    display: inline;
-  }
   .gx-hero .cosmos-sky__instrument label {
     letter-spacing: -0.035em;
   }
@@ -1292,10 +1086,6 @@
 @media (max-width: 360px) {
   .jr-sat {
     display: none;
-  }
-  .jr-orbits a {
-    min-width: 40px;
-    min-height: 40px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1329,7 +1119,7 @@
     position: sticky;
     top: 64px;
     z-index: 1;
-    background: #040b16;
+    background: var(--nx-soft);
     padding-block: 0.48rem;
   }
   .jr-stage[data-full='true'] {

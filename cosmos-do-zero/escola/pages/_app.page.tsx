@@ -1,6 +1,5 @@
 import type { AppProps } from 'next/app';
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource-variable/figtree/wght.css';
 import 'katex/dist/katex.min.css';
 import '../styles/globals.css';
 import '../src/components/explorer/explorer.css';
@@ -21,6 +20,15 @@ import '../styles/film.css';
 import '../styles/flight.css';
 import '../styles/daylight.css';
 import { Frame } from '../src/components/Frame';
+import '../styles/observatorio.css';
+import '../styles/travessia.css';
+import '../styles/viagem-viva.css';
+import '../styles/orbita.css';
+import '../styles/descobertas.css';
+import '../styles/descobrir.css';
+import '../styles/percurso.css';
+import '../styles/raio.css';
+import '../styles/nexo.css';
 export default function App({ Component, pageProps, router }: AppProps) {
   if (router.pathname === '/' || router.pathname === '/guia' || router.pathname === '/escala') return <Component {...pageProps} />;
   return (
@@ -29,11 +37,3 @@ export default function App({ Component, pageProps, router }: AppProps) {
     </Frame>
   );
 }
-import '../styles/observatorio.css'
-import '../styles/travessia.css';
-import '../styles/viagem-viva.css';
-import '../styles/orbita.css';
-import '../styles/descobertas.css';
-import '../styles/descobrir.css';
-import '../styles/percurso.css';
-import '../styles/raio.css';

@@ -3,17 +3,6 @@
    esta camada leva todas as superfícies para a mesma paleta da viagem e da identidade editorial:
    papel #f7f5ee, tinta #202b2d, teal #205c60, superfícies escuras #0c1517 e #142022,
    cantos de 2 px, sem sombras. */
-:root {
-  --c-teal: #205c60;
-  --c-teal-claro: #2a7176;
-  --c-rotulo: #2c6a68;
-  --c-escuro: #0c1517;
-  --c-escuro-2: #142022;
-  --c-texto-escuro: #e9ece6;
-  --c-suave-escuro: #b9c6c1;
-  --c-linha-escura: #ffffff24;
-  --c-rotulo-escuro: #8fbab4;
-}
 
 input[type='range'],
 input[type='radio'],
@@ -23,9 +12,6 @@ input[type='checkbox'] {
 .skip {
   background: var(--c-escuro-2);
   color: var(--c-texto-escuro);
-}
-.wordmark svg {
-  color: #cfe5e1;
 }
 .account-link {
   border-color: var(--c-linha-escura);
@@ -62,7 +48,6 @@ dt,
 }
 .field,
 select,
-.small-btn,
 .metric,
 .atlas-nav,
 .atlas-dossier {
@@ -76,8 +61,6 @@ select,
 }
 
 /* botões */
-.btn,
-.small-btn,
 .scene-toolbar button,
 .scene-bottom button,
 .atlas-modes button,
@@ -85,59 +68,32 @@ select,
 .metodo-presets button {
   border-radius: 2px;
 }
-.btn.dark {
-  background: var(--c-teal);
-  color: #fff;
-}
-.btn.dark:hover {
-  background: var(--c-teal-claro);
-}
-.btn.light {
-  background: var(--c-texto-escuro);
-  color: var(--c-escuro);
-}
-.btn.ghost {
-  background: transparent;
-  border-color: #ffffff47;
-  color: var(--c-texto-escuro);
-}
 .atlas-modes button[aria-pressed='true'],
 .atlas-choices button[aria-pressed='true'] {
   background: var(--c-teal);
   border-color: var(--c-teal);
-  color: #fff;
+  color: var(--nx-ink);
 }
 
 /* faixas escuras */
 .home-atlas,
-.research-band,
-.lead,
-footer,
-.site-footer {
+.research-band {
   background: var(--c-escuro);
   background-image: none;
   color: var(--c-texto-escuro);
 }
-footer,
-.site-footer {
-  background: var(--c-escuro-2);
-}
 .home-atlas p,
 .research-band p:not(.kicker),
-.lead p:not(.kicker),
-.lead .deck,
 .research-grid label,
 .metodo-controles label {
   color: var(--c-suave-escuro);
 }
 .home-atlas .kicker,
-.research-band .kicker,
-.lead .kicker {
+.research-band .kicker {
   color: var(--c-rotulo-escuro);
 }
 .home-atlas .text-link,
-.research-band a,
-.lead a {
+.research-band a {
   color: #a9d6cf;
 }
 .home-atlas-card {
@@ -146,24 +102,16 @@ footer,
   border-radius: 2px;
 }
 .research-band .metodo-figura figcaption {
-  color: #8a9d99;
+  color: var(--nx-muted);
 }
 .metodo-presets button {
-  border-color: #ffffff38;
+  border-color: var(--nx-line);
 }
 .metodo-eixo {
   fill: #9fb3ae;
 }
 
 /* cartões dos níveis */
-.card-art,
-.card-art img {
-  background: var(--c-escuro-2);
-}
-.level-index {
-  background: var(--c-escuro);
-  border-color: #ffffff40;
-}
 
 /* bancadas */
 .laboratory {
@@ -217,9 +165,7 @@ footer,
 }
 .home-atlas small,
 .research-band small,
-.lead small,
-.lab-visual small,
-footer small {
+.lab-visual small {
   color: var(--c-suave-escuro);
 }
 
@@ -238,24 +184,18 @@ footer small {
 .challenge,
 .lesson-next a,
 .atlas-status {
-  background: #f1efe7;
+  background: var(--nx-soft);
 }
-.lesson-list li a:hover,
-.atlas-modes button:hover:not([aria-pressed='true']),
-.exp-secondary:hover {
-  background: #ece9df;
+.atlas-modes button:hover:not([aria-pressed='true']) {
+  background: var(--nx-soft);
 }
 
 /* Explorador: as variáveis próprias passam a apontar para a identidade */
 .cosmos-explorer {
-  --ex-ink: #202b2d;
-  --ex-blue: #205c60;
-  --ex-mute: #536465;
-  --ex-line: #ccd0c6;
   --ex-space: #0c1517;
 }
 .atlas-nav {
-  background: #f7f5eef5;
+  background: var(--nx-soft);
   backdrop-filter: none;
 }
 .cosmos-explorer .atlas-nav a {
@@ -294,7 +234,7 @@ footer small {
   .atlas-dica {
     display: block;
     margin: 0.45rem 0 0;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--muted);
   }
   /* bancadas: cena 3D quadrada no celular, para o conteúdo não ficar minúsculo */
@@ -324,7 +264,7 @@ footer small {
   display: grid;
   place-items: center;
   padding: 1rem;
-  font: 0.85rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 0.85rem 'Figtree Variable', sans-serif;
   color: #8fa9a5;
   text-align: center;
 }
@@ -338,7 +278,7 @@ footer small {
   color: #cfe5e1;
   border: 1px solid #3d5b59;
   border-radius: 2px;
-  font: 0.8rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 0.82rem 'Figtree Variable', sans-serif;
   cursor: pointer;
 }
 .lesson-scene-legenda {
@@ -360,7 +300,7 @@ footer small {
 }
 .lesson-scene-legenda strong {
   color: #f1efe7;
-  font-family: Georgia, serif;
+  font-family: 'Figtree Variable', sans-serif;
   font-weight: 400;
 }
 @media (max-width: 680px) {
@@ -411,7 +351,7 @@ footer small {
   .plot-mobile-title {
     display: block;
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
@@ -425,16 +365,15 @@ footer small {
     min-height: 44px;
     padding-block: 0.5rem;
   }
-  .small-btn,
-  .row-actions > button:not(.btn, .text-link),
-  .tabs button,
-  .choices label,
-  .study-tools summary,
-  .scene-toolbar button,
-  .scene-bottom button,
-  .lesson-scene-girar,
-  .metodo-presets button,
-  .controls select {
+  .row-actions > button:not(.text-link),
+.tabs button,
+.choices label,
+.study-tools summary,
+.scene-toolbar button,
+.scene-bottom button,
+.lesson-scene-girar,
+.metodo-presets button,
+.controls select {
     min-height: 44px;
   }
   .field,

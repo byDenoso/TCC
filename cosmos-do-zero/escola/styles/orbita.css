@@ -41,10 +41,10 @@
 .ex .launch h1 {
   color: white;
   font:
-    670 clamp(64px, 7.6vw, 144px)/0.99 'Inter Variable',
+    670 clamp(64px, 7.6vw, 144px)/0.99 'Figtree Variable',
     Arial,
     sans-serif;
-  letter-spacing: -0.072em;
+  letter-spacing: -0.04em;
   text-wrap: balance;
   max-width: 9em;
   margin: 20px 0;
@@ -55,14 +55,10 @@
   color: #ffc486;
 }
 .ex .departure > span,
-.ex .reel > span,
 .theater .subtitle strong {
   font:
-    600 12px/1.4 'IBM Plex Mono',
-    monospace;
+    600 13px/1.4 'Figtree Variable', sans-serif;
   color: #a6d8ff;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
 }
 .ex .departure > span:before {
   content: '';
@@ -116,37 +112,8 @@
   position: absolute;
   right: 4vw;
   bottom: 24px;
-  font-size: 12px;
+  font-size: 13px;
   color: #d5dded;
-}
-.ex .catalog input {
-  font-size: 16px;
-}
-.ex .reel {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  overflow-x: auto;
-  margin: 26px 0;
-  scrollbar-width: thin;
-  padding-bottom: 12px;
-  scroll-snap-type: x proximity;
-}
-.ex .reel > span {
-  min-width: 120px;
-  color: #1249a0;
-}
-.ex .reel button {
-  display: block;
-  flex-shrink: 0;
-  scroll-snap-align: start;
-  padding: 11px 16px;
-  color: white;
-  background: #0e2345;
-  border-radius: 25px;
-  font-size: 15px;
-  font-weight: 560;
-  min-height: 46px;
 }
 .ex article .ex-view .cinema-actions {
   display: flex;
@@ -169,9 +136,6 @@
   text-align: left;
   color: #073eaa;
 }
-.ex article.midnight .ex-view .cinema-actions :is(button, a) {
-  color: #abd9ff;
-}
 .ex article .ex-view .cinema-actions button span {
   display: grid;
   place-items: center;
@@ -180,20 +144,10 @@
   width: 29px;
   height: 29px;
   border-radius: 100%;
-  font-size: 12px;
-}
-.ex article.midnight .ex-view .cinema-actions button span {
-  background: #edbd82;
-  color: #041636;
+  font-size: 13px;
 }
 .ex article .ex-view .cinema-actions .next-discovery {
   margin-left: auto;
-}
-.ex article .ex-view.success .cinema-actions .next-discovery {
-  background: #ffdc9e;
-  color: #0c1c37;
-  padding: 0 13px;
-  border-radius: 28px;
 }
 .ex .ex-window > .optics {
   transition: opacity 0.3s;
@@ -209,9 +163,6 @@
 }
 .ex .ex-view .cinema-actions .original-view {
   color: inherit;
-}
-.travel-dock {
-  display: none;
 }
 body:has(dialog.theater[open]) {
   overflow: hidden;
@@ -232,7 +183,7 @@ body:has(dialog.theater[open]) {
   color-scheme: dark;
   overscroll-behavior: contain;
   font:
-    500 16px/1.4 'Inter Variable',
+    500 16px/1.4 'Figtree Variable',
     Arial,
     sans-serif;
 }
@@ -270,7 +221,7 @@ body:has(dialog.theater[open]) {
   min-height: 45px;
   cursor: pointer;
   font:
-    600 15px/1.25 'Inter Variable',
+    600 15px/1.25 'Figtree Variable',
     sans-serif;
   letter-spacing: -0.02em;
   color: #eaf4ff;
@@ -284,23 +235,6 @@ body:has(dialog.theater[open]) {
   font-size: 24px;
   padding: 4px;
 }
-.theater .sound {
-  display: flex;
-  gap: 3px;
-  align-items: center;
-  justify-content: center;
-}
-.theater .sound i {
-  width: 2px;
-  height: 8px;
-  background: currentColor;
-}
-.theater .sound i:nth-child(2n) {
-  height: 16px;
-}
-.theater .sound i:nth-child(3) {
-  height: 22px;
-}
 .theater button:hover,
 .theater button[aria-pressed='true'] {
   background: #265cd3;
@@ -313,9 +247,9 @@ body:has(dialog.theater[open]) {
 }
 .theater .origin h2 {
   font:
-    650 clamp(38px, 6.8vw, 60px)/1.02 'Inter Variable',
+    650 clamp(38px, 6.8vw, 60px)/1.02 'Figtree Variable',
     sans-serif;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
   color: white;
   margin: 0 0 32px;
 }
@@ -360,7 +294,7 @@ body:has(dialog.theater[open]) {
   cursor: ew-resize;
 }
 .theater small {
-  font-size: 12px;
+  font-size: 13px;
   color: #b7cee7;
   display: block;
   text-align: center;
@@ -375,11 +309,10 @@ body:has(dialog.theater[open]) {
 }
 .theater .subtitle strong {
   color: #ffcf88;
-  letter-spacing: 0.1em;
 }
 .theater .subtitle p {
   font:
-    540 clamp(20px, 2.45vw, 29px)/1.23 'Inter Variable',
+    540 clamp(20px, 2.45vw, 29px)/1.23 'Figtree Variable',
     sans-serif;
   letter-spacing: -0.027em;
   text-wrap: balance;
@@ -413,76 +346,9 @@ body:has(dialog.theater[open]) {
 .theater .transport small {
   color: #ffcc95;
 }
-.theater :focus-visible,
-.travel-dock :focus-visible {
+.theater :focus-visible {
   outline: 3px solid #ffcf7b;
   outline-offset: 2px;
-}
-.star-map,
-.ex .star-map {
-  box-sizing: border-box;
-  display: grid;
-  align-items: center;
-  justify-content: center;
-  grid-template-columns: minmax(255px, 397px) minmax(280px, 440px);
-  gap: 6vw;
-  padding: 64px 6vw;
-  margin: 35px auto;
-  background: #061126;
-  color: white;
-  scroll-margin-top: 70px;
-}
-.star-map canvas {
-  cursor: pointer;
-  width: 100%;
-  height: auto;
-  border-radius: 20px;
-  box-shadow: 0 10px 50px #0003;
-}
-.star-map h2,
-.ex .star-map h2 {
-  margin: 0;
-  color: white;
-  font-size: clamp(34px, 4vw, 56px);
-  line-height: 1.08;
-  letter-spacing: -0.05em;
-}
-.star-map p,
-.ex .star-map p {
-  font-size: 17px;
-  line-height: 1.5;
-  margin: 18px 0;
-  color: #d8e5ff;
-}
-.star-map :is(select, a, button),
-.ex .star-map :is(select, a, button) {
-  display: block;
-  width: 100%;
-  border: 0;
-  box-sizing: border-box;
-  min-height: 48px;
-  border-radius: 30px;
-  padding: 14px 17px;
-  text-align: center;
-  font:
-    600 16px/1.4 'Inter Variable',
-    sans-serif;
-  margin: 10px 0;
-  background: #1e3556;
-  color: white;
-  cursor: pointer;
-}
-.star-map a,
-.ex .star-map a {
-  background: #ffdda1;
-  color: #10213b;
-}
-.star-map small,
-.ex .star-map small {
-  display: block;
-  color: #bfceed;
-  font-size: 13px;
-  text-align: center;
 }
 @media (max-width: 800px) {
   .ex .launch {
@@ -515,7 +381,7 @@ body:has(dialog.theater[open]) {
   }
   .ex .launch :is(small) {
     bottom: 81px;
-    font-size: 10px;
+    font-size: 13px;
     right: 14px;
   }
   .ex .departure > span:before {
@@ -530,57 +396,6 @@ body:has(dialog.theater[open]) {
   }
   .ex article .ex-view .cinema-actions :is(button, a) {
     font-size: 13px;
-  }
-  .travel-dock {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.45fr 1.22fr;
-    position: fixed;
-    bottom: 0;
-    inset-inline: 0;
-    width: 100%;
-    box-sizing: border-box;
-    align-items: center;
-    z-index: 23;
-    padding: 5px 6px max(6px, env(safe-area-inset-bottom));
-    background: rgba(4, 14, 32, 0.96);
-    border-top: 1px solid #8fb3db40;
-    backdrop-filter: blur(15px);
-    transition: transform 0.22s ease;
-  }
-  .travel-dock :is(button, a) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    min-height: 53px;
-    gap: 4px;
-    padding: 0;
-    border: 0;
-    color: #ecf5ff;
-    background: none;
-    font:
-      550 clamp(10px, 2.88vw, 13px)/1.3 'Inter Variable',
-      Arial,
-      sans-serif;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .travel-dock button:nth-child(3) svg {
-    color: #ffd397;
-  }
-  .travel-dock.away:not(:focus-within),
-  body:has(.ex header details[open], dialog[open], .horizon-full) .travel-dock {
-    transform: translateY(120%);
-  }
-  .ex footer {
-    padding-bottom: calc(102px + env(safe-area-inset-bottom));
-  }
-  html:has(.travel-dock) {
-    scroll-padding-bottom: 86px;
-  }
-  .ex .catalog {
-    max-height: calc(100dvh - 74px);
-    overscroll-behavior: contain;
   }
   .theater .show {
     gap: 6px;
@@ -599,12 +414,6 @@ body:has(dialog.theater[open]) {
   .theater .transport button {
     padding: 9px 10px;
     font-size: 14px;
-  }
-  .star-map,
-  .ex .star-map {
-    grid-template-columns: minmax(0, 415px);
-    gap: 32px;
-    padding: 40px 20px;
   }
 }
 @media (max-width: 360px), (max-height: 710px) {
@@ -685,14 +494,12 @@ body:has(dialog.theater[open]) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .travel-dock,
   .ex .ex-window > .optics {
     transition: none;
   }
 }
 .ex .ex-window img.film-still,
-.ex .chapter-frame img.film-still,
-.ex .catalog .chapter-thumb img.film-still {
+.ex .chapter-frame img.film-still {
   position: absolute;
   display: block;
   inset: 50% auto auto 50%;
@@ -726,14 +533,6 @@ body:has(dialog.theater[open]) {
 .ex .chapter-frame img.film-still {
   width: max(206cqw, 314cqh);
 }
-.ex .catalog .chapter-thumb {
-  position: relative;
-  display: inline-block;
-  width: 52px;
-  aspect-ratio: 1.65;
-  overflow: hidden;
-  border-radius: 5px;
-}
 .ex .ex-window:not(.reveal) .stellar-titles {
   display: none;
 }
@@ -757,14 +556,6 @@ body:has(dialog.theater[open]) {
 .ex .launch .departure {
   width: 100%;
   max-width: 60em;
-}
-.ex .reel > span {
-  color: #addbff;
-}
-.ex .reel button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
 }
 .play-shape:before {
   content: '';
@@ -790,18 +581,6 @@ body:has(dialog.theater[open]) {
     font-size: clamp(43px, min(12vw, 7svh), 72px);
     max-width: 8.1em;
     margin-inline: auto;
-  }
-  .ex header nav a.ex-start,
-  .ex header nav a.space-link {
-    display: none;
-  }
-  .ex header nav {
-    gap: 16px;
-  }
-  .ex header nav summary {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
   }
   .ex .launch small {
     bottom: calc(72px + env(safe-area-inset-bottom));
@@ -832,11 +611,6 @@ body:has(dialog.theater[open]) {
     display: none;
   }
 }
-
-.ex .catalog a:after {
-  content: '→';
-}
-.ex .shortlist img:not([src]),
 .ex .chapter-frame img:not([src]),
 .ex .ex-hero > img:not([src]) {
   visibility: hidden;
@@ -858,11 +632,6 @@ body:has(dialog.theater[open]) {
   height: 20px;
   accent-color: #ffce8e;
 }
-.theater .sound:after {
-  content: 'Trilha';
-  font-size: 12px;
-  margin-left: 3px;
-}
 .theater .cue-actions,
 .ex .takes {
   display: flex;
@@ -883,7 +652,7 @@ body:has(dialog.theater[open]) {
   background: transparent;
   color: inherit;
   font:
-    600 14px/1.2 'Inter Variable',
+    600 14px/1.2 'Figtree Variable',
     sans-serif;
   padding: 8px 14px;
   cursor: pointer;
@@ -955,9 +724,6 @@ body:has(dialog.theater[open]) {
   }
   .theater .cue-actions button {
     font-size: 14px;
-  }
-  .theater .show-top .sound {
-    padding: 4px 8px;
   }
   .theater .transport .destinations button {
     padding: 6px;
@@ -1124,11 +890,11 @@ body:has(dialog.theater[open]) {
   color: white;
   background: #04152ef0;
   box-shadow: 0 4px 20px #0003;
-  font: 620 16px/1.22 'Inter Variable', sans-serif;
+  font: 620 16px/1.22 'Figtree Variable', sans-serif;
   transition: background-color .2s;
 }
 .ex .ex-window .guide-start svg {color: #ffcd86;flex: none}
-.ex .ex-view .ex-window button.guide-start:is(:hover,:focus-visible) {background: #0033a0;}
+.ex .ex-view .ex-window button.guide-start:is(:hover, :focus-visible) {background: #0033a0;}
 .ex .ex-view .ex-window.reveal button.guide-start,
 .ex article figure.ex-view:not(:has(.ex-window.reveal)) figcaption .source-model,
 .ex article:not(#aula-50) figure.ex-view:not(:has(.ex-window.reveal)) figcaption .readout,
@@ -1144,7 +910,7 @@ body:has(dialog.theater[open]) {
   min-height: 2.84em;
 }
 .ex article figure.ex-view figcaption .readout.reached {border-color:#00a07d;font-weight:590}
-.ex article figure.ex-view figcaption small:is(.source-art,.source-model) {font-size:14px;line-height:1.4;margin-top:6px}
+.ex article figure.ex-view figcaption small:is(.source-art, .source-model) {font-size:14px;line-height:1.4;margin-top:6px}
 .ex .ex-tools .ex-rail .compare-ends button {
   flex:0 1 auto;
   width:auto;
@@ -1154,39 +920,20 @@ body:has(dialog.theater[open]) {
   max-width:56%;
   border-radius:12px;
   color:#d1e6ff;
-  font: 560 14px/1.18 'Inter Variable',sans-serif;
+  font: 560 14px/1.18 'Figtree Variable',sans-serif;
   background:#172941;
   padding:4px 10px;
   text-wrap: balance;
   overflow-wrap:break-word;
 }
 .ex .ex-tools .ex-rail .compare-ends button[aria-pressed="true"] {
-  background:#ffdc9e;
-  color:#081e46;
+  background:var(--nx-fill);
+  color:var(--nx-on-fill);
 }
-.ex .ex-view .ex-tools button:is([data-end],.adjust):focus-visible,
+.ex .ex-view .ex-tools button:is([data-end], .adjust):focus-visible,
 .ex .ex-view .ex-window button.guide-start:focus-visible {outline:3px solid #ffc563;outline-offset:2px}
 .ex article .ex-view .cinema-actions {gap:4px 16px; padding-top:4px}
-.ex article .ex-view .cinema-actions a.next-topic {
-  width:100%;
-  border-top:1px solid #8497ad55;
-  justify-content:space-between;
-  font-size:18px;
-  line-height:1.24;
-  padding:13px 0 10px;
-  letter-spacing:-.02em;
-  text-wrap:balance;
-}
-.ex article .ex-view a.next-topic small {
-  display:block;
-  margin:0 0 4px;
-  font-size:13px;
-  font-weight:550;
-  letter-spacing:0;
-  color:inherit;
-}
 @media(max-width:760px) {
-  .ex article .ex-view .cinema-actions a.next-topic { font-size:16px; }
   .ex .ex-view .ex-window button.guide-start { font-size:15px; }
   .ex .ex-tools .ex-rail .compare-ends button { padding:4px 7px; }
 }
@@ -1212,4 +959,32 @@ body:has(dialog.theater[open]) {
   .ex .ex-ch article .ex-copy .guess strong {margin-bottom:6px}
   .ex .ex-ch article .ex-copy h3 {font-size:26px}
   .ex article figure.ex-view figcaption .readout {line-height:1.34;min-height:2.68em}
+}
+
+.theater .sound {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+}
+.theater .sound i {
+  width: 2px;
+  height: 8px;
+  background: currentColor;
+}
+.theater .sound i:nth-child(2n) {
+  height: 16px;
+}
+.theater .sound i:nth-child(3) {
+  height: 22px;
+}
+.theater .sound:after {
+  content: 'Trilha';
+  font-size: 13px;
+  margin-left: 3px;
+}
+@media (max-width: 600px) {
+.theater .show-top .sound {
+    padding: 4px 8px;
+  }
 }

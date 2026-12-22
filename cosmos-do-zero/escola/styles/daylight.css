@@ -1,90 +1,9 @@
 /* The reading theme and the instrument are separate: don't invert source images,
    quantities, stellar colours or the optical surface of a simulation. */
 :root {
-  --cz-page:#040912;
-  --cz-ink:#f5f8ff;
-  --cz-quiet:#c1d3e6;
-  --cz-selected:#f3d7a6;
-  --cz-line:#334963;
-  --cz-hover:#17263a;
   --cz-curve:cubic-bezier(.18,.72,.24,1);
 }
-:root[data-theme=light] {
-  --cz-page:#f6f9fc;
-  --cz-ink:#10263d;
-  --cz-quiet:#385672;
-  --cz-selected:#104d87;
-  --cz-line:#c1d0de;
-  --cz-hover:#e4eff9;
-  --cz-amber:#884507;
-  --cz-paper:#ffffff;
-}
-.cz-header .cz-theme {
-  position:relative;
-  display:inline-flex;
-  flex:none;
-  align-items:center;
-  justify-content:center;
-  gap:.48rem;
-  color:var(--cz-quiet);
-  min-width:44px;
-  min-height:44px;
-  padding-inline:.62rem;
-  border-radius:24px;
-  cursor:pointer;
-}
-.cz-theme select {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  opacity:0;
-  font-size:1rem;
-  cursor:pointer;
-}
-.cz-theme [data-mode], .cz-theme > span {display:none}
-html:not([data-theme-mode]) .cz-theme [data-mode=system],
-html[data-theme-mode=system] .cz-theme [data-mode=system],
-html[data-theme-mode=light] .cz-theme [data-mode=light],
-html[data-theme-mode=dark] .cz-theme [data-mode=dark] {display:block}
-.cz-header .cz-theme:is(:focus-within,:active,:hover) {
-  background:var(--cz-hover);
-  color:var(--cz-selected);
-}
-.cz-header .cz-theme:focus-within {outline:2px solid var(--cz-selected); outline-offset:2px}
-@media (min-width: 1300px) {
-  .cz-theme > span {display:inline; font:500 .85rem var(--sans)}
-}
-@media (max-width: 1300px) {
-  .cz-header .cz-header-inner {gap:.68rem}
-  .cz-header .cz-primary {gap:1.3rem}
-}
-@media (max-width: 1179px) {
-  .cz-header .cz-primary .orbit-nav {display:none}
-}
-@media (max-width: 860px) {
-  .cz-header .cz-header-inner {gap:.3rem}
-  .cz-header .cz-brand-end {display:none}
-  .cz-header .cz-primary {gap:.84rem}
-  .cz-header .cz-primary a {font-size:.87rem}
-  .cz-header .jr-sound {margin-left:auto}
-}
-@media (max-width: 760px) {
-  .cz-header .cz-primary, .cz-header .cz-desktop-languages, .cz-header .cz-desktop-menu {display:none}
-  .cz-header .cz-mobile-languages {display:block}
-  .cz-header .cz-disclosure summary {padding:.45rem}
-}
-@media (max-width: 360px) {
-  .cz-header .cz-header-inner {padding-inline:3.5vw; gap:.15rem}
-}
-@media (forced-colors:active) {
-  .cz-theme select {position:static; width:auto; height:44px; opacity:1; max-width:6.2rem}
-  .cz-header .cz-theme > :is(svg,span) {display:none}
-  .cz-header .cz-theme {padding:0}
-}
-
 /* Affordances follow the same curve on mouse, keyboard and touch. */
-.cz-header .cz-brand svg {transform-origin:50% 50%}
 .cosmos-sky__instrument .cosmos-sky__gauge {
   display:flex;
   align-items:center;
@@ -97,7 +16,7 @@ html[data-theme-mode=dark] .cz-theme [data-mode=dark] {display:block}
   border-radius:.9rem;
   padding:.64rem 1rem;
   max-width:min(20rem,90vw);
-  font:400 .78rem/1.55 var(--sans);
+  font:400 0.82rem/1.55 var(--sans);
   letter-spacing:0;
   text-transform:none;
   text-align:start;
@@ -113,14 +32,6 @@ html[data-theme-mode=dark] .cz-theme [data-mode=dark] {display:block}
   .cosmos-sky__instrument:has(input:hover,label:hover) .cosmos-sky__gauge {opacity:1; visibility:visible}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .cz-header :is(.cz-theme, .cz-theme svg, .cz-brand svg, .cz-brand svg ellipse, .cz-menu a) {
-    transition: transform .35s var(--cz-curve), color .22s, background-color .22s, stroke-dashoffset .65s var(--cz-curve);
-  }
-  .cz-header .cz-theme:is(:hover,:focus-within) svg {transform:rotate(-21deg)}
-  .cz-header .cz-theme:active svg {transform:scale(.9)}
-  .cz-header .cz-brand:is(:hover,:focus-visible) svg {transform:rotate(-12deg)}
-  .cz-header .cz-brand:is(:hover,:focus-visible) ellipse {stroke-width:2.1}
-  .cz-header .cz-menu a:is(:focus-visible,:active) {transform:translateX(3px)}
   .cosmos-sky__gauge {
     translate:0 7px;
     transition:opacity .2s,translate .32s var(--cz-curve),visibility 0s .3s;
@@ -128,30 +39,28 @@ html[data-theme-mode=dark] .cz-theme [data-mode=dark] {display:block}
   .cosmos-sky:has(.cosmos-sky__world:active,input:focus-visible,input:active) .cosmos-sky__gauge {
     transition-delay:0s; translate:none;
   }
-  .cosmos-school :is(.school-catalog li,.jr-list a,.path-next,.guided-lesson .lesson-aside a) {
+  .cosmos-school :is(.path-next, .guided-lesson .lesson-aside a) {
     transition:color .22s,background-color .24s,border-color .24s,box-shadow .28s var(--cz-curve);
   }
-  .cosmos-school :is(.jr-list a,.path-next,.school-catalog li) svg {
+  .cosmos-school :is(.path-next) svg {
     transition:translate .3s var(--cz-curve);
   }
-  .cosmos-school :is(.jr-list a,.path-next,.school-catalog li):focus-within svg {translate:4px 0}
-  .cosmos-school .school-catalog li:focus-within {box-shadow:inset 0 -2px var(--cz-selected)}
+  .cosmos-school :is(.path-next):focus-within svg {translate:4px 0}
   .film-home .film-go svg, .film-home .film-contents svg:first-child {
     transition:transform .38s var(--cz-curve);
   }
-  .film-home .film-go:is(:focus-visible,:active) svg {transform:translateX(4px)}
-  .film-home .film-contents:is(:focus-visible,:active) svg:first-child {transform:rotate(34deg)}
+  .film-home .film-go:is(:focus-visible, :active) svg {transform:translateX(4px)}
+  .film-home .film-contents:is(:focus-visible, :active) svg:first-child {transform:rotate(34deg)}
   @media (hover:hover) and (pointer:fine) {
-    .cz-header .cz-menu a:hover {transform:translateX(3px)}
     .cosmos-sky__instrument:has(input:hover,label:hover) .cosmos-sky__gauge {transition-delay:0s;translate:none}
-    .cosmos-school :is(.jr-list a,.path-next,.school-catalog li):hover svg {translate:4px 0}
-    .cosmos-school .school-catalog li:hover {box-shadow:inset 0 -2px var(--cz-selected)}
+    .cosmos-school :is(.path-next):hover svg {translate:4px 0}
     .film-home .film-go:hover svg {transform:translateX(4px)}
     .film-home .film-contents:hover svg:first-child {transform:rotate(34deg)}
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  .cz-header, .cosmos-sky__stars, .cosmos-sky__world img {transition:none !important}
+  .cosmos-sky__stars,
+.cosmos-sky__world img {transition:none !important}
   .gx-hero .cosmos-sky__stars {transform:none}
 }
 
@@ -159,12 +68,10 @@ html[data-theme-mode=dark] .cz-theme [data-mode=dark] {display:block}
 .film-screen[data-ended] {visibility:hidden}
 .film-home .film-finale {isolation:isolate; background:var(--cz-page)}
 .film-home .film-finale::before {z-index:-1}
-.film-dock .film-controls {--sun:#e9d1a3; --night:#040912}
 .film-dock .film-count {white-space:nowrap}
 .film-dock .film-contents, .film-dock .film-contents span {min-width:0}
 .film-dock .film-contents span {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .film-dock .film-contents svg {flex:none}
-.film-screen :is(.film-measure,.film-credit) {--sun:#e9d1a3; --flight-glow:#ffdc9f}
 /* Definition labels live on the reading column, not the optical canvas. */
 .film-home .film-details dt {color:var(--cz-quiet)}
 @media (min-width:761px) {
@@ -194,17 +101,17 @@ html[data-theme-mode=dark] .cz-theme [data-mode=dark] {display:block}
 @media (max-width: 840px) and (min-width:761px) {
   .film-dock .film-controls {--transport-inset:.72rem}
   .film-dock .film-contents svg:last-child {display:none}
-  .film-dock .film-count {font-size:.73rem}
+  .film-dock .film-count {font-size:0.82rem}
 }
 @media (max-width:760px) {
-  .film-story :is(a,button,summary,input) {scroll-margin-bottom:max(15svh,88px)}
+  .film-story :is(a, button, summary, input) {scroll-margin-bottom:max(15svh,88px)}
   .film-home .film-keys button, .film-home .film-controls .film-contents {min-height:44px; min-width:44px}
   .film-home .film-dock .film-keys .film-speed {width:44px}
 }
 @media (max-width:365px) {
   .film-home .film-dock .film-controls {padding-inline:2.2vw;gap:2px}
   .film-dock .film-contents {gap:3px}
-  .film-dock .film-count {font-size:.66rem; letter-spacing:-.04em}
+  .film-dock .film-count {font-size:0.82rem; letter-spacing:-.04em}
   .film-dock .film-contents span {display:none}
 }
 
@@ -214,64 +121,15 @@ html[data-theme-mode=dark] .cz-theme [data-mode=dark] {display:block}
 
 /* Daylight: paper surfaces and blue ink on the left, preserved optical plate on the right. */
 html[data-theme=light], html[data-theme=light] body {background:var(--cz-page); color:var(--cz-ink)}
-html[data-theme=light] :is(#cosmos-guia.film-home,#cosmos-museum,.cosmos-school) {
-  --night:var(--cz-page);
-  --air:var(--cz-quiet);
-  --sun:var(--cz-amber);
-  --g-back:var(--cz-page);
-  --g-panel:var(--cz-paper);
-  --g-line:var(--cz-line);
-  --g-text:var(--cz-ink);
-  --g-muted:var(--cz-quiet);
-  --g-gold:var(--cz-amber);
-  --g-warm:var(--cz-amber);
-  --g-sky:var(--cz-selected);
-  --jr-deep:var(--cz-page);
-  --jr-paper:var(--cz-ink);
-  --jr-blue:var(--cz-selected);
-  --jr-gold:var(--cz-amber);
-  --jr-rule:var(--cz-line);
-  --jr-sub:var(--cz-quiet);
-  --flight-rule:var(--cz-line);
-  --flight-glow:var(--cz-amber);
-  --paper:var(--cz-page);
-  --navy:#ecf2f8;
-  --panel:var(--cz-paper);
-  --line:var(--cz-line);
-  --ink:var(--cz-ink);
-  --muted:var(--cz-quiet);
-  --blue:var(--cz-selected);
-  --ice:#deebf7;
-  --c-rotulo:var(--cz-selected);
-  --c-rotulo-escuro:var(--cz-selected);
-  --c-teal:var(--cz-selected);
-  --c-teal-claro:#083e70;
-  --c-escuro:#edf4fa;
-  --c-escuro-2:#fff;
-  --c-texto-escuro:var(--cz-ink);
-  --c-suave-escuro:var(--cz-quiet);
-  --c-linha-escura:var(--cz-line);
+html[data-theme=light] :is(#cosmos-guia.film-home, #cosmos-museum, .cosmos-school) {
   background:var(--cz-page);
   color:var(--cz-ink);
   color-scheme:light;
 }
-html[data-theme=light] :is(#cosmos-guia.film-home,#cosmos-museum,.cosmos-school) > .cz-header,
-html[data-theme=light] :is(#cosmos-guia.film-home,#cosmos-museum,.cosmos-school) > .cz-header[data-scrolled] {
-  background:#fbfdff; border-color:var(--cz-line); color:var(--cz-ink); color-scheme:light;
-}
-html[data-theme=light] :is(#cosmos-guia,#cosmos-museum,.cosmos-school) .cz-header :is(.cz-brand,.cz-primary a,.cz-languages button,.jr-sound,summary,#mobile-menu a) {
-  color:var(--cz-ink); border-color:var(--cz-line);
-}
-html[data-theme=light] :is(#cosmos-guia,#cosmos-museum,.cosmos-school) .cz-header :is(.cz-brand svg,.cz-primary a[data-active=true],.cz-primary a:hover,.cz-languages button[aria-pressed=true],.jr-sound[aria-pressed=true]) {color:var(--cz-selected)}
-html[data-theme=light] .cz-header :is(.jr-sound:hover,.jr-sound[aria-pressed=true],summary:hover) {background:var(--cz-hover)}
-html[data-theme=light] .cz-header .cz-primary a::after {background:var(--cz-selected)}
-html[data-theme=light] .cz-header #mobile-menu {background:#fff; border-color:var(--cz-line); box-shadow:0 18px 50px #0a274423}
-html[data-theme=light] .cz-header #mobile-menu a:is([aria-current],:hover,:focus-visible) {background:var(--cz-hover)}
-html[data-theme=light] .cz-mobile-languages {border-color:var(--cz-line)}
-html[data-theme=light] :is(#cosmos-guia,#cosmos-museum,.cosmos-school) :focus-visible {
+html[data-theme=light] :is(#cosmos-guia, #cosmos-museum, .cosmos-school) :focus-visible {
   outline:2px solid var(--cz-selected); outline-offset:3px;
 }
-html[data-theme=light] #cosmos-guia :is(.film-dock,.film-screen,.gx-toy) :focus-visible {outline-color:#ffe1ab}
+html[data-theme=light] #cosmos-guia :is(.film-dock, .film-screen, .gx-toy) :focus-visible {outline-color:#ffe1ab}
 html[data-theme=light] #cosmos-guia.film-home .gx-hero .cosmos-sky {
   background:radial-gradient(ellipse at 74% 45%,#dae9f7 3%,#eff5fb 41%,var(--cz-page) 76%);
 }
@@ -294,22 +152,20 @@ html[data-theme=light] .gx-hero .cosmos-sky__world::before {
 html[data-theme=light] #cosmos-guia.film-home .gx-hero h1,
 html[data-theme=light] #cosmos-guia.film-home .gx-hero .jr-sat strong {color:var(--cz-ink)}
 html[data-theme=light] #cosmos-guia.film-home .gx-hero h1 em,
-html[data-theme=light] #cosmos-guia.film-home .gx-hero :is(.jr-sign,.jr-hero-link,.jr-hero-link span:first-of-type,.jr-hero-link svg,.jr-invite a) {color:var(--cz-selected)}
-html[data-theme=light] #cosmos-guia.film-home .gx-hero :is(.gx-hero-lead,.jr-sat span,.cosmos-sky__instrument label) {color:var(--cz-quiet)}
-html[data-theme=light] #cosmos-guia.film-home .gx-hero :is(.jr-sat,.jr-hero-link svg,.jr-hero-link span+span) {border-color:#aac2d8}
-html[data-theme=light] #cosmos-guia.film-home .gx-hero .film-primary {background:#123f72; color:#fff}
-html[data-theme=light] #cosmos-guia.film-home .gx-hero .film-primary:is(:hover,:focus-visible) {background:#0b325e}
+html[data-theme=light] #cosmos-guia.film-home .gx-hero :is(.jr-sign, .jr-hero-link, .jr-hero-link span:first-of-type, .jr-hero-link svg, .jr-invite a) {color:var(--cz-selected)}
+html[data-theme=light] #cosmos-guia.film-home .gx-hero :is(.gx-hero-lead, .jr-sat span, .cosmos-sky__instrument label) {color:var(--cz-quiet)}
+html[data-theme=light] #cosmos-guia.film-home .gx-hero :is(.jr-sat, .jr-hero-link svg, .jr-hero-link span+span) {border-color:#aac2d8}
+html[data-theme=light] #cosmos-guia.film-home .gx-hero .film-primary {background:var(--nx-fill); color:#fff}
+html[data-theme=light] #cosmos-guia.film-home .gx-hero .film-primary:is(:hover, :focus-visible) {background:var(--nx-fill-hover)}
 html[data-theme=light] #cosmos-guia.film-home .film-start button,
 html[data-theme=light] #cosmos-guia.film-home .jr-rotate {background:#fbfdff; border-color:#9fb5ca; color:var(--cz-ink)}
-html[data-theme=light] #cosmos-guia.film-home :is(.film-start button,.jr-rotate):is(:hover,:focus-visible,[aria-pressed=true]) {background:var(--cz-hover);border-color:#184a78}
+html[data-theme=light] #cosmos-guia.film-home :is(.film-start button, .jr-rotate):is(:hover, :focus-visible, [aria-pressed=true]) {background:var(--cz-hover);border-color:var(--nx-fill)}
 html[data-theme=light] .film-home .gx-hero .cosmos-sky__instrument input[type=range] {
   --ruler-fill:linear-gradient(90deg,#104d87 var(--tilt),#93aec4 var(--tilt));
 }
-html[data-theme=light] .cosmos-sky__instrument input::-webkit-slider-thumb {background:#124979;border-color:white;box-shadow:0 0 0 1px #124979}
-html[data-theme=light] .cosmos-sky__instrument input::-moz-range-thumb {background:#124979;border-color:white;box-shadow:0 0 0 1px #124979}
+html[data-theme=light] .cosmos-sky__instrument input::-webkit-slider-thumb {background:var(--nx-fill);border-color:white;box-shadow:0 0 0 1px #124979}
+html[data-theme=light] .cosmos-sky__instrument input::-moz-range-thumb {background:var(--nx-fill);border-color:white;box-shadow:0 0 0 1px #124979}
 html[data-theme=light] #cosmos-guia .gx-hero .cosmos-sky__instrument output {color:var(--cz-selected)}
-html[data-theme=light] .film-home .film-screen {--night:#040912; --sun:#e9d1a3; --air:#c4d8ed; --flight-glow:#ffdc9f}
-html[data-theme=light] .film-home .film-dock {--flight-glow:#ffdc9f}
 @media (min-width:761px) {
   html[data-theme=light] .film-screen::after {
     background:linear-gradient(to right,var(--cz-page) 0 calc(var(--seam) - 1px),var(--cz-line) var(--seam),transparent var(--seam)),
@@ -324,78 +180,62 @@ html[data-theme=light] .film-home .film-dock {--flight-glow:#ffdc9f}
   }
   html[data-theme=light] .film-home .film-dock .film-controls {background:linear-gradient(transparent,#040912 18%)}
 }
-html[data-theme=light] #cosmos-guia :is(.film-story h2,.film-finale h2,.film-story p.film-fact,.film-menu h2,.film-menu summary,.jr-guide h2,.jr-feature h2) {color:var(--cz-ink)}
-html[data-theme=light] #cosmos-guia :is(.film-story,.film-finale) p:not(.film-kicker,.film-fact) {color:var(--cz-quiet)}
+html[data-theme=light] #cosmos-guia :is(.film-story h2, .film-finale h2, .film-story p.film-fact, .film-menu h2, .film-menu summary, .jr-guide h2, .jr-feature h2) {color:var(--cz-ink)}
+html[data-theme=light] #cosmos-guia :is(.film-story, .film-finale) p:not(.film-kicker, .film-fact) {color:var(--cz-quiet)}
 html[data-theme=light] .film-home .film-story .film-kicker i {background:linear-gradient(90deg,var(--cz-amber),#ad804d42)}
-html[data-theme=light] #cosmos-guia :is(.film-save,.film-details summary,.film-details a,.film-go,.film-details dd,.film-menu summary small,.film-finale a) {color:var(--cz-selected)}
-html[data-theme=light] .film-home :is(.film-details,.film-details label) {border-color:var(--cz-line); color:var(--cz-quiet)}
+html[data-theme=light] #cosmos-guia :is(.film-save, .film-details summary, .film-details a, .film-go, .film-details dd, .film-menu summary small, .film-finale a) {color:var(--cz-selected)}
+html[data-theme=light] .film-home :is(.film-details, .film-details label) {border-color:var(--cz-line); color:var(--cz-quiet)}
 html[data-theme=light] .film-home .film-details input {accent-color:var(--cz-selected)}
 html[data-theme=light] .film-home .film-choices span {color:var(--cz-amber)}
 html[data-theme=light] .film-home .film-choices button {background:#fff; border-color:#91aabe; color:var(--cz-ink)}
-html[data-theme=light] .film-home .film-choices button:is(:hover,:focus-visible) {background:var(--cz-hover);border-color:var(--cz-selected)}
-html[data-theme=light] .film-home .film-choices button[aria-pressed=true] {background:#104d87; border-color:#104d87; color:#fff; box-shadow:inset 0 0 0 2px #104d87,inset 0 0 0 3px #c2deff}
+html[data-theme=light] .film-home .film-choices button:is(:hover, :focus-visible) {background:var(--cz-hover);border-color:var(--cz-selected)}
+html[data-theme=light] .film-home .film-choices button[aria-pressed=true] {background:var(--nx-fill); border-color:var(--nx-fill); color:#fff; box-shadow:inset 0 0 0 2px #104d87,inset 0 0 0 3px #c2deff}
 html[data-theme=light] .film-home .film-finale::before {opacity:.08}
 html[data-theme=light] .film-home .film-menu {background:white; border-color:var(--cz-line); color:var(--cz-ink); scrollbar-color:#829eb6 var(--cz-hover)}
-html[data-theme=light] .film-home .film-menu :is(header,details) {background:white; border-color:var(--cz-line)}
+html[data-theme=light] .film-home .film-menu :is(header, details) {background:white; border-color:var(--cz-line)}
 html[data-theme=light] .film-home .film-menu header button {background:var(--cz-hover)}
 html[data-theme=light] #cosmos-guia .film-menu a {color:var(--cz-quiet)}
-html[data-theme=light] #cosmos-guia .film-menu a:is(:hover,:focus-visible,[aria-current]) {background:var(--cz-hover);color:var(--cz-selected);box-shadow:inset 3px 0 var(--cz-selected)}
-html[data-theme=light] #cosmos-guia :is(.jr-guide,.jr-feature,.gx-footer) {background:var(--cz-page);border-color:var(--cz-line);color:var(--cz-ink)}
-html[data-theme=light] #cosmos-guia :is(.jr-guide a,.gx-footer a,.jr-feature button) {color:var(--cz-selected); border-color:var(--cz-line)}
-html[data-theme=light] #cosmos-guia .gx-stagewrap {--g-text:#f3efe6;--g-sky:#8fc1ff;--g-back:#08090a;--g-panel:#101214;--g-gold:#e9d1a3;--g-warm:#f4d097;--g-line:#2a2d30;--g-muted:#b9cbd9;color:var(--g-text)}
+html[data-theme=light] #cosmos-guia .film-menu a:is(:hover, :focus-visible, [aria-current]) {background:var(--cz-hover);color:var(--nx-accent);box-shadow:inset 3px 0 var(--cz-selected)}
+html[data-theme=light] #cosmos-guia :is(.jr-guide, .jr-feature) {background:var(--cz-page);border-color:var(--cz-line);color:var(--cz-ink)}
+html[data-theme=light] #cosmos-guia :is(.jr-guide a, .jr-feature button) {color:var(--nx-accent); border-color:var(--cz-line)}
+html[data-theme=light] #cosmos-guia .gx-stagewrap {color:var(--g-text)}
 /* Reading pages and lesson rails. Controls stay legible even when a lab
    deliberately keeps the instruments on their original dark stage. */
-html[data-theme=light] .cosmos-school :is(.lead,.wrap,.guided-lesson,.jr-page,.jr-map,.jr-route,.school-intro,.school-lessons,.lesson-aside,.path-passage,.foot) {color:var(--cz-ink)}
-html[data-theme=light] .cosmos-school :is(.lead,footer,.jr-page,.jr-map,.jr-route,.jr-story,.jr-bottom) {background:var(--cz-page); border-color:var(--cz-line)}
-html[data-theme=light] .cosmos-school :is(.school-catalog li,.lesson-list li,.jr-list a,.jr-crumb,.path-passage,.guided-lesson summary,.study-tools,details) {border-color:var(--cz-line)}
-html[data-theme=light] .cosmos-school :is(.lesson-list li a,.jr-list a,.jr-list a.path-map-stop,.jr-crumb .path-return,.path-position,.path-next strong,.jr-page h1,.jr-page h2,.first-reply strong,.guided-lesson .lesson #resumo > p:not(.kicker)) {color:var(--cz-ink)}
-html[data-theme=light] .cosmos-school :is(.deck,.jr-list a small,.jr-list a.path-map-extra,.jr-intro,.jr-map-intro,.jr-story p,.jr-page .jr-story .jr-insight,.path-count,.path-passage>p,.path-passage p.path-balance,.path-next span:last-child,.path-topics a,.guided-lesson .subject,.guided-lesson .lesson header .deck,.guided-lesson .lesson>header .subject,.guided-lesson .lesson>header .deck,.first-reply p,.first-hint p,.first-guide) {color:var(--cz-quiet)}
-html[data-theme=light] .cosmos-school :is(.path-passage a,.lesson-aside a:hover,.jr-list a>span:first-child,.jr-page .jr-crumb a,.jr-list a svg,.first-prompt,.first-deeper>details>summary,.path-position span:last-child,.first-meta summary,.lesson-list small,.jr-page .jr-crumb span) {color:var(--cz-selected)}
-html[data-theme=light] .cosmos-school :is(.path-next,.path-passage .path-next,.jr-compare,.first-look button,.guided-lesson .first-deeper > details,.first-meta,.lesson-next a,.jr-predict,.jr-notes textarea) {background:var(--cz-paper);color:var(--cz-ink);border-color:var(--cz-line)}
-html[data-theme=light] .cosmos-school :is(.first-look button[aria-pressed=true],.btn.dark,.tabs button[aria-pressed=true],.atlas-modes button[aria-pressed=true],.atlas-choices button[aria-pressed=true],.exp-primary) {background:var(--cz-selected); color:white; border-color:var(--cz-selected)}
-html[data-theme=light] .cosmos-school :is(.school-catalog li,.jr-list a,.lesson-list li a,.path-next,.lesson-next a,.first-look button:not([aria-pressed=true]),.atlas-modes button:not([aria-pressed=true]),.exp-secondary):is(:hover,:focus-visible,[aria-current=step]) {background:var(--cz-hover);color:var(--cz-ink)}
-html[data-theme=light] .cosmos-school .path-count i {background:linear-gradient(90deg,#3273b5,#104d87)}
+html[data-theme=light] .cosmos-school :is(.wrap, .guided-lesson, .jr-page, .lesson-aside, .path-passage, .foot) {color:var(--cz-ink)}
+html[data-theme=light] .cosmos-school :is(footer, .jr-page, .jr-story, .jr-bottom) {background:var(--cz-page); border-color:var(--cz-line)}
+html[data-theme=light] .cosmos-school :is(.jr-crumb, .path-passage, .guided-lesson summary, .study-tools, details) {border-color:var(--cz-line)}
+html[data-theme=light] .cosmos-school :is(.jr-crumb .path-return, .path-position, .path-next strong, .jr-page h1, .jr-page h2, .first-reply strong, .guided-lesson .lesson #resumo > p:not(.kicker)) {color:var(--cz-ink)}
+html[data-theme=light] .cosmos-school :is(.deck, .jr-intro, .jr-map-intro, .jr-story p, .jr-page .jr-story .jr-insight, .path-count, .path-passage>p, .path-passage p.path-balance, .path-next span:last-child, .path-topics a, .guided-lesson .subject, .guided-lesson .lesson header .deck, .guided-lesson .lesson>header .subject, .guided-lesson .lesson>header .deck, .first-reply p, .first-hint p, .first-guide) {color:var(--cz-quiet)}
+html[data-theme=light] .cosmos-school :is(.path-passage a, .lesson-aside a:hover, .jr-page .jr-crumb a, .first-prompt, .first-deeper>details>summary, .path-position span:last-child, .first-meta summary, .jr-page .jr-crumb span) {color:var(--cz-selected)}
+html[data-theme=light] .cosmos-school :is(.path-next, .path-passage .path-next, .jr-compare, .guided-lesson .first-deeper > details, .first-meta, .lesson-next a, .jr-predict, .jr-notes textarea) {background:var(--cz-paper);color:var(--cz-ink);border-color:var(--cz-line)}
+html[data-theme=light] .cosmos-school :is(.tabs button[aria-pressed=true], .atlas-modes button[aria-pressed=true], .atlas-choices button[aria-pressed=true]) {background:var(--nx-fill); color:var(--nx-on-fill); border-color:var(--cz-selected)}
+html[data-theme=light] .cosmos-school :is(.path-next, .lesson-next a, .atlas-modes button:not([aria-pressed=true])):is(:hover, :focus-visible, [aria-current=step]) {background:var(--cz-hover);color:var(--cz-ink)}
+html[data-theme=light] .cosmos-school .path-count i {background:var(--nx-accent)}
 html[data-theme=light] .cosmos-school .path-count > span:nth-child(2) {background:#d3e1ef}
-html[data-theme=light] .cosmos-school :is(.jr-stage,.lesson-scene,.pull-demo,.star-clocks,.first-look .plot,.lab-stage) {
-  --ink:#f5f8ff; --navy:#080f1c; --muted:#bfd0e4; --blue:#e9d1a3; --paper:#070e1a;
-  --panel:#0c1829; --line:#293c54; --jr-gold:#e9d1a3; --jr-blue:#bcdef7; --jr-deep:#070e1a;
-  --jr-paper:#f5f8ff; --jr-rule:#273546; --jr-sub:#b9c9da;
+html[data-theme=light] .cosmos-school :is(.jr-stage, .lesson-scene, .pull-demo, .star-clocks, .lab-stage) {
   color:var(--ink); background:#081321; color-scheme:dark;
 }
-html[data-theme=light] .cosmos-school :is(.first-look .plot button,.jr-stage .jr-panel summary,.lesson-scene a,.pull-demo figcaption,.jr-stage a) {color:#c9e3f8}
-html[data-theme=light] .cosmos-school :is(.first-look .plot,.jr-stage,.lesson-scene) :focus-visible {outline-color:#ffe1ab}
+html[data-theme=light] .cosmos-school :is(.jr-stage .jr-panel summary, .lesson-scene a, .pull-demo figcaption, .jr-stage a) {color:#c9e3f8}
+html[data-theme=light] .cosmos-school :is(.jr-stage, .lesson-scene) :focus-visible {outline-color:#ffe1ab}
 
 /* A photometric scene retains its own deep field in both reading modes. */
-html[data-theme=light] .cosmos-school .lab-visual {
-  --c-escuro:#081422; --c-escuro-2:#11263c; --c-suave-escuro:#c3d8ee; --c-texto-escuro:#f2f6ff;
-  --c-rotulo-escuro:#8fc9ff; --c-linha-escura:#6a879e; --muted:#c3d8ee; --ink:#eff8ff;
-}
-html[data-theme=light] .cosmos-school .lab-visual :is(.scene-toolbar > span,.scene-clock) {color:#c3d8ee}
-html[data-theme=light] .cosmos-school .lab-visual button {border-color:#6f8ba4}
-html[data-theme=light] .cosmos-school .lab-visual button:is(:focus-visible,:hover) {background:#204364;outline-color:#f5d59b}
 
 /* Paper keeps the original colors inside optical instruments only. */
-html[data-theme=light] .cosmos-school :is(.foot a:not(.wordmark), .level-index, .path-map-intro, .path-next > span:first-child, .research-band .metodo-figura figcaption, .metodo-qui2 > span) {color:var(--cz-quiet)}
-html[data-theme=light] .cosmos-school .foot a:is(:hover,:focus-visible) {color:var(--cz-selected)}
-html[data-theme=light] .cosmos-school :is(.metodo-controles output, .metodo-presets button, .bench-title .lead h1) {color:var(--cz-ink)}
-html[data-theme=light] .cosmos-school :is(.metodo-presets button,.jr-alt,.jr-free),
+html[data-theme=light] .cosmos-school :is(.path-next > span:first-child, .research-band .metodo-figura figcaption, .metodo-qui2 > span) {color:var(--cz-quiet)}
+html[data-theme=light] .cosmos-school :is(.metodo-controles output, .metodo-presets button) {color:var(--cz-ink)}
+html[data-theme=light] .cosmos-school :is(.metodo-presets button, .jr-alt, .jr-free),
 html[data-theme=light] #cosmos-guia .jr-free {
-  background:var(--cz-paper); color:var(--cz-selected); border-color:#8aa5c1;
+  background:var(--cz-paper); color:var(--nx-accent); border-color:#8aa5c1;
 }
-html[data-theme=light] .cosmos-school :is(.metodo-presets button,.jr-alt,.jr-free):is(:hover,:focus-visible),
-html[data-theme=light] #cosmos-guia .jr-free:is(:hover,:focus-visible) {
-  background:var(--cz-hover); border-color:var(--cz-selected);
+html[data-theme=light] .cosmos-school :is(.metodo-presets button, .jr-alt, .jr-free):is(:hover, :focus-visible),
+html[data-theme=light] #cosmos-guia .jr-free:is(:hover, :focus-visible) {
+  background:var(--cz-hover); border-color:var(--nx-accent);
 }
-html[data-theme=light] .cosmos-school :is(.bench-title .lead .kicker,.controls .kicker,.controls output) {color:var(--cz-selected)}
-html[data-theme=light] .cosmos-school .jr-page .jr-action {background:var(--cz-selected); color:white}
-html[data-theme=light] .cosmos-school .jr-action:is(:hover,:focus-visible) {background:#092f5b}
-html[data-theme=light] .cosmos-school .jr-orbits a {background:#fff; color:var(--cz-selected); border-color:#809fbf}
-html[data-theme=light] .cosmos-school .jr-orbits a:is([aria-current],:hover,:focus-visible) {
-  background:#104d87; color:#fff; border-color:#104d87; box-shadow:0 0 0 6px #377cc51f;
-}
-html[data-theme=light] .cosmos-school .jr-orbits svg circle[stroke] {stroke:#5488ad; stroke-opacity:.53}
-html[data-theme=light] #cosmos-museum :is(.mu-opening-copy .mu-kicker,.mu-cover-plate figcaption a,.mu-footer a) {color:var(--cz-selected)}
-html[data-theme=light] #cosmos-museum :is(.mu-opening-copy p:not(.mu-kicker),.mu-cover-plate figcaption,.mu-footer,.mu-footer span) {color:var(--cz-quiet)}
-html[data-theme=light] #cosmos-museum :is(.mu-opening h1,.mu-cover-plate figcaption strong) {color:var(--cz-ink)}
-html[data-theme=light] #cosmos-museum .mu-primary-action {background:var(--cz-selected); color:white}
-html[data-theme=light] #cosmos-museum .mu-primary-action:is(:hover,:focus-visible) {background:#092f5b}
+html[data-theme=light] .cosmos-school :is(.controls .kicker, .controls output) {color:var(--cz-selected)}
+html[data-theme=light] .cosmos-school .jr-page .jr-action {background:var(--nx-fill); color:var(--nx-on-fill)}
+html[data-theme=light] .cosmos-school .jr-action:is(:hover, :focus-visible) {background:var(--nx-fill-hover)}
+html[data-theme=light] #cosmos-museum :is(.mu-opening-copy .mu-kicker, .mu-cover-plate figcaption a) {color:var(--cz-selected)}
+html[data-theme=light] #cosmos-museum :is(.mu-opening-copy p:not(.mu-kicker), .mu-cover-plate figcaption) {color:var(--cz-quiet)}
+html[data-theme=light] #cosmos-museum :is(.mu-opening h1, .mu-cover-plate figcaption strong) {color:var(--cz-ink)}
+html[data-theme=light] #cosmos-museum .mu-primary-action {background:var(--nx-fill); color:var(--nx-on-fill)}
+html[data-theme=light] #cosmos-museum .mu-primary-action:is(:hover, :focus-visible) {background:var(--nx-fill-hover)}

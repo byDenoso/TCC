@@ -196,7 +196,7 @@ export function project(cv, n, t, mode, coords) {
     c.drawImage(im, x - r, y - r, r * 2, r * 2);
   };
   const label = (text, x, y, color = '#fff') => {
-    c.font = '600 28px Arial';
+    c.font = '600 28px "Figtree Variable",Arial';
     c.fillStyle = color;
     c.textAlign = 'center';
     c.shadowColor = '#000';

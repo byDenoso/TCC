@@ -2,7 +2,8 @@ import { instantes } from './instantes';
 import { guia } from './guia';
 import { Gestos, options, tone } from './Gestos';
 import { Still } from './Quadro';
-import { NextStep, specials, light } from './Imersao';
+import { NextStep, light } from './Imersao';
+import { specials } from './capitulos';
 import { read, keep, position, recordStep } from './memoria';
 import { Address } from './Descoberta';
 import { mode } from './modos';
@@ -84,7 +85,7 @@ const origins: Record<number, string> = {
   111: 'Arco simulado sobre imagem do Hubble',
 };
 const fixed: Record<number, number> = { 7: 10, 18: 5, 62: 100 };
-type Controls = { cinema?: boolean; next?: string; n: number; act: string[]; title: string };
+type Controls = { cinema?: boolean; n: number; act: string[]; title: string };
 function Verdict() {
   const host = useRef<HTMLDivElement>(null);
   const [answer, pick] = useState(-1);
@@ -901,7 +902,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     document.removeEventListener('visibilitychange', hidden);
   };
 }
-export default function Experimento({ n, act, title, next, cinema = false }: Controls) {
+export default function Experimento({ n, act, title, cinema = false }: Controls) {
   const ref = useRef<HTMLElement>(null),
     range = useRef<HTMLInputElement>(null),
     modal = useRef<HTMLDialogElement>(null);
@@ -1294,7 +1295,7 @@ export default function Experimento({ n, act, title, next, cinema = false }: Con
               {film ? 'Voltar ao vídeo' : 'Rever imagem'}
             </button>
           )}
-          <NextStep n={n} next={next} />
+          <NextStep n={n} />
         </div>
       )}
       {n !== 50 && (

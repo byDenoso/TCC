@@ -21,7 +21,7 @@ export async function saveInvestigation() {
   const amber = '#ffc481',
     paper = '#f7faff';
   function line(text: string, y: number, size: number, weight = 580, color = paper) {
-    c.font = weight + ' ' + size + 'px "Inter Variable",Arial';
+    c.font = weight + ' ' + size + 'px "Figtree Variable",Arial';
     c.fillStyle = color;
     c.fillText(text, 78, y, 920);
   }

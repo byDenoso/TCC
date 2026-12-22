@@ -3,6 +3,7 @@ import { opening } from '../../src/observatorio/aberturas';
 import { LaboratoryIntro, type Demonstration } from '../../src/observatorio/Laboratorio';
 import { Lead, Meta } from '../../src/components/Frame';
 import { LabView } from '../../src/components/Laboratory';
+import { labArt } from '../../src/lib/labArt';
 import { labs } from '../../src/lib/model';
 import { cards } from '../../src/lib/content';
 import { relatedLab } from '../../src/lib/lessonVisual';
@@ -12,24 +13,7 @@ export function getStaticPaths() {
   return { paths: labs.map((l) => ({ params: { id: l.id } })), fallback: false };
 }
 export function getStaticProps({ params }: { params: { id: string } }) {
-  const intro: Record<string, number> = {
-    orbitas: 31,
-    gravitacao: 29,
-    'n-corpos': 56,
-    ondas: 16,
-    campos: 25,
-    relatividade: 21,
-    curvatura: 35,
-    lentes: 37,
-    'buracos-negros': 50,
-    expansao: 65,
-    estruturas: 85,
-    rotacao: 55,
-    'fator-de-escala': 66,
-    'energia-escura': 83,
-    cmb: 77,
-  };
-  const n = intro[params.id];
+  const n = labArt[params.id];
   const row = (file: string) => readFileSync('src/observatorio/' + file + '.txt', 'utf8').split('\n')[n - 1];
   const demo = { n, title: opening(n), gesture: row('gestos').split('|'), invite: row('convites') };
   return { props: { demo, id: params.id, lessons: cards().filter((c) => relatedLab(c.slug) === params.id) } };
@@ -40,7 +24,7 @@ export default function Lab({ id, lessons, demo }: { id: string; lessons: Card[]
     <>
       <Meta title={l.title} />
       <div className="bench-title">
-        <Lead tag="Laboratório / Simulação didática" title={l.title} text={l.description} />
+        <Lead title={l.title} text={l.description} />
       </div>
       <div className="wrap">
         <LaboratoryIntro demo={demo} />
@@ -63,7 +47,7 @@ export default function Lab({ id, lessons, demo }: { id: string; lessons: Card[]
                 : 'results')
             }
           >
-            Explorar a pesquisa ↗
+            Explorar a pesquisa
           </a>
         </aside>
         {lessons.length > 0 && (
