@@ -405,7 +405,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
         </header>
         <main id="guia-main">
           <div className="ex-flight" ref={hero}>
-            <Launch resume={resume} />
+            <Launch resume={resume} lessons={lessons} />
             <div className="ex-sticky" id="orion" tabIndex={-1}>
               <section className="ex-layer ex-hero">
                 <img data-defer={asset('/observatorio/ceu.webp')} alt="" loading="lazy" decoding="async" />

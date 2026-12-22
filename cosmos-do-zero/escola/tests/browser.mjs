@@ -6,6 +6,7 @@ import { verifyLabPerformance } from './lab-performance.mjs';
 import { verifyMobileUsability } from './mobile-usability.mjs';
 import { verifyExpansion } from './expansion-checks.mjs';
 import { verifyPathway } from './percurso.mjs';
+import { verifyFilm } from './raio.mjs';
 import { verifyPremium } from './premium-checks.mjs';
 import { verifyLessonScenes } from './lesson-scenes.mjs';
 import { mkdir, readFile } from 'node:fs/promises';
@@ -341,6 +342,7 @@ try {
   checks.push('Museu e Escola: catálogo, aulas correspondentes, navegação sem JavaScript e links de retorno');
   await verifyMobileUsability(browser, base);
   await verifyPathway(browser, base);
+  checks.push('Filme da abertura: ' + (await verifyFilm(browser, base)).join(', '));
   checks.push('Percurso: capítulos, barra, palpite e abertura das cenas');
   checks.push('Usabilidade mobile: alvos de toque, leitura de gráficos, menu e largura');
   await verifySiteMotion(browser, base);

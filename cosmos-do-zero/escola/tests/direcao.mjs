@@ -51,7 +51,7 @@ try {
   await p.goto(process.env.BASE_URL || 'http://127.0.0.1:4173');
   await ready();
   await shot('start');
-  await $('.launch button').tap();
+  await $('.narrated-trip').tap();
   await $('.origin input').fill('Barra Mansa');
   await $('.origin button.primary').tap();
   await $('.projection canvas[data-frame="0"]').waitFor();
@@ -60,7 +60,7 @@ try {
   await close();
   await p.reload();
   await ready();
-  await $('.launch button').tap();
+  await $('.narrated-trip').tap();
   await $('.origin button.primary').tap();
   assert.equal(await $('.transport input').inputValue(), '512');
   await close();

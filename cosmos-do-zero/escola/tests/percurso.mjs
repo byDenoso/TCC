@@ -48,7 +48,7 @@ export async function verifyPathway(browser, base) {
     await p.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     assert.equal(await p.locator('[data-lesson]').count(), 118);
     assert.deepEqual(await open(), ['capitulo-1']);
-    await p.getByRole('link', { name: 'Começar a viagem' }).click();
+    await p.getByRole('link', { name: 'Ir para as aulas' }).click();
     await at(1);
     const next = p.locator('.pathway .path-next');
     await next.click();

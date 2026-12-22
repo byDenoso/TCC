@@ -43,7 +43,7 @@ try {
   console.log('abertura', initial);
   assert.ok(initial.filter(([file]) => file.includes('cena-')).length <= 2);
   await snap('partida');
-  await $('.launch button').tap();
+  await $('.narrated-trip').tap();
   await $('.origin input').fill('Barra Mansa');
   await $('.origin button').first().tap();
   await $('.origin p')

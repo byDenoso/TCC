@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { asset } from './assets';
 import { specials } from './Imersao';
+import { narrationPreference } from './memoria';
 export const stops = [
   ['Saia de casa', 'Gire a Terra até encontrar o Brasil.', 'earth', 1],
   ['Dobre a luz', 'Faça uma galáxia virar um anel.', 'hubble-lens', 37],
@@ -9,6 +10,13 @@ export const stops = [
   ['Um novo mundo', 'Encontre o planeta pela luz que falta.', 'mundo-m', 117],
 ] as const;
 export function Shortcuts({ map = false }: { map?: boolean } = {}) {
+  const [narrated, setVoice] = useState(true);
+  useEffect(() => {
+    const sync = () => setVoice(narrationPreference(true));
+    sync();
+    window.addEventListener('cosmos:voz', sync);
+    return () => window.removeEventListener('cosmos:voz', sync);
+  }, []);
   return (
     <section className="shortcut" id="atalhos" tabIndex={-1}>
       <div>
@@ -19,6 +27,11 @@ export function Shortcuts({ map = false }: { map?: boolean } = {}) {
             ? 'Escolha um destino ou explore os capítulos abaixo.'
             : 'Toque em uma cena ou continue rolando para fazer a viagem inteira.'}
         </p>
+        {!map && (
+          <button className="narrated-trip" data-screen="origem" data-narrated={narrated}>
+            <span aria-hidden="true" className="play-shape" /> Ouvir as aulas em sequência, saindo da sua cidade
+          </button>
+        )}
         {!map && (
           <details className="more-scenes">
             <summary>Mais {Object.keys(specials).length} cenas para mexer</summary>

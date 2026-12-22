@@ -16,6 +16,7 @@ const list = ['observatorio', 'luz', 'caranguejo', 'narrado', 'pistas']
     '/imagens/m51.webp',
     '/museu/fotografias/planck-cmb-mapa.webp',
     '/atlas/m31.webp',
+    ...['terra', 'lua', 'relevo', 'saturno', 'aneis'].map((x) => '/filme/' + x + '.webp'),
   ]);
 // Os arquivos ficam fora do código compilado. Quando uma mídia entra em uso,
 // a URL local toma o lugar da cópia em base64.
@@ -59,7 +60,8 @@ const css =
   read('styles/orbita.css') +
   read('styles/descobertas.css') +
   read('styles/descobrir.css') +
-  read('styles/percurso.css');
+  read('styles/percurso.css') +
+  read('styles/raio.css');
 es.build({
   tsconfigRaw: { compilerOptions: { jsx: 'react-jsx' } },
   stdin: {

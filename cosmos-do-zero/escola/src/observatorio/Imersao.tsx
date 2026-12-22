@@ -1,7 +1,9 @@
 import { Voo } from './Voo';
 import { useEffect, useRef, useState } from 'react';
 import { asset } from './assets';
-import { read, keep, narrationPreference } from './memoria';
+import { read, keep } from './memoria';
+import { FilmStart } from '../raio/Entrada';
+import type { Lesson } from './Journey';
 import { targets } from './missoes';
 
 export const specials: Record<number, string> = {
@@ -22,14 +24,7 @@ export function light(n: number) {
   if (!sky.includes(n) && keep(skyKey, [...sky, n])) window.dispatchEvent(new Event('cosmos:estrela'));
 }
 
-export function Launch({ resume }: { resume: number }) {
-  const [narrated, setVoice] = useState(true);
-  useEffect(() => {
-    const sync = () => setVoice(narrationPreference(true));
-    sync();
-    window.addEventListener('cosmos:voz', sync);
-    return () => window.removeEventListener('cosmos:voz', sync);
-  }, []);
+export function Launch({ resume, lessons }: { resume: number; lessons: Lesson[] }) {
   return (
     <section className="launch">
       <picture>
@@ -44,17 +39,15 @@ export function Launch({ resume }: { resume: number }) {
       <div className="departure">
         <span>Cosmos do Zero</span>
         <h1>
-          Onde você está <em>agora?</em>
+          E se o Sol se apagasse <em>agora?</em>
         </h1>
-        <p>Saia da sua rua e descubra como ver a luz que vem de trás de um buraco negro.</p>
+        <p>Você só saberia daqui a oito minutos. Este filme acontece nesse tempo, e quem conduz é você.</p>
       </div>
       <div className="launch-actions">
+        <FilmStart lessons={lessons} />
         <a className="ex-resume" href={'#aula-' + (resume || 1)}>
-          {resume > 0 ? 'Continuar na aula ' + resume : 'Começar a viagem'} <span aria-hidden="true">→</span>
+          {resume > 0 ? 'Continuar na aula ' + resume : 'Ir para as aulas'} <span aria-hidden="true">→</span>
         </a>
-        <button className="film-start" data-screen="origem" data-narrated={narrated}>
-          <span aria-hidden="true">▶</span> Assistir ao filme
-        </button>
         <div className="launch-links">
           <a href="#misterios">Escolher um mistério</a>
         </div>
