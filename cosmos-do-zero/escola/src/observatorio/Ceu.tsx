@@ -34,7 +34,8 @@ export function Ocular() {
       win = el.closest('.ex-hero') as HTMLElement;
     // Coordenadas no par de fotos alinhadas do ESO (luz visível e infravermelho). A aula 22 usa a mesma
     // referência. O ponto de partida é a faixa de estrelas jovens que a poeira esconde na luz visível.
-    const home = [820, 262];
+    // No celular a foto é cortada dos lados, então a lente começa mais ao centro, longe da borda e do menu.
+    const home = innerWidth <= 800 ? [862, 318] : [820, 262];
     const remembered = read<number[]>('cosmos:orion-eso', home);
     let [sx, sy] = remembered.length === 2 ? remembered : home;
     const target = document.querySelector<HTMLElement>('#aula-22 .ex-window')!;
