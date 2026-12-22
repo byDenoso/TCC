@@ -37,7 +37,7 @@ export async function getStaticProps({ params }: { params: { slug: string } }) {
       lesson: v.meta,
       html: await renderBody(v.body),
       path,
-      assistir: roteiros().some((r) => r.slug === v.meta.slug),
+      assistir: roteiros().some((r) => r.slug === v.meta.slug && r.audio_base),
     },
   };
 }

@@ -24,13 +24,25 @@ function volume(n: string | undefined, s: number) {
   return (Number(n[i] ?? 0) + Number(n[i + 1] ?? 0)) / 18;
 }
 
-export default function Player({ roteiro: r, exercicio, aula }: { roteiro: Roteiro; exercicio: Question; aula: string }) {
+type Proxima = { slug: string; titulo: string } | null;
+export default function Player({
+  roteiro: r,
+  exercicio,
+  aula,
+  proxima = null,
+}: {
+  roteiro: Roteiro;
+  exercicio: Question;
+  aula: string;
+  proxima?: Proxima;
+}) {
   const [escolhas, escolher] = useState<Record<number, number>>({});
   const [duracoes, medir] = useState<Record<string, number>>(() =>
     Object.fromEntries(Object.entries(r.gravacao ?? {}).map(([id, g]) => [id, g.d])),
   );
   const [t, setT] = useState(0);
   const [tocando, tocar] = useState(false);
+  const [salto, saltar] = useState(0);
   const [velocidade, setVelocidade] = useState(1);
   const [narracao, setNarracao] = useState<Narracao>(r.audio_base ? 'gravada' : 'legendas');
   const [aberta, abrir] = useState<Parada | null>(null);
@@ -183,7 +195,7 @@ export default function Player({ roteiro: r, exercicio, aula }: { roteiro: Rotei
         p.src = adiante;
       }
     }
-  }, [trecho?.fala.id, tocando, narracao]);
+  }, [trecho?.fala.id, tocando, narracao, salto]);
 
   const play = () => {
     if (aberta) return;
@@ -223,6 +235,8 @@ export default function Player({ roteiro: r, exercicio, aula }: { roteiro: Rotei
     tl.current?.seek(destino);
     relogioRef.current.t = destino;
     setT(destino);
+    // sem isto, saltar para outro ponto da mesma fala deixava o resto dela mudo
+    saltar((n) => n + 1);
     if (barreira) {
       tl.current?.pause();
       tocar(false);
@@ -330,6 +344,7 @@ export default function Player({ roteiro: r, exercicio, aula }: { roteiro: Rotei
             <h2>{r.titulo}</h2>
             <p role="status">{salvo || student.sync}</p>
             <div>
+              {proxima && <a href={`/assistir/${proxima.slug}/`}>Próxima com a Leda: {proxima.titulo}</a>}
               <button onClick={play}>Rever</button>
               <a href={`/aulas/${aula}/`}>Aula escrita e exercício</a>
               <a href="/painel/">Meu céu</a>

@@ -116,9 +116,9 @@ export function Esteira({ acao, desde }: Props) {
     );
   }
   // Visto do chão: a fita anda 3 metros por segundo e o robô avança 2.
-  const ciclo = acao === 'passos' ? 5.6 : 6.4;
-  const s = frac(desde / ciclo) * ciclo;
   const passos = acao === 'passos';
+  // a contagem dos passos não recomeça: as marcas ficam na tela enquanto a Leda faz a conta
+  const s = passos ? desde : frac(desde / 6.4) * 6.4;
   const x = passos ? 130 + 2 * M * Math.min(4, s) * 1.35 : 90 + 2 * M * s;
   const k = passos ? 1.35 : 1;
   return (

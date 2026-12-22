@@ -305,6 +305,8 @@ try {
     '/explorador/',
     '/aulas/dois-eventos-um-relogio/',
     '/assistir/dois-eventos-um-relogio/',
+    '/assistir/escolha-do-referencial/',
+    '/assistir/inclinacao-posicao-tempo/',
   ]) {
     await page(path);
     assert(

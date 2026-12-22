@@ -3,6 +3,7 @@
   "slug": "escolha-do-referencial",
   "titulo": "Dá para andar para trás e ainda avançar?",
   "voz": "Leda",
+  "audio_base": "/aulas/escolha-do-referencial/audio/",
   "palavras_por_segundo": 2.45,
   "referencias": [
     {
@@ -72,7 +73,7 @@
         },
         {
           "id": "a02",
-          "texto": "Agora pensa em quem ficou no chão, só olhando a cena passar.",
+          "texto": "Agora pense em quem ficou no chão, só olhando a cena passar.",
           "acao": "no-chao"
         }
       ],
@@ -298,7 +299,7 @@
         },
         {
           "id": "x02",
-          "texto": "Só não tenta isso com a sua mãe. Com ela, o referencial é *sempre* o dela!"
+          "texto": "Só não tenta isso com sua mãe. Com ela, o referencial é *sempre* o dela!"
         }
       ]
     },
