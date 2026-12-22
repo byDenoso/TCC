@@ -32,9 +32,10 @@ export function Ocular() {
   useEffect(() => {
     const el = ref.current!,
       win = el.closest('.ex-hero') as HTMLElement;
-    // Coordenadas no par de imagens registrado do Webb. A aula 22 usa a mesma referência.
-    const home = innerWidth <= 800 ? [875, 286] : [1305, 446];
-    const remembered = read<number[]>('cosmos:orion', home);
+    // Coordenadas no par de fotos alinhadas do ESO (luz visível e infravermelho). A aula 22 usa a mesma
+    // referência. O ponto de partida é a faixa de estrelas jovens que a poeira esconde na luz visível.
+    const home = [820, 262];
+    const remembered = read<number[]>('cosmos:orion-eso', home);
     let [sx, sy] = remembered.length === 2 ? remembered : home;
     const target = document.querySelector<HTMLElement>('#aula-22 .ex-window')!;
     const clamp = (u: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, u));
@@ -75,7 +76,7 @@ export function Ocular() {
     io.observe(win);
     ro.observe(el);
     place();
-    const save = () => keep('cosmos:orion', [sx, sy]);
+    const save = () => keep('cosmos:orion-eso', [sx, sy]);
     el.onpointerdown = el.onpointermove = (e: PointerEvent) => {
       if (!e.buttons) return;
       const r = el.getBoundingClientRect();
@@ -105,13 +106,13 @@ export function Ocular() {
         ref={ref}
         tabIndex={0}
         role="group"
-        aria-label="Lente de Órion. Mova com as setas ou arraste e alterne entre faixas do infravermelho."
+        aria-label="Lente de Órion. Mova com as setas ou arraste e alterne entre infravermelho e luz visível."
       >
         <div
           className="oculus"
           style={{
             backgroundImage: near
-              ? 'url(' + asset(infra ? '/atlas/orion-short.webp' : '/atlas/orion-long.webp') + ')'
+              ? 'url(' + asset(infra ? '/atlas/orion-infravermelho.webp' : '/atlas/orion-visivel.webp') + ')'
               : undefined,
           }}
         >
@@ -125,8 +126,8 @@ export function Ocular() {
         <div role="status">
           {seen
             ? infra
-              ? 'Que pontos reapareceram?'
-              : 'A poeira ficou mais visível?'
+              ? 'Quantas estrelas apareceram?'
+              : 'Para onde elas foram?'
             : 'Troque a luz e olhe dentro do círculo.'}
         </div>
         <button
@@ -136,7 +137,7 @@ export function Ocular() {
             setInfra(true);
           }}
         >
-          Ondas curtas
+          Infravermelho
         </button>
         <button
           aria-pressed={!infra}
@@ -145,7 +146,7 @@ export function Ocular() {
             setInfra(false);
           }}
         >
-          Ondas longas
+          Luz visível
         </button>
       </div>
       <button

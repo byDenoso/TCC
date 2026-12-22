@@ -8,7 +8,7 @@ const aliases: Record<number, string> = {
   5: 'fases da lua crescente minguante',
   9: 'sol apagasse desaparecesse sumir apagar desaparece acabar some sumisse',
   13: 'cor temperatura',
-  22: 'orion tres marias webb poeira',
+  22: 'orion tres marias infravermelho poeira',
   26: 'por que a lua nao cai na terra orbita satelite gravidade',
   37: 'anel de einstein lentes gravitacionais',
   50: 'buraco negro sombra horizonte',

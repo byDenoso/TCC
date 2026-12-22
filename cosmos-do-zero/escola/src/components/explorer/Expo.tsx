@@ -16,13 +16,13 @@ const photoStops = {
     points: orionPoints,
     width: 1920,
     height: 1303,
-    alt: 'Nebulosa de Órion e região do Trapézio em uma composição de imagens do Webb',
+    alt: 'Nebulosa de Órion, com o clarão do Trapézio no meio e nuvens de poeira em volta',
   },
   m31: {
     points: andromedaPoints,
-    width: 3900,
-    height: 911,
-    alt: 'Panorama de Andrômeda com o bojo luminoso e as faixas escuras de poeira no disco',
+    width: 2600,
+    height: 1290,
+    alt: 'Galáxia de Andrômeda deitada, com o centro luminoso, as faixas escuras de poeira e a galáxia M32 ao lado',
   },
   virgo: {
     points: virgoPoints,
@@ -33,19 +33,19 @@ const photoStops = {
 };
 
 function Observation({ id, station }: { id: keyof typeof photoStops; station: Station }) {
-  const [layer, setLayer] = useState<'short' | 'long'>('short');
+  const [layer, setLayer] = useState<'visivel' | 'infravermelho'>('visivel');
   const [selected, setSelected] = useState<number | null>(null);
   const { points, ...photo } = photoStops[id];
-  const file = id === 'orion' && layer === 'long' ? 'orion-long.webp' : atlasMedia[id].file;
+  const file = id === 'orion' && layer === 'infravermelho' ? 'orion-infravermelho.webp' : atlasMedia[id].file;
   const selectedPoint = selected === null ? undefined : points[selected];
 
   return (
     <div className="atlas-spread">
       <figure className="atlas-figure">
         {id === 'orion' && (
-          <div className="atlas-modes" role="group" aria-label="Faixas do infravermelho">
-            <button type="button" aria-pressed={layer === 'short'} onClick={() => setLayer('short')}>Infravermelho curto</button>
-            <button type="button" aria-pressed={layer === 'long'} onClick={() => setLayer('long')}>Infravermelho longo</button>
+          <div className="atlas-modes" role="group" aria-label="Tipo de luz">
+            <button type="button" aria-pressed={layer === 'visivel'} onClick={() => setLayer('visivel')}>Luz visível</button>
+            <button type="button" aria-pressed={layer === 'infravermelho'} onClick={() => setLayer('infravermelho')}>Infravermelho</button>
           </div>
         )}
         <AtlasPhoto photo={{ ...photo, file }} points={points} selected={selected} onSelect={setSelected} />
@@ -55,7 +55,7 @@ function Observation({ id, station }: { id: keyof typeof photoStops; station: St
         <p className="atlas-measure"><span>{station.measure}</span><strong>{station.value}</strong></p>
         <div aria-live="polite" className="atlas-reading">
           {selectedPoint && <><h3>{selectedPoint.name}</h3><p>{selectedPoint.detail}</p></>}
-          {id === 'orion' && <p>{layer === 'short' ? 'O canal curto destaca mais estrelas e pequenos discos ao redor delas.' : 'O canal longo destaca gás, poeira e moléculas na mesma região do céu.'}</p>}
+          {id === 'orion' && <p>{layer === 'visivel' ? 'É assim que uma câmera comum vê Órion: gás aceso e poeira escura tapando o que está atrás.' : 'O infravermelho atravessa boa parte da poeira. Aparecem estrelas que estavam escondidas.'}</p>}
         </div>
         <p>{station.text}</p>
         <p className="atlas-note">{station.convention}</p>

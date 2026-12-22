@@ -2189,3 +2189,18 @@ html .ex .mystery-copy .enter-story {
 html[data-theme='light'] #cosmos-guia .jr-invite .jr-free {
   padding-inline: 1.1rem;
 }
+/* Céu de Órion: título na cor da noite e crédito da foto inteiro, sem encostar no botão. */
+.ex .ex-hero .hero-copy h2 {
+  color: var(--nx-ink);
+}
+@media (max-width: 800px) {
+  .ex .ex-hero {
+    padding-bottom: calc(var(--nx-tabs) + 112px);
+  }
+  .ex .ex-hero small {
+    bottom: calc(var(--nx-tabs) + 14px);
+    max-width: calc(100vw - 2 * var(--g) - 60px);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}

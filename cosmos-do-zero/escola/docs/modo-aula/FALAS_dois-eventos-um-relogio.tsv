@@ -1,0 +1,35 @@
+id	cena	texto
+c01	conflito	Dois relógios perfeitos! Mesma marca, mesma hora.
+c02	conflito	Um deles vai marcar menos tempo. E nenhum dos dois está quebrado!
+i01	identificacao	Sabe o mapa do celular? Ele te acha ouvindo satélites que correm a quase quatro quilômetros por segundo!
+i02	identificacao	Os relógios lá em cima precisam de correção. E parte dela vem exatamente do que você vai ver agora.
+a01	analogia	Vamos começar pelo dia a dia. Você tá num ônibus andando liso e joga uma bolinha pra cima.
+a02	analogia	Pra você, ela sobe e desce reto. Nada de mais.
+a03	analogia	Agora pensa em quem tá na calçada, vendo o ônibus passar. Que caminho a bolinha faz pra essa pessoa?
+a04c	analogia	Isso! A bolinha anda junto com o ônibus, então desenha um zigue-zague. É um caminho mais longo.
+a04e	analogia	Quase! Pra quem tá parado, a bolinha também anda pra frente, junto com o ônibus. Olha o rastro: um zigue-zague!
+a05	analogia	Com a bolinha, tudo se ajeita: pra quem tá fora, ela também anda mais rápido. O tempo de cada pulo bate igual pros dois.
+g01	gancho	Mas com a luz, a história muda! E antes, um aviso: até “ao mesmo tempo” depende de quem olha.
+g02	gancho	Dois raios caem nas pontas de um trem em movimento. Na plataforma, bem no meio, alguém vê os dois clarões juntos.
+g03	gancho	Só que quem tá no meio do trem vai ao encontro da luz da frente. E vê esse clarão primeiro!
+g04	gancho	A luz chega com a mesma velocidade dos dois lados. Então essa pessoa conclui: o raio da frente caiu antes. E os dois têm razão!
+p01	ponte	Foi essa a regra que Einstein levou a sério em 1905: a luz tem a mesma velocidade pra todo mundo, parado ou correndo.
+p02	ponte	Então troca a bolinha por um pulso de luz. Ele bate num espelho e volta. Cada ida e volta é um tique.
+p03	ponte	Agora põe esse relógio numa nave passando bem rápido! Visto de fora, o pulso faz o mesmo zigue-zague da bolinha.
+p04c	ponte	Exato! Caminho maior, mesma velocidade: o tique demora mais. Visto daqui, o relógio da nave anda devagar.
+p04m	ponte	É o contrário! Caminho maior, na mesma velocidade, leva mais tempo. Visto daqui, cada tique da nave demora mais.
+p04i	ponte	Seria assim com a bolinha, que ganha velocidade. A luz não ganha! Caminho maior, mesma velocidade: o tique fica mais lento.
+d01	disputa	E quem tá dentro da nave? Pra essa pessoa, o pulso sobe e desce reto. O relógio dela anda normal!
+d02	disputa	O zigue-zague forma um triângulo. A subida reta é o tempo de bordo. A diagonal é o tempo de fora.
+d03	disputa	O relógio que está presente nos dois tiques mede o tempo próprio. É sempre o menor intervalo entre os dois eventos.
+w01	wow	Vamos pôr número nisso! A nave passa a 80% da velocidade da luz. Lá dentro, o relógio marca 6 segundos entre dois flashes.
+w02a	wow	Seria assim se os relógios concordassem. Mas o de bordo mede o tempo próprio, que é o menor. Aqui fora dá 10 segundos!
+w02b	wow	Isso! 10 segundos! Cada segundo de bordo vira um segundo e dois terços aqui fora.
+w02c	wow	Essa é a armadilha clássica: usar o fator ao contrário! O tempo de fora é o maior: 10 segundos.
+w03	wow	Esse fator se chama gama. A 80% da luz, ele vale cinco terços. E perto da luz, ele dispara!
+r01	resolucao	Lembra dos dois relógios do começo? Entre os dois flashes, o que viajou junto com eles marcou menos. E não quebrou!
+r02	resolucao	Então, a resposta da aula: quem marca o tempo próprio é o relógio que está presente nos dois eventos.
+x01	aplicacao	E o seu relógio de pulso? Ele tá presente em tudo o que acontece com você. Ele marca o seu tempo próprio.
+x02	aplicacao	No dia a dia, a diferença é minúscula. Nos satélites, ela soma milionésimos de segundo por dia. Sem correção, o mapa erraria por quilômetros!
+x03	aplicacao	Então, tecnicamente, chegar atrasado depende do referencial. Tenta explicar isso pro seu chefe!
+f01	fecho	Hoje você viu que o tempo não passa igual pra todo mundo. A aula fica guardada no seu céu. Até a próxima!

@@ -28,6 +28,7 @@ import '../styles/descobertas.css';
 import '../styles/descobrir.css';
 import '../styles/percurso.css';
 import '../styles/raio.css';
+import '../styles/aula.css';
 import '../styles/nexo.css';
 export default function App({ Component, pageProps, router }: AppProps) {
   if (router.pathname === '/' || router.pathname === '/guia' || router.pathname === '/escala') return <Component {...pageProps} />;

@@ -27,7 +27,7 @@ export const filters = ['radio', 'ir', 'optical', 'uv', 'xray'];
 export const credit = [
   'NSF/NRAO/VLA',
   'NASA/JPL/Caltech · Spitzer',
-  'NASA/STScI · Hubble',
+  'ESO · VLT',
   'ESA/XMM-Newton',
   'NASA/CXC/SAO · Chandra',
 ];

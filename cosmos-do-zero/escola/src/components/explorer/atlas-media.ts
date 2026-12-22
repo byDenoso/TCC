@@ -21,17 +21,17 @@ export const atlasMedia = {
     invitation: 'Veja a assinatura de um trânsito.',
   },
   orion: {
-    file: 'orion-short.webp',
-    kind: 'Mosaico observacional · Webb/NIRCam',
-    credit: 'NASA, ESA, CSA, M. McCaughrean e S. Pearson · CC BY-SA 3.0 IGO · redimensionado',
-    source: 'https://www.esa.int/media/slider-orion-nebula-in-nircam-short-versus-long-wavelength-channel-aligned',
-    invitation: 'Compare duas faixas do infravermelho.',
+    file: 'orion-visivel.webp',
+    kind: 'Fotografias do céu · luz visível e telescópio VISTA',
+    credit: 'ESO/J. Emerson/VISTA e R. Gendler. Agradecimento: Cambridge Astronomical Survey Unit · CC BY 4.0 · recorte e alinhamento',
+    source: 'https://www.eso.org/public/images/eso1006c/',
+    invitation: 'Compare a luz visível e o infravermelho.',
   },
   m31: {
     file: 'm31.webp',
-    kind: 'Mosaico observacional · Hubble',
-    credit: 'NASA, ESA, B. Williams, Z. Chen, L. C. Johnson · processamento de J. DePasquale (STScI)',
-    source: 'https://science.nasa.gov/asset/hubble/hubble-m31-phatphast-mosaic/',
+    kind: 'Fotografia do céu · telescópio de 0,9 m de Kitt Peak',
+    credit: 'T.A. Rector e B.A. Wolpa/NOIRLab/NSF/AURA · CC BY 4.0 · girada, recortada e com contraste ajustado',
+    source: 'https://noirlab.edu/public/images/noao-m31/',
     invitation: 'Do bojo às faixas de poeira.',
   },
   virgo: {
@@ -55,15 +55,16 @@ export type AtlasId = keyof typeof atlasMedia;
 export const solarPortraits = ['mercurio', 'venus', 'terra', 'marte', 'jupiter', 'saturno', 'urano', 'netuno'];
 
 export const orionPoints: AtlasPoint[] = [
-  { name: 'Trapézio', x: 50, y: 40, detail: 'A região central abriga estrelas jovens e massivas. Sua radiação ultravioleta ioniza o gás ao redor.' },
-  { name: 'Frente de ionização', x: 33, y: 66, detail: 'Na borda da cavidade, a luz ultravioleta encontra material molecular. Compare como essa fronteira aparece nas duas composições.' },
-  { name: 'Cavidade', x: 44, y: 57, detail: 'O gás ionizado preenche a cavidade. No infravermelho longo, a composição destaca essa região em tons de violeta.' },
+  { name: 'Trapézio', x: 45, y: 56, detail: 'No meio do clarão há um grupo de estrelas jovens e muito quentes. A luz ultravioleta delas acende o gás ao redor.' },
+  { name: 'Berço escondido', x: 42.6, y: 20, detail: 'Na luz visível, só se vê uma nuvem marrom. No infravermelho, aparece uma fila de estrelas avermelhadas que ainda estão nascendo dentro dela.' },
+  { name: 'Nuvem vizinha (M43)', x: 41, y: 40.5, detail: 'Uma única estrela quente ilumina esta nuvem redonda. Uma faixa escura de poeira a separa do clarão principal.' },
 ];
 
 export const andromedaPoints: AtlasPoint[] = [
-  { name: 'Bojo central', x: 41.7, y: 67, detail: 'A concentração mais luminosa marca o centro da galáxia, onde predominam populações estelares mais antigas.' },
-  { name: 'Faixas de poeira', x: 29, y: 79, detail: 'A poeira absorve a luz das estrelas atrás dela e desenha filamentos escuros no disco.' },
-  { name: 'Disco externo', x: 78, y: 45, detail: 'Regiões mais azuladas do disco contêm estrelas jovens. O mosaico resolve milhares de aglomerados estelares em toda a galáxia.' },
+  { name: 'Bojo central', x: 53.5, y: 37, detail: 'A concentração mais luminosa marca o centro da galáxia, onde predominam populações estelares mais antigas.' },
+  { name: 'Faixas de poeira', x: 74, y: 14, detail: 'A poeira absorve a luz das estrelas atrás dela e desenha filamentos escuros no disco.' },
+  { name: 'Berçários de estrelas', x: 23, y: 82, detail: 'Os pontos cor-de-rosa são nuvens de hidrogênio acesas por estrelas recém-nascidas. Eles marcam os braços da espiral.' },
+  { name: 'M32', x: 93, y: 92, detail: 'Esta bolinha é outra galáxia, bem menor, que acompanha Andrômeda.' },
 ];
 
 export const virgoPoints: AtlasPoint[] = [

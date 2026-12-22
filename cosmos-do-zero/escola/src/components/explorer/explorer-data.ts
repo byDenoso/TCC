@@ -64,14 +64,14 @@ export const stations: Station[] = [
     family: 'Região de formação estelar',
     measure: 'Distância da Terra',
     value: '≈ 1.300 anos-luz',
-    frame: 'Campo de referência de 3,4 anos-luz',
+    frame: 'Campo de cerca de 30 anos-luz de largura',
     text: 'Estrelas jovens aquecem e ionizam o gás que as rodeia. Próximo do Trapézio, a radiação ultravioleta escava uma cavidade. A mesma nebulosa reúne gás luminoso, poeira que absorve luz e estrelas em formação.',
     guide:
-      'Localize o Trapézio e alterne os dois canais do Webb. Onde o gás ganha mais destaque em relação às estrelas?',
+      'Toque em Berço escondido e troque a luz. O que aparece onde parecia não haver nada?',
     convention:
-      'As duas composições estão alinhadas. As cores representam filtros do infravermelho, que o olho humano não vê.',
-    source: 'ESA/Webb · mosaico e filtros de Órion',
-    url: 'https://www.esa.int/media/slider-orion-nebula-in-nircam-short-versus-long-wavelength-channel-aligned',
+      'As duas fotos estão alinhadas estrela por estrela. O olho humano não vê o infravermelho, então as cores dele foram escolhidas.',
+    source: 'ESO · Órion em luz visível e infravermelho',
+    url: 'https://www.eso.org/public/images/eso1006c/',
   },
   {
     id: 'm31',
@@ -81,13 +81,13 @@ export const stations: Station[] = [
     measure: 'Distância da Terra',
     value: '≈ 2,5 milhões de anos-luz',
     frame: 'Disco e bojo de uma espiral',
-    text: 'Em Andrômeda, a concentração de luz no centro traça o bojo. Braços no disco reúnem gás, poeira e estrelas jovens. Vemos o disco inclinado a partir da Terra. As faixas mais escuras acompanham a poeira no disco.',
+    text: 'Em Andrômeda, a concentração de luz no centro traça o bojo. Braços no disco reúnem gás, poeira e estrelas jovens. Vemos o disco inclinado a partir da Terra. As faixas mais escuras são a poeira do disco.',
     guide:
-      'Compare o bojo central com o disco externo. Onde aparecem mais regiões azuladas?',
+      'Compare o centro amarelado com a borda azulada. De que lado ficam os pontos cor-de-rosa?',
     convention:
-      'As bordas recortadas mostram os limites da cobertura observacional de cada parte do mosaico.',
-    source: 'NASA/Hubble · Messier 31',
-    url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/',
+      'A foto foi girada para o disco ficar deitado. Os pontinhos espalhados são estrelas da nossa própria galáxia, na frente.',
+    source: 'NOIRLab · Galáxia de Andrômeda',
+    url: 'https://noirlab.edu/public/images/noao-m31/',
   },
   {
     id: 'virgo',

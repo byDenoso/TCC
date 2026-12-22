@@ -8,7 +8,7 @@ import { worlds, type World } from './world';
 type Plate = { world?: World; image: string; credit: string; scale?: number };
 export const plates: Plate[] = [
   { world: 'terra', image: '/atlas/terra.webp', credit: 'Terra · modelo com mapa NASA Blue Marble' },
-  { world: 'jupiter', image: '/atlas/jupiter.webp', credit: 'Júpiter · modelo com mapa Hubble OPAL' },
+  { world: 'jupiter', image: '/atlas/jupiter.webp', credit: 'Júpiter · modelo com mapa da sonda Cassini' },
   { world: 'sol', image: '/museu/fotografias/estrelas.webp', credit: 'Sol · ilustração em cores atribuídas' },
   {
     world: 'terra',
@@ -16,15 +16,15 @@ export const plates: Plate[] = [
     credit: 'Horizonte da Terra · modelo NASA Blue Marble',
     scale: 1.55,
   },
-  { image: '/atlas/orion-long.webp', credit: 'Órion em infravermelho · Webb / NIRCam' },
-  { image: '/museu/fotografias/galaxias.webp', credit: 'NGC 1300 · Hubble / NASA e ESA' },
+  { image: '/atlas/orion-infravermelho.webp', credit: 'Órion em infravermelho · ESO/J. Emerson/VISTA. Agradecimento: Cambridge Astronomical Survey Unit' },
+  { image: '/museu/fotografias/galaxias.webp', credit: 'NGC 1300 · Legacy Surveys / D. Lang (Perimeter Institute)' },
   {
     image: '/museu/fotografias/planck-cmb-mapa.webp',
     credit: 'Céu em micro-ondas · ESA / Planck Collaboration',
   },
-  { image: '/imagens/m51.webp', credit: 'Galáxia do Redemoinho · Hubble / NASA e ESA' },
+  { image: '/imagens/m51.webp', credit: 'Galáxia do Redemoinho · SDSS' },
   { image: '/atlas/virgo.webp', credit: 'Aglomerado de Virgem · SDSS' },
-  { image: '/atlas/m31.webp', credit: 'Andrômeda · mosaico do Hubble / NASA e ESA' },
+  { image: '/atlas/m31.webp', credit: 'Andrômeda · T.A. Rector e B.A. Wolpa/NOIRLab/NSF/AURA' },
 ];
 const moon: Plate = {
   world: 'lua',

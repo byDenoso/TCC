@@ -19,7 +19,7 @@ Escolha uma vibração|Grave|Aguda|Cada novo modo acrescenta um trecho que vibra
 Mova a sirene para a direita|Parada|Em movimento|As frentes de som ficam mais juntas no lado para onde a fonte avança.
 Acelere a nave|Em repouso|Quase à luz|A frente da luz mantém o alcance. Observe o quanto a nave se aproxima dela.
 Acompanhe o viajante|Partida|Reencontro|Compare os ponteiros quando os relógios se reencontram.
-Abra outra janela do Webb|Ondas curtas|Ondas longas|Deslize a divisória sobre a mesma estrela. A poeira aparece diferente em cada faixa.
+Troque a luz sobre Órion|Luz visível|Infravermelho|Deslize a divisória. Onde a poeira parece vazia, o infravermelho mostra estrelas.
 Troque a cor do feixe|Vermelho|Violeta|Procure a cor a partir da qual o metal começa a soltar elétrons.
 Desloque a carga positiva|Esquerda|Direita|Entre as placas ideais, o empurrão tem o mesmo sentido em cada ponto.
 Intensifique o campo|Desligado|Forte|A trajetória se fecha quando o campo magnético aumenta.

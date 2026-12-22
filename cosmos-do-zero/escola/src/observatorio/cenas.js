@@ -839,12 +839,14 @@ export function paint(cv, n, t) {
       break;
     case 22:
       x = t * 960;
-      image('/atlas/orion-short');
-      clip(0, 0, x, 540, () => image('/atlas/orion-long'));
+      image('/atlas/orion-visivel');
+      clip(0, 0, x, 540, () => image('/atlas/orion-infravermelho'));
       if (cv.dataset.split === 'yes') break;
       line(x, 0, x, 540, white, 3);
       dot(x, 270, 24, white);
       label('↔', x, 268, ink, 29);
+      if (x > 300) label('Infravermelho', x / 2, 52);
+      if (x < 700) label('Luz visível', x + (960 - x) / 2, 52);
 
       break;
     case 23:
@@ -1200,7 +1202,7 @@ export function paint(cv, n, t) {
       halo(480, 270, 326, gold, t * 0.34);
       break;
     case 37:
-      alpha(0.42, () => image('hubble-lens'));
+      alpha(0.42, () => image('ferradura-cosmica'));
       box(0, 0, 960, 540, '#0006');
       disk(480, 270, 121, 0.39);
       if (!einstein(c, t)) ready = false;
@@ -1717,7 +1719,7 @@ export function paint(cv, n, t) {
         c.beginPath();
         c.arc(480, 270, 560 * t, 0, T);
         c.clip();
-        image('webb-deep-field');
+        image('aglomerado-coma');
         c.restore();
         ring(480, 270, 560 * t, 560 * t, white, 3);
       }
@@ -2247,7 +2249,7 @@ export function paint(cv, n, t) {
       }
       break;
     case 103:
-      image('webb-deep-field');
+      image('aglomerado-coma');
       // A imagem não muda. O contorno mostra qual interpretação ficou mais provável.
       ring(476, 230, 68, 68, abs(t - 0.5) < 0.1 ? white : t < 0.5 ? ice : gold, 5);
       star(476, 230, 10);
@@ -2374,7 +2376,7 @@ export function paint(cv, n, t) {
       [270 - y, 270 + y].forEach((y) => flash(x, y, 10));
       break;
     case 110:
-      alpha(0.43, () => image('webb-deep-field'));
+      alpha(0.43, () => image('aglomerado-coma'));
       [-1, 1].forEach((j) => {
         x = 480 + j * 339 * (2 * t - 1);
         u = 480 + j * 339 * (2 * t - 1) * (t < 0.5 ? 1 : 0.19);
@@ -2401,10 +2403,10 @@ export function paint(cv, n, t) {
       line(u, 459, u, 382, gold, 4);
       break;
     case 111:
-      if (t > 0.02) alpha(0.48, () => image('hubble-lens'));
+      if (t > 0.02) alpha(0.48, () => image('ferradura-cosmica'));
       if (take === 1 || (movie && !cv.dataset.blind && t > 0.7)) {
         halo(480, 270, 280, ice, t * 0.54);
-        ghost(() => ring(479, 247, 66, 55, ice, 5));
+        ghost(() => ring(479, 247, 91, 91, ice, 5));
         flash(479, 247, 8);
       }
       if (pin) ring(pin, py, 26, 26, white, 4);

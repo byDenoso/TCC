@@ -54,8 +54,8 @@ const data = (src) => pictures[src];
 for (const src of [
   'atlas/terra',
   'atlas/jupiter',
-  'atlas/orion-short',
-  'atlas/orion-long',
+  'atlas/orion-visivel',
+  'atlas/orion-infravermelho',
   'museu/fotografias/estrelas',
   'imagens/m51',
   'museu/fotografias/planck-cmb-mapa',
@@ -424,7 +424,7 @@ set(
     satellite(676, 158, 0.79) +
     arrow(654, 408, 553, 414),
 );
-set(22, im('atlas/orion-short', 239, 270, 478, 540) + im('atlas/orion-long', 721, 270, 478, 540));
+set(22, im('atlas/orion-visivel', 239, 270, 478, 540) + im('atlas/orion-infravermelho', 721, 270, 478, 540));
 set(
   23,
   pair(
@@ -1070,7 +1070,7 @@ set(
   ),
 );
 for (const [n, s] of Object.entries(plates)) await frame(n, s);
-await sharp('public/atlas/orion-long.webp')
+await sharp('public/atlas/orion-visivel.webp')
   .resize(1280, 850)
   .webp({ quality: 79 })
   .toFile(out + 'ceu.webp');
