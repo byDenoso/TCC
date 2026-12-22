@@ -7,6 +7,9 @@ export function guideLinks() {
   let trip = 0,
     limit = 0,
     goal: HTMLElement | null = null;
+  const distance = () =>
+    goal ? goal.getBoundingClientRect().top - parseFloat(getComputedStyle(goal).scrollMarginTop) : 0;
+  const far = (gap: number) => Math.abs(gap) > innerHeight / 2;
   // Durante o trajeto, a aula em foco é a de destino, e não as que passam pela tela.
   const depart = (target: HTMLElement) => {
     clearTimeout(limit);
@@ -19,11 +22,9 @@ export function guideLinks() {
     clearTimeout(limit);
     delete root.dataset.passing;
     // Uma cena que abre no meio do trajeto muda a altura da página: acerta a chegada.
-    if (goal) {
-      const gap = goal.getBoundingClientRect().top - parseFloat(getComputedStyle(goal).scrollMarginTop);
-      if (Math.abs(gap) > 2 && Math.abs(gap) < innerHeight / 2) scrollBy({ top: gap, behavior: 'smooth' });
-      goal = null;
-    }
+    const gap = distance();
+    if (Math.abs(gap) > 2) scrollBy({ top: gap, behavior: far(gap) ? 'instant' : 'smooth' });
+    goal = null;
     window.dispatchEvent(new Event('scroll'));
   };
   const travel = (e: MouseEvent) => {
@@ -52,7 +53,13 @@ export function guideLinks() {
       root.dataset.glide = 'yes';
       go();
       delete root.dataset.glide;
-      document.addEventListener('scrollend', () => land(id), { once: true });
+      // O fim de uma rolagem anterior pode chegar agora. Só vale o que termina perto do destino.
+      const settle = () => {
+        if (id === trip && far(distance())) return;
+        document.removeEventListener('scrollend', settle);
+        land(id);
+      };
+      document.addEventListener('scrollend', settle);
       limit = window.setTimeout(() => land(id), 1500);
       return;
     }
@@ -83,15 +90,7 @@ export function guideLinks() {
   };
 }
 
-export function Pathway({
-  now,
-  lessons,
-  chapters,
-}: {
-  now: number;
-  lessons: Lesson[];
-  chapters: string[];
-}) {
+export function Pathway({ now, lessons, chapters }: { now: number; lessons: Lesson[]; chapters: string[] }) {
   const lesson = lessons[now - 1];
   const next = lessons[now];
   const group = lesson ? lessons.filter((l) => l.chapter === lesson.chapter) : [];

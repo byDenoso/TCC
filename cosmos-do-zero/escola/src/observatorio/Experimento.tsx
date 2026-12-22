@@ -319,12 +319,20 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     ([e]) => {
       clearTimeout(dwell);
       if (!e.isIntersecting || engaged || guess || video || media.matches) return;
-      dwell = window.setTimeout(() => {
+      const open = () => {
         if (engaged || modal.open || document.hidden || document.querySelector('dialog[open]')) return;
+        // No meio do trajeto, abrir a cena mudaria a altura da página e tiraria a chegada do lugar.
+        if (document.documentElement.dataset.passing) {
+          dwell = window.setTimeout(open, 200);
+          return;
+        }
+        const box = display.getBoundingClientRect();
+        if (box.bottom < box.height / 2 || box.top > innerHeight - box.height / 2) return;
         demo = true;
         startExperiment();
         if (!linked.launch && n !== 7) sweep(origin || 22, 1700, Math.max(0, (origin || 22) - 27));
-      }, 900);
+      };
+      dwell = window.setTimeout(open, 900);
     },
     { threshold: 0.75 },
   );

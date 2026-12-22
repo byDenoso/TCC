@@ -13,20 +13,37 @@ export async function verifyPathway(browser, base) {
     p.on('pageerror', (e) => errors.push(e.message));
     p.setDefaultTimeout(12000);
     const at = (n) =>
-      p.waitForFunction((n) => {
-        const box = document.getElementById('aula-' + n).getBoundingClientRect();
-        return (
-          !document.documentElement.dataset.passing &&
-          location.hash === '#aula-' + n &&
-          document.activeElement?.id === 'aula-' + n &&
-          Math.abs(box.top - 63) < 6 &&
-          document.querySelector('.pathway .path-next')?.getAttribute('href') === '#aula-' + (n + 1)
-        );
-      }, n);
+      p
+        .waitForFunction((n) => {
+          const box = document.getElementById('aula-' + n).getBoundingClientRect();
+          return (
+            !document.documentElement.dataset.passing &&
+            location.hash === '#aula-' + n &&
+            document.activeElement?.id === 'aula-' + n &&
+            Math.abs(box.top - 63) < 6 &&
+            document.querySelector('.pathway .path-next')?.getAttribute('href') === '#aula-' + (n + 1)
+          );
+        }, n)
+        .catch(async () => {
+          // O estado na hora da falha diz qual das condições não chegou.
+          const state = await p.evaluate(
+            (n) => ({
+              hash: location.hash,
+              focus: document.activeElement?.id,
+              top: document.getElementById('aula-' + n).getBoundingClientRect().top,
+              passing: document.documentElement.dataset.passing,
+              next: document.querySelector('.pathway .path-next')?.getAttribute('href'),
+            }),
+            n,
+          );
+          throw new Error('Aula ' + n + ' fora do lugar em ' + width + ' px: ' + JSON.stringify(state));
+        });
     const open = () =>
-      p.locator('.ex-ch').evaluateAll((all) =>
-        all.filter((e) => !e.querySelector('.chapter-lessons').hidden).map((e) => e.id),
-      );
+      p
+        .locator('.ex-ch')
+        .evaluateAll((all) =>
+          all.filter((e) => !e.querySelector('.chapter-lessons').hidden).map((e) => e.id),
+        );
     await p.goto(base + '/', { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     assert.equal(await p.locator('[data-lesson]').count(), 118);
@@ -44,8 +61,16 @@ export async function verifyPathway(browser, base) {
     await p.locator('#aula-3 .ex-window.reveal').waitFor();
     await p.waitForFunction(() => !document.querySelector('#aula-3 .play-lab.running'));
     await p.waitForTimeout(260);
-    assert.equal(await p.evaluate(() => localStorage.getItem('cosmos:gesto:3')), null, 'A abertura não conta como gesto');
-    assert.equal(await p.evaluate(() => localStorage.getItem('cosmos:estrelas:1')), null, 'A abertura não acende estrela');
+    assert.equal(
+      await p.evaluate(() => localStorage.getItem('cosmos:gesto:3')),
+      null,
+      'A abertura não conta como gesto',
+    );
+    assert.equal(
+      await p.evaluate(() => localStorage.getItem('cosmos:estrelas:1')),
+      null,
+      'A abertura não acende estrela',
+    );
     await p.evaluate(() => (location.hash = 'aula-6'));
     await at(6);
     await next.click();
