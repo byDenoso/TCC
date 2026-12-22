@@ -259,9 +259,10 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
         const row = el.closest<HTMLElement>('[data-lesson]');
         if (row) restore(Number(row.dataset.lesson));
         setNow(Number(row?.dataset.lesson) || 0);
-        const behavior = document.documentElement.dataset.glide ? 'smooth' : 'instant';
+        // Perto do destino, quem desliza a página é o percurso.
+        const gliding = document.documentElement.dataset.glide;
         const arrive = () => {
-          el.scrollIntoView({ behavior });
+          if (!gliding) el.scrollIntoView({ behavior: 'instant' });
           if (location.hash && el.matches('article,#tess,#diario,.ex-ch,#atalhos,#meu-ceu,#orion,#misterios'))
             el.focus({ preventScroll: true });
         };

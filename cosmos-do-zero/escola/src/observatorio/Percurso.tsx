@@ -9,7 +9,6 @@ export function guideLinks() {
     goal: HTMLElement | null = null;
   const distance = () =>
     goal ? goal.getBoundingClientRect().top - parseFloat(getComputedStyle(goal).scrollMarginTop) : 0;
-  const far = (gap: number) => Math.abs(gap) > innerHeight / 2;
   // Durante o trajeto, a aula em foco é a de destino, e não as que passam pela tela.
   const depart = (target: HTMLElement) => {
     clearTimeout(limit);
@@ -21,11 +20,27 @@ export function guideLinks() {
     if (id !== trip) return;
     clearTimeout(limit);
     delete root.dataset.passing;
-    // Uma cena que abre no meio do trajeto muda a altura da página: acerta a chegada.
-    const gap = distance();
-    if (Math.abs(gap) > 2) scrollBy({ top: gap, behavior: far(gap) ? 'instant' : 'smooth' });
+    if (goal?.offsetHeight) scrollBy({ top: distance(), behavior: 'instant' });
     goal = null;
     window.dispatchEvent(new Event('scroll'));
+  };
+  // Cada quadro mede de novo o que falta. Uma cena que abre no caminho muda a altura da página,
+  // e a rolagem suave do navegador seguia para o endereço antigo.
+  const glide = (id: number, ms: number) => {
+    const began = performance.now();
+    let done = 0;
+    const step = (now: number) => {
+      if (id !== trip || !goal) return;
+      const t = Math.min(1, Math.max(0, (now - began) / ms));
+      if (t === 1) return land(id);
+      const ease = t * t * (3 - 2 * t);
+      scrollBy({ top: (distance() * (ease - done)) / (1 - done), behavior: 'instant' });
+      done = ease;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    // Uma aba escondida não desenha quadros.
+    limit = window.setTimeout(() => land(id), ms + 900);
   };
   const travel = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -48,19 +63,18 @@ export function guideLinks() {
     };
     const box = target.getBoundingClientRect();
     const near = !target.matches('.closed') && box.height && Math.abs(box.top) < innerHeight * 2.5;
-    if (near || !document.startViewTransition) {
+    if (near) {
       const id = depart(target);
       root.dataset.glide = 'yes';
       go();
       delete root.dataset.glide;
-      // O fim de uma rolagem anterior pode chegar agora. Só vale o que termina perto do destino.
-      const settle = () => {
-        if (id === trip && far(distance())) return;
-        document.removeEventListener('scrollend', settle);
-        land(id);
-      };
-      document.addEventListener('scrollend', settle);
-      limit = window.setTimeout(() => land(id), 1500);
+      glide(id, 620);
+      return;
+    }
+    if (!document.startViewTransition) {
+      const id = depart(target);
+      go();
+      limit = window.setTimeout(() => land(id), 90);
       return;
     }
     const id = depart(target);
@@ -72,11 +86,13 @@ export function guideLinks() {
           setTimeout(done, 34);
         }),
     );
-    cut.finished.finally(() => land(id));
+    cut.finished.finally(() => (id === trip && Math.abs(distance()) > 2 ? glide(id, 240) : land(id)));
   };
   // Quem rola com a própria mão escolhe onde parar.
   const release = () => {
+    if (!goal) return;
     goal = null;
+    land(trip);
   };
   document.addEventListener('click', travel);
   addEventListener('wheel', release, { passive: true });

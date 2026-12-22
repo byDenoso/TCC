@@ -51,6 +51,18 @@ export async function verifyPathway(browser, base) {
     await p.getByRole('link', { name: 'Ir para as aulas' }).click();
     await at(1);
     const next = p.locator('.pathway .path-next');
+    // Um aparelho lento pode congelar logo depois do toque. A página não pode somar duas rolagens.
+    await p.evaluate(() =>
+      document.addEventListener(
+        'click',
+        () =>
+          setTimeout(() => {
+            const start = performance.now();
+            while (performance.now() - start < 1700);
+          }),
+        { once: true },
+      ),
+    );
     await next.click();
     await at(2);
     assert.equal(await p.locator('#aula-2 .ex-window.reveal').count(), 0, 'O palpite vem antes da cena');
