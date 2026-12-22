@@ -308,7 +308,7 @@ html[data-theme='dark'] :is(.aula-pagina, .aula-player) {
 .aula-refs a {
   color: inherit;
 }
-.aula-assistir {
+.cosmos-school .guided-lesson a.aula-assistir {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -321,7 +321,7 @@ html[data-theme='dark'] :is(.aula-pagina, .aula-player) {
   font-weight: 650;
   text-decoration: none;
 }
-.aula-assistir:hover {
+.cosmos-school .guided-lesson a.aula-assistir:hover {
   background: var(--nx-fill-hover);
   color: var(--nx-on-fill);
 }

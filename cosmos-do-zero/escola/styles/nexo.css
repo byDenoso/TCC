@@ -2218,3 +2218,7 @@ html[data-theme='light'] #cosmos-guia .gx-end .gx-btn {
   background: var(--nx-fill);
   color: var(--nx-on-fill) !important;
 }
+/* Botão cheio dentro da cena escura das aulas: a cor dos links comuns da cena não vale para ele. */
+html[data-theme] .cosmos-school .lesson-scene .lesson-scene-legenda a.btn.dark {
+  color: var(--nx-on-fill);
+}
