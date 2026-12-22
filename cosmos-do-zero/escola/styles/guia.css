@@ -10,7 +10,7 @@
 #cosmos-guia * {
   box-sizing: border-box;
 }
-#cosmos-guia a {
+#cosmos-guia a:not(:where(.cz-header, .nx-tabs, .nx-foot, .nx-finder) *) {
   color: inherit;
 }
 #cosmos-guia :focus-visible {

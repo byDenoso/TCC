@@ -19,7 +19,7 @@
 #cosmos-museum button {
   font: inherit;
 }
-#cosmos-museum a {
+#cosmos-museum a:not(:where(.cz-header, .nx-tabs, .nx-foot, .nx-finder) *) {
   color: inherit;
 }
 #cosmos-museum :focus-visible {

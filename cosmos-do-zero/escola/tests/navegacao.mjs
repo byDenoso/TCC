@@ -28,14 +28,17 @@ export async function verifyNavigation(browser, base) {
       const state = await page.evaluate(() => {
         const brand = document.querySelector('header a[href="/"]');
         const nav = document.querySelector('header nav');
+        const ink = (selector) => getComputedStyle(nav.querySelector(selector)).color;
         return {
           brand: !!brand?.querySelector('svg') && brand.textContent.includes('NEXO'),
           places: [...nav.querySelectorAll('a')].map((a) => a.getAttribute('href')),
           here: [...nav.querySelectorAll('[aria-current]')].map((a) => a.getAttribute('href')),
+          // Sobre a foto da abertura os quatro nomes são brancos e só o peso muda.
+          marked: location.pathname === '/' || ink('[aria-current]') !== ink('a:not([aria-current])'),
           titles: document.querySelectorAll('h1').length,
         };
       });
-      assert.deepEqual(state, { brand: true, places, here: [here], titles: 1 }, route);
+      assert.deepEqual(state, { brand: true, places, here: [here], marked: true, titles: 1 }, route);
     }
 
     // A busca abre com a tecla, encontra uma aula e fecha com Esc.

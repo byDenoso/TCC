@@ -2184,3 +2184,8 @@ html .ex .mystery-copy .enter-story {
     justify-content: center;
   }
 }
+
+/* O terceiro convite do Guia tem fundo próprio no tema claro e pede respiro. */
+html[data-theme='light'] #cosmos-guia .jr-invite .jr-free {
+  padding-inline: 1.1rem;
+}
