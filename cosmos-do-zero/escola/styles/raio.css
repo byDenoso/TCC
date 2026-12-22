@@ -585,3 +585,6 @@ html[data-film='yes'] {
     scale: 1.5;
   }
 }
+.raio :is(.raio-roads button, .raio-end li a) {
+  text-wrap: balance;
+}
