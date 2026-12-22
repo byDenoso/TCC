@@ -223,3 +223,10 @@ html:has(.pathway) {
 ::view-transition-new(root) {
   animation-duration: 0.24s;
 }
+
+/* No celular, os dois botões da capa precisam de respiro entre si. */
+@media (max-width: 760px) {
+  .ex .launch .launch-actions .film-start {
+    margin-top: 10px;
+  }
+}
