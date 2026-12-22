@@ -57,7 +57,9 @@ const css =
   read('styles/travessia.css') +
   read('styles/viagem-viva.css') +
   read('styles/orbita.css') +
-  read('styles/descobertas.css');
+  read('styles/descobertas.css') +
+  read('styles/descobrir.css') +
+  read('styles/percurso.css');
 es.build({
   tsconfigRaw: { compilerOptions: { jsx: 'react-jsx' } },
   stdin: {

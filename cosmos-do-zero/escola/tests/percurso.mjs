@@ -16,9 +16,10 @@ export async function verifyPathway(browser, base) {
       p.waitForFunction((n) => {
         const box = document.getElementById('aula-' + n).getBoundingClientRect();
         return (
+          !document.documentElement.dataset.passing &&
           location.hash === '#aula-' + n &&
           document.activeElement?.id === 'aula-' + n &&
-          Math.abs(box.top - 66) < 24 &&
+          Math.abs(box.top - 63) < 6 &&
           document.querySelector('.pathway .path-next')?.getAttribute('href') === '#aula-' + (n + 1)
         );
       }, n);

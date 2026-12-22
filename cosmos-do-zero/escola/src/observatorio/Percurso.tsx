@@ -3,6 +3,29 @@ import type { Lesson } from './Journey';
 // Leva o leitor de uma aula a outra. Perto, a página desliza. Longe, a imagem se dissolve.
 export function guideLinks() {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  let trip = 0,
+    limit = 0,
+    goal: HTMLElement | null = null;
+  // Durante o trajeto, a aula em foco é a de destino, e não as que passam pela tela.
+  const depart = (target: HTMLElement) => {
+    clearTimeout(limit);
+    goal = target;
+    root.dataset.passing = 'yes';
+    return ++trip;
+  };
+  const land = (id: number) => {
+    if (id !== trip) return;
+    clearTimeout(limit);
+    delete root.dataset.passing;
+    // Uma cena que abre no meio do trajeto muda a altura da página: acerta a chegada.
+    if (goal) {
+      const gap = goal.getBoundingClientRect().top - parseFloat(getComputedStyle(goal).scrollMarginTop);
+      if (Math.abs(gap) > 2 && Math.abs(gap) < innerHeight / 2) scrollBy({ top: gap, behavior: 'smooth' });
+      goal = null;
+    }
+    window.dispatchEvent(new Event('scroll'));
+  };
   const travel = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
@@ -13,19 +36,27 @@ export function guideLinks() {
     e.preventDefault();
     const oldURL = location.href;
     const go = () => {
-      if (location.hash !== href) history.pushState(null, '', href);
+      try {
+        if (location.hash !== href) history.pushState(null, '', href);
+      } catch {
+        // Uma página incorporada pode bloquear o histórico. O endereço comum continua valendo.
+        location.hash = href;
+        return;
+      }
       window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: location.href }));
     };
     const box = target.getBoundingClientRect();
     const near = !target.matches('.closed') && box.height && Math.abs(box.top) < innerHeight * 2.5;
     if (near || !document.startViewTransition) {
-      document.documentElement.dataset.glide = 'yes';
+      const id = depart(target);
+      root.dataset.glide = 'yes';
       go();
-      delete document.documentElement.dataset.glide;
+      delete root.dataset.glide;
+      document.addEventListener('scrollend', () => land(id), { once: true });
+      limit = window.setTimeout(() => land(id), 1500);
       return;
     }
-    const root = document.documentElement;
-    root.dataset.passing = 'yes';
+    const id = depart(target);
     const cut = document.startViewTransition(
       () =>
         new Promise<void>((done) => {
@@ -34,14 +65,22 @@ export function guideLinks() {
           setTimeout(done, 34);
         }),
     );
-    // Durante a passagem, a imagem congelada cobre a página e esconde a aula em foco.
-    cut.finished.finally(() => {
-      delete root.dataset.passing;
-      window.dispatchEvent(new Event('scroll'));
-    });
+    cut.finished.finally(() => land(id));
+  };
+  // Quem rola com a própria mão escolhe onde parar.
+  const release = () => {
+    goal = null;
   };
   document.addEventListener('click', travel);
-  return () => document.removeEventListener('click', travel);
+  addEventListener('wheel', release, { passive: true });
+  addEventListener('touchmove', release, { passive: true });
+  return () => {
+    release();
+    land(trip);
+    document.removeEventListener('click', travel);
+    removeEventListener('wheel', release);
+    removeEventListener('touchmove', release);
+  };
 }
 
 export function Pathway({
