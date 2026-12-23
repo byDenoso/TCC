@@ -3,6 +3,7 @@
   "slug": "distancia-de-frenagem",
   "titulo": "Quanto caminho ainda resta ao frear?",
   "voz": "Leda",
+  "audio_base": "/aulas/distancia-de-frenagem/audio/",
   "palavras_por_segundo": 2.45,
   "referencias": [
     {
@@ -126,7 +127,7 @@
       "falas": [
         {
           "id": "g01",
-          "texto": "Mas espera! E *antes* do pé chegar no freio? Esse pedaço quase todo mundo esquece.",
+          "texto": "Mas pera! E *antes* do pé chegar no freio? Esse pedaço quase todo mundo esquece.",
           "acao": "susto"
         },
         {

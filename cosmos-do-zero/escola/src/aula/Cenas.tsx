@@ -437,7 +437,7 @@ export function Frenagem({ acao, desde }: Props) {
   if (acao === 'reacao') {
     const e = 17,
       x0 = 150,
-      t = desde * 0.9;
+      t = desde * 1.1;
     const susto = Math.min(1, t),
       x = x0 + e * (12 * susto + caminho(Math.max(0, t - 1)));
     return (
@@ -445,7 +445,7 @@ export function Frenagem({ acao, desde }: Props) {
         <Rua />
         <Carro x={x} y={332} giro={x * 4} freio={t >= 1} />
         <Faixa a={x0} b={x0 + e * 12 * susto} y={380} cor={COR.laranja} texto={susto === 1 ? '12 m de susto' : ''} />
-        {t > 1 && <Faixa a={x0 + e * 12} b={Math.max(x0 + e * 12 + 4, x)} y={380} cor={COR.azul} texto={t >= 5 ? 'aqui o freio age' : ''} />}
+        {t > 1 && <Faixa a={x0 + e * 12} b={Math.max(x0 + e * 12 + 4, x)} y={380} cor={COR.azul} texto={t >= 3.4 ? 'aqui o freio age' : ''} />}
         <text x={400} y={110} textAnchor="middle" className="aula-titulo-pequeno">{t < 1 ? 'o pé ainda não chegou no freio' : 'agora sim, freando'}</text>
       </g>
     );
@@ -454,9 +454,12 @@ export function Frenagem({ acao, desde }: Props) {
   const e = 23.5,
     x0 = 150;
   // as fatias aparecem no compasso da narração: a primeira só depois da frase de abertura
-  const ritmo = acao === 'fatias' ? 0.42 : acao === 'freando' ? 0.62 : 1.1;
-  const volta = acao === 'freando' ? 4 / ritmo + 1.6 : Infinity;
-  const t = acao === 'total' ? 4 : (volta === Infinity ? Math.max(0, desde - (acao === 'fatias' ? 2 : 0)) : frac(desde / volta) * volta) * ritmo;
+  const ritmo = acao === 'fatias' ? 0.42 : acao === 'freando' ? 0.78 : 1.1;
+  // e o freio só pega quando a contagem começa: “doze, nove, seis, três, zero”
+  const espera = acao === 'fatias' ? 2 : acao === 'freando' ? 3.45 : 0;
+  const t = acao === 'total' ? 4 : Math.max(0, desde - espera) * ritmo;
+  // antes do freio o carro segue a 12 m/s e quem passa é a rua
+  const rodou = acao === 'freando' ? e * 12 * ritmo * Math.min(desde, espera) : 0;
   const x = x0 + e * caminho(t);
   const v = Math.max(0, 12 - 3 * t);
   const cortes = acao === 'metades' ? [0, 2, 4] : [0, 1, 2, 3, 4];
@@ -477,8 +480,8 @@ export function Frenagem({ acao, desde }: Props) {
           <path d={`M${x0} 218 L${x0} 200 L${x0 + e * 24} 200 L${x0 + e * 24} 218`} stroke={COR.laranja} strokeWidth={5} fill="none" strokeLinejoin="round" />
         </g>
       )}
-      <Rua />
-      <Carro x={x} y={332} giro={x * 4} freio={t > 0} />
+      <Rua rola={rodou} />
+      <Carro x={x} y={332} giro={(x + rodou) * 4} freio={t > 0} />
       {acao !== 'freando' &&
         cortes.slice(1).map((c, i) => {
           const a = x0 + e * caminho(cortes[i]),
@@ -561,18 +564,20 @@ export function Torre({ acao, desde }: Props) {
   }
   if (acao === 'um-metro' || acao === 'outros-angulos') {
     const todas = acao === 'outros-angulos',
-      base = todas ? 118 : 200;
+      base = todas ? 104 : 200;
     const lista = todas ? [30, 45, 60] : [45];
     return (
       <g>
         {lista.map((g, i) => {
-          const x = todas ? 84 + i * 238 : 300,
+          const x = todas ? 50 + i * 244 : 300,
             alt = base * Math.tan((g * Math.PI) / 180),
-            p = entrada(desde - i * 0.5 - 0.2, 0.7),
+            // cada triângulo entra quando a narração chega nele
+            q = todas ? [0.1, 1.3, 3.9][i] : 0,
+            p = entrada(desde - q - 0.2, 0.7),
             y = 330;
           const nome = { 30: '0,58 m', 45: '1 m', 60: '1,73 m' }[g as 30 | 45 | 60];
           return (
-            <g key={g} opacity={entrada(desde - i * 0.5, 0.3)}>
+            <g key={g} opacity={entrada(desde - q, 0.3)}>
               <path d={`M${x} ${y} L${x + base} ${y} L${x + base * p} ${y - alt * p} Z`} fill={COR.azulClaro} opacity={0.6} />
               <line x1={x} y1={y} x2={x + base} y2={y} stroke={COR.tinta} strokeWidth={5} />
               <line x1={x} y1={y} x2={x + base * p} y2={y - alt * p} stroke={COR.laranja} strokeWidth={6} strokeLinecap="round" />

@@ -3,6 +3,7 @@
   "slug": "altura-pelo-angulo",
   "titulo": "Dá para medir uma torre sem subir nela?",
   "voz": "Leda",
+  "audio_base": "/aulas/altura-pelo-angulo/audio/",
   "palavras_por_segundo": 2.45,
   "referencias": [
     {
