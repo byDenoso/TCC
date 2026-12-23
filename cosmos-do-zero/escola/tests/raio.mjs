@@ -83,6 +83,8 @@ export async function verifyFilm(browser, base) {
   await p.locator('.raio-stage').focus();
   await p.keyboard.press('Space');
   await p.getByRole('button', { name: 'Continuar', exact: true }).waitFor();
+  // O relógio é desenhado a cada quadro: numa máquina lenta ele ainda mostra o plano anterior logo após a pausa.
+  await p.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   const held = await now();
   await p.waitForTimeout(700);
   assert.deepEqual(await now(), held, 'Pausado, nada anda');
