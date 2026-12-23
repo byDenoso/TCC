@@ -1,0 +1,293 @@
+{
+  "versao": 1,
+  "slug": "distancia-de-frenagem",
+  "titulo": "Quanto caminho ainda resta ao frear?",
+  "voz": "Leda",
+  "audio_base": "/aulas/distancia-de-frenagem/audio/",
+  "palavras_por_segundo": 2.45,
+  "referencias": [
+    {
+      "texto": "OpenStax · Física universitária, vol. 1 — Movimento com aceleração constante",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration"
+    },
+    {
+      "texto": "Governo de Queensland · Distâncias de parada (em inglês)",
+      "url": "https://www.qld.gov.au/transport/safety/road-safety/driving-safely/stopping-distances"
+    }
+  ],
+  "cenas": [
+    {
+      "id": "conflito",
+      "capitulo": "Pé no freio",
+      "papel": "conflito",
+      "visual": {
+        "tipo": "frenagem"
+      },
+      "falas": [
+        {
+          "id": "c01",
+          "texto": "Dois carros iguais pisam no freio juntinhos. Só que um deles vem com o *dobro* da velocidade.",
+          "acao": "dois"
+        },
+        {
+          "id": "c02",
+          "texto": "Ele precisa do dobro de rua pra parar? Não! Ele precisa de *quatro vezes* mais!",
+          "acao": "quatro-vezes"
+        }
+      ]
+    },
+    {
+      "id": "identificacao",
+      "capitulo": "Pé no freio",
+      "papel": "identificacao",
+      "visual": {
+        "tipo": "cartao",
+        "params": {
+          "icone": "cachorro",
+          "titulo": "Pé no freio!",
+          "texto": "e a rua continua passando"
+        }
+      },
+      "falas": [
+        {
+          "id": "i01",
+          "texto": "Sabe quando um cachorro atravessa a rua do nada, e o pé afunda no freio? Calma, *o cachorro tá ótimo*!"
+        },
+        {
+          "id": "i02",
+          "texto": "Mas o carro não para na hora. Cada segundo de freio ainda come um *pedaço de rua*. Bora medir esse pedaço?"
+        }
+      ]
+    },
+    {
+      "id": "analogia",
+      "capitulo": "A freada",
+      "papel": "analogia",
+      "visual": {
+        "tipo": "frenagem"
+      },
+      "falas": [
+        {
+          "id": "a01",
+          "texto": "Esse carro vem a *12 metros por segundo*. Dá uns 43 quilômetros por hora, ritmo de rua tranquila.",
+          "acao": "correndo"
+        },
+        {
+          "id": "a02",
+          "texto": "Ele freia, e a cada segundo perde três. Doze, nove, seis, três… *zero*! Quatro segundos até parar.",
+          "acao": "freando"
+        }
+      ],
+      "pausa": {
+        "pergunta": "Em qual parte da freada o carro anda mais chão?",
+        "opcoes": [
+          {
+            "texto": "Nos 2 primeiros segundos",
+            "correta": true,
+            "falas": [
+              {
+                "id": "a03a",
+                "texto": "Isso! No começo ele ainda vem com pressa: são *18 metros*. Na segunda metade, só seis!",
+                "acao": "metades"
+              }
+            ]
+          },
+          {
+            "texto": "Nos 2 últimos segundos",
+            "correta": false,
+            "falas": [
+              {
+                "id": "a03b",
+                "texto": "É o contrário! No fim, ele já tá quase parando. No começo são *18 metros*. No fim, só seis!",
+                "acao": "metades"
+              }
+            ]
+          },
+          {
+            "texto": "Igual nas duas",
+            "correta": false,
+            "falas": [
+              {
+                "id": "a03c",
+                "texto": "O tempo é igual, mas a pressa não é! No começo são *18 metros*. No fim, só seis!",
+                "acao": "metades"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gancho",
+      "capitulo": "O susto",
+      "papel": "gancho",
+      "visual": {
+        "tipo": "frenagem"
+      },
+      "falas": [
+        {
+          "id": "g01",
+          "texto": "Mas pera! E *antes* do pé chegar no freio? Esse pedaço quase todo mundo esquece.",
+          "acao": "susto"
+        },
+        {
+          "id": "g02",
+          "texto": "Um segundo de susto, e o carro já andou *12 metros*. Sem frear nadinha!",
+          "acao": "reacao"
+        }
+      ]
+    },
+    {
+      "id": "ponte",
+      "capitulo": "Fatias de rua",
+      "papel": "ponte",
+      "visual": {
+        "tipo": "frenagem"
+      },
+      "falas": [
+        {
+          "id": "p01",
+          "texto": "Agora vamos *fatiar* a freada. No primeiro segundo, dez metros e meio. No segundo, sete e meio.",
+          "acao": "fatias"
+        },
+        {
+          "id": "p02",
+          "texto": "Depois, quatro e meio. E no último, só *um metro e meio*! Cada fatia é menor que a outra."
+        },
+        {
+          "id": "p03",
+          "texto": "E tem um atalho! A velocidade cai certinho, de doze até zero. Então, na *média*, ela vale seis.",
+          "acao": "media"
+        }
+      ]
+    },
+    {
+      "id": "wow",
+      "capitulo": "Pondo número",
+      "papel": "wow",
+      "visual": {
+        "tipo": "frenagem"
+      },
+      "falas": [
+        {
+          "id": "w01",
+          "texto": "Sua vez! Na média, *seis* metros por segundo. E a freada dura *quatro* segundos.",
+          "acao": "conta"
+        }
+      ],
+      "pausa": {
+        "pergunta": "Quanto o carro anda até parar?",
+        "exercicio": true,
+        "opcoes": [
+          {
+            "texto": "12 metros",
+            "valor": "12",
+            "correta": false,
+            "falas": [
+              {
+                "id": "w02a",
+                "texto": "Doze era a pressa do começo! Aqui é a média, seis, vezes os quatro segundos: *24 metros*.",
+                "acao": "total"
+              }
+            ]
+          },
+          {
+            "texto": "24 metros",
+            "valor": "24",
+            "correta": true,
+            "falas": [
+              {
+                "id": "w02b",
+                "texto": "Isso! Seis vezes quatro: *24 metros*. É a soma certinha das fatias!",
+                "acao": "total"
+              }
+            ]
+          },
+          {
+            "texto": "48 metros",
+            "valor": "48",
+            "correta": false,
+            "falas": [
+              {
+                "id": "w02c",
+                "texto": "Quarenta e oito seria sem frear! Como a velocidade vai caindo, vale a média: *24 metros*.",
+                "acao": "total"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "disputa",
+      "capitulo": "O dobro da pressa",
+      "papel": "disputa",
+      "visual": {
+        "tipo": "frenagem"
+      },
+      "falas": [
+        {
+          "id": "d01",
+          "texto": "E aquele carro com o dobro da velocidade? Ele leva o *dobro* do tempo pra parar. E a média também é o *dobro*.",
+          "acao": "dobro"
+        },
+        {
+          "id": "d02",
+          "texto": "Dobro vezes dobro dá quatro! São *96 metros*: quase um campo de futebol inteiro."
+        }
+      ]
+    },
+    {
+      "id": "resolucao",
+      "capitulo": "A resposta",
+      "papel": "resolucao",
+      "visual": {
+        "tipo": "frenagem"
+      },
+      "falas": [
+        {
+          "id": "r01",
+          "texto": "Então, quanto caminho resta ao frear? A velocidade *média* vezes o tempo. E a maior parte vem logo *no começo*!",
+          "acao": "metades"
+        }
+      ]
+    },
+    {
+      "id": "aplicacao",
+      "capitulo": "E você?",
+      "papel": "aplicacao",
+      "visual": {
+        "tipo": "cartao",
+        "params": {
+          "icone": "distancia",
+          "titulo": "Dá um espacinho!",
+          "texto": "com chuva, mais ainda"
+        }
+      },
+      "falas": [
+        {
+          "id": "x01",
+          "texto": "Por isso, deixar espaço pro carro da frente é *carinho*! E na chuva, que o pneu segura menos, deixa mais ainda."
+        },
+        {
+          "id": "x02",
+          "texto": "Se alguém grudar na sua traseira, manda essa aula! Mas só quando os dois já estiverem *parados*, tá?"
+        }
+      ]
+    },
+    {
+      "id": "fecho",
+      "capitulo": "E você?",
+      "papel": "fecho",
+      "visual": {
+        "tipo": "fecho"
+      },
+      "falas": [
+        {
+          "id": "f01",
+          "texto": "Hoje você viu que frear gasta *rua*, e não só freio. A aula fica guardada no seu céu. Até a próxima!"
+        }
+      ]
+    }
+  ]
+}

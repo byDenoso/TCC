@@ -305,6 +305,10 @@ try {
     '/explorador/',
     '/aulas/dois-eventos-um-relogio/',
     '/assistir/dois-eventos-um-relogio/',
+    '/assistir/escolha-do-referencial/',
+    '/assistir/inclinacao-posicao-tempo/',
+    '/assistir/distancia-de-frenagem/',
+    '/assistir/altura-pelo-angulo/',
   ]) {
     await page(path);
     assert(

@@ -9,9 +9,11 @@
   --aula-azul-claro: color-mix(in srgb, var(--nx-accent) 38%, var(--nx-bg));
   --aula-luz: #ef9100;
   --aula-suave: var(--nx-control);
+  --aula-rua: #2b2e38;
 }
 html[data-theme='dark'] :is(.aula-pagina, .aula-player) {
   --aula-luz: #ffc46b;
+  --aula-rua: #414858;
 }
 .aula-pagina {
   max-width: 1120px;

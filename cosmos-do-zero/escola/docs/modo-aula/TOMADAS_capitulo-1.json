@@ -1,0 +1,179 @@
+[
+ {
+  "nome": "Robo_1",
+  "aula": "escolha-do-referencial",
+  "falas": [
+   "c01",
+   "c02",
+   "i01",
+   "i02",
+   "a01",
+   "a02",
+   "a03a",
+   "a03b",
+   "a03c",
+   "a04",
+   "g01",
+   "g02",
+   "p01",
+   "p02",
+   "p03"
+  ],
+  "texto": "Olha esse robô! Ele tá andando pra trás.\n\nE ao mesmo tempo, ele tá indo pra frente. Calma, que não é mágica!\n\nSabe quando você tá no ônibus parado, o do lado sai, e dá aquele susto de que foi o seu que andou?\n\nPor um segundo, você usou o outro ônibus como chão. É com isso que a gente vai brincar hoje!\n\nEssa esteira leva tudo três metros pra frente a cada segundo. E o robô anda um metro pra trás, no mesmo segundo.\n\nAgora pensa em quem ficou no chão, só olhando a cena passar.\n\nIsso! A esteira dá três, o robô devolve um. Sobram dois metros pra frente!\n\nTrês é a esteira sozinha. Só que o robô devolve um metro a cada segundo. Sobram dois!\n\nQuatro seria com os dois indo pro mesmo lado! Aqui, o robô devolve um metro. Sobram dois!\n\nE quem vai em cima da esteira vê o mesmo robô andando pra trás. As duas pessoas têm razão!\n\nE o seu sofá, tá parado? Pro chão da sala, tá. Mas a Terra gira, e leva o sofá a uns mil e quinhentos quilômetros por hora!\n\nVocê nem sente, porque vai tudo junto: o sofá, o chão, o ar… e a pipoca!\n\nPra ninguém se perder, a física faz um combinado: um lado vale mais, e o outro vale menos.\n\nA esteira vale mais três. O robô, menos um. Aí é só somar: três menos um dá dois!\n\nE o lugar de onde você mede tem nome: referencial. É o seu ponto de vista, com régua e relógio.",
+  "direcao": "Português brasileiro, com leve sotaque carioca. Uma amiga contando uma descoberta que acabou de fazer, voz próxima, fofa e animada, sorriso na voz, conversa natural e ritmo ágil. Cada parágrafo é uma fala separada: faça uma pausa clara de um segundo entre um parágrafo e o outro. Comece apontando o robô, com ternura e estranhamento. Acalme rindo em “Calma, que não é mágica!”. Conte o susto do ônibus como quem já passou por isso. Em “brincar hoje”, convide. Explique a esteira com clareza. Comemore de verdade em “Isso!”. Corrija com carinho, sorrindo, sem bronca. Encanto em “As duas pessoas têm razão!”. Surpreenda com o sofá viajante e espante-se com “mil e quinhentos quilômetros por hora”. Diga “e a pipoca!” com graça. Explique o combinado dos sinais com calma. Dê peso a “referencial”.",
+  "segundos": 118
+ },
+ {
+  "nome": "Robo_2",
+  "aula": "escolha-do-referencial",
+  "falas": [
+   "d01",
+   "d02",
+   "d03",
+   "w01",
+   "w02a",
+   "w02b",
+   "w02c",
+   "w03",
+   "r01",
+   "r02",
+   "x01",
+   "x02",
+   "f01"
+  ],
+  "texto": "Mas qual é o chão de verdade? Em mil seiscentos e trinta e dois, Galileu imaginou uma cabine de navio toda fechada, num mar bem liso.\n\nLá dentro a gota pinga, o peixe nada, e nada entrega se o navio tá parado ou andando!\n\nEntão nenhum ponto de vista manda no outro. O importante é dizer qual é o seu.\n\nAgora o robô se empolgou! Ele anda pra trás a três metros por segundo. E a esteira continua: três pra frente.\n\nSeis seria somar sem olhar o lado! É mais três com menos três: dá zero. Ele não sai do lugar!\n\nIsso! Mais três com menos três dá zero. Ele anda, anda, anda… e não sai do lugar!\n\nIsso é o que vê quem vai em cima da esteira. Do chão, os dois se cancelam: ele não sai do lugar!\n\nÉ a esteira da academia! A pessoa corre cinco quilômetros e termina no mesmo lugar. Só que suada!\n\nEntão, dá pra andar pra trás e ainda avançar? Dá! Pra trás na esteira, pra frente no chão.\n\nEssa soma vale pra robô, ônibus e avião. Perto da velocidade da luz ela muda, e tem outra aula só pra isso!\n\nDa próxima vez que alguém gritar “não se mexe!”, pergunta: me mexer em relação a quê?\n\nSó não tenta isso com a sua mãe. Com ela, o referencial é sempre o dela!\n\nHoje você viu que todo movimento precisa de um ponto de vista. A aula fica guardada no seu céu. Até a próxima!",
+  "direcao": "Português brasileiro, com leve sotaque carioca. Uma amiga contando uma descoberta que acabou de fazer, voz próxima, fofa e animada, sorriso na voz, conversa natural e ritmo ágil. Cada parágrafo é uma fala separada: faça uma pausa clara de um segundo entre um parágrafo e o outro. Narre o navio de Galileu como uma historinha, em tom de mistério. Admire em “nada entrega”. Anime-se com o robô empolgado. Corrija sorrindo em “Seis seria somar sem olhar o lado!”. Comemore em “Isso!” e ria do robô em “Ele anda, anda, anda…”. Conte a piada da academia segurando o riso, com graça em “Só que suada!”. Responda “Dá!” com alegria. Desperte curiosidade sobre a luz. Grite de brincadeira em “não se mexe!” e pergunte com falsa inocência. Cochiche a piada da mãe com cumplicidade. Despeça-se com ternura.",
+  "segundos": 112
+ },
+ {
+  "nome": "Zero_1",
+  "aula": "inclinacao-posicao-tempo",
+  "falas": [
+   "c01",
+   "c02",
+   "i01",
+   "i02",
+   "a01",
+   "a02",
+   "a03a",
+   "a03b",
+   "a03c",
+   "a04",
+   "g01",
+   "g02",
+   "p01",
+   "p02",
+   "p03"
+  ],
+  "texto": "Olha o carrinho chegando no zero. Agora ele para, né?\n\nQue nada! Ele passa pelo zero na mesma pressa, e nem olha pra trás.\n\nPensa no elevador do shopping. O térreo é o zero. Embaixo dele vêm o menos um e o menos dois.\n\nQuem desce pra garagem passa direto pelo térreo. Zero não é parada obrigatória: é só um andar!\n\nAqui é igual! Um trilho com uma marca a cada metro. Pra direita é mais, pra esquerda é menos.\n\nO carrinho passa pelo mais dois. Dois segundos depois, já tá no menos dois.\n\nParece que some, né? Mas conta as marcas: dois metros até o zero, e mais dois depois. Quatro metros!\n\nDois é só até o zero. E ele continuou! Mais dois do outro lado: quatro metros.\n\nIsso! Dois até o zero, e mais dois depois dele. Quatro metros!\n\nQuatro metros em dois segundos: ele faz dois metros por segundo. O tempo todo, até em cima do zero!\n\nE lá vem a pegadinha! A velocidade desse carrinho é menos dois. Isso é mais devagar que zero?\n\nNão! O dois conta a pressa. O menos só conta o lado: ele vai pra esquerda.\n\nAgora vem a parte bonita. Volta pro elevador, e prende uma caneta nele.\n\nDo lado, passa um rolo de papel, que corre junto com o tempo. O elevador desce… e aparece uma ladeira!\n\nCom o elevador parado, o risco sai retinho. Quando ele desce, o risco vira ladeira.",
+  "direcao": "Português brasileiro, com leve sotaque carioca. Uma amiga contando uma descoberta que acabou de fazer, voz próxima, fofa e animada, sorriso na voz, conversa natural e ritmo ágil. Cada parágrafo é uma fala separada: faça uma pausa clara de um segundo entre um parágrafo e o outro. Pergunte em suspense, cochichando, em “Agora ele para, né?”. Divirta-se em “Que nada!”. Conte o elevador com intimidade e sorriso. Explique o trilho com clareza. Em “Parece que some, né?”, acolha com carinho. Conte as marcas com o dedo, animada em “Quatro metros!”. Comemore em “Isso!”. Admire em “até em cima do zero!”. Faça mistério na pegadinha do sinal e responda “Não!” com certeza alegre. Diga “parte bonita” com encanto. Narre o risco aparecendo no papel como mágica e surpreenda-se em “uma ladeira!”. Explique o fim com calma.",
+  "segundos": 110
+ },
+ {
+  "nome": "Zero_2",
+  "aula": "inclinacao-posicao-tempo",
+  "falas": [
+   "p04a",
+   "p04b",
+   "p05",
+   "d01",
+   "d02",
+   "w01",
+   "w02a",
+   "w02b",
+   "w02c",
+   "w03",
+   "r01",
+   "x01",
+   "x02",
+   "f01"
+  ],
+  "texto": "Isso! São mais andares no mesmo pedaço de papel. A inclinação é a velocidade desenhada!\n\nÉ o contrário! Ele passa mais andares no mesmo pedaço de papel. A inclinação é a velocidade desenhada!\n\nE olha o risco passando pelo zero: a ladeira nem muda. É assim que a gente sabe que ele não parou!\n\nSó um cuidado: a média esconde coisa! Se ele desce cinco andares, sobe cinco, e volta pro mesmo lugar…\n\n…a velocidade média dá zero. E o coitado do elevador trabalhou à beça!\n\nSua vez! Com um segundo, o carrinho tá na marca seis. Com quatro segundos, ele tá no zero.\n\nMenos seis é o tanto que ele andou, com o lado e tudo. Falta dividir pelos três segundos: menos dois!\n\nIsso! Seis metros pra esquerda, em três segundos: menos dois metros por segundo!\n\nO tamanho tá certinho! Só faltou o lado: ele vai pra esquerda. Então é menos dois.\n\nA conta é sempre essa: onde terminou, menos onde começou, dividido pelo tempo.\n\nEntão, cruzar o zero significa parar? Não! Zero é um lugar. Parar é quando a velocidade é zero.\n\nÉ igualzinho à conta do banco no fim do mês: passa pelo zero… e continua descendo!\n\nE se o gerente reclamar, explica: seu saldo só tá à esquerda da origem!\n\nHoje você viu que o zero pode ser só um lugar de passagem. A aula fica guardada no seu céu. Até a próxima!",
+  "direcao": "Português brasileiro, com leve sotaque carioca. Uma amiga contando uma descoberta que acabou de fazer, voz próxima, fofa e animada, sorriso na voz, conversa natural e ritmo ágil. Cada parágrafo é uma fala separada: faça uma pausa clara de um segundo entre um parágrafo e o outro. Comemore em “Isso!”. Diga “É o contrário!” sorrindo. Aponte o risco com entusiasmo em “nem muda”. Em “a média esconde coisa”, faça ar de fofoca. Tenha pena divertida do coitado do elevador. Desafie com energia em “Sua vez!”. Explique com paciência no final. Comemore em “Isso!”. Elogie de verdade em “O tamanho tá certinho!”. Ensine a conta com ritmo e clareza. Responda “Não!” com firmeza alegre. Conte a piada do banco como um desabafo e suspire em “continua descendo”. Fale com o gerente em falsa seriedade, segurando o riso. Despeça-se com ternura.",
+  "segundos": 107
+ },
+ {
+  "nome": "Freio_1",
+  "aula": "distancia-de-frenagem",
+  "falas": [
+   "c01",
+   "c02",
+   "i01",
+   "i02",
+   "a01",
+   "a02",
+   "a03a",
+   "a03b",
+   "a03c",
+   "g01",
+   "g02"
+  ],
+  "texto": "Dois carros iguais pisam no freio juntinhos. Só que um deles vem com o dobro da velocidade.\n\nEle precisa do dobro de rua pra parar? Não! Ele precisa de quatro vezes mais!\n\nSabe quando um cachorro atravessa a rua do nada, e o pé afunda no freio? Calma, o cachorro tá ótimo!\n\nMas o carro não para na hora. Cada segundo de freio ainda come um pedaço de rua. Bora medir esse pedaço?\n\nEsse carro vem a doze metros por segundo. Dá uns quarenta e três quilômetros por hora, ritmo de rua tranquila.\n\nEle freia, e a cada segundo perde três. Doze, nove, seis, três… zero! Quatro segundos até parar.\n\nIsso! No começo ele ainda vem com pressa: são dezoito metros. Na segunda metade, só seis!\n\nÉ o contrário! No fim, ele já tá quase parando. No começo são dezoito metros. No fim, só seis!\n\nO tempo é igual, mas a pressa não é! No começo são dezoito metros. No fim, só seis!\n\nMas espera! E antes do pé chegar no freio? Esse pedaço quase todo mundo esquece.\n\nUm segundo de susto, e o carro já andou doze metros. Sem frear nadinha!",
+  "direcao": "Português brasileiro, com leve sotaque carioca. Uma amiga contando uma descoberta que acabou de fazer, voz próxima, fofa e animada, sorriso na voz, conversa natural e ritmo ágil. Cada parágrafo é uma fala separada: faça uma pausa clara de um segundo entre um parágrafo e o outro. Comece com suspense, como cena de filme. Espanto em “quatro vezes mais!”. Conte o cachorro com aflição e alívio imediato em “Calma, o cachorro tá ótimo!”. Convide em “Bora medir esse pedaço?”. Conte “doze, nove, seis, três… zero!” desacelerando. Comemore em “Isso!”. Corrija com carinho em “É o contrário!”. Interrompa com urgência em “Mas espera!”. Arregale os olhos em “Sem frear nadinha!”.",
+  "segundos": 86
+ },
+ {
+  "nome": "Freio_2",
+  "aula": "distancia-de-frenagem",
+  "falas": [
+   "p01",
+   "p02",
+   "p03",
+   "w01",
+   "w02a",
+   "w02b",
+   "w02c",
+   "d01",
+   "d02",
+   "r01",
+   "x01",
+   "x02",
+   "f01"
+  ],
+  "texto": "Agora vamos fatiar a freada. No primeiro segundo, dez metros e meio. No segundo, sete e meio.\n\nDepois, quatro e meio. E no último, só um metro e meio! Cada fatia é menor que a outra.\n\nE tem um atalho! A velocidade cai certinho, de doze até zero. Então, na média, ela vale seis.\n\nSua vez! Na média, seis metros por segundo. E a freada dura quatro segundos.\n\nDoze era a pressa do começo! Aqui é a média, seis, vezes os quatro segundos: vinte e quatro metros.\n\nIsso! Seis vezes quatro: vinte e quatro metros. É a soma certinha das fatias!\n\nQuarenta e oito seria sem frear! Como a velocidade vai caindo, vale a média: vinte e quatro metros.\n\nE aquele carro com o dobro da velocidade? Ele leva o dobro do tempo pra parar. E a média também é o dobro.\n\nDobro vezes dobro dá quatro! São noventa e seis metros: quase um campo de futebol inteiro.\n\nEntão, quanto caminho resta ao frear? A velocidade média vezes o tempo. E a maior parte vem logo no começo!\n\nPor isso, deixar espaço pro carro da frente é carinho! E na chuva, que o pneu segura menos, deixa mais ainda.\n\nSe alguém grudar na sua traseira, manda essa aula! Mas só quando os dois já estiverem parados, tá?\n\nHoje você viu que frear gasta rua, e não só freio. A aula fica guardada no seu céu. Até a próxima!",
+  "direcao": "Português brasileiro, com leve sotaque carioca. Uma amiga contando uma descoberta que acabou de fazer, voz próxima, fofa e animada, sorriso na voz, conversa natural e ritmo ágil. Cada parágrafo é uma fala separada: faça uma pausa clara de um segundo entre um parágrafo e o outro. Fatie a freada com ritmo, cada número menor e mais leve que o anterior. Conte o atalho como um segredo. Desafie com energia em “Sua vez!”. Corrija com carinho. Comemore em “Isso!”. Explique com gentileza. Construa a conta do dobro com expectativa e solte “noventa e seis metros” com espanto. Responda à pergunta da aula com clareza e satisfação. Fale do carinho no trânsito com doçura. Conte a piada da traseira rindo e fique responsável em “parados, tá?”. Despeça-se com ternura.",
+  "segundos": 106
+ },
+ {
+  "nome": "Torre_1",
+  "aula": "altura-pelo-angulo",
+  "falas": [
+   "c01",
+   "c02",
+   "i01",
+   "a01",
+   "a02a",
+   "a02b",
+   "g01",
+   "g02",
+   "p01",
+   "p02",
+   "p03",
+   "d01",
+   "d02"
+  ],
+  "texto": "Qual é a altura dessa torre? Dá pra descobrir sem subir nela!\n\nSem escada, sem drone. Só olhando pra cima, e medindo um pedacinho de chão.\n\nSabe quando você olha pro alto de um prédio, e o pescoço reclama? Esse ângulo do olhar vale ouro!\n\nDuas torres, as duas a dez metros de você. Pra ver o topo de uma, seu olhar sobe trinta graus. Pra outra, quarenta e cinco.\n\nIsso! Seu olhar faz uma rampa no ar. Mesmo chão, rampa mais inclinada: ela sobe mais!\n\nO chão é igual, mas o olhar não! Ele faz uma rampa no ar, e a mais inclinada sobe mais. Ganha a de quarenta e cinco!\n\nE existe um ângulo mágico! Em quarenta e cinco graus, a rampa sobe exatamente o que ela anda.\n\nDez metros de chão, dez metros pra cima! Sem calculadora, sem nada.\n\nE nos outros ângulos? Cada um tem o seu número: quanto a rampa sobe a cada metro de chão.\n\nEm trinta graus, ela sobe uns cinquenta e oito centímetros. Em sessenta graus, já sobe um metro e setenta e três!\n\nEsse número se chama tangente. A calculadora do celular já sabe todos! É só multiplicar pelo chão.\n\nSó que tem uma pegadinha! A rampa do olhar não sai do chão. Ela sai do seu olho!\n\nEntão, no final, falta somar um pedacinho: a altura dos seus olhos.",
+  "direcao": "Português brasileiro, com leve sotaque carioca. Uma amiga contando uma descoberta que acabou de fazer, voz próxima, fofa e animada, sorriso na voz, conversa natural e ritmo ágil. Cada parágrafo é uma fala separada: faça uma pausa clara de um segundo entre um parágrafo e o outro. Comece em desafio, com um sorriso maroto em “sem subir nela!”. Reclame do pescoço com graça. Explique as duas torres devagar e com clareza. Comemore em “Isso!”. Corrija com carinho. Encante-se com o “ângulo mágico”, como quem mostra um truque. Admire em “um metro e setenta e três!”. Apresente a “tangente” como uma amiga nova. Faça mistério na pegadinha e surpreenda em “Ela sai do seu olho!”.",
+  "segundos": 103
+ },
+ {
+  "nome": "Torre_2",
+  "aula": "altura-pelo-angulo",
+  "falas": [
+   "w01",
+   "w02a",
+   "w02b",
+   "w02c",
+   "e01",
+   "e02",
+   "r01",
+   "x01",
+   "x02",
+   "x03",
+   "f01"
+  ],
+  "texto": "Sua vez! A torre tá a doze metros. O topo aparece a quarenta e cinco graus. E o seu olho tá a um metro e meio do chão.\n\nQuase! A altura do olho soma, não tira: a rampa já começa lá em cima. Dá treze metros e meio!\n\nDoze é só o que fica acima do seu olho! Falta o pedaço de baixo, um metro e meio. Dá treze metros e meio!\n\nIsso! Doze da rampa, mais um e meio do olho: treze metros e meio. Sem subir um degrau!\n\nFoi com triângulos assim que mediram o Everest, quase cem anos antes de alguém chegar lá em cima!\n\nDe mais de cento e setenta quilômetros de distância! E a conta ficou a menos de dez metros do valor de hoje.\n\nEntão, dá pra medir uma torre sem subir nela? Dá! Chão, ângulo, e a altura dos seus olhos.\n\nQuer testar? Dobra um papel quadrado na diagonal. Pronto: você tem quarenta e cinco graus na mão!\n\nAí vai andando pra trás, até a dobra apontar pro topo da árvore. Mede o chão, soma seus olhos, e acabou!\n\nE se perguntarem por que você tá andando de costas com um papel na cara: é ciência! Só não aponta pro Sol, tá?\n\nHoje você viu que um bom ângulo vale uma escada. A aula fica guardada no seu céu. Até a próxima!",
+  "direcao": "Português brasileiro, com leve sotaque carioca. Uma amiga contando uma descoberta que acabou de fazer, voz próxima, fofa e animada, sorriso na voz, conversa natural e ritmo ágil. Cada parágrafo é uma fala separada: faça uma pausa clara de um segundo entre um parágrafo e o outro. Desafie com energia em “Sua vez!”, dizendo os números com clareza. Diga “Quase!” com carinho e encoraje. Comemore em “Isso!” e orgulhe-se em “Sem subir um degrau!”. Conte o Everest com admiração e deslumbre nos “cento e setenta quilômetros”. Responda “Dá!” com alegria. Ensine a dobradura como quem brinca com a pessoa na mesa. Ria de quem anda de costas, diga “é ciência!” com orgulho engraçado e cuide em “não aponta pro Sol, tá?”. Despeça-se com ternura.",
+  "segundos": 101
+ }
+]

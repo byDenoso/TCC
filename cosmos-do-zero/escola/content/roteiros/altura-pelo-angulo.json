@@ -1,0 +1,294 @@
+{
+  "versao": 1,
+  "slug": "altura-pelo-angulo",
+  "titulo": "Dá para medir uma torre sem subir nela?",
+  "voz": "Leda",
+  "audio_base": "/aulas/altura-pelo-angulo/audio/",
+  "palavras_por_segundo": 2.45,
+  "referencias": [
+    {
+      "texto": "OpenStax · Pré-cálculo, 2ª ed. — Trigonometria do triângulo retângulo",
+      "url": "https://openstax.org/books/precalculus-2e/pages/5-4-right-triangle-trigonometry"
+    },
+    {
+      "texto": "Wikipédia · Monte Everest: levantamentos do século XIX (em inglês)",
+      "url": "https://en.wikipedia.org/wiki/Mount_Everest#Surveys"
+    }
+  ],
+  "cenas": [
+    {
+      "id": "conflito",
+      "capitulo": "Só olhando",
+      "papel": "conflito",
+      "visual": {
+        "tipo": "torre"
+      },
+      "falas": [
+        {
+          "id": "c01",
+          "texto": "Qual é a altura dessa torre? Dá pra descobrir *sem subir nela*!",
+          "acao": "misterio"
+        },
+        {
+          "id": "c02",
+          "texto": "Sem escada, sem drone. Só olhando pra cima, e medindo um pedacinho de *chão*."
+        }
+      ]
+    },
+    {
+      "id": "identificacao",
+      "capitulo": "Só olhando",
+      "papel": "identificacao",
+      "visual": {
+        "tipo": "torre"
+      },
+      "falas": [
+        {
+          "id": "i01",
+          "texto": "Sabe quando você olha pro alto de um prédio, e o pescoço reclama? Esse *ângulo* do olhar vale ouro!",
+          "acao": "olhar"
+        }
+      ]
+    },
+    {
+      "id": "analogia",
+      "capitulo": "Duas torres",
+      "papel": "analogia",
+      "visual": {
+        "tipo": "torre"
+      },
+      "falas": [
+        {
+          "id": "a01",
+          "texto": "Duas torres, as duas a *dez metros* de você. Pra ver o topo de uma, seu olhar sobe 30 graus. Pra outra, 45.",
+          "acao": "duas"
+        }
+      ],
+      "pausa": {
+        "pergunta": "Qual das duas torres é mais alta?",
+        "opcoes": [
+          {
+            "texto": "A de 45 graus",
+            "correta": true,
+            "falas": [
+              {
+                "id": "a02a",
+                "texto": "Isso! Seu olhar faz uma *rampa* no ar. Mesmo chão, rampa mais inclinada: ela sobe mais!",
+                "acao": "rampas-do-olhar"
+              }
+            ]
+          },
+          {
+            "texto": "As duas são iguais",
+            "correta": false,
+            "falas": [
+              {
+                "id": "a02b",
+                "texto": "O chão é igual, mas o olhar não! Ele faz uma *rampa* no ar, e a mais inclinada sobe mais. Ganha a de 45!",
+                "acao": "rampas-do-olhar"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gancho",
+      "capitulo": "O ângulo mágico",
+      "papel": "gancho",
+      "visual": {
+        "tipo": "torre"
+      },
+      "falas": [
+        {
+          "id": "g01",
+          "texto": "E existe um ângulo *mágico*! Em 45 graus, a rampa sobe exatamente o que ela anda.",
+          "acao": "magico"
+        },
+        {
+          "id": "g02",
+          "texto": "Dez metros de chão, *dez metros* pra cima! Sem calculadora, sem nada."
+        }
+      ]
+    },
+    {
+      "id": "ponte",
+      "capitulo": "O número da rampa",
+      "papel": "ponte",
+      "visual": {
+        "tipo": "torre"
+      },
+      "falas": [
+        {
+          "id": "p01",
+          "texto": "E nos outros ângulos? Cada um tem o seu número: quanto a rampa *sobe* a cada metro de chão.",
+          "acao": "um-metro"
+        },
+        {
+          "id": "p02",
+          "texto": "Em 30 graus, ela sobe uns *58 centímetros*. Em 60 graus, já sobe *um metro e 73*!",
+          "acao": "outros-angulos"
+        },
+        {
+          "id": "p03",
+          "texto": "Esse número se chama *tangente*. A calculadora do celular já sabe todos! É só multiplicar pelo chão."
+        }
+      ]
+    },
+    {
+      "id": "disputa",
+      "capitulo": "A pegadinha",
+      "papel": "disputa",
+      "visual": {
+        "tipo": "torre"
+      },
+      "falas": [
+        {
+          "id": "d01",
+          "texto": "Só que tem uma pegadinha! A rampa do olhar não sai do chão. Ela sai do seu *olho*!",
+          "acao": "olhos"
+        },
+        {
+          "id": "d02",
+          "texto": "Então, no final, falta somar um pedacinho: a altura dos *seus olhos*."
+        }
+      ]
+    },
+    {
+      "id": "wow",
+      "capitulo": "Pondo número",
+      "papel": "wow",
+      "visual": {
+        "tipo": "torre"
+      },
+      "falas": [
+        {
+          "id": "w01",
+          "texto": "Sua vez! A torre tá a *12 metros*. O topo aparece a 45 graus. E o seu olho tá a *um metro e meio* do chão.",
+          "acao": "conta"
+        }
+      ],
+      "pausa": {
+        "pergunta": "Quanto mede a torre inteira?",
+        "exercicio": true,
+        "opcoes": [
+          {
+            "texto": "10,5 metros",
+            "valor": "10.5",
+            "correta": false,
+            "falas": [
+              {
+                "id": "w02a",
+                "texto": "Quase! A altura do olho *soma*, não tira: a rampa já começa lá em cima. Dá *13 metros e meio*!",
+                "acao": "resposta"
+              }
+            ]
+          },
+          {
+            "texto": "12 metros",
+            "valor": "12",
+            "correta": false,
+            "falas": [
+              {
+                "id": "w02b",
+                "texto": "Doze é só o que fica *acima* do seu olho! Falta o pedaço de baixo, um metro e meio. Dá *13 metros e meio*!",
+                "acao": "resposta"
+              }
+            ]
+          },
+          {
+            "texto": "13,5 metros",
+            "valor": "13.5",
+            "correta": true,
+            "falas": [
+              {
+                "id": "w02c",
+                "texto": "Isso! Doze da rampa, mais um e meio do olho: *13 metros e meio*. Sem subir um degrau!",
+                "acao": "resposta"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "curiosidade",
+      "capitulo": "O truque no Everest",
+      "papel": "curiosidade",
+      "visual": {
+        "tipo": "cartao",
+        "params": {
+          "icone": "montanha",
+          "titulo": "O Everest, de longe",
+          "texto": "8.840 metros, anunciados em 1856"
+        }
+      },
+      "falas": [
+        {
+          "id": "e01",
+          "texto": "Foi com triângulos assim que mediram o *Everest*, quase cem anos antes de alguém chegar lá em cima!"
+        },
+        {
+          "id": "e02",
+          "texto": "De mais de *170 quilômetros* de distância! E a conta ficou a menos de dez metros do valor de hoje."
+        }
+      ]
+    },
+    {
+      "id": "resolucao",
+      "capitulo": "A resposta",
+      "papel": "resolucao",
+      "visual": {
+        "tipo": "torre"
+      },
+      "falas": [
+        {
+          "id": "r01",
+          "texto": "Então, dá pra medir uma torre sem subir nela? *Dá!* Chão, ângulo, e a altura dos seus olhos.",
+          "acao": "resposta"
+        }
+      ]
+    },
+    {
+      "id": "aplicacao",
+      "capitulo": "E você?",
+      "papel": "aplicacao",
+      "visual": {
+        "tipo": "cartao",
+        "params": {
+          "icone": "dobradura",
+          "titulo": "Seu medidor de papel",
+          "texto": "quadrado dobrado na diagonal: 45°"
+        }
+      },
+      "falas": [
+        {
+          "id": "x01",
+          "texto": "Quer testar? Dobra um papel quadrado na *diagonal*. Pronto: você tem 45 graus na mão!"
+        },
+        {
+          "id": "x02",
+          "texto": "Aí vai andando pra trás, até a dobra apontar pro topo da árvore. Mede o *chão*, soma seus *olhos*, e acabou!"
+        },
+        {
+          "id": "x03",
+          "texto": "E se perguntarem por que você tá andando de costas com um papel na cara: é *ciência*! Só não aponta pro Sol, tá?"
+        }
+      ]
+    },
+    {
+      "id": "fecho",
+      "capitulo": "E você?",
+      "papel": "fecho",
+      "visual": {
+        "tipo": "fecho"
+      },
+      "falas": [
+        {
+          "id": "f01",
+          "texto": "Hoje você viu que um bom *ângulo* vale uma escada. A aula fica guardada no seu céu. Até a próxima!"
+        }
+      ]
+    }
+  ]
+}

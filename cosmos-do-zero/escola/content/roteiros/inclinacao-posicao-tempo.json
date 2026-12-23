@@ -1,0 +1,337 @@
+{
+  "versao": 1,
+  "slug": "inclinacao-posicao-tempo",
+  "titulo": "Cruzar o zero significa parar?",
+  "voz": "Leda",
+  "audio_base": "/aulas/inclinacao-posicao-tempo/audio/",
+  "palavras_por_segundo": 2.45,
+  "referencias": [
+    {
+      "texto": "OpenStax · Física universitária, vol. 1 — Posição, deslocamento e velocidade média",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/3-1-position-displacement-and-average-velocity"
+    }
+  ],
+  "cenas": [
+    {
+      "id": "conflito",
+      "capitulo": "Chegando no zero",
+      "papel": "conflito",
+      "visual": {
+        "tipo": "trilho"
+      },
+      "falas": [
+        {
+          "id": "c01",
+          "texto": "Olha o carrinho chegando no zero. Agora ele para, né?",
+          "acao": "passa"
+        },
+        {
+          "id": "c02",
+          "texto": "Que nada! Ele passa pelo *zero* na mesma pressa, e nem olha pra trás."
+        }
+      ]
+    },
+    {
+      "id": "identificacao",
+      "capitulo": "Chegando no zero",
+      "papel": "identificacao",
+      "visual": {
+        "tipo": "cartao",
+        "params": {
+          "icone": "elevador",
+          "titulo": "O elevador do shopping",
+          "texto": "o térreo é o zero"
+        }
+      },
+      "falas": [
+        {
+          "id": "i01",
+          "texto": "Pensa no elevador do shopping. O térreo é o zero. Embaixo dele vêm o *menos um* e o *menos dois*."
+        },
+        {
+          "id": "i02",
+          "texto": "Quem desce pra garagem passa direto pelo térreo. Zero não é parada obrigatória: é só um *andar*!"
+        }
+      ]
+    },
+    {
+      "id": "analogia",
+      "capitulo": "O trilho",
+      "papel": "analogia",
+      "visual": {
+        "tipo": "trilho"
+      },
+      "falas": [
+        {
+          "id": "a01",
+          "texto": "Aqui é igual! Um trilho com uma marca a cada metro. Pra direita é *mais*, pra esquerda é *menos*.",
+          "acao": "marcas"
+        },
+        {
+          "id": "a02",
+          "texto": "O carrinho passa pelo *mais dois*. Dois segundos depois, já tá no *menos dois*.",
+          "acao": "travessia"
+        }
+      ],
+      "pausa": {
+        "pergunta": "Quantos metros ele andou nesses dois segundos?",
+        "opcoes": [
+          {
+            "texto": "Zero, porque dois menos dois dá zero",
+            "correta": false,
+            "falas": [
+              {
+                "id": "a03a",
+                "texto": "Parece que some, né? Mas conta as marcas: dois metros até o zero, e mais dois depois. *Quatro metros*!",
+                "acao": "contar"
+              }
+            ]
+          },
+          {
+            "texto": "2 metros",
+            "correta": false,
+            "falas": [
+              {
+                "id": "a03b",
+                "texto": "Dois é só até o zero. E ele continuou! Mais dois do outro lado: *quatro metros*.",
+                "acao": "contar"
+              }
+            ]
+          },
+          {
+            "texto": "4 metros",
+            "correta": true,
+            "falas": [
+              {
+                "id": "a03c",
+                "texto": "Isso! Dois até o zero, e mais dois depois dele. *Quatro metros*!",
+                "acao": "contar"
+              }
+            ]
+          }
+        ]
+      },
+      "depois": [
+        {
+          "id": "a04",
+          "texto": "Quatro metros em dois segundos: ele faz *dois metros por segundo*. O tempo todo, até em cima do zero!",
+          "acao": "contar"
+        }
+      ]
+    },
+    {
+      "id": "gancho",
+      "capitulo": "O sinal de menos",
+      "papel": "gancho",
+      "visual": {
+        "tipo": "trilho"
+      },
+      "falas": [
+        {
+          "id": "g01",
+          "texto": "E lá vem a pegadinha! A velocidade desse carrinho é *menos dois*. Isso é mais devagar que zero?",
+          "acao": "passa"
+        },
+        {
+          "id": "g02",
+          "texto": "Não! O dois conta a *pressa*. O menos só conta o *lado*: ele vai pra esquerda.",
+          "acao": "sinal"
+        }
+      ]
+    },
+    {
+      "id": "ponte",
+      "capitulo": "O risco no papel",
+      "papel": "ponte",
+      "visual": {
+        "tipo": "rolo-de-papel"
+      },
+      "falas": [
+        {
+          "id": "p01",
+          "texto": "Agora vem a parte bonita. Volta pro elevador, e prende uma *caneta* nele.",
+          "acao": "riscar"
+        },
+        {
+          "id": "p02",
+          "texto": "Do lado, passa um rolo de papel, que corre junto com o tempo. O elevador desce… e aparece uma *ladeira*!",
+          "acao": "riscar"
+        },
+        {
+          "id": "p03",
+          "texto": "Com o elevador parado, o risco sai *retinho*. Quando ele desce, o risco vira ladeira.",
+          "acao": "parado"
+        }
+      ],
+      "pausa": {
+        "pergunta": "E se o elevador descer mais rápido, o que acontece com a ladeira?",
+        "opcoes": [
+          {
+            "texto": "Fica mais inclinada",
+            "correta": true,
+            "falas": [
+              {
+                "id": "p04a",
+                "texto": "Isso! São mais andares no mesmo pedaço de papel. A *inclinação* é a velocidade desenhada!",
+                "acao": "rapido"
+              }
+            ]
+          },
+          {
+            "texto": "Fica mais suave",
+            "correta": false,
+            "falas": [
+              {
+                "id": "p04b",
+                "texto": "É o contrário! Ele passa mais andares no mesmo pedaço de papel. A *inclinação* é a velocidade desenhada!",
+                "acao": "rapido"
+              }
+            ]
+          }
+        ]
+      },
+      "depois": [
+        {
+          "id": "p05",
+          "texto": "E olha o risco passando pelo zero: a ladeira *nem muda*. É assim que a gente sabe que ele não parou!",
+          "acao": "cruza"
+        }
+      ]
+    },
+    {
+      "id": "disputa",
+      "capitulo": "O risco no papel",
+      "papel": "disputa",
+      "visual": {
+        "tipo": "rolo-de-papel"
+      },
+      "falas": [
+        {
+          "id": "d01",
+          "texto": "Só um cuidado: a média esconde coisa! Se ele desce cinco andares, sobe cinco, e volta pro mesmo lugar…",
+          "acao": "vai-e-volta"
+        },
+        {
+          "id": "d02",
+          "texto": "…a velocidade *média* dá zero. E o coitado do elevador trabalhou à beça!"
+        }
+      ]
+    },
+    {
+      "id": "wow",
+      "capitulo": "Pondo número",
+      "papel": "wow",
+      "visual": {
+        "tipo": "trilho"
+      },
+      "falas": [
+        {
+          "id": "w01",
+          "texto": "Sua vez! Com *1 segundo*, o carrinho tá na marca seis. Com *4 segundos*, ele tá no zero.",
+          "acao": "medir"
+        }
+      ],
+      "pausa": {
+        "pergunta": "Qual é a velocidade média dele, em metros por segundo?",
+        "exercicio": true,
+        "opcoes": [
+          {
+            "texto": "−6",
+            "valor": "-6",
+            "correta": false,
+            "falas": [
+              {
+                "id": "w02a",
+                "texto": "Menos seis é o tanto que ele andou, com o lado e tudo. Falta dividir pelos três segundos: *menos dois*!",
+                "acao": "medido"
+              }
+            ]
+          },
+          {
+            "texto": "−2",
+            "valor": "-2",
+            "correta": true,
+            "falas": [
+              {
+                "id": "w02b",
+                "texto": "Isso! Seis metros pra esquerda, em três segundos: *menos dois* metros por segundo!",
+                "acao": "medido"
+              }
+            ]
+          },
+          {
+            "texto": "2",
+            "valor": "2",
+            "correta": false,
+            "falas": [
+              {
+                "id": "w02c",
+                "texto": "O tamanho tá certinho! Só faltou o lado: ele vai pra esquerda. Então é *menos dois*.",
+                "acao": "medido"
+              }
+            ]
+          }
+        ]
+      },
+      "depois": [
+        {
+          "id": "w03",
+          "texto": "A conta é sempre essa: onde *terminou*, menos onde *começou*, dividido pelo *tempo*.",
+          "acao": "medido"
+        }
+      ]
+    },
+    {
+      "id": "resolucao",
+      "capitulo": "A resposta",
+      "papel": "resolucao",
+      "visual": {
+        "tipo": "trilho"
+      },
+      "falas": [
+        {
+          "id": "r01",
+          "texto": "Então, cruzar o zero significa parar? *Não!* Zero é um lugar. Parar é quando a *velocidade* é zero.",
+          "acao": "passa"
+        }
+      ]
+    },
+    {
+      "id": "aplicacao",
+      "capitulo": "E você?",
+      "papel": "aplicacao",
+      "visual": {
+        "tipo": "cartao",
+        "params": {
+          "icone": "banco",
+          "titulo": "O zero mais triste do mundo",
+          "texto": "passou por ele e nem parou"
+        }
+      },
+      "falas": [
+        {
+          "id": "x01",
+          "texto": "É igualzinho à conta do banco no fim do mês: passa pelo zero… e continua *descendo*!"
+        },
+        {
+          "id": "x02",
+          "texto": "E se o gerente reclamar, explica: seu saldo só tá à *esquerda da origem*!"
+        }
+      ]
+    },
+    {
+      "id": "fecho",
+      "capitulo": "E você?",
+      "papel": "fecho",
+      "visual": {
+        "tipo": "fecho"
+      },
+      "falas": [
+        {
+          "id": "f01",
+          "texto": "Hoje você viu que o *zero* pode ser só um lugar de passagem. A aula fica guardada no seu céu. Até a próxima!"
+        }
+      ]
+    }
+  ]
+}

@@ -3,21 +3,9 @@
 // Isso permite pausar, voltar e mudar a velocidade sem estado escondido.
 // As cores vêm de styles/aula.css, que as tira da identidade do site (dia e noite).
 import type { TipoVisual } from './roteiro';
-
-export const COR = {
-  papel: 'var(--aula-papel)',
-  tinta: 'var(--aula-tinta)',
-  azul: 'var(--aula-azul)',
-  azulClaro: 'var(--aula-azul-claro)',
-  laranja: 'var(--aula-luz)',
-  suave: 'var(--aula-suave)',
-};
-type Props = { acao: string; desde: number; local: number; params: Record<string, string | number> };
-const W = 800,
-  H = 450;
-const frac = (x: number) => x - Math.floor(x);
-const entrada = (desde: number, d = 0.6) => Math.min(1, Math.max(0, desde / d));
-const num = (v: string | number | undefined, d: number) => (v === undefined ? d : Number(v));
+import { COR, W, H, entrada, frac, num, Pessoa, Selo, type Props } from './pecas';
+import { Esteira, Trilho, RoloDePapel, Frenagem, Torre } from './Cenas';
+import { Icone } from './Icones';
 
 function Relogio({ x, y, r, angulo, rotulo, cor, leitura }: { x: number; y: number; r: number; angulo: number; rotulo: string; cor: string; leitura?: string }) {
   const a = ((angulo - 90) * Math.PI) / 180;
@@ -106,23 +94,6 @@ function TremRelampagos({ acao, desde }: Props) {
     </g>
   );
 }
-function Pessoa({ x, y, cor }: { x: number; y: number; cor: string }) {
-  return (
-    <g>
-      <circle cx={x} cy={y - 52} r={10} fill={cor} stroke={COR.tinta} strokeWidth={2.5} />
-      <path d={`M${x} ${y - 42} L${x} ${y - 16} M${x - 13} ${y - 34} L${x + 13} ${y - 34} M${x} ${y - 16} L${x - 10} ${y} M${x} ${y - 16} L${x + 10} ${y}`} stroke={COR.tinta} strokeWidth={3} fill="none" />
-    </g>
-  );
-}
-function Selo({ x, y, texto }: { x: number; y: number; texto: string }) {
-  return (
-    <g>
-      <rect x={x - 70} y={y - 22} width={140} height={32} rx={16} fill={COR.laranja} />
-      <text x={x} y={y} textAnchor="middle" className="aula-selo">{texto}</text>
-    </g>
-  );
-}
-
 function OnibusBola({ acao, desde }: Props) {
   const T = 1.4,
     alt = 95,
@@ -248,32 +219,6 @@ function Numero({ acao, desde, params }: Props) {
   );
 }
 
-function Icone({ nome, desde }: { nome: string; desde: number }) {
-  if (nome === 'satelite') {
-    const a = desde * 0.5;
-    return (
-      <g>
-        <circle cx={400} cy={300} r={80} fill={COR.azul} />
-        <path d="M340 280 q40 -30 70 0 q30 30 55 -5" stroke={COR.azulClaro} strokeWidth={8} fill="none" />
-        <ellipse cx={400} cy={300} rx={190} ry={70} fill="none" stroke={COR.suave} strokeDasharray="4 6" />
-        <g transform={`translate(${400 + Math.cos(a) * 190} ${300 + Math.sin(a) * 70})`}>
-          <rect x={-10} y={-10} width={20} height={20} fill={COR.laranja} />
-          <rect x={-38} y={-5} width={24} height={10} fill={COR.tinta} />
-          <rect x={14} y={-5} width={24} height={10} fill={COR.tinta} />
-        </g>
-      </g>
-    );
-  }
-  const a = (desde * 60 - 90) * (Math.PI / 180);
-  return (
-    <g>
-      <rect x={370} y={170} width={60} height={260} rx={20} fill={COR.azul} />
-      <circle cx={400} cy={300} r={70} fill={COR.papel} stroke={COR.tinta} strokeWidth={6} />
-      <line x1={400} y1={300} x2={400 + Math.cos(a) * 52} y2={300 + Math.sin(a) * 52} stroke={COR.laranja} strokeWidth={5} strokeLinecap="round" />
-      <line x1={400} y1={300} x2={400} y2={262} stroke={COR.tinta} strokeWidth={6} strokeLinecap="round" />
-    </g>
-  );
-}
 function Cartao({ desde, params }: Props) {
   return (
     <g opacity={entrada(desde)}>
@@ -311,6 +256,11 @@ const MAPA: Record<TipoVisual, (p: Props) => React.ReactElement> = {
   'relogio-de-luz': RelogioDeLuz,
   numero: Numero,
   cartao: Cartao,
+  esteira: Esteira,
+  trilho: Trilho,
+  'rolo-de-papel': RoloDePapel,
+  frenagem: Frenagem,
+  torre: Torre,
   fecho: Fecho,
 };
 

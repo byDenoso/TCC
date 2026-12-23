@@ -1,0 +1,321 @@
+{
+  "versao": 1,
+  "slug": "escolha-do-referencial",
+  "titulo": "Dá para andar para trás e ainda avançar?",
+  "voz": "Leda",
+  "audio_base": "/aulas/escolha-do-referencial/audio/",
+  "palavras_por_segundo": 2.45,
+  "referencias": [
+    {
+      "texto": "Galileu Galilei (1632), Diálogo sobre os dois máximos sistemas do mundo, segundo dia"
+    },
+    {
+      "texto": "OpenStax · Física universitária, vol. 1 — Movimento relativo",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-5-relative-motion-in-one-and-two-dimensions"
+    }
+  ],
+  "cenas": [
+    {
+      "id": "conflito",
+      "capitulo": "O robô na esteira",
+      "papel": "conflito",
+      "visual": {
+        "tipo": "esteira"
+      },
+      "falas": [
+        {
+          "id": "c01",
+          "texto": "Olha esse robô! Ele tá andando *pra trás*.",
+          "acao": "na-esteira"
+        },
+        {
+          "id": "c02",
+          "texto": "E ao mesmo tempo, ele tá indo *pra frente*. Calma, que não é mágica!",
+          "acao": "no-chao"
+        }
+      ]
+    },
+    {
+      "id": "identificacao",
+      "capitulo": "O robô na esteira",
+      "papel": "identificacao",
+      "visual": {
+        "tipo": "cartao",
+        "params": {
+          "icone": "dois-onibus",
+          "titulo": "Quem saiu andando?",
+          "texto": "o seu ônibus ou o do lado?"
+        }
+      },
+      "falas": [
+        {
+          "id": "i01",
+          "texto": "Sabe quando você tá no ônibus parado, o do lado sai, e dá aquele susto de que foi *o seu* que andou?"
+        },
+        {
+          "id": "i02",
+          "texto": "Por um segundo, você usou o outro ônibus como chão. É com isso que a gente vai brincar hoje!"
+        }
+      ]
+    },
+    {
+      "id": "analogia",
+      "capitulo": "O robô na esteira",
+      "papel": "analogia",
+      "visual": {
+        "tipo": "esteira"
+      },
+      "falas": [
+        {
+          "id": "a01",
+          "texto": "Essa esteira leva tudo *três metros* pra frente a cada segundo. E o robô anda *um metro* pra trás, no mesmo segundo.",
+          "acao": "na-esteira"
+        },
+        {
+          "id": "a02",
+          "texto": "Agora pense em quem ficou no chão, só olhando a cena passar.",
+          "acao": "no-chao"
+        }
+      ],
+      "pausa": {
+        "pergunta": "Visto do chão, quantos metros o robô avança a cada segundo?",
+        "opcoes": [
+          {
+            "texto": "2 metros",
+            "correta": true,
+            "falas": [
+              {
+                "id": "a03a",
+                "texto": "Isso! A esteira dá três, o robô devolve um. Sobram *dois metros* pra frente!",
+                "acao": "passos"
+              }
+            ]
+          },
+          {
+            "texto": "3 metros",
+            "correta": false,
+            "falas": [
+              {
+                "id": "a03b",
+                "texto": "Três é a esteira sozinha. Só que o robô devolve um metro a cada segundo. Sobram *dois*!",
+                "acao": "passos"
+              }
+            ]
+          },
+          {
+            "texto": "4 metros",
+            "correta": false,
+            "falas": [
+              {
+                "id": "a03c",
+                "texto": "Quatro seria com os dois indo pro mesmo lado! Aqui, o robô devolve um metro. Sobram *dois*!",
+                "acao": "passos"
+              }
+            ]
+          }
+        ]
+      },
+      "depois": [
+        {
+          "id": "a04",
+          "texto": "E quem vai em cima da esteira vê o mesmo robô andando pra trás. As duas pessoas têm *razão*!",
+          "acao": "na-esteira"
+        }
+      ]
+    },
+    {
+      "id": "gancho",
+      "capitulo": "O sofá viajante",
+      "papel": "gancho",
+      "visual": {
+        "tipo": "cartao",
+        "params": {
+          "icone": "sofa-na-terra",
+          "titulo": "O sofá viajante",
+          "texto": "no Brasil, uns 1.500 km/h"
+        }
+      },
+      "falas": [
+        {
+          "id": "g01",
+          "texto": "E o seu sofá, tá parado? Pro chão da sala, tá. Mas a Terra gira, e leva o sofá a uns *1.500 quilômetros por hora*!"
+        },
+        {
+          "id": "g02",
+          "texto": "Você nem sente, porque vai *tudo junto*: o sofá, o chão, o ar… e a pipoca!"
+        }
+      ]
+    },
+    {
+      "id": "ponte",
+      "capitulo": "Mais e menos",
+      "papel": "ponte",
+      "visual": {
+        "tipo": "esteira"
+      },
+      "falas": [
+        {
+          "id": "p01",
+          "texto": "Pra ninguém se perder, a física faz um combinado: um lado vale *mais*, e o outro vale *menos*.",
+          "acao": "lados"
+        },
+        {
+          "id": "p02",
+          "texto": "A esteira vale mais três. O robô, menos um. Aí é só somar: três menos um dá *dois*!",
+          "acao": "soma"
+        },
+        {
+          "id": "p03",
+          "texto": "E o lugar de onde você mede tem nome: *referencial*. É o seu ponto de vista, com régua e relógio."
+        }
+      ]
+    },
+    {
+      "id": "disputa",
+      "capitulo": "O navio de Galileu",
+      "papel": "disputa",
+      "visual": {
+        "tipo": "cartao",
+        "params": {
+          "icone": "navio",
+          "titulo": "O navio de Galileu",
+          "texto": "uma ideia de 1632"
+        }
+      },
+      "falas": [
+        {
+          "id": "d01",
+          "texto": "Mas qual é o chão de verdade? Em 1632, Galileu imaginou uma cabine de navio toda fechada, num mar bem liso."
+        },
+        {
+          "id": "d02",
+          "texto": "Lá dentro a gota pinga, o peixe nada, e *nada* entrega se o navio tá parado ou andando!"
+        },
+        {
+          "id": "d03",
+          "texto": "Então nenhum ponto de vista manda no outro. O importante é *dizer qual é o seu*."
+        }
+      ]
+    },
+    {
+      "id": "wow",
+      "capitulo": "O robô se empolga",
+      "papel": "wow",
+      "visual": {
+        "tipo": "esteira"
+      },
+      "falas": [
+        {
+          "id": "w01",
+          "texto": "Agora o robô se empolgou! Ele anda pra trás a *três metros* por segundo. E a esteira continua: três pra frente.",
+          "acao": "duelo"
+        }
+      ],
+      "pausa": {
+        "pergunta": "Visto do chão, o que acontece com o robô?",
+        "exercicio": true,
+        "opcoes": [
+          {
+            "texto": "Avança a 6 metros por segundo",
+            "valor": "0",
+            "correta": false,
+            "falas": [
+              {
+                "id": "w02a",
+                "texto": "Seis seria somar sem olhar o lado! É mais três com menos três: dá *zero*. Ele não sai do lugar!",
+                "acao": "empate"
+              }
+            ]
+          },
+          {
+            "texto": "Não sai do lugar",
+            "valor": "1",
+            "correta": true,
+            "falas": [
+              {
+                "id": "w02b",
+                "texto": "Isso! Mais três com menos três dá *zero*. Ele anda, anda, anda… e não sai do lugar!",
+                "acao": "empate"
+              }
+            ]
+          },
+          {
+            "texto": "Recua a 3 metros por segundo",
+            "valor": "3",
+            "correta": false,
+            "falas": [
+              {
+                "id": "w02c",
+                "texto": "Isso é o que vê quem vai *em cima* da esteira. Do chão, os dois se cancelam: ele não sai do lugar!",
+                "acao": "empate"
+              }
+            ]
+          }
+        ]
+      },
+      "depois": [
+        {
+          "id": "w03",
+          "texto": "É a esteira da academia! A pessoa corre cinco quilômetros e termina *no mesmo lugar*. Só que suada!",
+          "acao": "empate"
+        }
+      ]
+    },
+    {
+      "id": "resolucao",
+      "capitulo": "A resposta",
+      "papel": "resolucao",
+      "visual": {
+        "tipo": "esteira"
+      },
+      "falas": [
+        {
+          "id": "r01",
+          "texto": "Então, dá pra andar pra trás e ainda avançar? *Dá!* Pra trás na esteira, pra frente no chão.",
+          "acao": "no-chao"
+        },
+        {
+          "id": "r02",
+          "texto": "Essa soma vale pra robô, ônibus e avião. Perto da velocidade da luz ela *muda*, e tem outra aula só pra isso!"
+        }
+      ]
+    },
+    {
+      "id": "aplicacao",
+      "capitulo": "E você?",
+      "papel": "aplicacao",
+      "visual": {
+        "tipo": "cartao",
+        "params": {
+          "icone": "sofa-na-terra",
+          "titulo": "Parado pra quem?",
+          "texto": "depende de onde você mede"
+        }
+      },
+      "falas": [
+        {
+          "id": "x01",
+          "texto": "Da próxima vez que alguém gritar “não se mexe!”, pergunta: me mexer em relação a *quê*?"
+        },
+        {
+          "id": "x02",
+          "texto": "Só não tenta isso com sua mãe. Com ela, o referencial é *sempre* o dela!"
+        }
+      ]
+    },
+    {
+      "id": "fecho",
+      "capitulo": "E você?",
+      "papel": "fecho",
+      "visual": {
+        "tipo": "fecho"
+      },
+      "falas": [
+        {
+          "id": "f01",
+          "texto": "Hoje você viu que todo *movimento* precisa de um ponto de vista. A aula fica guardada no seu céu. Até a próxima!"
+        }
+      ]
+    }
+  ]
+}
