@@ -367,6 +367,12 @@
 .ex .panorama .diagram-field {
   mask-image: none;
 }
+/* `.field` também é a classe global dos campos de formulário (fundo claro no tema de dia).
+   Os quadros da travessia ficam sobre o espaço escuro, onde os rótulos são brancos. */
+.ex .field.diagram-field,
+.ex .field.photo-field {
+  background: transparent;
+}
 .ex .separation {
   position: relative;
   width: 81%;
