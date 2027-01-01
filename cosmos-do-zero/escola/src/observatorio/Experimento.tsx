@@ -1,6 +1,7 @@
+import { deferStage, watchScene } from './visibilidade';
 import { instantes } from './instantes';
 import { guia } from './guia';
-import { Gestos, options, tone } from './Gestos';
+import { clearTake, Gestos, options, tone } from './Gestos';
 import { Still } from './Quadro';
 import { NextStep, light } from './Imersao';
 import { specials } from './capitulos';
@@ -161,7 +162,14 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   const tools = host.querySelector<HTMLElement>('.ex-tools')!;
   const ends = tools.querySelectorAll<HTMLButtonElement>('[data-end]');
   const states = tools.querySelectorAll<HTMLButtonElement>('.state');
-  const linked = bindExperiment(n, display, tools, bar, stop, draw, set);
+  const listeners = new AbortController();
+  const linked = bindExperiment(n, display, tools, bar, stop, draw, set, (single) => {
+    // Os gestos da mala só fazem sentido com as duas pesagens à vista.
+    if (n !== 105) return;
+    host.querySelector<HTMLElement>('.takes')!.style.display = single ? 'none' : '';
+    clearTake(host);
+    aux.take = display.dataset.take = '-1';
+  });
 
   let town = read<string>('cosmos:cidade', '');
   const locate = () => {
@@ -184,6 +192,20 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     let msg = middle;
     if (escape) msg = 'O impulso foi maior. A estação escapa em vez de completar a volta.';
     else if (side) msg = 'Vista de lado, a sombra da Lua atinge só uma parte da Terra.';
+    else if (n === 45 && display.dataset.variant === 'yes' && value > 0)
+      msg = 'Com mais tempo para ceder calor ao ambiente, o ar aquece menos.';
+    else if (n === 51 && display.dataset.variant === 'yes')
+      msg = value < 2
+        ? 'Com os relógios corrigidos, as duas posições coincidem.'
+        : 'O ponto azul é você. Corrija os relógios para trazer a posição calculada de volta.';
+    else if (n === 51 && value > 0 && value < 100)
+      msg = 'Compare os relógios no solo e em órbita. Aqui isolamos o efeito da gravidade.';
+    else if (n === 105 && display.dataset.variant === 'yes')
+      msg = value < 25
+        ? 'Sem desvio, a balança marca um quilo. Agora desregule o zero.'
+        : 'Com uma só pesagem, o erro do zero entra na leitura do livro.';
+    else if (n === 105 && aux.take === '0')
+      msg = 'Anote a leitura da mala. Agora ponha o livro e compare as duas pesagens.';
     else if (success) msg = goal.answer;
     else if (value === 0) msg = low;
     else if (value === 100) msg = high;
@@ -316,8 +338,9 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   // Sem palpite, a cena se abre com um movimento curto e espera a mão do leitor.
   let demo = false,
     dwell = 0;
-  const invite = new IntersectionObserver(
-    ([e]) => {
+  const stopInvite = watchScene(
+    display,
+    (e) => {
       clearTimeout(dwell);
       if (!e.isIntersecting || engaged || guess || video || media.matches) return;
       const open = () => {
@@ -335,9 +358,9 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       };
       dwell = window.setTimeout(open, 900);
     },
-    { threshold: 0.75 },
+    '0px',
+    0.75,
   );
-  invite.observe(display);
   const takeOver = () => {
     clearTimeout(dwell);
     demo = false;
@@ -382,7 +405,15 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     }
 
     if (watching) {
-      const line = instantes[n][1];
+      let line = instantes[n][1];
+      if (n === 45 && display.dataset.variant === 'yes')
+        line = 'Compare com uma compressão rápida. Quando o ar aquece mais?';
+      if (n === 51 && display.dataset.variant !== 'yes')
+        line = 'Compare os relógios no solo. O que acontece quando o satélite sobe?';
+      if (n === 105 && display.dataset.variant === 'yes')
+        line = 'O livro não mudou. Por que a leitura mudou quando você desregulou o zero?';
+      else if (n === 105 && aux.take === '0')
+        line = 'Ponha o livro na mala. Que diferença aparece entre as duas leituras?';
       for (const tip of tips) if (tip.textContent !== line) tip.textContent = line;
     } else describe(+bar.value);
     for (const button of ends) {
@@ -531,7 +562,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       return;
     }
     if (n === 26) {
-      host.dispatchEvent(new Event('clear-take'));
+      clearTake(host);
       aux.take = '-1';
       aux.sketch = '';
       display.dataset.take = aux.take;
@@ -571,7 +602,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     fall = 1;
     sound?.stop();
     delete display.dataset.take;
-    host.dispatchEvent(new Event('clear-take'));
+    clearTake(host);
     for (const k in aux) aux[k] = k === 'take' ? '-1' : '';
     linked.reset();
     set(origin);
@@ -591,7 +622,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   const change = () => {
     stop();
     if (n === 26) {
-      host.dispatchEvent(new Event('clear-take'));
+      clearTake(host);
       aux.take = '-1';
       aux.sketch = '';
       display.dataset.take = aux.take;
@@ -629,7 +660,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
       host.classList.add('watching');
       const to = instantes[n][0];
       if (n === 26) {
-        host.dispatchEvent(new Event('clear-take'));
+        clearTake(host);
         aux.take = display.dataset.take = '-1';
         aux.sketch = '';
       }
@@ -695,17 +726,17 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
         stop();
         gap = distance(e.touches);
         initial = +bar.value;
-      }, { passive: true });
+      }, { passive: true, signal: listeners.signal });
       el.addEventListener('touchmove', (e) => {
         if (e.touches.length !== 2 || !gap) return;
         if (e.cancelable) e.preventDefault();
         set(initial + (distance(e.touches) - gap) * 240 / room(el));
-      }, { passive: false });
+      }, { passive: false, signal: listeners.signal });
     }
     el.onpointerdown = (e) => {
       if (e.button !== 0 || (e.target as Element).closest('button')) return;
       if (n === 26) {
-        host.dispatchEvent(new Event('clear-take'));
+        clearTake(host);
         aux.take = display.dataset.take = '-1';
         aux.sketch = '';
       }
@@ -805,7 +836,7 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
   if (n === 45)
     host.querySelector<HTMLButtonElement>('.vary')?.addEventListener('click', () => {
       sweep(100, display.dataset.variant === 'yes' ? 3200 : 600, 0);
-    });
+    }, { signal: listeners.signal });
   zone(display);
   zone(modal.querySelector('.cinema')!);
 
@@ -826,8 +857,9 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     big.focus({ preventScroll: true });
   };
   let preload = 0;
-  const io = new IntersectionObserver(
-    ([e]) => {
+  const stopPreload = watchScene(
+    display,
+    (e) => {
       window.clearTimeout(preload);
       near = e.isIntersecting;
       if (near) preload = window.setTimeout(load, 95);
@@ -839,17 +871,15 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
         scale = 0;
       }
     },
-    { rootMargin: '380px 0px' },
+    '380px 0px',
   );
-  const visibility = new IntersectionObserver(([e]) => {
+  const stopVisibility = watchScene(display, (e) => {
     if (!e.isIntersecting && !modal.open) {
       stop();
       sound?.stop();
     }
   });
   status();
-  io.observe(display);
-  visibility.observe(display);
   function syncFilm() {
     if (!video || engaged || !video.duration) return;
     if (n === 47) {
@@ -881,10 +911,19 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     window.removeEventListener('cosmos:cidade', locate);
     alive = false;
     window.clearTimeout(preload);
-    stop();
     flush();
+    stop();
+    listeners.abort();
+    bar.oninput = null;
+    b.onclick = restart.onclick = big.onclick = modal.onclose = null;
+    if (guide) guide.onclick = null;
+    if (focus) focus.onclick = null;
+    for (const button of ends) button.onclick = null;
+    for (const zone of [display, modal.querySelector<HTMLElement>('.cinema')!])
+      zone.onpointerdown = zone.onpointermove = zone.onpointerup = zone.onpointercancel = null;
+    if (tools.parentElement !== slot) slot.appendChild(tools);
     guess?.removeEventListener('click', tryGuess);
-    invite.disconnect();
+    stopInvite();
     clearTimeout(dwell);
     for (const name of ['pointerdown', 'keydown']) host.removeEventListener(name, takeOver, true);
     window.removeEventListener('pagehide', flush);
@@ -894,8 +933,8 @@ function stage(n: number, host: HTMLElement, bar: HTMLInputElement, modal: HTMLD
     host.removeEventListener('release', release);
     linked.dispose();
     cancelAnimationFrame(frame);
-    io.disconnect();
-    visibility.disconnect();
+    stopPreload();
+    stopVisibility();
     canvas?.remove();
     video?.removeEventListener('play', setFilm);
     media.removeEventListener('change', stop);
@@ -917,26 +956,7 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
   useEffect(() => {
     if (n === 50) return;
     const host = ref.current!;
-    let dispose: (() => void) | undefined;
-    const mount = () => {
-      if (dispose) return;
-      observer.disconnect();
-      dispose = stage(n, host, range.current!, modal.current!);
-    };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) mount();
-      },
-      { rootMargin: '600px 0px' },
-    );
-    observer.observe(host);
-    const events = ['pointerdown', 'click', 'focusin', 'input', 'change', 'experiment', 'keydown'];
-    for (const name of events) host.addEventListener(name, mount, true);
-    return () => {
-      for (const name of events) host.removeEventListener(name, mount, true);
-      observer.disconnect();
-      dispose?.();
-    };
+    return deferStage(host, () => stage(n, host, range.current!, modal.current!));
   }, [n]);
   useEffect(() => {
     function escape(e: KeyboardEvent) {
@@ -948,52 +968,68 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
   useEffect(() => {
     if (n !== 117) return;
     const host = ref.current!;
-    let frame = 0;
-    let live = true;
-    const play = async () => {
+    let frame = 0, version = 0, timeout = 0;
+    let canvas: HTMLCanvasElement | undefined;
+    const stop = () => {
+      version++;
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
+      canvas?.remove();
+      canvas = undefined;
+      host.removeEventListener('pointerdown', stop);
+      host.removeEventListener('keydown', stop);
+      window.removeEventListener('hashchange', navigate);
+    };
+    const play = async (id: number) => {
       const { paint } = await import('./cenas');
-      if (!live || location.hash !== '#aula-117') return;
+      if (id !== version || location.hash !== '#aula-117') return;
       const display = host.querySelector<HTMLElement>('.ex-window')!;
-      const canvas = document.createElement('canvas');
-      canvas.className = 'transit-cut';
-      canvas.dataset.transition = 'transit';
-      canvas.width = 640;
-      canvas.height = 360;
+      const layer = document.createElement('canvas');
+      canvas = layer;
+      layer.className = 'transit-cut';
+      layer.dataset.transition = 'transit';
+      layer.width = 640;
+      layer.height = 360;
+      display.appendChild(layer);
       const start = performance.now();
-      const done = () => {
-        cancelAnimationFrame(frame);
-        canvas.remove();
-        host.removeEventListener('pointerdown', done);
-        window.removeEventListener('hashchange', done);
-      };
-      host.addEventListener('pointerdown', done);
-      window.addEventListener('hashchange', done);
-      display.appendChild(canvas);
       const tick = (now: number) => {
+        if (id !== version) return;
         const t = Math.max(0, (now - start) / 2100);
-        if (!live || t > 1) {
-          done();
-          return;
-        }
-        if (paint(canvas, 117, 0.5)) {
-          const c = canvas.getContext('2d')!;
+        if (t > 1) return stop();
+        if (paint(layer, 117, 0.5)) {
+          const c = layer.getContext('2d')!;
           const q = Math.min(1, t * 1.6);
           c.fillStyle = '#02040a';
           c.beginPath();
           c.arc(480, 229, 39 + 139 * (1 - q * q * (3 - 2 * q)), 0, Math.PI * 2);
           c.fill();
-          canvas.style.opacity = String(Math.min(1, t * 9, (1 - t) * 6));
+          layer.style.opacity = String(Math.min(1, t * 9, (1 - t) * 6));
         }
         frame = requestAnimationFrame(tick);
       };
       tick(start);
     };
+    // O clique em 75 pode chegar antes da troca de capítulo. Espere pelo destino.
+    const navigate = () => {
+      if (location.hash !== '#aula-117') return stop();
+      if (frame) return;
+      clearTimeout(timeout);
+      const id = version;
+      frame = requestAnimationFrame(() => void play(id));
+    };
     const begin = () => {
-      requestAnimationFrame(play);
+      stop();
+      frame = 0;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      host.addEventListener('pointerdown', stop);
+      host.addEventListener('keydown', stop);
+      window.addEventListener('hashchange', navigate);
+      if (location.hash === '#aula-117') navigate();
+      else timeout = window.setTimeout(stop, 3000);
     };
     window.addEventListener('cosmos:passagem', begin);
     return () => {
-      live = false;
+      stop();
       window.removeEventListener('cosmos:passagem', begin);
     };
   }, [n]);
@@ -1049,7 +1085,7 @@ export default function Experimento({ n, act, title, cinema = false }: Controls)
   return (
     <figure className={full ? 'ex-view horizon-full' : 'ex-view'} ref={ref}>
       <div className="lens">
-        <div className="ex-window">
+        <div className="ex-window" data-variant={n === 51 ? 'yes' : undefined}>
           <div className="still-mask">
             <Still n={n} deferred alt={'Ilustração artística · ' + title} />
           </div>

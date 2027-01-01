@@ -72,6 +72,7 @@ export function bindExperiment(
   stop: () => void,
   draw: () => void,
   set: (v: number) => void,
+  onVariant: (second: boolean) => void,
 ) {
   const extra = display.closest('figure')!.querySelector<HTMLButtonElement>('.vary');
   const outcome = display.closest('figure')!.querySelector<HTMLElement>('.outcome');
@@ -90,6 +91,7 @@ export function bindExperiment(
     second = n === 51;
     if (extra) extra.textContent = extra.dataset.first!;
     tell('');
+    if (n === 105) onVariant(false);
     display.dataset.variant = second ? 'yes' : 'no';
     display.closest('figure')!.dispatchEvent(new Event('reset-camera'));
     delete display.dataset.fly;
@@ -146,6 +148,7 @@ export function bindExperiment(
       return;
     }
     second = !second;
+    onVariant(second);
     display.dataset.variant = second ? 'yes' : 'no';
     if (extra)
       extra.textContent = (n === 51 ? !second : second) ? extra.dataset.second! : extra.dataset.first!;
@@ -221,6 +224,8 @@ export function bindExperiment(
     launch,
     dispose() {
       abort();
+      if (extra) extra.onclick = null;
+      if (toggle) toggle.onclick = null;
       bar.onfocus = null;
       tools.removeEventListener('experiment', action);
     },

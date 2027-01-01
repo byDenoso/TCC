@@ -32,6 +32,9 @@ const Par = lazy(() => import('./Par'));
 function players() {
   const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('.ex-window video'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // O observador seleciona os candidatos; a geometria ao vivo decide qual tocar.
+  const inView = new Set<HTMLVideoElement>();
+  const loaded = new Set<HTMLVideoElement>();
   let current: HTMLVideoElement | undefined,
     attempt = 0,
     scheduled = 0;
@@ -47,6 +50,7 @@ function players() {
     current = v;
     const request = ++attempt;
     if (!v.src) v.src = v.dataset.src!;
+    loaded.add(v);
     v.muted = true;
     v.play()
       .then(() => {
@@ -60,8 +64,13 @@ function players() {
         }
       });
   }
-  // Consulte a geometria atual. Uma fila de eventos de interseção pode
-  // descrever posições que a rolagem rápida já deixou para trás.
+  function unload(v: HTMLVideoElement) {
+    stop(v);
+    loaded.delete(v);
+    v.style.opacity = '0';
+    v.removeAttribute('src');
+    v.load();
+  }
   function update() {
     if (document.hidden || document.querySelector('dialog[open]')) {
       if (current) stop(current);
@@ -69,13 +78,11 @@ function players() {
     }
     let best: HTMLVideoElement | undefined,
       nearest = Infinity;
-    for (const v of videos) {
+    for (const v of new Set([...inView, ...loaded])) {
       const r = v.getBoundingClientRect();
-      if (v.src && (r.bottom < -innerHeight || r.top > innerHeight * 2)) {
-        stop(v);
-        v.style.opacity = '0';
-        v.removeAttribute('src');
-        v.load();
+      if (loaded.has(v) && (!r.height || r.bottom < -innerHeight || r.top > innerHeight * 2)) {
+        unload(v);
+        continue;
       }
       const fraction = (Math.min(innerHeight, r.bottom) - Math.max(65, r.top)) / r.height;
       const distance = Math.abs(r.top + r.height / 2 - innerHeight / 2);
@@ -88,13 +95,20 @@ function players() {
     if (best && current !== best && !reduce.matches && !best.dataset.manual) play(best);
   }
   const schedule = () => {
-    if (!scheduled)
+    if (!scheduled && (inView.size || loaded.size))
       scheduled = requestAnimationFrame(() => {
         scheduled = 0;
         update();
       });
   };
-  const io = new IntersectionObserver(schedule, { threshold: [0, 0.35, 0.75] });
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const v = entry.target as HTMLVideoElement;
+      if (entry.isIntersecting) inView.add(v);
+      else inView.delete(v);
+    }
+    schedule();
+  }, { threshold: [0, 0.35, 0.75] });
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   for (const v of videos) {
@@ -131,7 +145,12 @@ function players() {
     cancelAnimationFrame(scheduled);
     removeEventListener('scroll', schedule);
     removeEventListener('resize', schedule);
-    if (current) stop(current);
+    for (const v of videos) {
+      v.onplaying = v.onpause = null;
+      (v.nextElementSibling as HTMLButtonElement).onclick = null;
+    }
+    for (const v of loaded) unload(v);
+    inView.clear();
     reduce.removeEventListener('change', change);
     document.removeEventListener('visibilitychange', update);
   };
@@ -200,7 +219,7 @@ export default function Journey({ lessons, chapters }: { lessons: Lesson[]; chap
       if (bar && value !== null && Number.isFinite(value)) {
         const variant = read<string>('cosmos:vista:' + n, '');
         const view = article.querySelector<HTMLElement>('.ex-window');
-        if (variant && view && (view.dataset.variant ?? 'no') !== variant)
+        if ((variant === 'yes' || variant === 'no') && view && (view.dataset.variant ?? 'no') !== variant)
           article.querySelector<HTMLButtonElement>('.vary')?.click();
         bar.value = String(value);
         bar.dispatchEvent(new Event('input'));

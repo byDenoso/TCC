@@ -42,7 +42,7 @@ Ajuste o empurrão da direita|Fraco|Forte|Procure o ponto em que os dois empurr�
 Empurre o sofá|De leve|Com força|Veja o atrito acompanhar o empurrão até o sofá começar a deslizar.
 Alongue o empurrão|Toque breve|Pressão longa|Quanto mais tempo a mesma força atua, mais o carrinho ganha velocidade.
 Aperte o êmbolo|Aberto|Comprimido|As mesmas moléculas passam a dividir um espaço menor.
-Comprima o ar rapidamente|Antes|Depois|O êmbolo transfere energia ao gás. A cor mais quente indica maior agitação.
+Comprima o ar|Antes|Depois|O êmbolo transfere energia ao gás. A cor mais quente indica maior agitação.
 Junte os componentes|Separados|Ligados|Procure o clarão que leva parte da energia quando o núcleo se forma.
 Compare a vida das estrelas|Início|Destino|A superfície se expande, o gás se afasta e o núcleo quente aparece.
 Acompanhe o combustível|Início|Mais tarde|A reserva da estrela azul é maior e se esgota antes.

@@ -52,7 +52,7 @@ export const options: Record<number, Step[]> = {
   41: [['Equilibrar', 74]],
   42: [['Até deslizar', 58]],
   43: [['Segure'], ['Empurrão curto', 25], ['Longo', 100]],
-  51: [['Corrigir relógios', 0, 'O ponto calculado voltou à sua posição.']],
+  51: [['Corrigir relógios', 0]],
   52: [
     ['Última órbita', 63],
     ['Soltar', 100],
@@ -165,14 +165,19 @@ export const options: Record<number, Step[]> = {
     ['Mais distante', 100, 'O último vizinho ainda está fora do alcance.'],
   ],
 };
+// Só as cenas com opções registram uma função de restauração.
+const resets = new WeakMap<Element, () => void>();
+export function clearTake(figure: HTMLElement) {
+  resets.get(figure)?.();
+}
 export function Gestos({ n }: { n: number }) {
   const [picked, pick] = useState(-1);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const f = ref.current?.closest('figure');
-    const clear = () => pick(-1);
-    f?.addEventListener('clear-take', clear);
-    return () => f?.removeEventListener('clear-take', clear);
+    if (!f) return;
+    resets.set(f, () => pick(-1));
+    return () => { resets.delete(f); };
   }, []);
   if (!options[n]) return null;
   function press(i: number, hold = false) {
